@@ -53,8 +53,8 @@ def tap_text(text, dialog=False, above=None):
         alive()
         return False
     a, b, c, d = map(int, m.groups())
-    print("DABAYA:" if not above or (b + d) // 2 <= above else "NEECHE:", text, (a, b, c, d), flush=True)
-    if above and (b + d) // 2 > above:  # nav bar ke neeche chhupa hai, pehle scroll karo
+    print("DABAYA:" if d > b and (not above or (b + d) // 2 <= above) else "NEECHE:", text, (a, b, c, d), flush=True)
+    if c <= a or d <= b or above and (b + d) // 2 > above:  # nav bar ke neeche chhupa hai, pehle scroll karo
         return False
     sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
     return True
