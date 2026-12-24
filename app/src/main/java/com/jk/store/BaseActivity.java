@@ -124,7 +124,7 @@ abstract class BaseActivity extends Activity {
     }
 
     private void guard() {
-        Compat.hideFromRecents(this, prefs().getBoolean("lock", false));
+        Compat.privacy(this, prefs().getBoolean("lock", false), !prefs().getBoolean("shots", true));
         ViewGroup root = (ViewGroup) getWindow().getDecorView();
         View content = findViewById(android.R.id.content);
         if (!locked(this)) {
@@ -212,44 +212,10 @@ abstract class BaseActivity extends Activity {
 
     void clearButtons() { buttons.clear(); }
 
-    TextView actionButton(App a, boolean wide) {
-        TextView b = text("", 14, R.color.on_accent, true);
-        b.setGravity(Gravity.CENTER);
-        b.setMinWidth(dp(92));
-        b.setMinHeight(dp(wide ? 48 : 40));
-        b.setPadding(dp(16), 0, dp(16), 0);
-        Runnable r = () -> bind(b, a, wide);
-        r.run();
-        buttons.add(r);
+    View actionButton(App a, boolean wide) {
+        ActionButton b = new ActionButton(this, a, wide);
+        buttons.add(b::refresh);
         return b;
-    }
-
-    private void bind(TextView b, App a, boolean wide) {
-        int s = Installer.state(a.pkg);
-        long have = a.installed(this);
-        boolean solid = false;
-        b.setEnabled(true);
-        if (s == Installer.INSTALLING) {
-            b.setText(Lang.t("Installing…"));
-            b.setEnabled(false);
-        } else if (s >= 0) {
-            b.setText(wide ? Lang.f("Cancel · %d%%", s) : s + "%");
-            b.setContentDescription("Download " + s + " percent, tap to cancel");
-            b.setOnClickListener(v -> Installer.cancel(a));
-        } else if (have >= a.versionCode) {
-            b.setText(Lang.t("Open"));
-            b.setOnClickListener(v -> Installer.open(this, a));
-        } else if (!a.supported()) {
-            b.setText(Lang.t("Not supported"));
-            b.setEnabled(false);
-        } else {
-            solid = true;
-            b.setText(Lang.t(have >= 0 ? "Update" : "Install"));
-            b.setOnClickListener(v -> tapInstall(a));
-        }
-        if (s < 0 || s == Installer.INSTALLING) b.setContentDescription(null);
-        b.setTextColor(col(!b.isEnabled() ? R.color.muted : solid ? R.color.on_accent : R.color.accent));
-        b.setBackground(box(!b.isEnabled() ? R.color.surface : solid ? R.color.accent : R.color.accent_soft, 10));
     }
 
     boolean savingData() {

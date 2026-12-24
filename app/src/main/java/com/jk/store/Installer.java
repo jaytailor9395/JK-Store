@@ -86,11 +86,12 @@ final class Installer {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
         HttpURLConnection h = Catalog.open(a.apk);
         try (InputStream in = h.getInputStream(); OutputStream out = new FileOutputStream(f)) {
-            byte[] buf = new byte[65536];
+            byte[] buf = new byte[BuildConfig.DEBUG ? 256 : 65536]; // test build me dheere, taaki animation dikhe
             long done = 0;
             int last = 0;
             for (int n; (n = in.read(buf)) > 0; ) {
                 if (CANCELLED.remove(a.pkg)) return false;
+                if (BuildConfig.DEBUG) Thread.sleep(80);
                 out.write(buf, 0, n);
                 md.update(buf, 0, n);
                 done += n;

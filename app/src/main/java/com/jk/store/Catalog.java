@@ -12,7 +12,9 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONArray;
@@ -24,7 +26,9 @@ final class Catalog {
 
     static List<App> apps = new ArrayList<>();
     static volatile List<Banner.Item> banners = new ArrayList<>();
-    static volatile String email = "", whatsapp = ""; // store/contact.json
+    // store/contact.json se
+    static volatile String email = "", whatsapp = "", devName = "JK", devAbout = "";
+    static volatile Map<String, String> links = new HashMap<>();
     static final Handler UI = new Handler(Looper.getMainLooper());
     private static final ExecutorService BG = Executors.newSingleThreadExecutor();
 
@@ -85,6 +89,15 @@ final class Catalog {
         JSONObject k = o.optJSONObject("contact");
         email = k == null ? "" : k.optString("email").trim();
         whatsapp = k == null ? "" : k.optString("whatsapp").replaceAll("[^0-9]", "");
+        String dev = k == null ? "" : k.optString("developer").trim();
+        devName = dev.isEmpty() ? "JK" : dev;
+        devAbout = k == null ? "" : k.optString("about").trim();
+        Map<String, String> l = new HashMap<>();
+        for (String p : InfoActivity.PLACES) {
+            String id = p.toLowerCase(java.util.Locale.ROOT), u = k == null || k.optJSONObject("links") == null ? "" : k.optJSONObject("links").optString(id);
+            if (u.startsWith("https://")) l.put(id, u);
+        }
+        links = l;
         return out;
     }
 

@@ -1,0 +1,346 @@
+package com.jk.store;
+
+import android.animation.ValueAnimator;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.InputFilter;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.PathInterpolator;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.Switch;
+import android.widget.TextView;
+
+/** About, Help, Community, Kya naya hai, Problem batao: sab ek hi tarah ke page. */
+public final class InfoActivity extends PageActivity {
+    static final String ABOUT = "About JK Store", HELP = "Help aur documentation", COMMUNITY = "Community",
+            NEWS = "Kya naya hai", REPORT = "Problem batao";
+
+    private static final String[][] FAQ = {
+        {"App kaise install karun?", "App ke saamne Install dabao. Download poora hote hi Android poochega, wahan Install dabao. Button Open ban jaye to app taiyar hai."},
+        {"\"Allow\" kyun maangta hai?", "Android har store se pehli baar ye permission maangta hai. JK Store ke liye ek baar Allow karo, phir dobara nahi poochega."},
+        {"Update kaise milega?", "Naya version aate hi notification aur ghanti par nishan aata hai. My apps me Update ya Update all dabao."},
+        {"Auto update kab chalta hai?", "Android 12 ya naye phone me, Wi-Fi par, jab screen band ho. Sirf un apps ka jo JK Store se install hui hain."},
+        {"Download ruk jaye to?", "Internet check karo aur Install dobara dabao. Phir bhi na ho to Settings me Cache saaf karo."},
+        {"\"Alag key\" wali galti kya hai?", "Phone me us app ki purani copy kisi aur jagah ki hai. Use uninstall karke JK Store se install karo. Uninstall se us app ka data hat jaata hai."},
+        {"Notification nahi aa rahi?", "Settings me Notifications on karo aur Shaant samay dekho. Battery saver me khabar der se aa sakti hai."},
+        {"Kya JK Store surakshit hai?", "Har file download ke baad jaanchi jaati hai. File zara bhi badli ho to install nahi hoti."},
+    };
+    /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
+    private static final String[][] CHANGES = {
+        {"1.0", "Apps install, update aur uninstall", "Search, categories aur bada banner", "Download ka naya morph animation", "Notifications aur auto update",
+            "Hinglish, English, Hindi aur Gujarati", "Chhe rang, dark theme aur app lock", "Profile, Help aur Community"},
+    };
+    private static final String[] TROUBLE = {"App nahi khulti", "Download ruk jaata hai", "Install nahi hota", "Kuch aur"};
+    static final String[] PLACES = {"WhatsApp", "Telegram", "Discord", "Instagram", "Facebook", "Twitter"};
+
+    private int trouble = -1;
+    private String words = "";
+    private boolean phone = true;
+
+    static void open(Context c, String page) { c.startActivity(new Intent(c, InfoActivity.class).putExtra("page", page)); }
+
+    private String page() {
+        String p = getIntent().getStringExtra("page");
+        return p == null ? ABOUT : p;
+    }
+
+    @Override String title() { return page(); }
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        if (b != null) {
+            trouble = b.getInt("trouble", -1);
+            words = b.getString("words", "");
+        }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle b) {
+        super.onSaveInstanceState(b);
+        b.putInt("trouble", trouble);
+        b.putString("words", words);
+    }
+
+    @Override void render() {
+        body.removeAllViews();
+        switch (page()) {
+            case HELP: help(); break;
+            case COMMUNITY: community(); break;
+            case NEWS: news(); break;
+            case REPORT: report(); break;
+            default: about();
+        }
+    }
+
+    private LinearLayout card() {
+        LinearLayout c = column();
+        c.setBackground(box(R.color.surface, 18));
+        c.setPadding(dp(18), dp(16), dp(18), dp(16));
+        body.addView(c, lp(MATCH, WRAP, 0, 20, 12, 20, 0));
+        return c;
+    }
+
+    private void head(LinearLayout c, String s) { c.addView(text(s, 17, R.color.ink, true), lp(MATCH, WRAP, 0, 0, 0, 0, 6)); }
+
+    private void pair(LinearLayout c, String name, String value) {
+        LinearLayout r = row();
+        r.addView(text(name, 14, R.color.muted, false), new LinearLayout.LayoutParams(0, WRAP, 2));
+        TextView v = text(value, 14, R.color.ink, true);
+        v.setGravity(Gravity.END);
+        r.addView(v, new LinearLayout.LayoutParams(0, WRAP, 3));
+        c.addView(r, lp(MATCH, WRAP, 0, 0, 7, 0, 0));
+    }
+
+    private TextView button(String s, boolean solid) {
+        TextView t = text(s, 15, solid ? R.color.on_accent : R.color.accent, true);
+        t.setGravity(Gravity.CENTER);
+        t.setBackground(box(solid ? R.color.accent : R.color.accent_soft, 14));
+        t.setMinHeight(dp(50));
+        return t;
+    }
+
+    // ---------------------------------------------------------------- about
+
+    private void about() {
+        Bag.Logo logo = new Bag.Logo(this);
+        body.addView(logo, lp(dp(96), dp(96), 0, 0, 16, 0, 14));
+        ((LinearLayout.LayoutParams) logo.getLayoutParams()).gravity = Gravity.CENTER_HORIZONTAL;
+        TextView n = text("JK Store", 26, R.color.ink, true), s = text("JK ki saari apps, ek jagah", 15, R.color.muted, false);
+        n.setGravity(Gravity.CENTER);
+        s.setGravity(Gravity.CENTER);
+        body.addView(n, MATCH, WRAP);
+        body.addView(s, MATCH, WRAP);
+
+        LinearLayout dev = card();
+        head(dev, "Developer");
+        LinearLayout r = row();
+        TextView face = text(Catalog.devName.substring(0, 1).toUpperCase(), 22, R.color.on_brand, true);
+        face.setGravity(Gravity.CENTER);
+        face.setBackground(circle(col(R.color.brand)));
+        r.addView(face, dp(52), dp(52));
+        LinearLayout m = column();
+        m.addView(text(Catalog.devName, 17, R.color.ink, true));
+        m.addView(text(Catalog.devAbout.isEmpty() ? "JK Store aur JK apps ke developer" : Catalog.devAbout, 14, R.color.muted, false));
+        r.addView(m, lp(0, WRAP, 1, 14, 0, 0, 0));
+        dev.addView(r, lp(MATCH, WRAP, 0, 0, 4, 0, 0));
+        pair(dev, "Desh", "India");
+        if (!Catalog.email.isEmpty()) pair(dev, "Email", Catalog.email);
+
+        LinearLayout app = card();
+        head(app, "App ki jaankari");
+        pair(app, "Version", BuildConfig.VERSION_NAME);
+        pair(app, "Build", String.valueOf(BuildConfig.VERSION_CODE));
+        pair(app, "Package", getPackageName());
+        pair(app, "Chalti hai", "Android 7+");
+        pair(app, "Size", Math.max(1, new java.io.File(getApplicationInfo().sourceDir).length() / 1024) + " KB");
+        pair(app, "Bhasha", "4");
+
+        LinearLayout cr = card();
+        head(cr, "Credits");
+        pair(cr, "Idea aur store", Catalog.devName);
+        pair(cr, "Code aur design", Lang.f("%s, Claude AI ki madad se", Catalog.devName));
+        pair(cr, "Logo, icon aur animation", "JK Store ke liye khaas banaye");
+        pair(cr, "Kolam ki lakeer", "Bharat ki paramparik rangoli");
+        pair(cr, "Bahari library", "Koi nahi, sirf Android");
+
+        LinearLayout go = row();
+        TextView a = button("Community", false), b = button("Problem batao", false);
+        a.setOnClickListener(v -> open(this, COMMUNITY));
+        b.setOnClickListener(v -> open(this, REPORT));
+        go.addView(a, lp(0, WRAP, 1, 0, 0, 6, 0));
+        go.addView(b, lp(0, WRAP, 1, 6, 0, 0, 0));
+        body.addView(go, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
+        body.addView(new MadeInIndia.Strip(this), lp(MATCH, WRAP, 0, 0, 28, 0, 8));
+    }
+
+    // ---------------------------------------------------------------- help
+
+    private void help() {
+        body.addView(text("Sawal dabao, jawab khulega.", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 4, 20, 4));
+        for (String[] q : FAQ) {
+            LinearLayout c = card();
+            LinearLayout top = row();
+            top.addView(text(q[0], 16, R.color.ink, true), new LinearLayout.LayoutParams(0, WRAP, 1));
+            TextView plus = text("+", 24, R.color.accent, false);
+            plus.setGravity(Gravity.CENTER);
+            top.addView(plus, dp(32), dp(32));
+            c.addView(top);
+            TextView ans = text(q[1], 15, R.color.muted, false);
+            ans.setLineSpacing(0, 1.25f);
+            ans.setPadding(0, dp(8), 0, 0);
+            ans.setVisibility(View.GONE);
+            c.addView(ans, MATCH, WRAP);
+            c.setOnClickListener(v -> fold(c, ans, plus));
+        }
+        TextView more = button("Jawab nahi mila? Problem batao", true);
+        more.setOnClickListener(v -> open(this, REPORT));
+        body.addView(more, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
+    }
+
+    /** Jawab naram tareeke se khulta-band hota hai aur + ghoom kar × ban jaata hai. */
+    private void fold(LinearLayout card, TextView ans, TextView plus) {
+        boolean show = ans.getVisibility() != View.VISIBLE;
+        ans.measure(View.MeasureSpec.makeMeasureSpec(card.getWidth() - card.getPaddingLeft() - card.getPaddingRight(), View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        int tall = ans.getMeasuredHeight();
+        ans.setVisibility(View.VISIBLE);
+        ViewGroup.LayoutParams p = ans.getLayoutParams();
+        ValueAnimator v = ValueAnimator.ofFloat(show ? 0 : 1, show ? 1 : 0).setDuration(Compat.animationsOn() ? 300 : 0);
+        v.setInterpolator(new PathInterpolator(.3f, 0, .1f, 1));
+        v.addUpdateListener(x -> {
+            float q = (float) x.getAnimatedValue();
+            p.height = q == 1 ? WRAP : (int) (tall * q);
+            ans.setAlpha(q);
+            plus.setRotation(45 * q);
+            if (q == 0 && !show) ans.setVisibility(View.GONE);
+            ans.requestLayout();
+        });
+        v.start();
+    }
+
+    // ---------------------------------------------------------------- community
+
+    private void community() {
+        body.addView(text("JK Store ke logon se judo. Naye page yahan khulte jayenge.", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 4, 20, 8));
+        int[] tones = {R.color.brand_2, R.color.brand_1, R.color.brand_3, R.color.brand, R.color.brand_1, R.color.brand_5};
+        for (int i = 0; i < PLACES.length; i++) {
+            String name = PLACES[i], link = Catalog.links.get(name.toLowerCase(java.util.Locale.ROOT));
+            boolean ready = link != null;
+            LinearLayout r = row();
+            r.setBackground(box(R.color.surface, 18));
+            r.setPadding(dp(14), dp(12), dp(14), dp(12));
+            TextView badge = text(name.substring(0, 1), 18, R.color.on_brand, true);
+            badge.setGravity(Gravity.CENTER);
+            badge.setBackground(circle(getColor(tones[i])));
+            r.addView(badge, dp(44), dp(44));
+            r.addView(text(name, 16, R.color.ink, true), lp(0, WRAP, 1, 14, 0, 8, 0));
+            TextView st = text(ready ? "Kholo" : "Coming soon", 13, ready ? R.color.on_accent : R.color.muted, true);
+            st.setGravity(Gravity.CENTER);
+            st.setPadding(dp(12), dp(7), dp(12), dp(7));
+            st.setBackground(box(ready ? R.color.accent : R.color.line, 10));
+            r.addView(st);
+            r.setOnClickListener(v -> {
+                if (ready) go(new Intent(Intent.ACTION_VIEW, Uri.parse(link)));
+                else Installer.toast(getApplicationContext(), Lang.f("%s jaldi aa raha hai", name));
+            });
+            body.addView(r, lp(MATCH, WRAP, 0, 20, 10, 20, 0));
+        }
+    }
+
+    // ---------------------------------------------------------------- what's new
+
+    private void news() {
+        for (String[] v : CHANGES) {
+            LinearLayout c = card();
+            LinearLayout top = row();
+            top.addView(text(Lang.f("Version %s", v[0]), 20, R.color.ink, true), new LinearLayout.LayoutParams(0, WRAP, 1));
+            if (v[0].equals(BuildConfig.VERSION_NAME)) {
+                TextView t = text("Tumhare phone me", 12, R.color.accent, true);
+                t.setPadding(dp(10), dp(5), dp(10), dp(5));
+                t.setBackground(box(R.color.accent_soft, 10));
+                top.addView(t);
+            }
+            c.addView(top);
+            for (int i = 1; i < v.length; i++) {
+                LinearLayout r = row();
+                View dot = new View(this);
+                dot.setBackground(circle(col(R.color.accent)));
+                r.addView(dot, dp(7), dp(7));
+                r.addView(text(v[i], 15, R.color.ink, false), lp(0, WRAP, 1, 12, 0, 0, 0));
+                c.addView(r, lp(MATCH, WRAP, 0, 0, 11, 0, 0));
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- report
+
+    private void report() {
+        body.addView(text("Kya dikkat hai?", 17, R.color.ink, true), lp(MATCH, WRAP, 0, 20, 8, 20, 2));
+        TextView[] all = new TextView[TROUBLE.length];
+        for (int i = 0; i < all.length; i++) {
+            int n = i;
+            all[i] = text(TROUBLE[i], 15, R.color.ink, true);
+            all[i].setGravity(Gravity.CENTER_VERTICAL);
+            all[i].setPadding(dp(16), 0, dp(16), 0);
+            all[i].setOnClickListener(v -> { trouble = n; pick(all); });
+            body.addView(all[i], lp(MATCH, dp(50), 0, 20, 8, 20, 0));
+        }
+        pick(all);
+
+        EditText e = new EditText(this);
+        e.setHint(Lang.t("Kya hua, thoda likho"));
+        e.setText(words);
+        e.setTextSize(16);
+        e.setTextColor(col(R.color.ink));
+        e.setHintTextColor(col(R.color.muted));
+        e.setMinLines(4);
+        e.setGravity(Gravity.TOP);
+        e.setPadding(dp(16), dp(14), dp(16), dp(14));
+        e.setBackground(box(R.color.surface, 14));
+        e.setFilters(new InputFilter[] {new InputFilter.LengthFilter(1000)});
+        body.addView(e, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
+
+        LinearLayout r = row();
+        LinearLayout m = column();
+        m.addView(text("Phone ki jaankari jodo", 15, R.color.ink, true));
+        m.addView(text(device(), 13, R.color.muted, false));
+        r.addView(m, new LinearLayout.LayoutParams(0, WRAP, 1));
+        Switch s = new Switch(this);
+        s.setChecked(phone);
+        s.setContentDescription(Lang.t("Phone ki jaankari jodo"));
+        tint(s);
+        s.setOnCheckedChangeListener((v, on) -> phone = on);
+        r.addView(s);
+        body.addView(r, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
+
+        TextView send = button("Message bhejo", true);
+        send.setOnClickListener(v -> {
+            words = e.getText().toString().trim();
+            if (trouble < 0 && words.isEmpty()) {
+                Installer.toast(getApplicationContext(), Lang.t("Pehle dikkat chuno ya likho"));
+                return;
+            }
+            String t = "JK Store: " + (trouble < 0 ? "" : Lang.t(TROUBLE[trouble])) + "\n" + words + (phone ? "\n\n" + device() : "");
+            send(t);
+        });
+        body.addView(send, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
+        body.addView(text(Catalog.whatsapp.isEmpty() && Catalog.email.isEmpty() ? "Jis app se bhejna ho wahi chuno. Bhejne se pehle message dekh sakte ho."
+                : "Bhejne se pehle message dekh sakte ho.", 13, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 8, 20, 0));
+    }
+
+    private void pick(TextView[] all) {
+        for (int i = 0; i < all.length; i++) {
+            all[i].setBackground(box(i == trouble ? R.color.accent_soft : R.color.surface, 14));
+            all[i].setTextColor(col(i == trouble ? R.color.accent : R.color.ink));
+            all[i].setSelected(i == trouble);
+        }
+    }
+
+    private String device() {
+        return "JK Store " + BuildConfig.VERSION_NAME + ", Android " + Build.VERSION.RELEASE + ", " + Build.MANUFACTURER + " " + Build.MODEL;
+    }
+
+    private void send(String t) {
+        if (!Catalog.whatsapp.isEmpty()) {
+            go(new Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/" + Catalog.whatsapp + "?text=" + Uri.encode(t))));
+        } else if (!Catalog.email.isEmpty()) {
+            go(new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(Catalog.email, "@") + "?subject=" + Uri.encode("JK Store") + "&body=" + Uri.encode(t))));
+        } else {
+            go(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), Lang.t("Message bhejo")));
+        }
+    }
+
+    private void go(Intent i) {
+        try {
+            startActivity(i);
+        } catch (ActivityNotFoundException e) {
+            Installer.toast(getApplicationContext(), Lang.t("Iske liye koi app nahi mili."));
+        }
+    }
+}

@@ -524,7 +524,7 @@ public final class MainActivity extends BaseActivity {
         m.addView(oneLine(text(sub, 13, R.color.muted, false)));
         m.addView(oneLine(text((a.ratings > 0 ? App.stars(a.rating) + "  ·  " : "") + a.sizeText(), 13, R.color.muted, false)));
         r.addView(m, lp(0, WRAP, 1, 14, 0, 12, 0));
-        TextView action = actionButton(a, false);
+        View action = actionButton(a, false);
         if (firstButton == null) firstButton = action;
         r.addView(action);
         r.setOnClickListener(v -> openDetail(a));

@@ -117,7 +117,14 @@ public final class DetailActivity extends BaseActivity {
             if (isDestroyed()) return;
             if (p != null) page = p;
             box.removeAllViews();
-            if (page != null) { showReviews(box, a); return; }
+            if (page != null) {
+                showReviews(box, a);
+                if (getIntent().getBooleanExtra("rate", false)) { // Settings > Rate us
+                    getIntent().removeExtra("rate");
+                    writeReview(a, page.mine);
+                }
+                return;
+            }
             box.addView(text("Rating aur reviews", 18, R.color.ink, true));
             box.addView(text("Reviews abhi load nahi hue. Internet check karke page dobara kholo.", 14, R.color.muted, false),
                     lp(MATCH, WRAP, 0, 0, 8, 0, 0));

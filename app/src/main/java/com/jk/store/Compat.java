@@ -91,11 +91,11 @@ final class Compat {
         }
     }
 
-    /** Lock on ho to recent apps me andar ka kuch na dikhe. */
-    static void hideFromRecents(android.app.Activity a, boolean hide) {
-        if (Build.VERSION.SDK_INT >= 33) { a.setRecentsScreenshotEnabled(!hide); return; }
+    /** hide: recent apps me andar ka na dikhe. noShots: screenshot aur screen recording hi band. */
+    static void privacy(android.app.Activity a, boolean hide, boolean noShots) {
+        if (Build.VERSION.SDK_INT >= 33) a.setRecentsScreenshotEnabled(!hide);
         int f = android.view.WindowManager.LayoutParams.FLAG_SECURE;
-        if (hide) a.getWindow().addFlags(f); else a.getWindow().clearFlags(f);
+        if (noShots || hide && Build.VERSION.SDK_INT < 33) a.getWindow().addFlags(f); else a.getWindow().clearFlags(f);
     }
 
     private Compat() {}

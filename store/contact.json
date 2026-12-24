@@ -1,1 +1,14 @@
-{ "email": "", "whatsapp": "" }
+{
+  "email": "",
+  "whatsapp": "",
+  "developer": "JK",
+  "about": "",
+  "links": {
+    "whatsapp": "",
+    "telegram": "",
+    "discord": "",
+    "instagram": "",
+    "facebook": "",
+    "twitter": ""
+  }
+}

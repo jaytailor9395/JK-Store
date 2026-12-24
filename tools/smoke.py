@@ -179,10 +179,14 @@ sh("input keyevent 4")
 time.sleep(1)
 sh(f"am force-stop {PKG}")
 time.sleep(1)
+rec = subprocess.Popen(["adb", "shell", "screenrecord --time-limit 7 --bit-rate 12000000 /sdcard/s.mp4"])
+time.sleep(1)
 sh(f"am start -n {PKG}/com.jk.store.MainActivity")
 for i in range(6):
     shot(f"24-splash{i}")
-time.sleep(4)
+rec.wait()
+adb("pull", "/sdcard/s.mp4", "shots/splash.mp4")
+time.sleep(1)
 adb("install", "tools/testdata/b1.apk")  # purana version: "Update" dikhna chahiye
 sh("cmd uimode night yes")
 start()
@@ -201,8 +205,16 @@ time.sleep(1)
 sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
 sh("settings put secure install_non_market_apps 1")
 time.sleep(1)
+rec = subprocess.Popen(["adb", "shell", "screenrecord --time-limit 14 --bit-rate 12000000 /sdcard/i.mp4"])
+time.sleep(1.5)
 find_tap("Install")
+for i in range(3):
+    shot(f"14-morph{i}")
 wait_for("com.jk.sample.a", 1, "14-installing")
+for i in range(3):
+    shot(f"14-done{i}")
+rec.wait()
+adb("pull", "/sdcard/i.mp4", "shots/install.mp4")
 sh("input keyevent 4") if not tap_text("Done") and "packageinstaller" in sh("dumpsys window | grep mCurrentFocus") else None
 time.sleep(2)
 
@@ -336,6 +348,49 @@ if "set to" in sh("locksettings set-pin 1234"):
     time.sleep(1)
 else:
     print("LOCK test is Android par nahi")
+def page(name, shot_name, act=None, wants=None):
+    find_tap(name)
+    time.sleep(1.5)
+    if wants and not shows(wants):
+        bad.append(f"{name} page theek nahi")
+    if act:
+        act()
+    shot(shot_name)
+    tap_desc("Back")
+    time.sleep(1.2)
+
+
+def open_answer():
+    tap_text("App kaise install karun?")
+    time.sleep(1)
+
+
+def fill_report():
+    tap_text("Download ruk jaata hai")
+    tap_text("Kya hua, thoda likho")
+    sh("input text test")
+    sh("input keyevent 4")
+    time.sleep(1)
+
+
+page("Help aur documentation", "43-help", open_answer, "Update kaise milega?")
+page("Problem batao", "44-report", fill_report, "Kuch aur")
+page("Community", "45-community", None, "Telegram")
+page("About JK Store", "46-about", None, "Credits")
+page("Kya naya hai", "47-news", None, "Version 1.0")
+tap_text("Settings")
+sh("input swipe 500 600 500 1600 200")
+sh("input swipe 500 600 500 1600 200")
+sh("input swipe 500 600 500 1600 200")
+time.sleep(1)
+find_tap("Screenshot allow karo")
+time.sleep(1.5)
+shot("48-blocked")
+if os.path.getsize("shots/48-blocked.png") > 40000:
+    bad.append("screenshot band nahi hua")
+tap_text("Screenshot allow karo")
+time.sleep(1)
+
 for t, n in (("JK Store share karo", "40-share"), ("Privacy policy", "41-privacy")):
     find_tap(t)
     time.sleep(3)

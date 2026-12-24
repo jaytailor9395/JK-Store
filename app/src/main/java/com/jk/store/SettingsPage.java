@@ -2,12 +2,10 @@ package com.jk.store;
 
 import android.app.AlertDialog;
 import android.app.KeyguardManager;
-import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
-import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -21,15 +19,11 @@ final class SettingsPage {
     static final int[] HOURS = {1, 6, 24};
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
-            "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock"};
+            "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots"};
     private static final String[][] PRIVACY = {
         Welcome.TERMS[1], Welcome.TERMS[2],
         {"Permissions", "Installed apps dekhne ki permission sirf Install, Update ya Open button dikhane ke liye hai. Notification ki permission kabhi bhi band kar sakte ho."},
         {"Data hatana", "Phone ka data app uninstall karte hi hat jaata hai. Review app ke page se khud hata sakte ho, uninstall karne se pehle."},
-    };
-    /** Naya version banao to upar ek line jodo. */
-    private static final String[][] NEWS = {
-        {"Version 1.0", "Apps install, update aur uninstall. Search, categories aur banner. Notifications, auto update aur profile. Char bhasha, chhe rang, app lock aur dark theme."},
     };
 
     private final MainActivity a;
@@ -70,15 +64,16 @@ final class SettingsPage {
         a.heading("Suraksha");
         lock();
 
-        a.heading("Madad aur jaankari");
+        a.heading("Madad");
+        page(InfoActivity.HELP, "Sawal aur unke jawab");
+        page(InfoActivity.REPORT, "Phone ki jaankari ke saath message taiyar hoga");
+        rate();
+        page(InfoActivity.COMMUNITY, "WhatsApp, Telegram, Discord aur baaki");
         a.setting("JK Store share karo", "App ki file dost ko bhejo", arrow(), v -> share());
-        if (!Catalog.email.isEmpty() || !Catalog.whatsapp.isEmpty()) {
-            a.setting("Sampark karo", Catalog.whatsapp.isEmpty() ? Catalog.email : "WhatsApp", arrow(), v -> message(""));
-            a.setting("Problem batao", "Phone ki jaankari ke saath message taiyar hoga", arrow(), v -> message(
-                    Lang.t("Problem yahan likho:") + "\n\n\nJK Store " + BuildConfig.VERSION_NAME + ", Android " + Build.VERSION.RELEASE
-                    + ", " + Build.MANUFACTURER + " " + Build.MODEL));
-        }
-        a.setting("Kya naya hai", "Har version me kya badla", arrow(), v -> read("Kya naya hai", NEWS));
+
+        a.heading("Jaankari");
+        page(InfoActivity.ABOUT, "Developer, credits aur app ki jaankari");
+        page(InfoActivity.NEWS, "Har version me kya badla");
         a.setting("Privacy policy", "Tumhara data kahan rehta hai", arrow(), v -> read("Privacy policy", PRIVACY));
         a.setting("Terms & Conditions", "Dobara padho", arrow(), v -> read("Terms & Conditions", Welcome.TERMS));
         a.setting("App ka tour", "Phir se dekho", arrow(), v -> a.replayTour());
@@ -193,6 +188,20 @@ final class SettingsPage {
             a.unlocked();
         });
         a.setting("App lock", "Fingerprint ya phone ke PIN se khulegi", s, null);
+        toggle("Screenshot allow karo", "Band karoge to screenshot aur screen recording nahi hogi", "shots", true, a::unlocked);
+    }
+
+    private void page(String name, String sub) { a.setting(name, sub, arrow(), v -> InfoActivity.open(a, name)); }
+
+    /** Reviews chalu hon aur JK Store khud list me ho tabhi; warna "Coming soon". */
+    private void rate() {
+        App me = Catalog.find(a.getPackageName());
+        boolean ready = Reviews.on() && me != null;
+        TextView soon = a.text("Coming soon", 13, R.color.muted, true);
+        a.setting("Rate us", "JK Store kaisa laga? Star do", ready ? arrow() : soon, v -> {
+            if (ready) a.startActivity(new Intent(a, DetailActivity.class).putExtra("pkg", me.pkg).putExtra("rate", true));
+            else say("Rating jaldi chalu hogi");
+        });
     }
 
     private void share() {
@@ -201,17 +210,6 @@ final class SettingsPage {
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         i.setClipData(ClipData.newRawUri("JK Store", u));
         a.startActivity(Intent.createChooser(i, Lang.t("JK Store share karo")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
-    }
-
-    private void message(String body) {
-        Intent i = Catalog.whatsapp.isEmpty()
-                ? new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(Catalog.email, "@") + "?subject=" + Uri.encode("JK Store") + "&body=" + Uri.encode(body)))
-                : new Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/" + Catalog.whatsapp + "?text=" + Uri.encode(body)));
-        try {
-            a.startActivity(i);
-        } catch (ActivityNotFoundException e) {
-            say("Iske liye koi app nahi mili.");
-        }
     }
 
     private void read(String title, String[][] parts) {

@@ -889,11 +889,6 @@
 "ऐप खोलने के लिए फ़ोन का लॉक खोलें",
 "એપ ખોલવા ફોનનું લોક ખોલો"
 ],
-"Madad aur jaankari": [
-"Help and info",
-"मदद और जानकारी",
-"મદદ અને માહિતી"
-],
 "JK Store share karo": [
 "Share JK Store",
 "JK Store शेयर करें",
@@ -904,11 +899,6 @@
 "ऐप की फ़ाइल दोस्त को भेजें",
 "એપની ફાઇલ મિત્રને મોકલો"
 ],
-"Sampark karo": [
-"Contact us",
-"संपर्क करें",
-"સંપર્ક કરો"
-],
 "Problem batao": [
 "Report a problem",
 "समस्या बताएँ",
@@ -918,11 +908,6 @@
 "Prepares a message with your phone details",
 "फ़ोन की जानकारी के साथ संदेश तैयार होगा",
 "ફોનની માહિતી સાથે સંદેશ તૈયાર થશે"
-],
-"Problem yahan likho:": [
-"Describe the problem here:",
-"समस्या यहाँ लिखें:",
-"સમસ્યા અહીં લખો:"
 ],
 "Iske liye koi app nahi mili.": [
 "No app found for this.",
@@ -938,11 +923,6 @@
 "What changed in each version",
 "हर वर्शन में क्या बदला",
 "દરેક વર્ઝનમાં શું બદલાયું"
-],
-"Apps install, update aur uninstall. Search, categories aur banner. Notifications, auto update aur profile. Char bhasha, chhe rang, app lock aur dark theme.": [
-"Install, update and uninstall apps. Search, categories and banners. Notifications, auto update and profile. Four languages, six colours, app lock and dark theme.",
-"ऐप इंस्टॉल, अपडेट और हटाना। खोज, श्रेणियाँ और बैनर। सूचनाएँ, ऑटो अपडेट और प्रोफ़ाइल। चार भाषाएँ, छह रंग, ऐप लॉक और डार्क थीम।",
-"એપ ઇન્સ્ટોલ, અપડેટ અને કાઢવી. શોધ, વિભાગો અને બેનર. સૂચનાઓ, ઓટો અપડેટ અને પ્રોફાઇલ. ચાર ભાષા, છ રંગ, એપ લોક અને ડાર્ક થીમ."
 ],
 "Privacy policy": [
 "Privacy policy",
@@ -1008,5 +988,370 @@
 "Reset",
 "रीसेट करें",
 "રીસેટ કરો"
+],
+"Madad": [
+"Help",
+"मदद",
+"મદદ"
+],
+"Jaankari": [
+"About",
+"जानकारी",
+"માહિતી"
+],
+"About JK Store": [
+"About JK Store",
+"JK Store के बारे में",
+"JK Store વિશે"
+],
+"Help aur documentation": [
+"Help and documentation",
+"मदद और गाइड",
+"મદદ અને માર્ગદર્શન"
+],
+"Community": [
+"Community",
+"कम्युनिटी",
+"કોમ્યુનિટી"
+],
+"Rate us": [
+"Rate us",
+"रेटिंग दें",
+"રેટિંગ આપો"
+],
+"Coming soon": [
+"Coming soon",
+"जल्द आ रहा है",
+"ટૂંક સમયમાં"
+],
+"Sawal aur unke jawab": [
+"Questions and answers",
+"सवाल और उनके जवाब",
+"સવાલ અને તેના જવાબ"
+],
+"WhatsApp, Telegram, Discord aur baaki": [
+"WhatsApp, Telegram, Discord and more",
+"WhatsApp, Telegram, Discord और बाक़ी",
+"WhatsApp, Telegram, Discord અને બીજા"
+],
+"Developer, credits aur app ki jaankari": [
+"Developer, credits and app details",
+"डेवलपर, क्रेडिट और ऐप की जानकारी",
+"ડેવલપર, ક્રેડિટ અને એપની માહિતી"
+],
+"JK Store kaisa laga? Star do": [
+"How do you like JK Store? Give it stars",
+"JK Store कैसा लगा? स्टार दें",
+"JK Store કેવું લાગ્યું? સ્ટાર આપો"
+],
+"Rating jaldi chalu hogi": [
+"Ratings are coming soon",
+"रेटिंग जल्द चालू होगी",
+"રેટિંગ ટૂંક સમયમાં ચાલુ થશે"
+],
+"%s jaldi aa raha hai": [
+"%s is coming soon",
+"%s जल्द आ रहा है",
+"%s ટૂંક સમયમાં આવે છે"
+],
+"Screenshot allow karo": [
+"Allow screenshots",
+"स्क्रीनशॉट की अनुमति दें",
+"સ્ક્રીનશોટની છૂટ આપો"
+],
+"Band karoge to screenshot aur screen recording nahi hogi": [
+"Turn off to block screenshots and screen recording",
+"बंद करने पर स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग नहीं होगी",
+"બંધ કરશો તો સ્ક્રીનશોટ અને સ્ક્રીન રેકોર્ડિંગ નહીં થાય"
+],
+"JK ki saari apps, ek jagah": [
+"All JK apps in one place",
+"JK के सारे ऐप, एक जगह",
+"JK ની બધી એપ, એક જગ્યાએ"
+],
+"Developer": [
+"Developer",
+"डेवलपर",
+"ડેવલપર"
+],
+"JK Store aur JK apps ke developer": [
+"Developer of JK Store and JK apps",
+"JK Store और JK ऐप के डेवलपर",
+"JK Store અને JK એપના ડેવલપર"
+],
+"Desh": [
+"Country",
+"देश",
+"દેશ"
+],
+"India": [
+"India",
+"भारत",
+"ભારત"
+],
+"Email": [
+"Email",
+"ईमेल",
+"ઈમેલ"
+],
+"App ki jaankari": [
+"App details",
+"ऐप की जानकारी",
+"એપની માહિતી"
+],
+"Build": [
+"Build",
+"बिल्ड",
+"બિલ્ડ"
+],
+"Package": [
+"Package",
+"पैकेज",
+"પેકેજ"
+],
+"Chalti hai": [
+"Works on",
+"चलता है",
+"ચાલે છે"
+],
+"Credits": [
+"Credits",
+"क्रेडिट",
+"ક્રેડિટ"
+],
+"Idea aur store": [
+"Idea and store",
+"आइडिया और स्टोर",
+"આઇડિયા અને સ્ટોર"
+],
+"Code aur design": [
+"Code and design",
+"कोड और डिज़ाइन",
+"કોડ અને ડિઝાઇન"
+],
+"%s, Claude AI ki madad se": [
+"%s, with help from Claude AI",
+"%s, Claude AI की मदद से",
+"%s, Claude AI ની મદદથી"
+],
+"Logo, icon aur animation": [
+"Logo, icons and animation",
+"लोगो, आइकन और एनिमेशन",
+"લોગો, આઇકન અને એનિમેશન"
+],
+"JK Store ke liye khaas banaye": [
+"Made specially for JK Store",
+"JK Store के लिए ख़ास बनाए",
+"JK Store માટે ખાસ બનાવેલાં"
+],
+"Kolam ki lakeer": [
+"Kolam line",
+"कोलम की लकीर",
+"કોલમની રેખા"
+],
+"Bharat ki paramparik rangoli": [
+"Traditional Indian rangoli",
+"भारत की पारंपरिक रंगोली",
+"ભારતની પરંપરાગત રંગોળી"
+],
+"Bahari library": [
+"Outside libraries",
+"बाहरी लाइब्रेरी",
+"બહારની લાઇબ્રેરી"
+],
+"Koi nahi, sirf Android": [
+"None, only Android",
+"कोई नहीं, सिर्फ़ Android",
+"કોઈ નહીં, ફક્ત Android"
+],
+"Sawal dabao, jawab khulega.": [
+"Tap a question to see the answer.",
+"सवाल दबाएँ, जवाब खुलेगा।",
+"સવાલ દબાવો, જવાબ ખૂલશે."
+],
+"Jawab nahi mila? Problem batao": [
+"Didn't find it? Report a problem",
+"जवाब नहीं मिला? समस्या बताएँ",
+"જવાબ ન મળ્યો? સમસ્યા જણાવો"
+],
+"App kaise install karun?": [
+"How do I install an app?",
+"ऐप कैसे इंस्टॉल करूँ?",
+"એપ કેવી રીતે ઇન્સ્ટોલ કરું?"
+],
+"App ke saamne Install dabao. Download poora hote hi Android poochega, wahan Install dabao. Button Open ban jaye to app taiyar hai.": [
+"Tap Install next to the app. When the download finishes Android asks you, tap Install there. When the button turns into Open, the app is ready.",
+"ऐप के सामने इंस्टॉल दबाएँ। डाउनलोड पूरा होते ही Android पूछेगा, वहाँ इंस्टॉल दबाएँ। बटन \"खोलें\" बन जाए तो ऐप तैयार है।",
+"એપની સામે ઇન્સ્ટોલ દબાવો. ડાઉનલોડ પૂરું થતાં Android પૂછશે, ત્યાં ઇન્સ્ટોલ દબાવો. બટન \"ખોલો\" બની જાય એટલે એપ તૈયાર છે."
+],
+"\"Allow\" kyun maangta hai?": [
+"Why does it ask for \"Allow\"?",
+"\"Allow\" क्यों माँगता है?",
+"\"Allow\" કેમ માગે છે?"
+],
+"Android har store se pehli baar ye permission maangta hai. JK Store ke liye ek baar Allow karo, phir dobara nahi poochega.": [
+"Android asks for this the first time you use any store. Allow it once for JK Store and it won't ask again.",
+"Android हर स्टोर से पहली बार यह अनुमति माँगता है। JK Store के लिए एक बार Allow करें, फिर नहीं पूछेगा।",
+"Android દરેક સ્ટોર માટે પહેલી વાર આ પરવાનગી માગે છે. JK Store માટે એક વાર Allow કરો, પછી ફરી નહીં પૂછે."
+],
+"Update kaise milega?": [
+"How do I get updates?",
+"अपडेट कैसे मिलेगा?",
+"અપડેટ કેવી રીતે મળશે?"
+],
+"Naya version aate hi notification aur ghanti par nishan aata hai. My apps me Update ya Update all dabao.": [
+"You get a notification and a mark on the bell. Tap Update or Update all in My apps.",
+"नया वर्शन आते ही सूचना और घंटी पर निशान आता है। मेरे ऐप में अपडेट या सब अपडेट करें दबाएँ।",
+"નવું વર્ઝન આવતાં જ સૂચના અને ઘંટડી પર નિશાન આવે છે. મારી એપમાં અપડેટ કે બધી અપડેટ કરો દબાવો."
+],
+"Auto update kab chalta hai?": [
+"When does auto update run?",
+"ऑटो अपडेट कब चलता है?",
+"ઓટો અપડેટ ક્યારે ચાલે છે?"
+],
+"Android 12 ya naye phone me, Wi-Fi par, jab screen band ho. Sirf un apps ka jo JK Store se install hui hain.": [
+"On Android 12 or newer, on Wi-Fi, while the screen is off. Only for apps installed from JK Store.",
+"Android 12 या नए फ़ोन में, Wi-Fi पर, जब स्क्रीन बंद हो। सिर्फ़ JK Store से इंस्टॉल हुए ऐप का।",
+"Android 12 કે નવા ફોનમાં, Wi-Fi પર, સ્ક્રીન બંધ હોય ત્યારે. ફક્ત JK Store થી ઇન્સ્ટોલ થયેલી એપનું."
+],
+"Download ruk jaye to?": [
+"What if a download stops?",
+"डाउनलोड रुक जाए तो?",
+"ડાઉનલોડ અટકી જાય તો?"
+],
+"Internet check karo aur Install dobara dabao. Phir bhi na ho to Settings me Cache saaf karo.": [
+"Check your internet and tap Install again. If it still fails, clear the cache in Settings.",
+"इंटरनेट देखें और इंस्टॉल फिर दबाएँ। फिर भी न हो तो सेटिंग में कैश साफ़ करें।",
+"ઇન્ટરનેટ તપાસો અને ઇન્સ્ટોલ ફરી દબાવો. છતાં ન થાય તો સેટિંગમાં કેશ સાફ કરો."
+],
+"\"Alag key\" wali galti kya hai?": [
+"What is the \"different key\" error?",
+"\"अलग key\" वाली ग़लती क्या है?",
+"\"અલગ key\" ની ભૂલ શું છે?"
+],
+"Phone me us app ki purani copy kisi aur jagah ki hai. Use uninstall karke JK Store se install karo. Uninstall se us app ka data hat jaata hai.": [
+"The copy on your phone came from somewhere else. Uninstall it and install from JK Store. Uninstalling removes that app's data.",
+"फ़ोन में उस ऐप की पुरानी कॉपी किसी और जगह की है। उसे हटाकर JK Store से इंस्टॉल करें। हटाने से उस ऐप का डेटा चला जाता है।",
+"ફોનમાં તે એપની જૂની કોપી બીજી જગ્યાની છે. તેને કાઢીને JK Store થી ઇન્સ્ટોલ કરો. કાઢવાથી તે એપનો ડેટા જતો રહે છે."
+],
+"Notification nahi aa rahi?": [
+"Not getting notifications?",
+"सूचना नहीं आ रही?",
+"સૂચના નથી આવતી?"
+],
+"Settings me Notifications on karo aur Shaant samay dekho. Battery saver me khabar der se aa sakti hai.": [
+"Turn on Notifications in Settings and check Quiet hours. Battery saver can delay them.",
+"सेटिंग में सूचनाएँ चालू करें और शांत समय देखें। बैटरी सेवर में ख़बर देर से आ सकती है।",
+"સેટિંગમાં સૂચનાઓ ચાલુ કરો અને શાંત સમય જુઓ. બેટરી સેવરમાં સમાચાર મોડા આવી શકે છે."
+],
+"Kya JK Store surakshit hai?": [
+"Is JK Store safe?",
+"क्या JK Store सुरक्षित है?",
+"શું JK Store સુરક્ષિત છે?"
+],
+"Har file download ke baad jaanchi jaati hai. File zara bhi badli ho to install nahi hoti.": [
+"Every file is checked after download. If it was changed in any way, it is not installed.",
+"हर फ़ाइल डाउनलोड के बाद जाँची जाती है। फ़ाइल ज़रा भी बदली हो तो इंस्टॉल नहीं होती।",
+"દરેક ફાઇલ ડાઉનલોડ પછી તપાસાય છે. ફાઇલ જરા પણ બદલાઈ હોય તો ઇન્સ્ટોલ થતી નથી."
+],
+"JK Store ke logon se judo. Naye page yahan khulte jayenge.": [
+"Join other JK Store users. New pages will open here.",
+"JK Store के लोगों से जुड़ें। नए पेज यहाँ खुलते जाएँगे।",
+"JK Store ના લોકો સાથે જોડાઓ. નવાં પેજ અહીં ખૂલતાં જશે."
+],
+"Tumhare phone me": [
+"On your phone",
+"आपके फ़ोन में",
+"તમારા ફોનમાં"
+],
+"Apps install, update aur uninstall": [
+"Install, update and uninstall apps",
+"ऐप इंस्टॉल, अपडेट और हटाना",
+"એપ ઇન્સ્ટોલ, અપડેટ અને કાઢવી"
+],
+"Search, categories aur bada banner": [
+"Search, categories and a big banner",
+"खोज, श्रेणियाँ और बड़ा बैनर",
+"શોધ, વિભાગો અને મોટું બેનર"
+],
+"Download ka naya morph animation": [
+"New morphing download animation",
+"डाउनलोड का नया मॉर्फ़ एनिमेशन",
+"ડાઉનલોડનું નવું મોર્ફ એનિમેશન"
+],
+"Notifications aur auto update": [
+"Notifications and auto update",
+"सूचनाएँ और ऑटो अपडेट",
+"સૂચનાઓ અને ઓટો અપડેટ"
+],
+"Hinglish, English, Hindi aur Gujarati": [
+"Hinglish, English, Hindi and Gujarati",
+"हिंग्लिश, अंग्रेज़ी, हिन्दी और गुजराती",
+"હિંગ્લિશ, અંગ્રેજી, હિન્દી અને ગુજરાતી"
+],
+"Chhe rang, dark theme aur app lock": [
+"Six colours, dark theme and app lock",
+"छह रंग, डार्क थीम और ऐप लॉक",
+"છ રંગ, ડાર્ક થીમ અને એપ લોક"
+],
+"Profile, Help aur Community": [
+"Profile, Help and Community",
+"प्रोफ़ाइल, मदद और कम्युनिटी",
+"પ્રોફાઇલ, મદદ અને કોમ્યુનિટી"
+],
+"Kya dikkat hai?": [
+"What's wrong?",
+"क्या दिक़्क़त है?",
+"શું તકલીફ છે?"
+],
+"App nahi khulti": [
+"App doesn't open",
+"ऐप नहीं खुलता",
+"એપ ખૂલતી નથી"
+],
+"Download ruk jaata hai": [
+"Download stops",
+"डाउनलोड रुक जाता है",
+"ડાઉનલોડ અટકી જાય છે"
+],
+"Install nahi hota": [
+"Install fails",
+"इंस्टॉल नहीं होता",
+"ઇન્સ્ટોલ થતું નથી"
+],
+"Kuch aur": [
+"Something else",
+"कुछ और",
+"બીજું કંઈક"
+],
+"Kya hua, thoda likho": [
+"Tell us what happened",
+"क्या हुआ, थोड़ा लिखें",
+"શું થયું, થોડું લખો"
+],
+"Phone ki jaankari jodo": [
+"Add phone details",
+"फ़ोन की जानकारी जोड़ें",
+"ફોનની માહિતી ઉમેરો"
+],
+"Message bhejo": [
+"Send message",
+"संदेश भेजें",
+"સંદેશ મોકલો"
+],
+"Pehle dikkat chuno ya likho": [
+"Pick or describe the problem first",
+"पहले दिक़्क़त चुनें या लिखें",
+"પહેલાં તકલીફ પસંદ કરો કે લખો"
+],
+"Jis app se bhejna ho wahi chuno. Bhejne se pehle message dekh sakte ho.": [
+"Choose the app to send with. You can read the message before sending.",
+"जिस ऐप से भेजना हो वही चुनें। भेजने से पहले संदेश देख सकते हैं।",
+"જે એપથી મોકલવું હોય તે પસંદ કરો. મોકલતા પહેલાં સંદેશ જોઈ શકો છો."
+],
+"Bhejne se pehle message dekh sakte ho.": [
+"You can read the message before sending.",
+"भेजने से पहले संदेश देख सकते हैं।",
+"મોકલતા પહેલાં સંદેશ જોઈ શકો છો."
 ]
 }
