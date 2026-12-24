@@ -2088,5 +2088,15 @@
 "This app is not in the store right now.",
 "यह ऐप अभी स्टोर में नहीं है।",
 "આ એપ હમણાં સ્ટોરમાં નથી."
+],
+"%d app install karo": [
+"Install %d app",
+"%d ऐप इंस्टॉल करें",
+"%d એપ ઇન્સ્ટોલ કરો"
+],
+"Tumhari %d app ki list ek chhoti file me save hogi. Drive ya WhatsApp par rakh lo.": [
+"The list of your %d app is saved in a small file. Keep it on Drive or WhatsApp.",
+"आपके %d ऐप की सूची एक छोटी फ़ाइल में सेव होगी। Drive या WhatsApp पर रख लें।",
+"તમારી %d એપની યાદી એક નાની ફાઇલમાં સેવ થશે. Drive કે WhatsApp પર રાખી લો."
 ]
 }

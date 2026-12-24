@@ -81,7 +81,7 @@ public final class MineActivity extends PageActivity {
         for (App a : Catalog.apps) if (a.installed(this) >= 0 && !a.pkg.equals(getPackageName())) have++;
         LinearLayout c = card();
         c.addView(text("Backup banao", 18, R.color.ink, true));
-        c.addView(text(Lang.f("Tumhari %d apps ki list ek chhoti file me save hogi. Drive ya WhatsApp par rakh lo.", have), 14, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 4, 0, 14));
+        c.addView(text(Lang.f(have == 1 ? "Tumhari %d app ki list ek chhoti file me save hogi. Drive ya WhatsApp par rakh lo." : "Tumhari %d apps ki list ek chhoti file me save hogi. Drive ya WhatsApp par rakh lo.", have), 14, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 4, 0, 14));
         TextView go = button("File save karo", true);
         go.setOnClickListener(v -> {
             buzz(v);
@@ -109,7 +109,7 @@ public final class MineActivity extends PageActivity {
         if (need.isEmpty()) return;
         TextView all = button("", true);
         Map<String, Lively.TickBox> ticks = new HashMap<>();
-        Runnable count = () -> { all.setText(Lang.f("%d apps install karo", picked.size())); all.setAlpha(picked.isEmpty() ? .5f : 1); };
+        Runnable count = () -> { all.setText(Lang.f(picked.size() == 1 ? "%d app install karo" : "%d apps install karo", picked.size())); all.setAlpha(picked.isEmpty() ? .5f : 1); };
         for (App a : need) {
             LinearLayout r = row();
             r.setBackground(box(R.color.surface, 18));

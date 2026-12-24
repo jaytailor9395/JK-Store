@@ -7,7 +7,11 @@ os.makedirs("shots", exist_ok=True)
 
 
 def adb(*a, **k):
-    return subprocess.run(["adb", *a], capture_output=True, **k)
+    try:
+        return subprocess.run(["adb", *a], capture_output=True, timeout=90, **k)
+    except subprocess.TimeoutExpired:  # emulator kabhi jawab nahi deta; poora test na atke
+        print("ADB ATKA:", a, flush=True)
+        return subprocess.CompletedProcess(a, 1, b"", b"")
 
 
 def sh(cmd):
@@ -245,7 +249,7 @@ time.sleep(1)
 rec = subprocess.Popen(["adb", "shell", "screenrecord --time-limit 7 --bit-rate 12000000 /sdcard/s.mp4"])
 time.sleep(1)
 sh(f"am start -n {PKG}/com.jk.store.MainActivity")
-for i in range(6):
+for i in range(10):
     shot(f"24-splash{i}")
 rec.wait()
 adb("pull", "/sdcard/s.mp4", "shots/splash.mp4")
@@ -411,7 +415,7 @@ shot("53-galat-spelling")
 want("Namoona Cricket", "galat spelling")
 want("Kya tum ye dhoondh rahe ho?", "galat spelling")
 # daba kar menu, phir save
-xy = spot("Namoona Cricket")
+xy = spot("Gali cricket ka maza")
 if xy:
     sh(f"input swipe {xy[0]} {xy[1]} {xy[0]} {xy[1]} 900")
     time.sleep(1.2)
@@ -419,7 +423,7 @@ if xy:
     want("Share", "menu")
     tap_text("Save karo")
     time.sleep(1)
-find_tap("Namoona Cricket")
+find_tap("Gali cricket ka maza")
 time.sleep(2)
 shot("55-cricket")
 tap_desc("Share")
@@ -466,6 +470,13 @@ time.sleep(2)
 shot("62-backup")
 tap_text("File save karo")
 time.sleep(4)
+if shows("Recent"):  # purane Android me pehle folder chunna padta hai
+    sh("input keyevent 4")
+    time.sleep(1)
+    tap_desc("Show roots")
+    time.sleep(1.5)
+    tap_text("Downloads")
+    time.sleep(2)
 shot("62b-save-screen")
 tap_text("SAVE", dialog=True) or tap_text("Save", dialog=True)
 time.sleep(3)
@@ -476,11 +487,16 @@ sh("pm uninstall com.jk.sample.a")
 time.sleep(1)
 find_tap("Backup file chuno")
 time.sleep(4)
-shot("62c-file-chuno")
-tap_text("JK-Store-backup.json", dialog=True)
+if not tap_text("JK-Store-backup.json", dialog=True):
+    shot("62c-file-chuno")
+    tap_desc("Show roots")
+    time.sleep(1.5)
+    tap_text("Downloads")
+    time.sleep(2)
+    tap_text("JK-Store-backup.json", dialog=True)
 time.sleep(3)
 shot("63-restore")
-want("1 apps install karo", "restore")
+want("1 app install karo", "restore")
 back()
 # link se seedha app page: khuli app me aur band app se
 for n in range(2):
@@ -510,7 +526,7 @@ time.sleep(3)
 shot("67-icon")
 if "IconFlag" not in sh(f"cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}") + sh(f"dumpsys package {PKG}").split("enabledComponents")[-1][:200]:
     bad.append("icon nahi badla")
-if shows("Widget lagao") or find_tap("JK Store widget lagao"):
+if int(sh("getprop ro.build.version.sdk")) >= 26 and find_tap("JK Store widget lagao"):
     time.sleep(3)
     shot("68-widget-dialog")
     for t in ("Add to home screen", "Add automatically", "ADD AUTOMATICALLY", "Add to Home screen"):
