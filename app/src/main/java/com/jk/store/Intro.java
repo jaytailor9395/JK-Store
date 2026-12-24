@@ -20,6 +20,7 @@ import java.util.List;
 final class Intro extends View {
     static final float CORNER = .24f;
     private static final int TOTAL = 1500, BARS_AT = 860;
+    static final int HELLO = 1350; // version aur Made in India padhne ka samay
     private static final PathInterpolator MOVE = new PathInterpolator(.5f, 0, .1f, 1), OUT = new PathInterpolator(.15f, .8f, .2f, 1);
 
     private final Bag bag;
@@ -36,12 +37,15 @@ final class Intro extends View {
     private final List<float[]> spots = new ArrayList<>(); // x, y, size
     private List<View> content;
     private Runnable onBars, onEnd;
+    private final MadeInIndia made;
+    float bottomEdge; // nav bar ki jagah
 
     Intro(Context c) {
         super(c);
         int brand = c.getColor(R.color.brand);
         bag = new Bag(brand);
         red.setColor(brand);
+        made = new MadeInIndia(c, 0xFFFFFFFF, true);
         dp = getResources().getDisplayMetrics().density;
         box = 288 * dp; // Android ke splash icon ka size
         setClickable(true); // animation ke dauraan galti se tap na ho
@@ -50,7 +54,7 @@ final class Intro extends View {
     boolean started() { return started; }
 
     /** iconPx: system splash ne icon jis size me dikhaya (0 = pata nahi). */
-    void start(int iconPx, View logo, List<View> icons, List<View> content, Runnable onBars, Runnable onEnd) {
+    void start(boolean hello, int iconPx, View logo, List<View> icons, List<View> content, Runnable onBars, Runnable onEnd) {
         if (started) return;
         started = true;
         if (iconPx > 0) box = iconPx;
@@ -68,8 +72,9 @@ final class Intro extends View {
             v.setAlpha(0);
         }
         logo.setAlpha(0);
-        step(0);
-        ValueAnimator a = ValueAnimator.ofFloat(0, TOTAL).setDuration(TOTAL);
+        int from = hello ? -HELLO : 0;
+        step(from);
+        ValueAnimator a = ValueAnimator.ofFloat(from, TOTAL).setDuration(TOTAL - from);
         a.setInterpolator(new LinearInterpolator());
         a.addUpdateListener(x -> step((float) x.getAnimatedValue()));
         a.addListener(new AnimatorListenerAdapter() {
@@ -128,6 +133,7 @@ final class Intro extends View {
         float size = Math.min(mix(box, ls * 1.5f, p), min * 1.5f);
 
         for (int i = tiles.size() - 1; i >= 0; i--) tile(c, i, w / 2, h / 2);
+        if (started && t < 120) made.draw(c, w / 2, h - bottomEdge - 28 * dp, OUT.getInterpolation(part(-HELLO, 700)), 1 - part(-160, 260));
         bag.draw(c, (left + right) / 2, (top + bottom) / 2, size, sx, sy, 9 * Math.max(0, spring) - 3 * press);
     }
 

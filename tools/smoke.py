@@ -104,7 +104,7 @@ time.sleep(.6)
 shot("4-ticked")
 tap_text("Agree and continue")
 time.sleep(5)
-for i in range(6):
+for i in range(8):
     shot(f"5-tour{i}")
     if not (tap_text("Next") or tap_text("Done")):
         break
@@ -147,6 +147,42 @@ def wait_for(pkg, v, tag):
     bad.append(f"{pkg} version {v} nahi laga")
 
 
+def find_tap(text):
+    """Dikhe nahi to neeche scroll karke dhoondho."""
+    for _ in range(4):
+        if tap_text(text):
+            return True
+        w, h = size()
+        sh(f"input swipe {w // 2} {int(h * .7)} {w // 2} {int(h * .4)} 400")
+        time.sleep(1)
+    bad.append(f"'{text}' button nahi mila")
+    return False
+
+
+tap_text("Settings")
+time.sleep(1)
+shot("20-settings")
+tap_text("Dark")
+time.sleep(3)
+shot("21-settings-dark")
+tap_text("Phone jaisa")
+time.sleep(3)
+tap_text("Search")
+time.sleep(2)
+shot("22-search")
+sh("input text Namoona")
+time.sleep(1)
+shot("23-results")
+if "Namoona B" not in (sh("uiautomator dump /sdcard/u.xml") and sh("cat /sdcard/u.xml")):
+    bad.append("search nahi chala")
+sh("input keyevent 4")
+time.sleep(1)
+sh(f"am force-stop {PKG}")
+time.sleep(1)
+sh(f"am start -n {PKG}/com.jk.store.MainActivity")
+for i in range(6):
+    shot(f"24-splash{i}")
+time.sleep(4)
 adb("install", "tools/testdata/b1.apk")  # purana version: "Update" dikhna chahiye
 sh("cmd uimode night yes")
 start()
@@ -157,7 +193,7 @@ shot("11-home-apps")
 rotate(True)
 shot("12-home-aada")
 rotate(False)
-tap_text("Install")
+find_tap("Install")
 time.sleep(2)
 shot("13-allow-screen")
 sh("input keyevent 4")
@@ -165,7 +201,7 @@ time.sleep(1)
 sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
 sh("settings put secure install_non_market_apps 1")
 time.sleep(1)
-tap_text("Install")
+find_tap("Install")
 wait_for("com.jk.sample.a", 1, "14-installing")
 sh("input keyevent 4") if not tap_text("Done") and "packageinstaller" in sh("dumpsys window | grep mCurrentFocus") else None
 time.sleep(2)
@@ -183,10 +219,13 @@ sh("cmd statusbar expand-notifications")
 time.sleep(2)
 shot("15-notification")
 if not tap_text("Namoona B ka naya version"):
+    sh("cmd statusbar collapse")
+    bad.append("notification dabi nahi")
     start()
+    find_tap("Namoona B")
 time.sleep(4)
 shot("16-detail")
-tap_text("Update")
+find_tap("Update")
 wait_for("com.jk.sample.b", 2, "17-updating")
 time.sleep(3)
 shot("18-updated")
@@ -198,7 +237,30 @@ tap_text("OK", dialog=True)
 time.sleep(4)
 if has("com.jk.sample.b"):
     bad.append("uninstall nahi hua")
-shot("20-end")
+shot("25-end")
+sh(f"am force-stop {PKG}")
+start()
+shot("26-bell")
+for page, desc in (("27-notifications", "Notifications"), ("28-profile", "Profile")):
+    sh("uiautomator dump /sdcard/u.xml")
+    m = re.search(r'content-desc="' + desc + r'[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat /sdcard/u.xml"))
+    if not m:
+        bad.append(desc + " button nahi mila")
+        continue
+    a, b, c, d = map(int, m.groups())
+    sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+    time.sleep(2)
+    shot(page)
+    if desc == "Profile":
+        tap_text("Naam likho")
+        sh("input text Jay")
+        time.sleep(1)
+        shot("29-profile-naam")
+        sh("input keyevent 4")
+        time.sleep(1)
+    sh("input keyevent 4")
+    time.sleep(1.5)
+shot("30-home-final")
 
 log = adb("logcat", "-d").stdout.decode(errors="replace")
 with open("shots/log.txt", "w") as f:

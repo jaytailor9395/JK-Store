@@ -40,9 +40,9 @@ final class Welcome extends FrameLayout {
         {"Ek tap me install", "Install dabao. Download ke baad file ki jaanch hoti hai, phir app phone me aa jaati hai."},
         {"Hamesha naya version", "Naya version aane par notification milegi. Wi-Fi par apps khud bhi update ho sakti hain."},
     };
-    private static final String[][] TERMS = {
+    static final String[][] TERMS = {
         {"Apps", "JK Store se tum JK ki apps download, install aur update kar sakte ho. Install se pehle Android tumse permission leta hai."},
-        {"Tumhara data", "JK Store tumse number ya email nahi maangta. Kaunsi app installed hai, ye sirf phone me hi dekha jaata hai, kahin bheja nahi jaata. Download ke waqt hosting service ko IP address jaisi aam jaankari dikh sakti hai."},
+        {"Tumhara data", "JK Store tumse number ya email nahi maangta. Profile ka naam sirf phone me rehta hai. Kaunsi app installed hai, ye sirf phone me hi dekha jaata hai, kahin bheja nahi jaata. Download ke waqt hosting service ko IP address jaisi aam jaankari dikh sakti hai."},
         {"Rating aur review", "Review dena zaroori nahi. Doge to star, text aur naam (agar likho) sabko dikhega aur Google Firebase par rahega, ek anjaan ID ke saath. Apna review kabhi bhi badal ya hata sakte ho. Gaali, spam ya kisi ki niji jaankari mat likho; aise review hataye ja sakte hain."},
         {"Internet", "Download me tumhara mobile data lag sakta hai. Store naye version dekhne ke liye background me list check karta hai. Auto update sirf Wi-Fi par chalta hai aur My apps me band ho sakta hai."},
         {"Sahi istemal", "Store ya iski apps ko gair-kanooni kaam ke liye use mat karo, aur bina permission badal kar aage mat baanto."},
@@ -62,6 +62,8 @@ final class Welcome extends FrameLayout {
     private final CheckBox agree;
     private final ValueAnimator clock;
     private ValueAnimator mover;
+    private final MadeInIndia made;
+    private float hello;
     private float pos, fillUp, time = 1.5f, box0, top, bottom, ml, mr, skipX;
     private boolean entered, leaving;
     private float downX, downY, downPos;
@@ -78,6 +80,7 @@ final class Welcome extends FrameLayout {
         muted = a.getColor(R.color.line);
         onAccent = a.getColor(R.color.on_accent);
         bag = new Bag(brand);
+        made = new MadeInIndia(a, 0xFFFFFFFF, true);
         line.setStyle(Paint.Style.STROKE);
         line.setStrokeCap(Paint.Cap.ROUND);
         line.setStrokeJoin(Paint.Join.ROUND);
@@ -190,7 +193,13 @@ final class Welcome extends FrameLayout {
         if (entered) return;
         entered = true;
         if (iconPx > 0) box0 = iconPx;
-        go(1);
+        ValueAnimator v = ValueAnimator.ofFloat(0, 1).setDuration(Intro.HELLO); // pehle version aur Made in India
+        v.setInterpolator(new LinearInterpolator());
+        v.addUpdateListener(x -> { hello = (float) x.getAnimatedValue(); invalidate(); });
+        v.addListener(new AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(Animator x) { go(1); }
+        });
+        v.start();
     }
 
     boolean entered() { return entered; }
@@ -321,7 +330,12 @@ final class Welcome extends FrameLayout {
 
     @Override protected void dispatchDraw(Canvas c) {
         float[] s = now();
-        if (!leaving) { stage(c, s); dots(c); }
+        if (!leaving) {
+            stage(c, s);
+            dots(c);
+            float show = Math.min(1, hello * Intro.HELLO / 700);
+            made.draw(c, getWidth() / 2f, getHeight() - bottom - 28 * d, 1 - (1 - show) * (1 - show), 1 - clamp(pos * 6));
+        }
         super.dispatchDraw(c);
         if (leaving) { // Agree button uth kar laal parda banta hai, logo beech me aakar usme ghul jaata hai
             fill.setColor(brand);

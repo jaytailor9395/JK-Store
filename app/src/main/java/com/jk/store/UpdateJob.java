@@ -77,6 +77,13 @@ public final class UpdateJob extends JobService {
     /** Store khol kar jo apps dekh li, unki notification nahi chahiye. */
     static void markSeen(Context c, List<App> apps) {
         SharedPreferences.Editor e = prefs(c).edit();
+        boolean first = prefs(c).getAll().keySet().stream().noneMatch(k -> k.startsWith("seen_"));
+        for (App a : apps) { // phone par notification nahi, par ghanti me khabar rahe
+            if (first || !a.supported() || prefs(c).getLong("seen_" + a.pkg, -1) >= a.versionCode) continue;
+            if (a.hasUpdate(c)) History.add(c, a.pkg, a.name + " ka naya version", Notify.updateText(a));
+            else if (a.installed(c) < 0 && !prefs(c).contains("seen_" + a.pkg))
+                History.add(c, a.pkg, "Nayi app: " + a.name, a.summary.isEmpty() ? "Dekhne ke liye dabao." : a.summary);
+        }
         for (App a : apps) e.putLong("seen_" + a.pkg, a.versionCode);
         e.apply();
     }

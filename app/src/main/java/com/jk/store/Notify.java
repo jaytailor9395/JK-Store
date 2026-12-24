@@ -8,8 +8,10 @@ import android.content.Intent;
 
 /** Phone ki notifications. Har app ki ek hi notification rehti hai, nayi purani ko badal deti hai. */
 final class Notify {
+    static String updateText(App a) { return "Version " + a.versionName + " aa gaya. Update karne ke liye dabao."; }
+
     static void update(Context c, App a) {
-        show(c, a.pkg, a.name + " ka naya version", "Version " + a.versionName + " aa gaya. Update karne ke liye dabao.", a.whatsNew);
+        show(c, a.pkg, a.name + " ka naya version", updateText(a), a.whatsNew);
     }
 
     static void newApp(Context c, App a) {
@@ -24,7 +26,11 @@ final class Notify {
         c.getSystemService(NotificationManager.class).cancel(pkg, 1);
     }
 
+    static boolean on(Context c) { return UpdateJob.prefs(c).getBoolean("notify", true); }
+
     private static void show(Context c, String pkg, String title, String text, String more) {
+        History.add(c, pkg, title, text);
+        if (!on(c)) return;
         Intent i = new Intent(c, DetailActivity.class).putExtra("pkg", pkg)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent tap = PendingIntent.getActivity(c, pkg.hashCode(), i,

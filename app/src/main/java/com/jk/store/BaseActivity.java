@@ -1,6 +1,8 @@
 package com.jk.store;
 
 import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -67,6 +69,47 @@ abstract class BaseActivity extends Activity {
                 | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                 | (night || topRed ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR)
                 | (night || bottomRed ? 0 : View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR));
+    }
+
+    static final int[] FACES = {0xFFC8321A, 0xFF1F6F5C, 0xFF2F5DA8, 0xFF8A4B14, 0xFF7A2E6B, 0xFF3D4A57};
+
+    SharedPreferences prefs() { return getSharedPreferences("jk", MODE_PRIVATE); }
+    String myName() { return prefs().getString("name", ""); }
+
+    /** Settings me chuna hua theme: 0 phone jaisa, 1 light, 2 dark. */
+    @Override protected void attachBaseContext(Context c) {
+        super.attachBaseContext(c);
+        int t = c.getSharedPreferences("jk", MODE_PRIVATE).getInt("theme", 0);
+        if (t == 0) return;
+        Configuration n = new Configuration();
+        n.fontScale = 0; // baaki sab phone ka hi rahe
+        n.uiMode = t == 2 ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO;
+        applyOverrideConfiguration(n);
+    }
+
+    static GradientDrawable circle(int color) {
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(color);
+        return g;
+    }
+
+    /** Naam ka pehla akshar; naam na ho to insaan ka nishan. */
+    View avatar(int size) {
+        View v;
+        if (myName().isEmpty()) {
+            ImageView i = new ImageView(this);
+            i.setImageResource(R.drawable.ic_person);
+            i.setPadding(dp(size / 4f), dp(size / 4f), dp(size / 4f), dp(size / 4f));
+            v = i;
+        } else {
+            TextView t = text(myName().substring(0, myName().offsetByCodePoints(0, 1)).toUpperCase(), 14, R.color.on_brand, true);
+            t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, size * .44f);
+            t.setGravity(Gravity.CENTER);
+            v = t;
+        }
+        v.setBackground(circle(FACES[Math.min(FACES.length - 1, prefs().getInt("face", 0))]));
+        return v;
     }
 
     void clearButtons() { buttons.clear(); }

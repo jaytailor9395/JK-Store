@@ -179,7 +179,7 @@ public final class DetailActivity extends BaseActivity {
         }
         paint.run();
         c.addView(stars, MATCH, WRAP);
-        EditText name = field("Naam (chaho to)", old == null ? "" : old.name, Reviews.MAX_NAME);
+        EditText name = field("Naam (chaho to)", old == null ? myName() : old.name, Reviews.MAX_NAME);
         name.setSingleLine(true);
         EditText words = field("App kaisi lagi?", old == null ? "" : old.text, Reviews.MAX_TEXT);
         words.setMinLines(3);

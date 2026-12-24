@@ -7,6 +7,9 @@ JK Store 1.0
 - Home par bada banner, khud aage badhta hai
 - Har app ke download ki ginti
 - Rating aur review (Firebase jodne ke baad chalu)
+- Splash par version aur Made in India
+- Neeche Home, My apps, Settings, Search; upar ghanti aur profile
+- Settings: auto update, notifications, theme, terms, tour
 - Home, search aur categories
 - App page: screenshots, jaankari, Install / Update / Open / Uninstall
 - My apps: installed apps aur "Update all"
