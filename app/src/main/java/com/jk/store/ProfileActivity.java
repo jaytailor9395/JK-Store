@@ -24,6 +24,7 @@ public final class ProfileActivity extends PageActivity {
         body.addView(face, lp(dp(96), dp(96), 0, 0, 16, 0, 0));
         ((LinearLayout.LayoutParams) face.getLayoutParams()).gravity = Gravity.CENTER_HORIZONTAL;
         showFace();
+        morphIcon(face);
 
         LinearLayout colors = row();
         colors.setGravity(Gravity.CENTER);

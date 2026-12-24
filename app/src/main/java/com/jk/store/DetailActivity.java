@@ -31,7 +31,7 @@ public final class DetailActivity extends BaseActivity {
         body.setPadding(0, dp(8), 0, dp(32));
         sc.addView(body);
         root.addView(sc, new LinearLayout.LayoutParams(MATCH, 0, 1));
-        setContentView(root);
+        setMorph(root, b);
         sc.setClipToPadding(false);
         edgeToEdge(root, () -> {
             // Tablet par text bahut lamba na ho: beech me 720dp tak.
@@ -41,6 +41,8 @@ public final class DetailActivity extends BaseActivity {
         });
     }
 
+    @Override LinearLayout sheet() { return body; }
+
     @Override void render() {
         App a = Catalog.find(getIntent().getStringExtra("pkg"));
         if (a == null) { finish(); return; }
@@ -49,7 +51,9 @@ public final class DetailActivity extends BaseActivity {
         body.removeAllViews();
 
         LinearLayout top = row();
-        top.addView(icon(a, 80), dp(80), dp(80));
+        View ic = icon(a, 80);
+        top.addView(ic, dp(80), dp(80));
+        morphIcon(ic);
         LinearLayout m = column();
         m.addView(text(a.name, 22, R.color.ink, true));
         String by = a.developer.isEmpty() ? a.category : a.developer + "  ·  " + Lang.t(a.category);

@@ -120,7 +120,7 @@ final class ActionButton extends View {
 
     private static float mix(float a, float b, float p) { return a + (b - a) * p; }
 
-    private static int blend(int a, int b, float p) {
+    static int blend(int a, int b, float p) {
         int r = 0;
         for (int s = 0; s < 32; s += 8) r |= Math.round(mix((float) (a >>> s & 255), (float) (b >>> s & 255), p)) << s;
         return r;

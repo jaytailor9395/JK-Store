@@ -52,7 +52,7 @@ final class Catalog {
             try {
                 fresh = fetch(c);
             } catch (Exception e) {
-                android.util.Log.w("JKStore", "catalog", e);
+                Diary.fail("catalog", e);
             }
             final List<App> result = fresh;
             UI.post(() -> {
@@ -69,6 +69,7 @@ final class Catalog {
     static synchronized List<App> fetch(Context c) throws Exception {
         byte[] b = get(BuildConfig.BASE_URL + BuildConfig.LIST);
         List<App> list = parse(b);
+        Diary.note("LIST", list.size() + " apps aayi");
         try (FileOutputStream out = new FileOutputStream(file(c))) { out.write(b); }
         return list;
     }

@@ -4,6 +4,8 @@ import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
@@ -11,6 +13,7 @@ import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.OvershootInterpolator;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -18,21 +21,24 @@ import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.BooleanSupplier;
-import java.util.function.Function;
 import java.util.function.IntConsumer;
 
 public final class MainActivity extends BaseActivity {
     private static final String ALL = "All";
-    static final int HOME = 0, SEARCH = 1, MINE = 2, SETTINGS = 3;
+    static final int HOME = 0, CATS = 1, SEARCH = 2, MINE = 3, SETTINGS = 4;
     private LinearLayout list, chips;
     private HorizontalScrollView chipBar;
     private NavBar nav;
@@ -43,15 +49,29 @@ public final class MainActivity extends BaseActivity {
     private String category = ALL;
     private long lastRefresh;
     private final List<View> heroIcons = new ArrayList<>();
-    private View logo, body, firstButton;
+    private View logo, body;
     private List<View> heads;
     private Welcome welcome;
     private Tour tour;
     private boolean busy;         // animation ke dauraan list nahi badalti
     private boolean renderLater;
+    private boolean picking;      // My apps: kaunsi update karni hai, chun rahe hain
+    private final Set<String> picked = new HashSet<>();
+    private int working;
+    private static WeakReference<MainActivity> live = new WeakReference<>(null);
+    static boolean wantTour;
+
+    @Override LinearLayout sheet() { return list; }
+
+    /** Settings me rang, bhasha ya theme badli to peeche wala home bhi turant badle. */
+    static void relook() {
+        MainActivity m = live.get();
+        if (m != null && !m.isDestroyed()) m.recreate();
+    }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        live = new WeakReference<>(this);
         getWindow().setBackgroundDrawableResource(R.color.bg);
         LinearLayout root = column();
         root.setFocusableInTouchMode(true);
@@ -63,12 +83,12 @@ public final class MainActivity extends BaseActivity {
         header.addView(title, lp(0, WRAP, 1, 12, 0, 0, 0));
         LinearLayout corner = row();
         bell = new FrameLayout(this);
-        bell.setOnClickListener(v -> startActivity(new Intent(this, NotificationsActivity.class)));
+        bell.setOnClickListener(v -> go(new Intent(this, NotificationsActivity.class), v, null, 24, col(R.color.bg), 0));
         corner.addView(bell, dp(48), dp(48));
         face = new FrameLayout(this);
         face.setPadding(dp(6), dp(6), dp(6), dp(6));
         face.setContentDescription(Lang.t("Profile"));
-        face.setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
+        face.setOnClickListener(v -> openProfile(face.getChildAt(0), face.getChildAt(0), 18));
         corner.addView(face, dp(48), dp(48));
         header.addView(corner);
 
@@ -110,8 +130,8 @@ public final class MainActivity extends BaseActivity {
         View line = new View(this);
         line.setBackgroundColor(col(R.color.line));
         root.addView(line, MATCH, 1);
-        nav = new NavBar(this, new String[] {"Home", "Search", "My apps", "Settings"},
-                new int[] {R.drawable.ic_home, R.drawable.ic_search, R.drawable.ic_apps, R.drawable.ic_settings}, low, this::pick);
+        nav = new NavBar(this, new String[] {"Home", "Category", "Search", "My apps", "Settings"},
+                new int[] {R.drawable.ic_home, R.drawable.ic_cats, R.drawable.ic_search, R.drawable.ic_apps, R.drawable.ic_settings}, low, this::pick);
         root.addView(nav, MATCH, WRAP);
         setContentView(root);
         edgeToEdge(root, () -> {
@@ -221,6 +241,7 @@ public final class MainActivity extends BaseActivity {
             t.add(heroIcons.isEmpty() ? null : heroIcons.get(0), "App ki poori jaankari", "Icon dabao: screenshots, size aur kya naya hai, sab dikhega.");
             t.add(firstButton, "Ek button, sab kaam", "Yahi button Install, Update aur Open karta hai.");
             t.add(bell, "Nayi khabar", "Nayi app ya naya version aate hi ghanti par nishan aayega.");
+            t.add(nav.tab(CATS), "Category", "Har tarah ki apps alag-alag dabbe me.");
             t.add(nav.tab(SEARCH), "App dhoondho", "Naam likho ya category chuno.");
             t.add(nav.tab(MINE), "Tumhari apps", "Installed apps aur unki updates yahan milengi.");
             t.add(nav.tab(SETTINGS), "Apni pasand", "Bhasha, rang, theme aur updates yahan se badlo.");
@@ -237,6 +258,7 @@ public final class MainActivity extends BaseActivity {
     @Override protected void onResume() {
         super.onResume();
         if (System.currentTimeMillis() - lastRefresh > 60000) refresh();
+        if (wantTour) { wantTour = false; replayTour(); }
     }
 
     @Override public void onBackPressed() {
@@ -244,6 +266,7 @@ public final class MainActivity extends BaseActivity {
         else if (welcome != null) { if (!welcome.back()) super.onBackPressed(); }
         else if (tour != null) tour.end();
         else if (tab == SEARCH && search.length() > 0) search.setText("");
+        else if (picking) { picking = false; render(); }
         else if (tab != HOME) pick(HOME);
         else super.onBackPressed();
     }
@@ -263,6 +286,7 @@ public final class MainActivity extends BaseActivity {
     private void pick(int t) {
         boolean again = t == tab;
         tab = t;
+        picking = false;
         InputMethodManager keys = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
         if (t != SEARCH) {
             search.setText("");
@@ -326,11 +350,11 @@ public final class MainActivity extends BaseActivity {
         corner();
         search.setVisibility(tab == SEARCH ? View.VISIBLE : View.GONE);
 
-        if (tab == SETTINGS) { chipBar.setVisibility(View.GONE); new SettingsPage(this).show(); return; }
+        if (tab == SETTINGS) { chipBar.setVisibility(View.GONE); renderSettings(); return; }
         if (!online && !loading) notice("Internet nahi hai. Pichli list dikh rahi hai.", "Retry");
         String q = search.getText().toString().trim().toLowerCase(Locale.ROOT);
         renderChips();
-        if (tab == MINE) renderMine(); else if (tab == SEARCH) renderSearch(q); else renderHome();
+        if (tab == MINE) renderMine(); else if (tab == SEARCH) renderSearch(q); else if (tab == CATS) renderCats(); else renderHome();
     }
 
     private void renderChips() {
@@ -365,7 +389,8 @@ public final class MainActivity extends BaseActivity {
             for (String c : cats) {
                 int n = 0;
                 for (App a : Catalog.apps) if (a.category.equals(c)) n++;
-                setting(c, Lang.f(n == 1 ? "%d app" : "%d apps", n), text("›", 24, R.color.muted, false), v -> { category = c; pick(HOME); });
+                setting(c, Lang.f(n == 1 ? "%d app" : "%d apps", n), text("›", 24, R.color.muted, false), v -> openCategory(c, v, col(R.color.surface)));
+                gapLast();
             }
             return;
         }
@@ -399,7 +424,7 @@ public final class MainActivity extends BaseActivity {
                 n.setMaxLines(2);
                 c.addView(n, lp(dp(104), WRAP, 0, 0, 8, 0, 0));
                 c.addView(text(a.sizeText(), 12, R.color.muted, false));
-                c.setOnClickListener(v -> openDetail(a));
+                c.setOnClickListener(v -> openDetail(a, ic, ic));
                 r.addView(c, lp(WRAP, WRAP, 0, 0, 0, 16, 0));
             }
             hs.addView(r);
@@ -411,8 +436,6 @@ public final class MainActivity extends BaseActivity {
 
     // ---------------------------------------------------------------- settings
 
-    void add(View v, LinearLayout.LayoutParams p) { list.addView(v, p); }
-
     void replayTour() {
         prefs().edit().putBoolean("tour", false).apply();
         category = ALL;
@@ -420,33 +443,119 @@ public final class MainActivity extends BaseActivity {
         body.postDelayed(this::startTour, 320);
     }
 
-    void checkNow() {
-        Installer.toast(getApplicationContext(), Lang.t("Dekh raha hoon…"));
-        Catalog.refresh(this, ok -> {
-            online = ok;
-            int n = 0;
-            for (App a : Catalog.apps) if (a.hasUpdate(this)) n++;
-            Installer.toast(getApplicationContext(), !ok ? Lang.t("Nahi ho paya. Internet check karke dobara try karo.")
-                    : n == 0 ? Lang.t("Sab kuch naya hai") : Lang.f("%d update mili. My apps me dekho.", n));
-            if (!isDestroyed()) render();
-        });
+    private void openProfile(View from, View icon, int corner) {
+        go(new Intent(this, ProfileActivity.class), from, icon, corner, col(R.color.surface), .5f);
     }
 
-    void setting(String title, String sub, View right, View.OnClickListener tap) {
-        LinearLayout r = row();
-        r.setPadding(dp(20), dp(12), dp(20), dp(12));
-        r.setMinimumHeight(dp(64));
-        r.setBackground(box(R.color.bg, 0));
+    private void openCategory(String c, View from, int tone) {
+        go(new Intent(this, CategoryActivity.class).putExtra("category", c), from, null, 20, tone, 0);
+    }
+
+    /** Card jaisi line ko dono taraf jagah. */
+    private void gapLast() {
+        ((LinearLayout.LayoutParams) list.getChildAt(list.getChildCount() - 1).getLayoutParams()).setMargins(dp(20), 0, dp(20), dp(10));
+    }
+
+    private void renderSettings() {
+        LinearLayout me = row();
+        me.setBackground(box(R.color.surface, 20));
+        me.setPadding(dp(16), dp(16), dp(16), dp(16));
+        View f = avatar(56);
+        me.addView(f, dp(56), dp(56));
         LinearLayout m = column();
-        m.addView(text(title, 16, R.color.ink, true));
-        if (sub != null) m.addView(text(sub, 13, R.color.muted, false));
-        r.addView(m, lp(0, WRAP, 1, 0, 0, 12, 0));
-        r.addView(right);
-        if (right instanceof Switch) {
-            right.setContentDescription(Lang.t(title));
-            r.setOnClickListener(v -> ((Switch) right).toggle());
-        } else r.setOnClickListener(tap);
-        list.addView(r);
+        m.addView(oneLine(text(myName().isEmpty() ? "Apna naam likho" : myName(), 19, R.color.ink, true)));
+        m.addView(text("Naam, rang aur tumhari ginti", 13, R.color.muted, false));
+        me.addView(m, lp(0, WRAP, 1, 16, 0, 8, 0));
+        me.addView(text("›", 24, R.color.muted, false));
+        me.setOnClickListener(v -> openProfile(me, f, 20));
+        list.addView(me, lp(MATCH, WRAP, 0, 20, 8, 20, 6));
+
+        int cols = getResources().getConfiguration().screenWidthDp >= 600 ? 2 : 1;
+        LinearLayout line = null;
+        for (int i = 0; i < SettingsActivity.PARTS.length; i++) {
+            String name = SettingsActivity.PARTS[i];
+            int n = i;
+            LinearLayout c = row();
+            c.setBackground(box(R.color.surface, 18));
+            c.setPadding(dp(14), dp(13), dp(16), dp(13));
+            View b = bubble(SettingsActivity.ICONS[i], i, 44);
+            c.addView(b, dp(44), dp(44));
+            LinearLayout t = column();
+            t.addView(text(name, 16, R.color.ink, true));
+            t.addView(text(SettingsActivity.about(this, i), 13, R.color.muted, false));
+            c.addView(t, lp(0, WRAP, 1, 14, 0, 8, 0));
+            c.addView(text("›", 24, R.color.muted, false));
+            c.setOnClickListener(v -> go(new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 18, col(R.color.surface), .5f));
+            if (i % cols == 0) list.addView(line = row(), lp(MATCH, WRAP, 0, 15, 0, 15, 0));
+            line.addView(c, lp(0, MATCH, 1, 5, 5, 5, 5));
+        }
+        if (line.getChildCount() < cols) line.addView(new View(this), lp(0, 1, 1, 5, 0, 5, 0));
+        list.addView(new MadeInIndia.Strip(this), lp(MATCH, WRAP, 0, 0, 28, 0, 0));
+    }
+
+    private static final int[] TINT = {R.color.accent_soft, R.color.soft_1, R.color.soft_2, R.color.soft_3, R.color.soft_4, R.color.soft_5};
+    private static final int[] INK = {R.color.accent, R.color.accent_1, R.color.accent_2, R.color.accent_3, R.color.accent_4, R.color.accent_5};
+
+    private void renderCats() {
+        TreeSet<String> cats = new TreeSet<>();
+        for (App a : Catalog.apps) cats.add(a.category);
+        if (cats.isEmpty()) { empty(loading ? "Apps aa rahi hain…" : "Abhi store me koi app nahi hai."); return; }
+        heading("Categories");
+        int cols = Math.max(2, Math.min(4, getResources().getConfiguration().screenWidthDp / 200)), i = 0;
+        LinearLayout line = null;
+        for (String c : cats) {
+            int tint = getColor(TINT[i % TINT.length]);
+            LinearLayout k = column();
+            GradientDrawable g = new GradientDrawable();
+            g.setColor(tint);
+            g.setCornerRadius(dp(20));
+            k.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22808080), g, g));
+            k.setPadding(dp(16), dp(16), dp(16), dp(16));
+            FrameLayout pile = new FrameLayout(this); // us category ki apps ke icon ek doosre par
+            int n = 0;
+            for (App a : Catalog.apps) {
+                if (!a.category.equals(c)) continue;
+                if (n < 3) {
+                    FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(dp(44), dp(44));
+                    p.leftMargin = dp(30 * n);
+                    pile.addView(icon(a, 44), 0, p);
+                }
+                n++;
+            }
+            k.addView(pile, MATCH, dp(44));
+            TextView t = oneLine(text(c, 18, R.color.ink, true));
+            t.setTextColor(getColor(INK[i % INK.length]));
+            k.addView(t, lp(MATCH, WRAP, 0, 0, 18, 0, 0));
+            k.addView(text(Lang.f(n == 1 ? "%d app" : "%d apps", n), 13, R.color.muted, false));
+            k.setOnClickListener(v -> openCategory(c, k, tint));
+            if (i % cols == 0) list.addView(line = row(), lp(MATCH, WRAP, 0, 14, 0, 14, 0));
+            line.addView(k, lp(0, WRAP, 1, 6, 6, 6, 6));
+            if (Compat.animationsOn() && !loading) { // dabbe ek ke baad ek
+                k.setScaleX(.92f);
+                k.setScaleY(.92f);
+                k.animate().scaleX(1).scaleY(1).setStartDelay(i * 40L).setDuration(300).setInterpolator(new OvershootInterpolator(1.6f)).start();
+            }
+            i++;
+        }
+        while (line.getChildCount() < cols) line.addView(new View(this), lp(0, 1, 1, 6, 0, 6, 0));
+    }
+
+    // ---------------------------------------------------------------- my apps
+
+    /** Koi install poora hua to thodi der baad (tick dikhne ke baad) app apni nayi jagah jaaye. */
+    @Override void stateChanged() {
+        int n = 0;
+        for (App a : Catalog.apps) if (Installer.state(a.pkg) != Installer.IDLE) n++;
+        if (n < working && tab == MINE) body.postDelayed(() -> { if (!isDestroyed() && tab == MINE) render(); }, 1300);
+        working = n;
+    }
+
+    private void updateAll(List<App> which) {
+        if (which.isEmpty()) return;
+        Runnable go = () -> { for (App a : which) if (a.supported()) Installer.start(this, a); };
+        if (!Compat.canInstall(this)) tapInstall(which.get(0));
+        else if (savingData()) askData(go);
+        else go.run();
     }
 
     private void renderMine() {
@@ -459,32 +568,148 @@ public final class MainActivity extends BaseActivity {
             empty("JK Store ki koi app is phone me nahi mili.");
             return;
         }
-        if (!upd.isEmpty()) {
-            LinearLayout r = row();
-            r.addView(text("Updates", 18, R.color.ink, true), new LinearLayout.LayoutParams(0, WRAP, 1));
-            TextView all = text("Update all", 14, R.color.accent, true);
-            all.setGravity(Gravity.CENTER);
-            all.setPadding(dp(12), 0, dp(12), 0);
-            all.setMinHeight(dp(48));
-            all.setOnClickListener(v -> {
-                Runnable go = () -> { for (App a : upd) if (a.supported()) Installer.start(this, a); };
-                if (!Compat.canInstall(this)) tapInstall(upd.get(0));
-                else if (savingData()) askData(go);
-                else go.run();
-            });
-            r.addView(all);
-            list.addView(r, lp(MATCH, WRAP, 0, 20, 12, 8, 0));
-            grid(upd, a -> Lang.f("Version %s", a.versionName));
-        }
+        Set<String> names = new HashSet<>();
+        for (App a : upd) names.add(a.pkg);
+        picked.retainAll(names);
+        if (upd.isEmpty()) picking = false;
+
+        LinearLayout sum = row();
+        sum.setBackground(box(upd.isEmpty() ? R.color.surface : R.color.accent_soft, 20));
+        sum.setPadding(dp(18), dp(16), dp(18), dp(16));
+        FrameLayout ring = new FrameLayout(this);
+        if (!upd.isEmpty()) ring.addView(new Lively.Halo(this, .5f), MATCH, MATCH);
+        TextView num = text(upd.isEmpty() ? "✓" : String.valueOf(upd.size()), 22, R.color.accent, true);
+        num.setGravity(Gravity.CENTER);
+        ring.addView(num, MATCH, MATCH);
+        sum.addView(ring, dp(56), dp(56));
+        LinearLayout m = column();
+        m.addView(text(upd.isEmpty() ? "Sab kuch naya hai" : Lang.f(upd.size() == 1 ? "%d update aaya hai" : "%d update aaye hain", upd.size()), 19, R.color.ink, true));
+        int all = upd.size() + have.size();
+        m.addView(text(Lang.f(all == 1 ? "%d app install hai" : "%d apps install hain", all), 14, R.color.muted, false));
+        sum.addView(m, lp(0, WRAP, 1, 16, 0, 0, 0));
+        list.addView(sum, lp(MATCH, WRAP, 0, 20, 8, 20, 0));
+
+        if (!upd.isEmpty()) updates(upd);
         if (!have.isEmpty()) {
             heading("Installed");
-            grid(have, a -> Lang.f("Version %s", a.versionName));
+            for (App a : have) list.addView(installed(a), lp(MATCH, WRAP, 0, 20, 0, 20, 10));
         }
     }
 
-    void heading(String s) {
-        TextView t = text(s, 18, R.color.ink, true);
-        list.addView(t, lp(MATCH, WRAP, 0, 20, 20, 20, 12));
+    private void updates(List<App> upd) {
+        LinearLayout r = row();
+        r.addView(text("Updates", 18, R.color.ink, true), new LinearLayout.LayoutParams(0, WRAP, 1));
+        TextView one = small(picking ? "Cancel" : "Chuno"), two = small(picking ? "Sab chuno" : "Update all");
+        r.addView(one);
+        r.addView(two);
+        list.addView(r, lp(MATCH, WRAP, 0, 20, 14, 8, 2));
+        TextView go = button("", true);
+        Runnable count = () -> {
+            go.setText(picked.isEmpty() ? Lang.t("Jo update karni ho us par tick karo") : Lang.f("Chuni hui %d update karo", picked.size()));
+            go.setAlpha(picked.isEmpty() ? .5f : 1);
+        };
+        Map<String, Lively.TickBox> ticks = new HashMap<>();
+        for (App a : upd) list.addView(updateCard(a, ticks, count), lp(MATCH, WRAP, 0, 20, 0, 20, 12));
+        if (picking) {
+            count.run();
+            go.setOnClickListener(v -> {
+                if (picked.isEmpty()) return;
+                List<App> which = new ArrayList<>();
+                for (App a : upd) if (picked.contains(a.pkg)) which.add(a);
+                picking = false;
+                picked.clear();
+                Diary.note("UPDATE", which.size() + " chuni hui");
+                updateAll(which);
+                render();
+            });
+            list.addView(go, list.indexOfChild(r) + 1, lp(MATCH, WRAP, 0, 20, 2, 20, 12));
+            two.setOnClickListener(v -> {
+                boolean every = picked.size() < upd.size();
+                picked.clear();
+                if (every) for (App a : upd) picked.add(a.pkg);
+                for (Map.Entry<String, Lively.TickBox> e : ticks.entrySet()) e.getValue().set(every);
+                count.run();
+            });
+        } else two.setOnClickListener(v -> { Diary.note("UPDATE", "sab"); updateAll(upd); });
+        one.setOnClickListener(v -> { picking = !picking; picked.clear(); render(); });
+    }
+
+    private TextView small(String s) {
+        TextView t = text(s, 14, R.color.accent, true);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(12), 0, dp(12), 0);
+        t.setMinHeight(dp(48));
+        return t;
+    }
+
+    private View updateCard(App a, Map<String, Lively.TickBox> ticks, Runnable count) {
+        LinearLayout c = column();
+        c.setBackground(box(R.color.surface, 20));
+        c.setPadding(dp(14), dp(14), dp(14), dp(14));
+        LinearLayout top = row();
+        if (picking) {
+            Lively.TickBox t = new Lively.TickBox(this, picked.contains(a.pkg));
+            ticks.put(a.pkg, t);
+            top.addView(t, lp(dp(32), dp(32), 0, 0, 0, 8, 0));
+        }
+        FrameLayout glow = new FrameLayout(this);
+        glow.addView(new Lively.Halo(this, .24f), MATCH, MATCH);
+        View ic = icon(a, 50);
+        glow.addView(ic, new FrameLayout.LayoutParams(dp(50), dp(50), Gravity.CENTER));
+        top.addView(glow, dp(62), dp(62));
+        LinearLayout m = column();
+        m.addView(oneLine(text(a.name, 17, R.color.ink, true)));
+        m.addView(oneLine(text(a.whatsNew.isEmpty() ? a.sizeText() : a.whatsNew.split("\n")[0], 13, R.color.muted, false)));
+        top.addView(m, lp(0, WRAP, 1, 12, 0, 10, 0));
+        if (!picking) {
+            View act = actionButton(a, false);
+            if (firstButton == null) firstButton = act;
+            top.addView(act);
+        }
+        c.addView(top);
+        LinearLayout low = row();
+        low.addView(new Lively.VersionFlow(this, a.installedName(this), a.versionName, false), WRAP, WRAP);
+        TextView size = text(a.sizeText(), 13, R.color.muted, false);
+        size.setGravity(Gravity.END);
+        low.addView(size, new LinearLayout.LayoutParams(0, WRAP, 1));
+        c.addView(low, lp(MATCH, WRAP, 0, 4, 12, 4, 0));
+        c.setContentDescription(picking ? a.name : null);
+        c.setOnClickListener(v -> {
+            if (!picking) { openDetail(a, c, ic); return; }
+            boolean on = !picked.remove(a.pkg);
+            if (on) picked.add(a.pkg);
+            ticks.get(a.pkg).set(on);
+            count.run();
+        });
+        c.setOnLongClickListener(v -> {
+            if (picking) return false;
+            picking = true;
+            picked.clear();
+            picked.add(a.pkg);
+            render();
+            return true;
+        });
+        return c;
+    }
+
+    private View installed(App a) {
+        LinearLayout c = row();
+        c.setBackground(box(R.color.surface, 20));
+        c.setPadding(dp(14), dp(14), dp(14), dp(14));
+        View ic = icon(a, 52);
+        c.addView(ic, dp(52), dp(52));
+        LinearLayout m = column();
+        m.addView(oneLine(text(a.name, 17, R.color.ink, true)));
+        String[] was = prefs().getString("was_" + a.pkg, "").split("\n");
+        boolean fresh = was.length == 3 && was[1].equals(a.installedName(this)) && System.currentTimeMillis() - Long.parseLong(was[2]) < 3 * 86400000L;
+        if (fresh) m.addView(new Lively.VersionFlow(this, was[0], was[1], true), WRAP, WRAP);
+        else m.addView(oneLine(text(Lang.f("Version %s install hai", a.installedName(this)), 13, R.color.muted, false)));
+        String day = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(new java.util.Date(a.installedAt(this)));
+        m.addView(oneLine(text(Lang.f(fresh ? "Update hui: %s" : "Tareekh: %s", day), 13, R.color.muted, false)));
+        c.addView(m, lp(0, WRAP, 1, 14, 0, 10, 0));
+        c.addView(actionButton(a, false));
+        c.setOnClickListener(v -> openDetail(a, c, ic));
+        return c;
     }
 
     /** store/banners.json khali ho to sabse nayi app apne aap banner ban jaati hai. */
@@ -499,40 +724,7 @@ public final class MainActivity extends BaseActivity {
             items = Collections.singletonList(b);
         }
         int room = getResources().getDisplayMetrics().widthPixels - edge[0] - edge[2] - dp(40);
-        list.addView(new Banner(this, items, Math.min(room, dp(560)), this::openDetail), lp(MATCH, WRAP, 0, 0, 12, 0, 0));
-    }
-
-    /** Phone par 1 line, chaudi screen / tablet par 2 ya 3 saath-saath. */
-    private void grid(List<App> apps, Function<App, String> sub) {
-        int cols = Math.max(1, Math.min(3, getResources().getConfiguration().screenWidthDp / 340));
-        for (int i = 0; i < apps.size(); i += cols) {
-            LinearLayout line = row();
-            for (int k = i; k < i + cols; k++)
-                line.addView(k < apps.size() ? appRow(apps.get(k), sub.apply(apps.get(k))) : new View(this),
-                        new LinearLayout.LayoutParams(0, WRAP, 1));
-            list.addView(line);
-        }
-    }
-
-    private View appRow(App a, String sub) {
-        LinearLayout r = row();
-        r.setPadding(dp(20), dp(10), dp(20), dp(10));
-        r.setBackground(box(R.color.bg, 0));
-        r.addView(icon(a, 56), dp(56), dp(56));
-        LinearLayout m = column();
-        m.addView(oneLine(text(a.name, 16, R.color.ink, true)));
-        m.addView(oneLine(text(sub, 13, R.color.muted, false)));
-        m.addView(oneLine(text((a.ratings > 0 ? App.stars(a.rating) + "  ·  " : "") + a.sizeText(), 13, R.color.muted, false)));
-        r.addView(m, lp(0, WRAP, 1, 14, 0, 12, 0));
-        View action = actionButton(a, false);
-        if (firstButton == null) firstButton = action;
-        r.addView(action);
-        r.setOnClickListener(v -> openDetail(a));
-        return r;
-    }
-
-    private void openDetail(App a) {
-        startActivity(new Intent(this, DetailActivity.class).putExtra("pkg", a.pkg));
+        list.addView(new Banner(this, items, Math.min(room, dp(560)), (a, v) -> go(new Intent(this, DetailActivity.class).putExtra("pkg", a.pkg), v, null, 24, col(R.color.brand), 0)), lp(MATCH, WRAP, 0, 0, 12, 0, 0));
     }
 
     private void empty(String s) {

@@ -51,7 +51,7 @@ final class History {
             }
             prefs(c).edit().putString("items", a.toString()).apply();
         } catch (JSONException e) {
-            android.util.Log.w("JKStore", "history", e);
+            Diary.fail("history", e);
         }
     }
 

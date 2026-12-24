@@ -2,7 +2,6 @@ package com.jk.store;
 
 import android.animation.ValueAnimator;
 import android.content.ActivityNotFoundException;
-import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
@@ -35,7 +34,7 @@ public final class InfoActivity extends PageActivity {
     /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
     private static final String[][] CHANGES = {
         {"1.0", "Apps install, update aur uninstall", "Search, categories aur bada banner", "Download ka naya morph animation", "Notifications aur auto update",
-            "Hinglish, English, Hindi aur Gujarati", "Chhe rang, dark theme aur app lock", "Profile, Help aur Community"},
+            "Hinglish, English, Hindi aur Gujarati", "Chhe rang, dark theme aur app lock", "Profile, Help aur Community", "Category page aur vibhag wali Settings", "My apps me version ka safar aur chuni hui update", "Poore app ka log"},
     };
     private static final String[] TROUBLE = {"App nahi khulti", "Download ruk jaata hai", "Install nahi hota", "Kuch aur"};
     static final String[] PLACES = {"WhatsApp", "Telegram", "Discord", "Instagram", "Facebook", "Twitter"};
@@ -43,8 +42,6 @@ public final class InfoActivity extends PageActivity {
     private int trouble = -1;
     private String words = "";
     private boolean phone = true;
-
-    static void open(Context c, String page) { c.startActivity(new Intent(c, InfoActivity.class).putExtra("page", page)); }
 
     private String page() {
         String p = getIntent().getStringExtra("page");
@@ -97,14 +94,6 @@ public final class InfoActivity extends PageActivity {
         c.addView(r, lp(MATCH, WRAP, 0, 0, 7, 0, 0));
     }
 
-    private TextView button(String s, boolean solid) {
-        TextView t = text(s, 15, solid ? R.color.on_accent : R.color.accent, true);
-        t.setGravity(Gravity.CENTER);
-        t.setBackground(box(solid ? R.color.accent : R.color.accent_soft, 14));
-        t.setMinHeight(dp(50));
-        return t;
-    }
-
     // ---------------------------------------------------------------- about
 
     private void about() {
@@ -151,8 +140,8 @@ public final class InfoActivity extends PageActivity {
 
         LinearLayout go = row();
         TextView a = button("Community", false), b = button("Problem batao", false);
-        a.setOnClickListener(v -> open(this, COMMUNITY));
-        b.setOnClickListener(v -> open(this, REPORT));
+        a.setOnClickListener(v -> info(COMMUNITY, v));
+        b.setOnClickListener(v -> info(REPORT, v));
         go.addView(a, lp(0, WRAP, 1, 0, 0, 6, 0));
         go.addView(b, lp(0, WRAP, 1, 6, 0, 0, 0));
         body.addView(go, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
@@ -179,7 +168,7 @@ public final class InfoActivity extends PageActivity {
             c.setOnClickListener(v -> fold(c, ans, plus));
         }
         TextView more = button("Jawab nahi mila? Problem batao", true);
-        more.setOnClickListener(v -> open(this, REPORT));
+        more.setOnClickListener(v -> info(REPORT, v));
         body.addView(more, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
     }
 
@@ -226,7 +215,7 @@ public final class InfoActivity extends PageActivity {
             st.setBackground(box(ready ? R.color.accent : R.color.line, 10));
             r.addView(st);
             r.setOnClickListener(v -> {
-                if (ready) go(new Intent(Intent.ACTION_VIEW, Uri.parse(link)));
+                if (ready) launch(new Intent(Intent.ACTION_VIEW, Uri.parse(link)));
                 else Installer.toast(getApplicationContext(), Lang.f("%s jaldi aa raha hai", name));
             });
             body.addView(r, lp(MATCH, WRAP, 0, 20, 10, 20, 0));
@@ -328,15 +317,15 @@ public final class InfoActivity extends PageActivity {
 
     private void send(String t) {
         if (!Catalog.whatsapp.isEmpty()) {
-            go(new Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/" + Catalog.whatsapp + "?text=" + Uri.encode(t))));
+            launch(new Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/" + Catalog.whatsapp + "?text=" + Uri.encode(t))));
         } else if (!Catalog.email.isEmpty()) {
-            go(new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(Catalog.email, "@") + "?subject=" + Uri.encode("JK Store") + "&body=" + Uri.encode(t))));
+            launch(new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(Catalog.email, "@") + "?subject=" + Uri.encode("JK Store") + "&body=" + Uri.encode(t))));
         } else {
-            go(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), Lang.t("Message bhejo")));
+            launch(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), Lang.t("Message bhejo")));
         }
     }
 
-    private void go(Intent i) {
+    private void launch(Intent i) {
         try {
             startActivity(i);
         } catch (ActivityNotFoundException e) {

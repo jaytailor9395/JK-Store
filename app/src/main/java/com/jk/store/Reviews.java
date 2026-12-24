@@ -48,7 +48,7 @@ final class Reviews {
             try {
                 p = fetch(pkg, me);
             } catch (Exception e) {
-                android.util.Log.w("JKStore", "reviews", e);
+                Diary.fail("reviews", e);
             }
             Page r = p;
             Catalog.UI.post(() -> cb.done(r));
@@ -82,7 +82,7 @@ final class Reviews {
                 post(base() + ":commit", new JSONObject().put("writes", new JSONArray().put(w.make(who[0]))).toString(), who[1]);
                 ok = true;
             } catch (Exception e) {
-                android.util.Log.w("JKStore", "review save", e);
+                Diary.fail("review save", e);
             }
             boolean r = ok;
             Catalog.UI.post(() -> cb.done(r));

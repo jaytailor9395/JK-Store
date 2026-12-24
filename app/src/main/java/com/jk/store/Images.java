@@ -39,7 +39,7 @@ final class Images {
                 CACHE.put(url, bmp);
                 Catalog.UI.post(() -> { if (url.equals(v.getTag())) show(v, bmp, onLoaded); });
             } catch (Exception e) {
-                android.util.Log.w("JKStore", "image", e);
+                Diary.fail("image", e);
             }
         });
     }

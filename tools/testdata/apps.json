@@ -43,6 +43,28 @@
    "downloads": 37,
    "rating": 0,
    "ratings": 0
+  },
+  {
+   "package": "com.jk.sample.c",
+   "name": "Namoona C",
+   "versionCode": 2,
+   "versionName": "2.0",
+   "minSdk": 24,
+   "abis": [],
+   "size": 8596,
+   "sha256": "a41d9b8594d0551752de342e9de9e0d29a29fd6bcd4a109cf35feef51090fb8a",
+   "apk": "tools/testdata/c2.apk",
+   "icon": "tools/testdata/icon-c.png",
+   "updated": "2026-12-24T00:00:00Z",
+   "whatsNew": "Naya design aur tez speed",
+   "developer": "JK Test",
+   "category": "Tools",
+   "summary": "Sirf test ke liye",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [],
+   "downloads": 512,
+   "rating": 4.1,
+   "ratings": 7
   }
  ],
  "banners": [

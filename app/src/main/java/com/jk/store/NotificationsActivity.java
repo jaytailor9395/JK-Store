@@ -1,6 +1,5 @@
 package com.jk.store;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.text.format.DateUtils;
 import android.view.Gravity;
@@ -41,7 +40,8 @@ public final class NotificationsActivity extends PageActivity {
             LinearLayout r = row();
             r.setPadding(dp(20), dp(12), dp(20), dp(12));
             r.setBackground(box(x.unread ? R.color.surface : R.color.bg, 0));
-            if (a != null) r.addView(icon(a, 48), dp(48), dp(48));
+            View ic = a == null ? null : icon(a, 48);
+            if (a != null) r.addView(ic, dp(48), dp(48));
             LinearLayout m = column();
             m.addView(text(x.title, 15, R.color.ink, true));
             m.addView(text(x.text, 13, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 2, 0, 0));
@@ -50,7 +50,7 @@ public final class NotificationsActivity extends PageActivity {
                     : DateUtils.getRelativeTimeSpanString(x.time, now, DateUtils.MINUTE_IN_MILLIS).toString();
             m.addView(text(when, 12, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 2, 0, 0));
             r.addView(m, lp(0, WRAP, 1, a == null ? 0 : 14, 0, 0, 0));
-            if (a != null) r.setOnClickListener(v -> startActivity(new Intent(this, DetailActivity.class).putExtra("pkg", x.pkg)));
+            if (a != null) r.setOnClickListener(v -> openDetail(a, r, ic));
             body.addView(r);
         }
     }

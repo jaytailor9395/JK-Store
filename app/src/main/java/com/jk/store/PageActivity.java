@@ -12,6 +12,8 @@ abstract class PageActivity extends BaseActivity {
 
     abstract String title();
 
+    @Override LinearLayout sheet() { return body; }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         LinearLayout root = column();
@@ -29,7 +31,7 @@ abstract class PageActivity extends BaseActivity {
         body = column();
         sc.addView(body);
         root.addView(sc, new LinearLayout.LayoutParams(MATCH, 0, 1));
-        setContentView(root);
+        setMorph(root, b);
         edgeToEdge(root, () -> {
             int spare = Math.max(0, (getResources().getDisplayMetrics().widthPixels - edge[0] - edge[2] - dp(720)) / 2);
             root.setPadding(edge[0] + spare, edge[1], edge[2] + spare, 0);

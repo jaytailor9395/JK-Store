@@ -25,7 +25,7 @@ final class Lang {
                     m.put(k, o.getJSONArray(k).getString(want - 1));
                 }
             } catch (Exception e) {
-                android.util.Log.w("JKStore", "lang", e);
+                Diary.fail("lang", e);
             }
         }
         words = m;

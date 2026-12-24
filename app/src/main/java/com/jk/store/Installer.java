@@ -62,19 +62,21 @@ final class Installer {
         if (STATE.putIfAbsent(a.pkg, 0) != null) return false;
         CANCELLED.remove(a.pkg);
         set(a.pkg, 0);
+        Diary.note("DOWNLOAD", a.pkg + " " + a.versionName + " shuru, " + a.sizeText());
         return true;
     }
 
     private static void work(Context c, App a, boolean quiet) {
         File f = new File(c.getCacheDir(), a.pkg + ".apk");
         try {
-            if (!download(a, f)) { set(a.pkg, IDLE); return; }
+            if (!download(a, f)) { Diary.note("DOWNLOAD", a.pkg + " cancel kiya"); set(a.pkg, IDLE); return; }
+            Diary.note("DOWNLOAD", a.pkg + " poora, jaanch theek");
             set(a.pkg, INSTALLING);
             PackageInfo info = c.getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
             if (info == null || !a.pkg.equals(info.packageName)) throw new IOException("package mismatch");
             install(c, a, f, quiet);
         } catch (Exception e) {
-            android.util.Log.w("JKStore", "install", e);
+            Diary.fail("install", e);
             if (!quiet) toast(c, Lang.f("%s: download nahi ho paya. Internet check karke dobara try karo.", a.name));
             set(a.pkg, IDLE);
         } finally {
@@ -122,7 +124,8 @@ final class Installer {
                 for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
                 s.fsync(out);
             }
-            Intent i = new Intent(c, InstallReceiver.class).putExtra("pkg", a.pkg).putExtra("name", a.name).putExtra("quiet", quiet);
+            Intent i = new Intent(c, InstallReceiver.class).putExtra("pkg", a.pkg).putExtra("name", a.name).putExtra("quiet", quiet)
+                    .putExtra("from", a.installed(c) < 0 ? "" : a.installedName(c)).putExtra("to", a.versionName);
             s.commit(PendingIntent.getBroadcast(c, id, i,
                     PendingIntent.FLAG_UPDATE_CURRENT | Compat.MUTABLE).getIntentSender());
         } catch (IOException | RuntimeException e) {

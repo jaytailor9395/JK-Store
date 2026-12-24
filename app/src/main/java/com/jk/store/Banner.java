@@ -13,7 +13,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.List;
-import java.util.function.Consumer;
+import java.util.function.BiConsumer;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -50,7 +50,7 @@ final class Banner extends HorizontalScrollView {
         }
     };
 
-    Banner(BaseActivity a, List<Item> items, int width, Consumer<App> open) {
+    Banner(BaseActivity a, List<Item> items, int width, BiConsumer<App, View> open) {
         super(a);
         count = items.size();
         step = width + a.dp(12);
@@ -61,7 +61,7 @@ final class Banner extends HorizontalScrollView {
         for (Item b : items) {
             View v = card(a, b);
             App app = Catalog.find(b.pkg);
-            if (app != null) v.setOnClickListener(x -> open.accept(app));
+            if (app != null) v.setOnClickListener(x -> open.accept(app, x));
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(width, a.dp(168));
             p.rightMargin = a.dp(12);
             r.addView(v, p);

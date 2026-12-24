@@ -2,6 +2,8 @@ package com.jk.store;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -17,9 +19,11 @@ import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.Switch;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 /** Dono screens ke common views aur Install button ka logic. */
 abstract class BaseActivity extends Activity {
@@ -27,7 +31,12 @@ abstract class BaseActivity extends Activity {
     static final Typeface BOLD = Typeface.create("sans-serif-medium", Typeface.NORMAL);
 
     private final List<Runnable> buttons = new ArrayList<>();
-    private final Runnable onState = () -> { for (Runnable r : buttons) r.run(); };
+    private final Runnable onState = () -> {
+        for (Runnable r : new ArrayList<>(buttons)) r.run();
+        stateChanged();
+    };
+
+    void stateChanged() {}
     private App waiting; // "Allow" screen se wapas aane par yahi install hogi
 
     private static int visible;
@@ -103,6 +112,8 @@ abstract class BaseActivity extends Activity {
         look = Math.max(0, Math.min(STYLES.length - 1, prefs().getInt("color", 0)));
         if (look > 0) getTheme().applyStyle(STYLES[look], true);
         super.onCreate(b);
+        Diary.start(this);
+        if (b == null) Diary.note("SCREEN", getClass().getSimpleName().replace("Activity", ""));
     }
 
     // ---------------------------------------------------------------- app lock
@@ -177,10 +188,10 @@ abstract class BaseActivity extends Activity {
         SharedPreferences p = c.getSharedPreferences("jk", MODE_PRIVATE);
         Lang.load(c);
         Compat.calm = p.getBoolean("calm", false);
-        int t = p.getInt("theme", 0), z = Math.max(0, Math.min(SettingsPage.SIZES.length - 1, p.getInt("size", 1)));
+        int t = p.getInt("theme", 0), z = Math.max(0, Math.min(SettingsActivity.SIZES.length - 1, p.getInt("size", 1)));
         if (t == 0 && z == 1) return;
         Configuration n = new Configuration();
-        n.fontScale = z == 1 ? 0 : c.getResources().getConfiguration().fontScale * SettingsPage.SIZES[z];
+        n.fontScale = z == 1 ? 0 : c.getResources().getConfiguration().fontScale * SettingsActivity.SIZES[z];
         if (t > 0) n.uiMode = t == 2 ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO;
         applyOverrideConfiguration(n);
     }
@@ -216,6 +227,130 @@ abstract class BaseActivity extends Activity {
         ActionButton b = new ActionButton(this, a, wide);
         buttons.add(b::refresh);
         return b;
+    }
+
+    /** Phone par 1 line, chaudi screen / tablet par 2 ya 3 saath-saath. */
+    void grid(List<App> apps, Function<App, String> sub) {
+        int cols = Math.max(1, Math.min(3, getResources().getConfiguration().screenWidthDp / 340));
+        for (int i = 0; i < apps.size(); i += cols) {
+            LinearLayout line = row();
+            for (int k = i; k < i + cols; k++)
+                line.addView(k < apps.size() ? appRow(apps.get(k), sub.apply(apps.get(k))) : new View(this),
+                        new LinearLayout.LayoutParams(0, WRAP, 1));
+            sheet().addView(line);
+        }
+    }
+
+    View appRow(App a, String sub) {
+        LinearLayout r = row();
+        r.setPadding(dp(20), dp(10), dp(20), dp(10));
+        r.setBackground(box(R.color.bg, 0));
+        View ic = icon(a, 56);
+        r.addView(ic, dp(56), dp(56));
+        LinearLayout m = column();
+        m.addView(oneLine(text(a.name, 16, R.color.ink, true)));
+        m.addView(oneLine(text(sub, 13, R.color.muted, false)));
+        m.addView(oneLine(text((a.ratings > 0 ? App.stars(a.rating) + "  ·  " : "") + a.sizeText(), 13, R.color.muted, false)));
+        r.addView(m, lp(0, WRAP, 1, 14, 0, 12, 0));
+        View action = actionButton(a, false);
+        if (firstButton == null) firstButton = action;
+        r.addView(action);
+        r.setOnClickListener(v -> openDetail(a, r, ic));
+        return r;
+    }
+
+    void setting(String title, String sub, View right, View.OnClickListener tap) {
+        LinearLayout r = row();
+        r.setPadding(dp(18), dp(12), dp(18), dp(12));
+        r.setMinimumHeight(dp(64));
+        r.setBackground(box(R.color.surface, 18));
+        LinearLayout m = column();
+        m.addView(text(title, 16, R.color.ink, true));
+        if (sub != null) m.addView(text(sub, 13, R.color.muted, false));
+        r.addView(m, lp(0, WRAP, 1, 0, 0, 12, 0));
+        r.addView(right);
+        if (right instanceof Switch) {
+            right.setContentDescription(Lang.t(title));
+            r.setOnClickListener(v -> ((Switch) right).toggle());
+        } else r.setOnClickListener(tap);
+        sheet().addView(r);
+    }
+
+    void heading(String s) {
+        TextView t = text(s, 18, R.color.ink, true);
+        sheet().addView(t, lp(MATCH, WRAP, 0, 20, 20, 20, 12));
+    }
+
+    /** heading, setting aur grid isi me jaate hain. */
+    abstract LinearLayout sheet();
+    View firstButton;
+
+    // ---------------------------------------------------------------- ek page se doosra
+
+    private MorphFrame frame;
+
+    /** Page ko morph frame me rakho; b == null matlab abhi-abhi khula. */
+    void setMorph(View root, Bundle b) {
+        frame = new MorphFrame(this, root, getIntent());
+        setContentView(frame);
+        if (b == null && Compat.animationsOn()) frame.enter();
+    }
+
+    void morphIcon(View v) { if (frame != null) frame.icon(v); }
+
+    /** from = jo card dabaya, icon = uske andar ka icon jo saath udega (ya null). */
+    void go(Intent i, View from, View icon, int corner, int tone, float round) {
+        if (from != null) {
+            i.putExtra("from", spot(from)).putExtra("wide", getResources().getDisplayMetrics().widthPixels)
+                    .putExtra("corner", (float) corner).putExtra("tone", tone).putExtra("round", round);
+            if (icon != null) i.putExtra("icon", spot(icon));
+        }
+        startActivity(i);
+        overridePendingTransition(0, 0);
+    }
+
+    private static int[] spot(View v) {
+        int[] p = new int[2];
+        v.getLocationOnScreen(p);
+        return new int[] {p[0], p[1], p[0] + v.getWidth(), p[1] + v.getHeight()};
+    }
+
+    void openDetail(App a, View from, View icon) {
+        Diary.note("OPEN", a.pkg);
+        go(new Intent(this, DetailActivity.class).putExtra("pkg", a.pkg), from, icon, 0, col(R.color.bg), .2f);
+    }
+
+    void info(String page, View from) {
+        go(new Intent(this, InfoActivity.class).putExtra("page", page), from, null, 18, col(R.color.surface), 0);
+    }
+
+    @Override public void finish() {
+        if (frame != null && Compat.animationsOn() && !isFinishing() && hasWindowFocus()) {
+            frame.leave(this::close);
+        } else if (frame == null || !frame.leaving()) close();
+    }
+
+    private void close() {
+        super.finish();
+        overridePendingTransition(0, 0);
+    }
+
+    /** Rang wale gole me safed nishan. */
+    View bubble(int icon, int tone, int size) {
+        ImageView i = new ImageView(this);
+        i.setImageResource(icon);
+        i.setPadding(dp(size * .25f), dp(size * .25f), dp(size * .25f), dp(size * .25f));
+        i.setBackground(circle(getColor(BRANDS[tone % BRANDS.length])));
+        return i;
+    }
+
+    TextView button(String s, boolean solid) {
+        TextView t = text(s, 15, solid ? R.color.on_accent : R.color.accent, true);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(16), 0, dp(16), 0);
+        t.setBackground(box(solid ? R.color.accent : R.color.accent_soft, 14));
+        t.setMinHeight(dp(48));
+        return t;
     }
 
     boolean savingData() {

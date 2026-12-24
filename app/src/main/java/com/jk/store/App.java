@@ -58,6 +58,24 @@ final class App {
         }
     }
 
+    String installedName(Context c) {
+        try {
+            String v = c.getPackageManager().getPackageInfo(pkg, 0).versionName;
+            return v == null ? String.valueOf(installed(c)) : v;
+        } catch (PackageManager.NameNotFoundException e) {
+            return "";
+        }
+    }
+
+    /** Aakhri baar kab install ya update hui. */
+    long installedAt(Context c) {
+        try {
+            return c.getPackageManager().getPackageInfo(pkg, 0).lastUpdateTime;
+        } catch (PackageManager.NameNotFoundException e) {
+            return 0;
+        }
+    }
+
     boolean hasUpdate(Context c) {
         long v = installed(c);
         return v >= 0 && v < versionCode;

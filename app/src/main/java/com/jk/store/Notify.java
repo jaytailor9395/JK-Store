@@ -34,6 +34,7 @@ final class Notify {
 
     private static void show(Context c, String kind, String pkg, String title, String text, String more) {
         History.add(c, pkg, title, text);
+        Diary.note("NOTIFY", title);
         if (!UpdateJob.prefs(c).getBoolean("notify", true) || !UpdateJob.prefs(c).getBoolean(kind, true) || quiet(c)) return;
         Intent i = new Intent(c, DetailActivity.class).putExtra("pkg", pkg)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

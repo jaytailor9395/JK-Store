@@ -1353,5 +1353,295 @@
 "You can read the message before sending.",
 "भेजने से पहले संदेश देख सकते हैं।",
 "મોકલતા પહેલાં સંદેશ જોઈ શકો છો."
+],
+"Category": [
+"Category",
+"श्रेणी",
+"વિભાગ"
+],
+"Har tarah ki apps alag-alag dabbe me.": [
+"Every kind of app in its own box.",
+"हर तरह के ऐप अलग-अलग डिब्बे में।",
+"દરેક પ્રકારની એપ અલગ-અલગ ડબ્બામાં."
+],
+"Apna naam likho": [
+"Add your name",
+"अपना नाम लिखें",
+"તમારું નામ લખો"
+],
+"Naam, rang aur tumhari ginti": [
+"Name, colour and your numbers",
+"नाम, रंग और आपकी गिनती",
+"નામ, રંગ અને તમારી ગણતરી"
+],
+"Updates aur download": [
+"Updates and downloads",
+"अपडेट और डाउनलोड",
+"અપડેટ અને ડાઉનલોડ"
+],
+"App log": [
+"App log",
+"ऐप लॉग",
+"એપ લોગ"
+],
+"Auto update on hai": [
+"Auto update is on",
+"ऑटो अपडेट चालू है",
+"ઓટો અપડેટ ચાલુ છે"
+],
+"Auto update band hai": [
+"Auto update is off",
+"ऑटो अपडेट बंद है",
+"ઓટો અપડેટ બંધ છે"
+],
+"Khabar aati rahegi": [
+"You'll be notified",
+"ख़बर आती रहेगी",
+"સમાચાર આવતા રહેશે"
+],
+"Band hain": [
+"Off",
+"बंद हैं",
+"બંધ છે"
+],
+"Theme, rang, bhasha aur akshar": [
+"Theme, colour, language and text",
+"थीम, रंग, भाषा और अक्षर",
+"થીમ, રંગ, ભાષા અને અક્ષર"
+],
+"App lock on hai": [
+"App lock is on",
+"ऐप लॉक चालू है",
+"એપ લોક ચાલુ છે"
+],
+"App lock aur screenshot": [
+"App lock and screenshots",
+"ऐप लॉक और स्क्रीनशॉट",
+"એપ લોક અને સ્ક્રીનશોટ"
+],
+"Poore app ka log banao aur share karo": [
+"Create and share a full app log",
+"पूरे ऐप का लॉग बनाएँ और शेयर करें",
+"આખી એપનો લોગ બનાવો અને શેર કરો"
+],
+"Sawal, problem, community aur share": [
+"Questions, problems, community and sharing",
+"सवाल, समस्या, कम्युनिटी और शेयर",
+"સવાલ, સમસ્યા, કોમ્યુનિટી અને શેર"
+],
+"About, kya naya hai, privacy aur terms": [
+"About, what's new, privacy and terms",
+"जानकारी, नया क्या है, प्राइवेसी और शर्तें",
+"માહિતી, શું નવું છે, પ્રાઇવસી અને શરતો"
+],
+"Download": [
+"Download",
+"डाउनलोड",
+"ડાઉનલોડ"
+],
+"Kis baat ki khabar": [
+"What to notify",
+"किस बात की ख़बर",
+"કઈ વાતના સમાચાર"
+],
+"Aaram ka samay": [
+"Rest time",
+"आराम का समय",
+"આરામનો સમય"
+],
+"Padhna": [
+"Reading",
+"पढ़ना",
+"વાંચન"
+],
+"Motion": [
+"Motion",
+"मोशन",
+"મોશન"
+],
+"Judo aur batao": [
+"Join and share",
+"जुड़ें और बताएँ",
+"જોડાઓ અને જણાવો"
+],
+"App": [
+"App",
+"ऐप",
+"એપ"
+],
+"Niyam": [
+"Policies",
+"नियम",
+"નિયમો"
+],
+"Reset": [
+"Reset",
+"रीसेट",
+"રીસેટ"
+],
+"%d update aaya hai": [
+"%d update available",
+"%d अपडेट आया है",
+"%d અપડેટ આવ્યું છે"
+],
+"%d update aaye hain": [
+"%d updates available",
+"%d अपडेट आए हैं",
+"%d અપડેટ આવ્યાં છે"
+],
+"%d app install hai": [
+"%d app installed",
+"%d ऐप इंस्टॉल है",
+"%d એપ ઇન્સ્ટોલ છે"
+],
+"%d apps install hain": [
+"%d apps installed",
+"%d ऐप इंस्टॉल हैं",
+"%d એપ ઇન્સ્ટોલ છે"
+],
+"Chuno": [
+"Select",
+"चुनें",
+"પસંદ કરો"
+],
+"Sab chuno": [
+"Select all",
+"सब चुनें",
+"બધી પસંદ કરો"
+],
+"Jo update karni ho us par tick karo": [
+"Tick the apps to update",
+"जो अपडेट करने हों उन पर टिक करें",
+"જે અપડેટ કરવી હોય તેના પર ટિક કરો"
+],
+"Chuni hui %d update karo": [
+"Update %d selected",
+"चुने हुए %d अपडेट करें",
+"પસંદ કરેલી %d અપડેટ કરો"
+],
+"Version %s install hai": [
+"Version %s installed",
+"वर्शन %s इंस्टॉल है",
+"વર્ઝન %s ઇન્સ્ટોલ છે"
+],
+"Update hui: %s": [
+"Updated: %s",
+"अपडेट हुआ: %s",
+"અપડેટ થઈ: %s"
+],
+"Tareekh: %s": [
+"Date: %s",
+"तारीख़: %s",
+"તારીખ: %s"
+],
+"Version %s se %s": [
+"Version %s to %s",
+"वर्शन %s से %s",
+"વર્ઝન %s થી %s"
+],
+"Version %s se %s ho gaya": [
+"Updated from version %s to %s",
+"वर्शन %s से %s हो गया",
+"વર્ઝન %s થી %s થઈ ગયું"
+],
+"App log sirf phone me rehta hai aur tabhi kahin jaata hai jab tum use share karo. Isme tumhara naam ya review ka text nahi hota.": [
+"The app log stays on your phone and goes anywhere only when you share it. It does not contain your name or review text.",
+"ऐप लॉग सिर्फ़ फ़ोन में रहता है और तभी कहीं जाता है जब आप उसे शेयर करें। इसमें आपका नाम या रिव्यू का टेक्स्ट नहीं होता।",
+"એપ લોગ ફક્ત ફોનમાં રહે છે અને તમે શેર કરો ત્યારે જ ક્યાંય જાય છે. તેમાં તમારું નામ કે રિવ્યુનું લખાણ હોતું નથી."
+],
+"Log rakho": [
+"Keep a log",
+"लॉग रखें",
+"લોગ રાખો"
+],
+"Download, install, update aur galti likhta hai. Sirf phone me.": [
+"Records downloads, installs, updates and errors. Only on this phone.",
+"डाउनलोड, इंस्टॉल, अपडेट और ग़लती लिखता है। सिर्फ़ फ़ोन में।",
+"ડાઉનલોડ, ઇન્સ્ટોલ, અપડેટ અને ભૂલ લખે છે. ફક્ત ફોનમાં."
+],
+"Poora log banao": [
+"Generate full log",
+"पूरा लॉग बनाएँ",
+"આખો લોગ બનાવો"
+],
+"Log ban raha hai…": [
+"Creating the log…",
+"लॉग बन रहा है…",
+"લોગ બની રહ્યો છે…"
+],
+"Log taiyar hai": [
+"The log is ready",
+"लॉग तैयार है",
+"લોગ તૈયાર છે"
+],
+"%d line, %d KB": [
+"%d lines, %d KB",
+"%d लाइन, %d KB",
+"%d લાઇન, %d KB"
+],
+"Share karo": [
+"Share",
+"शेयर करें",
+"શેર કરો"
+],
+"Phone me save": [
+"Save to phone",
+"फ़ोन में सेव",
+"ફોનમાં સેવ"
+],
+"Log phone me save ho gaya": [
+"Log saved to your phone",
+"लॉग फ़ोन में सेव हो गया",
+"લોગ ફોનમાં સેવ થઈ ગયો"
+],
+"Sab": [
+"All",
+"सब",
+"બધું"
+],
+"Download aur install": [
+"Downloads and installs",
+"डाउनलोड और इंस्टॉल",
+"ડાઉનલોડ અને ઇન્સ્ટોલ"
+],
+"Galti": [
+"Errors",
+"ग़लती",
+"ભૂલ"
+],
+"Yahan abhi kuch nahi.": [
+"Nothing here yet.",
+"यहाँ अभी कुछ नहीं।",
+"અહીં હજી કંઈ નથી."
+],
+"Aur dikhao": [
+"Show more",
+"और दिखाएँ",
+"વધુ બતાવો"
+],
+"Log saaf karo": [
+"Clear log",
+"लॉग साफ़ करें",
+"લોગ સાફ કરો"
+],
+"Log saaf ho gaya": [
+"Log cleared",
+"लॉग साफ़ हो गया",
+"લોગ સાફ થઈ ગયો"
+],
+"Category page aur vibhag wali Settings": [
+"Category page and grouped Settings",
+"श्रेणी पेज और विभागों वाली सेटिंग",
+"વિભાગ પેજ અને ગોઠવેલી સેટિંગ"
+],
+"My apps me version ka safar aur chuni hui update": [
+"Version changes and selective updates in My apps",
+"मेरे ऐप में वर्शन का सफ़र और चुने हुए अपडेट",
+"મારી એપમાં વર્ઝનની સફર અને પસંદ કરેલાં અપડેટ"
+],
+"Poore app ka log": [
+"Full app log",
+"पूरे ऐप का लॉग",
+"આખી એપનો લોગ"
 ]
 }

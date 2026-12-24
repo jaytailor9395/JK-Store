@@ -25,7 +25,7 @@ public final class UpdateJob extends JobService {
 
     static void schedule(Context c) {
         JobScheduler js = (JobScheduler) c.getSystemService(JOB_SCHEDULER_SERVICE);
-        long every = HOUR * SettingsPage.HOURS[Math.max(0, Math.min(2, prefs(c).getInt("every", 0)))];
+        long every = HOUR * SettingsActivity.HOURS[Math.max(0, Math.min(2, prefs(c).getInt("every", 0)))];
         for (JobInfo j : js.getAllPendingJobs()) if (j.getId() == ID && j.getIntervalMillis() == every) return;
         js.schedule(new JobInfo.Builder(ID, new ComponentName(c, UpdateJob.class))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
@@ -37,12 +37,14 @@ public final class UpdateJob extends JobService {
     @Override public boolean onStartJob(JobParameters p) {
         stopped = false;
         Lang.load(this);
+        Diary.start(this);
+        Diary.note("JOB", "naye version ki jaanch");
         new Thread(() -> {
             boolean retry = false;
             try {
                 check();
             } catch (Exception e) {
-                android.util.Log.w("JKStore", "job", e);
+                Diary.fail("job", e);
                 retry = true;
             }
             if (!stopped) jobFinished(p, retry);

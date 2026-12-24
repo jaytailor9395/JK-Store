@@ -1,4 +1,7 @@
 JK Store 1.0
+- Morph motion: jo card dabao wahi page banta hai, back par wapas card
+- Category tab, vibhag wali Settings, My apps me version ka animation aur chuni hui update
+- App log: poore app ka log banao, dekho, share ya save karo
 - Install button ka morph: gola, ring, tick, Open
 - About, Help aur documentation, Community, Problem batao, Kya naya hai, Rate us
 - Screenshot allow / band karne ka option

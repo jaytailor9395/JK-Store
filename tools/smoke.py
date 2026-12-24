@@ -171,14 +171,61 @@ def find_tap(text):
     return False
 
 
+def tap_desc(desc):
+    sh("uiautomator dump /sdcard/u.xml")
+    m = re.search(r'content-desc="' + desc + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat /sdcard/u.xml"))
+    if not m:
+        bad.append(desc + " nahi mila")
+        alive()
+        return
+    a, b, c, d = map(int, m.groups())
+    sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+
+
+def shows(text):
+    sh("uiautomator dump /sdcard/u.xml")
+    return f'text="{text}"' in sh("cat /sdcard/u.xml")
+
+
+def part(name, tab="Settings"):
+    """Settings ka ek vibhag kholo."""
+    tap_text(tab)
+    time.sleep(1.2)
+    find_tap(name)
+    time.sleep(2)
+
+
+def back(desc="Back"):
+    tap_desc(desc)
+    time.sleep(1.5)
+
+
 tap_text("Settings")
-time.sleep(1)
+time.sleep(1.5)
 shot("20-settings")
+part("Dikhawat")
 find_tap("Dark")
-time.sleep(3)
+time.sleep(4)
 shot("21-settings-dark")
+back()
+shot("21-settings-dark-home")
+part("Dikhawat")
 find_tap("Phone jaisa")
-time.sleep(3)
+time.sleep(4)
+back()
+tap_text("Category")
+time.sleep(1.5)
+shot("21b-category")
+rec = subprocess.Popen(["adb", "shell", "screenrecord --time-limit 8 --bit-rate 16000000 /sdcard/m.mp4"])
+time.sleep(1.5)
+tap_text("Tools")
+time.sleep(2)
+shot("21c-category-page")
+if not shows("Namoona A"):
+    bad.append("category page khali")
+back()
+rec.wait()
+adb("pull", "/sdcard/m.mp4", "shots/morph.mp4")
 tap_text("Search")
 time.sleep(2)
 shot("22-search")
@@ -200,6 +247,7 @@ rec.wait()
 adb("pull", "/sdcard/s.mp4", "shots/splash.mp4")
 time.sleep(1)
 adb("install", "tools/testdata/b1.apk")  # purana version: "Update" dikhna chahiye
+adb("install", "tools/testdata/c1.apk")
 sh("cmd uimode night yes")
 start()
 shot("10-dark-home")
@@ -231,6 +279,23 @@ adb("pull", "/sdcard/i.mp4", "shots/install.mp4")
 sh("input keyevent 4") if not tap_text("Done") and "packageinstaller" in sh("dumpsys window | grep mCurrentFocus") else None
 time.sleep(2)
 
+# My apps: do update hain, sirf C chun kar karo
+tap_text("My apps")
+time.sleep(2)
+shot("14b-updates")
+tap_text("Chuno")
+time.sleep(1.2)
+tap_desc("Namoona C")
+time.sleep(1)
+shot("14c-chuna")
+if not tap_text("Chuni hui 1 update karo"):
+    bad.append("chuni hui update ka button nahi mila")
+wait_for("com.jk.sample.c", 2, "14d-chuni-update")
+if has("com.jk.sample.b") != 1:
+    bad.append("bina chuni app bhi update ho gayi")
+time.sleep(3)
+shot("14e-update-ke-baad")
+
 # app band: notification aani chahiye
 sh("input keyevent 3")
 time.sleep(2)
@@ -256,7 +321,7 @@ find_tap("Update")
 wait_for("com.jk.sample.b", 2, "17-updating")
 time.sleep(3)
 shot("18-updated")
-print("INSTALL A:", has("com.jk.sample.a"), "UPDATE B:", has("com.jk.sample.b"))
+print("INSTALL A:", has("com.jk.sample.a"), "UPDATE B:", has("com.jk.sample.b"), "UPDATE C:", has("com.jk.sample.c"))
 tap_text("Uninstall")
 time.sleep(3)
 shot("19-uninstall")
@@ -289,61 +354,43 @@ for page, desc in (("27-notifications", "(?:Notifications|[0-9]+ nayi notificati
     time.sleep(1.5)
 shot("30-home-final")
 
-def tap_desc(desc):
-    sh("uiautomator dump /sdcard/u.xml")
-    m = re.search(r'content-desc="' + desc + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat /sdcard/u.xml"))
-    if not m:
-        bad.append(desc + " nahi mila")
-        return
-    a, b, c, d = map(int, m.groups())
-    sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
-
-
-def shows(text):
-    sh("uiautomator dump /sdcard/u.xml")
-    return f'text="{text}"' in sh("cat /sdcard/u.xml")
-
-
 # naye settings
-tap_text("Settings")
-time.sleep(1)
-shot("31-settings-1")
+part("Updates aur download")
+shot("31-settings-updates")
 tap_text("Abhi naya version dekho")
 time.sleep(2)
+back()
+part("Dikhawat")
 find_tap("Bhasha")
 time.sleep(1)
 shot("32-bhasha")
 tap_text("ગુજરાતી")
-time.sleep(3)
+time.sleep(4)
 shot("33-gujarati-settings")
+back("પાછા")
+shot("33b-gujarati-vibhag")
 if not tap_text("હોમ"):
     bad.append("Gujarati nahi lagi")
 time.sleep(1.5)
 shot("34-gujarati-home")
-tap_text("સેટિંગ")
-time.sleep(1)
+part("દેખાવ", "સેટિંગ")
 find_tap("ભાષા")
 time.sleep(1)
-tap_text("हिन्दी")
-time.sleep(3)
-shot("35-hindi")
-find_tap("भाषा")
-time.sleep(1)
 tap_text("Hinglish")
-time.sleep(3)
+time.sleep(4)
 tap_desc("Neela")
-time.sleep(3)
+time.sleep(4)
 shot("36-neela")
 find_tap("Akshar ka size")
 time.sleep(1)
 tap_text("Bahut bada")
-time.sleep(3)
+time.sleep(4)
+back()
 tap_text("Home")
 time.sleep(1.5)
 shot("37-neela-bada-home")
-tap_text("Settings")
-time.sleep(1)
 if "set to" in sh("locksettings set-pin 1234"):
+    part("Suraksha")
     find_tap("App lock")
     time.sleep(1)
     sh(f"am force-stop {PKG}")
@@ -357,10 +404,10 @@ if "set to" in sh("locksettings set-pin 1234"):
     shot("39-lock-khula")
     if not shows("Home"):
         bad.append("PIN ke baad nahi khula")
-    tap_text("Settings")
-    time.sleep(1)
 else:
     print("LOCK test is Android par nahi")
+
+
 def page(name, shot_name, act=None, wants=None):
     find_tap(name)
     time.sleep(1.5)
@@ -386,16 +433,19 @@ def fill_report():
     time.sleep(1)
 
 
+part("Madad")
+shot("42-madad")
 page("Help aur documentation", "43-help", open_answer, "Update kaise milega?")
 page("Problem batao", "44-report", fill_report, "Kuch aur")
 page("Community", "45-community", None, "Telegram")
-page("About JK Store", "46-about", None, "Developer")
-page("Kya naya hai", "47-news", None, "Version 1.0")
-tap_text("Settings")
-sh("input swipe 500 600 500 1600 200")
-sh("input swipe 500 600 500 1600 200")
-sh("input swipe 500 600 500 1600 200")
-time.sleep(1)
+find_tap("JK Store share karo")
+time.sleep(3)
+shot("40-share")
+if not shows("Madad"):
+    sh("input keyevent 4")
+    time.sleep(1.5)
+back()
+part("Suraksha")
 find_tap("Screenshot allow karo")
 time.sleep(1.5)
 shot("48-blocked")
@@ -403,18 +453,35 @@ if os.path.getsize("shots/48-blocked.png") > 40000:
     bad.append("screenshot band nahi hua")
 tap_text("Screenshot allow karo")
 time.sleep(1)
-
-for t, n in (("JK Store share karo", "40-share"), ("Privacy policy", "41-privacy")):
-    find_tap(t)
-    time.sleep(3)
-    shot(n)
-    if not (n == "41-privacy" and tap_text("THEEK HAI")) and not shows("Settings"):
-        sh("input keyevent 4")
-    time.sleep(1.5)
+back()
+part("App log")
+shot("49-log")
+find_tap("Poora log banao")
+time.sleep(4)
+shot("50-log-taiyar")
+if not shows("Log taiyar hai"):
+    bad.append("log nahi bana")
+log_text = sh(f"run-as {PKG} cat cache/JK-Store-log.txt")
+with open("shots/app-log.txt", "w") as f:
+    f.write(log_text)
+for need in ("== PHONE ==", "com.jk.sample.c", "DOWNLOAD", "INSTALL", "SETTING", "== SYSTEM LOG =="):
+    if need not in log_text:
+        bad.append("log me nahi: " + need)
+if "Jay" in log_text.split("== SYSTEM LOG ==")[0]:
+    bad.append("log me naam aa gaya")
+back()
+part("Jaankari")
+page("About JK Store", "46-about", None, "Developer")
+page("Kya naya hai", "47-news", None, "Version 1.0")
+find_tap("Privacy policy")
+time.sleep(1.5)
+shot("41-privacy")
+tap_text("THEEK HAI") or tap_text("Theek hai")
+time.sleep(1)
 find_tap("Sab reset karo")
 time.sleep(1)
 tap_text("Reset karo") or tap_text("RESET KARO") or bad.append("reset nahi mila")
-time.sleep(3)
+time.sleep(4)
 shot("42-reset")
 if 'name="color"' in sh(f"run-as {PKG} cat shared_prefs/jk.xml"):
     bad.append("reset nahi hua")
