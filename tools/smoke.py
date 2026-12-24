@@ -29,7 +29,7 @@ def alive():
         sys.exit(1)
 
 
-def tap_text(text, dialog=False):
+def tap_text(text, dialog=False, above=None):
     """dialog=True: sirf Android ke apne popup me dabao, hamari app me nahi."""
     sh("uiautomator dump /sdcard/u.xml")
     x = sh("cat /sdcard/u.xml")
@@ -53,6 +53,8 @@ def tap_text(text, dialog=False):
         alive()
         return False
     a, b, c, d = map(int, m.groups())
+    if above and (b + d) // 2 > above:  # nav bar ke neeche chhupa hai, pehle scroll karo
+        return False
     sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
     return True
 
@@ -162,9 +164,9 @@ def wait_for(pkg, v, tag):
 def find_tap(text):
     """Dikhe nahi to neeche scroll karke dhoondho."""
     for _ in range(14):
-        if tap_text(text):
-            return True
         w, h = size()
+        if tap_text(text, above=int(h - 60 * dp)):
+            return True
         sh(f"input swipe {w // 2} {int(h * .7)} {w // 2} {int(h * .4)} 400")
         time.sleep(1)
     bad.append(f"'{text}' button nahi mila")
@@ -317,6 +319,8 @@ if not tap_text("Namoona B ka naya version"):
     find_tap("Namoona B")
 time.sleep(4)
 shot("16-detail")
+if not shows("Downloads"):
+    bad.append("notification se app page nahi khula")
 find_tap("Update")
 wait_for("com.jk.sample.b", 2, "17-updating")
 time.sleep(3)

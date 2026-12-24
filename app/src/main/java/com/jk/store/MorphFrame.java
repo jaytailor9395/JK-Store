@@ -30,7 +30,7 @@ final class MorphFrame extends FrameLayout {
     private final RectF box = new RectF();
     private View icon;
     private float p = 1;
-    private boolean waiting, leaving;
+    private boolean waiting, leaving, moving;
 
     MorphFrame(BaseActivity a, View page, Intent i) {
         super(a);
@@ -58,6 +58,7 @@ final class MorphFrame extends FrameLayout {
     }
 
     void enter() {
+        if (from == null) return; // notification se khula: seedha poora page
         p = 0;
         waiting = true;
         apply();
@@ -68,6 +69,7 @@ final class MorphFrame extends FrameLayout {
         if (waiting) {
             waiting = false;
             post(() -> run(0, 1, 460, null));
+            postDelayed(() -> { if (!leaving && p < 1 && !moving) { p = 1; apply(); } }, 900); // kuch bhi ho, page chhupa na rahe
         }
     }
 
@@ -78,10 +80,15 @@ final class MorphFrame extends FrameLayout {
     }
 
     private void run(float a, float b, int ms, Runnable end) {
+        moving = false;
         page.setLayerType(LAYER_TYPE_HARDWARE, null);
         ValueAnimator v = ValueAnimator.ofFloat(a, b).setDuration(ms);
         v.setInterpolator(b == 1 ? OPEN : SHUT);
-        v.addUpdateListener(x -> { p = (float) x.getAnimatedValue(); apply(); });
+        v.addUpdateListener(x -> {
+            p = (float) x.getAnimatedValue();
+            moving = p != a && p != b;
+            apply();
+        });
         v.addListener(new AnimatorListenerAdapter() {
             @Override public void onAnimationEnd(Animator x) {
                 page.setLayerType(LAYER_TYPE_NONE, null);

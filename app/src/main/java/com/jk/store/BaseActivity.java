@@ -113,7 +113,13 @@ abstract class BaseActivity extends Activity {
         if (look > 0) getTheme().applyStyle(STYLES[look], true);
         super.onCreate(b);
         Diary.start(this);
-        if (b == null) Diary.note("SCREEN", getClass().getSimpleName().replace("Activity", ""));
+        if (b == null) Diary.note("SCREEN", getClass().getSimpleName().replace("Activity", "") + where());
+    }
+
+    private String where() {
+        String s = "";
+        for (String k : new String[] {"page", "category", "pkg", "part"}) if (getIntent().hasExtra(k)) s += " " + getIntent().getExtras().get(k);
+        return s;
     }
 
     // ---------------------------------------------------------------- app lock

@@ -487,7 +487,7 @@ public final class MainActivity extends BaseActivity {
             c.addView(text("›", 24, R.color.muted, false));
             c.setOnClickListener(v -> go(new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 18, col(R.color.surface), .5f));
             if (i % cols == 0) list.addView(line = row(), lp(MATCH, WRAP, 0, 15, 0, 15, 0));
-            line.addView(c, lp(0, MATCH, 1, 5, 5, 5, 5));
+            line.addView(c, lp(0, WRAP, 1, 5, 5, 5, 5));
         }
         if (line.getChildCount() < cols) line.addView(new View(this), lp(0, 1, 1, 5, 0, 5, 0));
         list.addView(new MadeInIndia.Strip(this), lp(MATCH, WRAP, 0, 0, 28, 0, 0));
