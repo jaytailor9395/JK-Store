@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/version-1.0-C8321A" alt="Version 1.0">
   <img src="https://img.shields.io/badge/Android-7%2B-1B7447" alt="Android 7+">
   <img src="https://img.shields.io/badge/bhasha-4-1F5FBF" alt="4 bhasha">
-  <img src="https://img.shields.io/badge/size-~200%20KB-7A3B9E" alt="Size lagbhag 200 KB">
+  <img src="https://img.shields.io/badge/size-~300%20KB-7A3B9E" alt="Size lagbhag 300 KB">
   <img src="https://img.shields.io/badge/Made%20in-India-A85400" alt="Made in India">
 </p>
 
@@ -26,6 +26,10 @@ Install dabate hi button gola banta hai, ring bharti hai, girta hua teer tick ba
 <tr><td align="center" width="25%"><img src="docs/img/gujarati.png" width="200" alt="Gujarati"><br><b>Gujarati</b><br><sub>Hinglish, English aur Hindi bhi</sub></td><td align="center" width="25%"><img src="docs/img/profile.png" width="200" alt="Profile"><br><b>Profile</b><br><sub>Badge, bina login</sub></td><td align="center" width="25%"><img src="docs/img/widget.png" width="200" alt="Widget"><br><b>Widget</b><br><sub>Phone ki home screen par</sub></td><td align="center" width="25%"><img src="docs/img/about.png" width="200" alt="About"><br><b>About</b><br><sub>Developer aur credits</sub></td></tr>
 </table>
 
+**Har tahevar par nayi design**, 5 din pehle se 5 din baad tak, apne aap:
+
+<p align="center"><img src="docs/img/festival.png" alt="New Year, Uttarayan, Eid, Holi, Diwali aur Christmas ki splash" width="100%"></p>
+
 <sub>Screenshots Android 15 emulator ke hain. "Namoona" wali apps sirf test ke liye hain.</sub>
 
 ## Kya kya hai
@@ -33,6 +37,8 @@ Install dabate hi button gola banta hai, ring bharti hai, girta hua teer tick ba
 | | |
 |---|---|
 | **Home** | Scroll par simatti search patti, khinch kar refresh, bada banner, Aaj ki app, Top 10, update ki patti |
+| **Tahevar** | Saal bhar 14 design, India ke server samay se, 2031 tak |
+| **JK Channel** | JK ke message: notification, card, popup, chalti patti, countdown |
 | **Category** | Har category ka apna icon aur rang, top app, 5 tarah se chhantna, khiska kar agli category |
 | **Search** | Bol kar, sujhaav, pichli search, galat spelling par bhi sahi app |
 | **App page** | JK Verified jaanch, version history, aisi hi aur apps, save, QR se share |
