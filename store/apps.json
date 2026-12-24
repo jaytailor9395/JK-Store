@@ -21,25 +21,5 @@
   "site": ""
  },
  "festivals": [],
- "broadcast": [
-  {
-   "id": "test-1",
-   "title": "Nayi app aa rahi hai",
-   "text": "Is hafte JK Sport TV",
-   "show": [
-    "notification",
-    "card",
-    "popup",
-    "patti"
-   ],
-   "from": "2026-12-25 00:00",
-   "to": "2026-12-27 23:59",
-   "countdown": "2026-12-26 20:00",
-   "button": "Dekho",
-   "open": "channel",
-   "image": "",
-   "festival": "",
-   "apps": []
-  }
- ]
+ "broadcast": []
 }
