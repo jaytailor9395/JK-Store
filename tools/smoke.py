@@ -53,6 +53,7 @@ def tap_text(text, dialog=False, above=None):
         alive()
         return False
     a, b, c, d = map(int, m.groups())
+    print("DABAYA:" if not above or (b + d) // 2 <= above else "NEECHE:", text, (a, b, c, d), flush=True)
     if above and (b + d) // 2 > above:  # nav bar ke neeche chhupa hai, pehle scroll karo
         return False
     sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
@@ -95,6 +96,7 @@ dp = int(re.findall(r"(\d+)", sh("wm density"))[-1]) / 160
 W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
 print("screen", W, H, "dp", dp)
 print(adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk").stdout.decode())
+adb("logcat", "-G", "16M")
 adb("logcat", "-c")
 adb("logcat", "-b", "crash", "-c")
 
@@ -482,8 +484,10 @@ time.sleep(1.5)
 shot("41-privacy")
 tap_text("THEEK HAI") or tap_text("Theek hai")
 time.sleep(1)
+shot("41b-reset-se-pehle")
 find_tap("Sab reset karo")
-time.sleep(1)
+time.sleep(1.5)
+shot("41c-reset-dabaya")
 tap_text("Reset karo") or tap_text("RESET KARO") or bad.append("reset nahi mila")
 time.sleep(4)
 shot("42-reset")
@@ -494,8 +498,13 @@ sh("locksettings clear --old 1234")
 log = adb("logcat", "-d").stdout.decode(errors="replace")
 with open("shots/log.txt", "w") as f:
     f.write("\n".join(l for l in log.splitlines() if "JKStore" in l or "AndroidRuntime" in l or PKG in l))
-if "FATAL EXCEPTION" in log:
+if re.search(r"Process: " + re.escape(PKG), log):
     bad.append("app crash hui")
     print(log[log.index("FATAL EXCEPTION") - 200:][:4000])
+import gzip
+with gzip.open("shots/full-log.gz", "wt") as f:  # emulator ka poora log, system gire to wajah yahin milegi
+    f.write(log)
+if len(re.findall(r"Entered the Android system server", log)) or "*** FATAL EXCEPTION IN SYSTEM PROCESS" in log:
+    print("EMULATOR KA SYSTEM DOBARA CHALA")
 print("GADBAD:" if bad else "SAB THEEK", bad)
 sys.exit(bool(bad))
