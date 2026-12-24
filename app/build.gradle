@@ -14,6 +14,7 @@ android {
         versionCode 1
         versionName "1.0"
         buildConfigField "String", "BASE_URL", "\"https://raw.githubusercontent.com/${repo}/main/\""
+        buildConfigField "String", "LIST", "\"store/apps.json\""
     }
     buildFeatures { buildConfig true }
     signingConfigs {
@@ -27,7 +28,10 @@ android {
         }
     }
     buildTypes {
-        debug { applicationIdSuffix ".test" } // test wali app asli ke saath reh sakti hai
+        debug { // sirf emulator test: alag package, namoona list
+            applicationIdSuffix ".test"
+            buildConfigField "String", "LIST", "\"tools/testdata/apps.json\""
+        }
         release {
             minifyEnabled false
             if (keyFile) signingConfig signingConfigs.release

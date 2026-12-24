@@ -1,0 +1,63 @@
+{
+ "apps": [
+  {
+   "package": "com.jk.sample.a",
+   "name": "Namoona A",
+   "versionCode": 1,
+   "versionName": "1.0",
+   "minSdk": 24,
+   "abis": [],
+   "size": 8596,
+   "sha256": "351cdadc1789a735d4c6268cc293e6c8a39182f1ec7e796587803a63bf0b7b4c",
+   "apk": "tools/testdata/a1.apk",
+   "icon": "tools/testdata/icon-a.png",
+   "updated": "2026-12-24T00:00:00Z",
+   "whatsNew": "Test",
+   "developer": "JK Test",
+   "category": "Tools",
+   "summary": "Sirf test ke liye",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [],
+   "downloads": 1240,
+   "rating": 4.5,
+   "ratings": 12
+  },
+  {
+   "package": "com.jk.sample.b",
+   "name": "Namoona B",
+   "versionCode": 2,
+   "versionName": "2.0",
+   "minSdk": 24,
+   "abis": [],
+   "size": 8596,
+   "sha256": "ec21950432271b45c702ac20b2b3d0d1a08004a5f6254e64b77349b6a2f22da7",
+   "apk": "tools/testdata/b2.apk",
+   "icon": "tools/testdata/icon-b.png",
+   "updated": "2026-12-24T00:00:00Z",
+   "whatsNew": "Test",
+   "developer": "JK Test",
+   "category": "Sports",
+   "summary": "Sirf test ke liye",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [],
+   "downloads": 37,
+   "rating": 0,
+   "ratings": 0
+  }
+ ],
+ "banners": [
+  {
+   "app": "com.jk.sample.a",
+   "title": "Namoona A aa gaya",
+   "text": "Dabao aur dekho",
+   "image": ""
+  },
+  {
+   "app": "com.jk.sample.b",
+   "title": "Photo wala banner",
+   "text": "Naya version 2.0",
+   "image": "tools/testdata/banner.png"
+  }
+ ],
+ "reviews": {}
+}

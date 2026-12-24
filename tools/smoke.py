@@ -19,9 +19,24 @@ def shot(name):
         f.write(adb("exec-out", "screencap", "-p").stdout)
 
 
-def tap_text(text):
+def tap_text(text, dialog=False):
+    """dialog=True: sirf Android ke apne popup me dabao, hamari app me nahi."""
     sh("uiautomator dump /sdcard/u.xml")
     x = sh("cat /sdcard/u.xml")
+    if "responding" in x:  # emulator ka launcher kabhi atak jaata hai
+        print("ANR POPUP:", re.findall(r'text="([^"]*responding[^"]*)"', x))
+        if PKG in x.split("responding")[0][-300:] or "JK Store" in "".join(re.findall(r'text="([^"]*responding)', x)):
+            bad.append("hamari app atki")
+        sh("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS")
+        m = re.search(r'text="Wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        if m:
+            a, b, c, d = map(int, m.groups())
+            sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+        time.sleep(3)
+        sh("uiautomator dump /sdcard/u.xml")
+        x = sh("cat /sdcard/u.xml")
+    if dialog and f'package="{PKG}"' in x:
+        return False
     m = re.search(r'text="' + re.escape(text) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
     if not m:
         print("NAHI MILA:", text)
@@ -32,12 +47,16 @@ def tap_text(text):
 
 
 dp = 1
+bad = []
 
 
 def size():
     """Abhi ki screen (ghumane ke baad bhi sahi)."""
     m = re.search(r"cur=(\d+)x(\d+)", sh("dumpsys window displays"))
     return int(m.group(1)), int(m.group(2))
+
+
+sh("settings put global hide_error_dialogs 1")
 
 
 def start():
@@ -64,7 +83,6 @@ W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
 print("screen", W, H, "dp", dp)
 print(adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk").stdout.decode())
 adb("logcat", "-c")
-bad = []
 
 start()
 onboarding("1")
@@ -110,32 +128,77 @@ if PKG not in sh("dumpsys jobscheduler"):
 sh(f"am force-stop {PKG}")
 start()
 shot("9-second-open")
-# store ki asli app (signed release) install karke dekho
-if tap_text("Install"):
-    time.sleep(2)
-    shot("10-allow-screen")
-    sh("input keyevent 4")
-    sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
-    sh("settings put secure install_non_market_apps 1")
-    time.sleep(2)
-    if "com.jk.store\n" not in sh("pm list packages com.jk.store").replace("\r", "") + "\n":
-        tap_text("Install")
+def has(pkg):
+    m = re.search(r"versionCode=(\d+)", sh(f"dumpsys package {pkg}"))
+    return int(m.group(1)) if m else 0
+
+
+def wait_for(pkg, v, tag):
+    """Android ka apna install popup dabao aur version aane tak ruko."""
     for i in range(15):
         time.sleep(2)
-        if i in (0, 2):
-            shot(f"11-installing{i}")
-        tap_text("Install") or tap_text("INSTALL") or tap_text("Next") or tap_text("NEXT")
-        if re.search(r"package:com\.jk\.store\s*$", sh("pm list packages com.jk.store"), re.M):
-            break
-    else:
-        bad.append("store se install nahi hua")
-    time.sleep(3)
-    shot("12-installed")
-    print("INSTALL:", re.findall(r"versionName=\S+|installerPackageName=\S+", sh("dumpsys package com.jk.store")))
-else:
-    print("INSTALL test nahi hua: store khali hai")
+        if i == 1:
+            shot(tag)
+        if has(pkg) >= v:
+            return
+        for t in ("Install", "INSTALL", "Update", "UPDATE", "NEXT"):
+            if tap_text(t, dialog=True):
+                break
+    bad.append(f"{pkg} version {v} nahi laga")
+
+
+adb("install", "tools/testdata/b1.apk")  # purana version: "Update" dikhna chahiye
+sh("cmd uimode night yes")
+start()
+shot("10-dark-home")
+sh("cmd uimode night no")
+time.sleep(3)
+shot("11-home-apps")
+rotate(True)
+shot("12-home-aada")
+rotate(False)
+tap_text("Install")
+time.sleep(2)
+shot("13-allow-screen")
+sh("input keyevent 4")
+time.sleep(1)
+sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
+sh("settings put secure install_non_market_apps 1")
+time.sleep(1)
+tap_text("Install")
+wait_for("com.jk.sample.a", 1, "14-installing")
+sh("input keyevent 4") if not tap_text("Done") and "packageinstaller" in sh("dumpsys window | grep mCurrentFocus") else None
+time.sleep(2)
+
+# app band: notification aani chahiye
+sh("input keyevent 3")
+time.sleep(2)
+sh(f"am kill {PKG}")
+sh(f"run-as {PKG} sed -i /seen_com.jk.sample.b/d shared_prefs/jk.xml")
 sh(f"cmd jobscheduler run -f {PKG} 1")
+time.sleep(8)
+if f"pkg={PKG}" not in sh("dumpsys notification --noredact").split("mArchive")[0]:
+    bad.append("update ki notification nahi aayi")
+sh("cmd statusbar expand-notifications")
+time.sleep(2)
+shot("15-notification")
+if not tap_text("Namoona B ka naya version"):
+    start()
 time.sleep(4)
+shot("16-detail")
+tap_text("Update")
+wait_for("com.jk.sample.b", 2, "17-updating")
+time.sleep(3)
+shot("18-updated")
+print("INSTALL A:", has("com.jk.sample.a"), "UPDATE B:", has("com.jk.sample.b"))
+tap_text("Uninstall")
+time.sleep(3)
+shot("19-uninstall")
+tap_text("OK", dialog=True)
+time.sleep(4)
+if has("com.jk.sample.b"):
+    bad.append("uninstall nahi hua")
+shot("20-end")
 
 log = adb("logcat", "-d").stdout.decode(errors="replace")
 with open("shots/log.txt", "w") as f:

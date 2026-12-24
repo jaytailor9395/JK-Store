@@ -62,7 +62,7 @@ final class Catalog {
 
     /** Network se nayi list; background thread par hi chalao. */
     static synchronized List<App> fetch(Context c) throws Exception {
-        byte[] b = get(BuildConfig.BASE_URL + "store/apps.json");
+        byte[] b = get(BuildConfig.BASE_URL + BuildConfig.LIST);
         List<App> list = parse(b);
         try (FileOutputStream out = new FileOutputStream(file(c))) { out.write(b); }
         return list;
