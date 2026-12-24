@@ -1,0 +1,58 @@
+package com.jk.store;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInstaller;
+
+/** Android batata hai ki install ka kya hua. */
+public final class InstallReceiver extends BroadcastReceiver {
+    @Override public void onReceive(Context c, Intent i) {
+        String pkg = i.getStringExtra("pkg"), name = i.getStringExtra("name");
+        boolean quiet = i.getBooleanExtra("quiet", false);
+        int st = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+        if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            if (quiet && !BaseActivity.visible()) {
+                // Android popup maang raha hai par app band hai: notification pehle hi ja chuki hai.
+                try {
+                    c.getPackageManager().getPackageInstaller()
+                            .abandonSession(i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1));
+                } catch (RuntimeException ignored) {
+                    // session pehle hi khatm
+                }
+                Installer.set(pkg, Installer.IDLE);
+                return;
+            }
+            Intent ask = i.getParcelableExtra(Intent.EXTRA_INTENT);
+            if (ask != null) {
+                c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                return;
+            }
+        }
+        Installer.set(pkg, Installer.IDLE);
+        Context app = c.getApplicationContext();
+        if (quiet) {
+            if (st == PackageInstaller.STATUS_SUCCESS) Notify.updated(app, pkg, name);
+            return;
+        }
+        if (st == PackageInstaller.STATUS_SUCCESS) Notify.clear(app, pkg);
+        switch (st) {
+            case PackageInstaller.STATUS_SUCCESS:
+                Installer.toast(app, name + " install ho gaya");
+                break;
+            case PackageInstaller.STATUS_FAILURE_ABORTED:
+                break; // user ne khud cancel kiya
+            case PackageInstaller.STATUS_FAILURE_CONFLICT:
+                Installer.toast(app, name + ": purani app alag key se bani hai. Use uninstall karke dobara install karo.");
+                break;
+            case PackageInstaller.STATUS_FAILURE_STORAGE:
+                Installer.toast(app, "Phone me jagah kam hai.");
+                break;
+            case PackageInstaller.STATUS_FAILURE_INCOMPATIBLE:
+                Installer.toast(app, name + " is phone par nahi chalegi.");
+                break;
+            default:
+                Installer.toast(app, name + " install nahi ho paya.");
+        }
+    }
+}

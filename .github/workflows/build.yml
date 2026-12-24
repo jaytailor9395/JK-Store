@@ -1,0 +1,52 @@
+name: JK Store app build
+# Sirf haath se chalta hai: Actions > JK Store app build > Run workflow
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: build
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Signing key
+        env:
+          JK_SIGNING: ${{ secrets.JK_SIGNING }}
+        run: |
+          if [ -z "$JK_SIGNING" ]; then
+            echo "::error::JK_SIGNING secret nahi mila. Settings > Secrets and variables > Actions me add karo."
+            exit 1
+          fi
+          pass="${JK_SIGNING%%:*}"
+          echo "::add-mask::$pass"
+          printf '%s' "${JK_SIGNING#*:}" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/jk.p12"
+          echo "JK_KEY_FILE=$RUNNER_TEMP/jk.p12" >> "$GITHUB_ENV"
+          echo "JK_KEY_PASS=$pass" >> "$GITHUB_ENV"
+      - name: APK banao
+        run: gradle :app:assembleRelease --no-daemon
+      - name: Release me daalo
+        run: |
+          v=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' app/build.gradle)
+          cp app/build/outputs/apk/release/app-release.apk JK-Store.apk
+          tag="jk-store-$v"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" JK-Store.apk --clobber
+          else
+            gh release create "$tag" JK-Store.apk --title "JK Store $v" --notes-file CHANGELOG.md
+          fi
+          gh workflow run catalog.yml --ref main

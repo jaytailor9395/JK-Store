@@ -1,0 +1,40 @@
+plugins { id "com.android.application" }
+
+// GitHub Actions khud apna repo naam deta hai, isliye yahan kuch badalna nahi padta.
+def repo = System.getenv("GITHUB_REPOSITORY") ?: "jaytailor9395/JK-Store"
+def keyFile = System.getenv("JK_KEY_FILE")
+
+android {
+    namespace "com.jk.store"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.jk.store"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "BASE_URL", "\"https://raw.githubusercontent.com/${repo}/main/\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        if (keyFile) {
+            release {
+                storeFile file(keyFile)
+                storePassword System.getenv("JK_KEY_PASS")
+                keyAlias "jkstore"
+                keyPassword System.getenv("JK_KEY_PASS")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyFile) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint { checkReleaseBuilds false }
+}

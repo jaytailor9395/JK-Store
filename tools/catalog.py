@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""GitHub Releases ki APK files se store/apps.json banata hai.
+
+Naam, version, size, icon APK ke andar se aate hain.
+Extra jaankari (optional): store/<package>/info.json, icon.png, screenshots/*.png
+"""
+import glob, hashlib, json, os, re, subprocess, sys, tempfile, zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STORE = os.path.join(ROOT, "store")
+OUT = os.path.join(STORE, "apps.json")
+
+
+def aapt():
+    if os.environ.get("AAPT"):
+        return os.environ["AAPT"]
+    found = glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*", "aapt2"))
+    return max(found, key=lambda p: [int(x) for x in re.findall(r"\d+", p.split(os.sep)[-2])])
+
+
+def one(pattern, text, default=""):
+    m = re.search(pattern, text, re.M)
+    return m.group(1) if m else default
+
+
+def inspect(apk):
+    """APK se jaankari nikalo."""
+    t = subprocess.run([aapt(), "dump", "badging", apk], check=True, capture_output=True, text=True).stdout
+    pkg = one(r"^package: name='([^']+)'", t)
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+", pkg):
+        raise ValueError(f"package name theek nahi: {pkg!r}")
+    with open(apk, "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    return {
+        "package": pkg,
+        "name": one(r"^application-label:'(.*)'$", t) or one(r"^application: label='([^']*)'", t) or pkg,
+        "versionCode": int(one(r"versionCode='(\d+)'", t, "0")),
+        "versionName": one(r"versionName='([^']*)'", t),
+        "minSdk": int(one(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", t, "1")),
+        "abis": re.findall(r"'([^']+)'", one(r"^native-code:(.*)$", t)) + re.findall(r"'([^']+)'", one(r"^alt-native-code:(.*)$", t)),
+        "size": os.path.getsize(apk),
+        "sha256": digest,
+    }, t
+
+
+def save_icon(apk, badging, pkg):
+    """Sabse bada PNG/WebP icon. Khud ka icon.png rakha ho to use nahi chhedte."""
+    d = os.path.join(STORE, pkg)
+    if os.path.exists(os.path.join(d, "icon.png")):
+        return
+    with zipfile.ZipFile(apk) as z:
+        names = {i.filename: i.file_size for i in z.infolist()}
+        listed = re.findall(r"^application-icon-(\d+):'([^']+)'", badging, re.M)
+        picks = [p for _, p in sorted(listed, key=lambda x: -int(x[0])) if p.endswith((".png", ".webp"))]
+        if not picks:
+            picks = sorted((n for n in names if re.search(r"ic_launcher(_round)?\.(png|webp)$", n)), key=lambda n: -names[n])
+        pick = next((p for p in picks if p in names), None)
+        if pick:
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, "auto-icon" + os.path.splitext(pick)[1]), "wb") as f:
+                f.write(z.read(pick))
+
+
+def details(pkg):
+    """Hand-written info aur photos."""
+    d = os.path.join(STORE, pkg)
+    out = {}
+    info = os.path.join(d, "info.json")
+    if os.path.exists(info):
+        with open(info, encoding="utf-8") as f:
+            raw = json.load(f)
+        out = {k: raw[k] for k in ("name", "developer", "category", "summary", "description") if raw.get(k)}
+    for n in ("icon.png", "auto-icon.png", "auto-icon.webp"):
+        if os.path.exists(os.path.join(d, n)):
+            out["icon"] = f"store/{pkg}/{n}"
+            break
+    shots = sorted(s for e in ("png", "jpg", "jpeg", "webp") for s in glob.glob(os.path.join(d, "screenshots", "*." + e)))
+    out["screenshots"] = [os.path.relpath(s, ROOT).replace(os.sep, "/") for s in shots]
+    return out
+
+
+def releases():
+    r = subprocess.run(["gh", "api", "--paginate", "--slurp", f"repos/{os.environ['GITHUB_REPOSITORY']}/releases?per_page=100"],
+                       check=True, capture_output=True, text=True).stdout
+    return [x for page in json.loads(r) for x in page if not x["draft"] and not x["prerelease"]]
+
+
+def build(rels, fetch, old):
+    known = {a.get("assetId"): a for a in old}
+    best, failed = {}, []
+    for rel in rels:
+        for asset in rel["assets"]:
+            if not asset["name"].lower().endswith(".apk"):
+                continue
+            a = known.get(asset["id"])
+            if a:
+                a = {k: v for k, v in a.items() if k not in ("name", "developer", "category", "summary", "description", "icon")}
+                a["name"] = a["label"]
+            else:
+                with tempfile.TemporaryDirectory() as tmp:
+                    p = os.path.join(tmp, "a.apk")
+                    try:
+                        fetch(asset, p)
+                        a, badging = inspect(p)
+                        save_icon(p, badging, a["package"])
+                    except (subprocess.CalledProcessError, ValueError, zipfile.BadZipFile) as e:
+                        failed.append(f"{asset['name']}: {e}")
+                        continue
+                a["label"] = a["name"]
+            a.update(assetId=asset["id"], apk=asset["browser_download_url"],
+                     updated=asset["updated_at"], whatsNew=(rel.get("body") or "").strip())
+            rank = lambda x: (x["versionCode"], len(x["abis"]) or 99, x["updated"])
+            cur = best.get(a["package"])
+            if cur is None or rank(a) > rank(cur):
+                best[a["package"]] = a
+    apps = [{**a, **details(p)} for p, a in best.items()]
+    return sorted(apps, key=lambda a: a["name"].lower()), failed
+
+
+def gh_fetch(asset, path):
+    with open(path, "wb") as f:
+        subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream",
+                        f"repos/{os.environ['GITHUB_REPOSITORY']}/releases/assets/{asset['id']}"], check=True, stdout=f)
+
+
+if __name__ == "__main__":
+    old = json.load(open(OUT, encoding="utf-8"))["apps"] if os.path.exists(OUT) else []
+    apps, failed = build(releases(), gh_fetch, old)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump({"apps": apps}, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print(f"{len(apps)} apps store me hain")
+    for x in failed:
+        print(f"::error::APK add nahi hui - {x}")
+    sys.exit(1 if failed else 0)

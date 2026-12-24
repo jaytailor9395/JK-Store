@@ -1,0 +1,73 @@
+package com.jk.store;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+
+/** JK bag. drawable/ic_fg.xml jaisa hi (108x108), par iske hisse hil sakte hain. */
+final class Bag {
+    private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG), line = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path body = new Path(), handle = new Path(), letters = new Path();
+    private final int brand;
+
+    Bag(int brand) {
+        this.brand = brand;
+        fill.setColor(0xFFFFFFFF);
+        line.setStyle(Paint.Style.STROKE);
+        line.setStrokeCap(Paint.Cap.ROUND);
+        line.setStrokeJoin(Paint.Join.ROUND);
+        body.moveTo(34, 42); body.lineTo(74, 42); body.lineTo(77, 73);
+        body.arcTo(69, 69, 77, 77, 0, 90, false);
+        body.lineTo(35, 77);
+        body.arcTo(31, 69, 39, 77, 90, 90, false);
+        body.close();
+        letters.moveTo(49, 50); letters.lineTo(49, 63);
+        letters.arcTo(39, 58, 49, 68, 0, 180, false);
+        letters.moveTo(57, 50); letters.lineTo(57, 68);
+        letters.moveTo(68, 50); letters.lineTo(57, 60);
+        letters.moveTo(61, 57); letters.lineTo(69, 68);
+    }
+
+    /** box = poore 108 ka size px me; sx/sy = dabna-khinchna (neeche se); lift = handle kitna upar. */
+    void draw(Canvas c, float cx, float cy, float box, float sx, float sy, float lift) {
+        c.save();
+        c.translate(cx, cy);
+        c.scale(box / 108, box / 108);
+        c.translate(-54, -54);
+        c.scale(sx, sy, 54, 77);
+        handle.rewind();
+        handle.moveTo(44, 43);
+        handle.lineTo(44, 38 - lift);
+        handle.arcTo(44, 28 - lift, 64, 48 - lift, 180, 180, false);
+        handle.lineTo(64, 43);
+        line.setColor(0xFFFFFFFF);
+        line.setStrokeWidth(4);
+        c.drawPath(handle, line);
+        c.drawPath(body, fill);
+        line.setColor(brand);
+        line.setStrokeWidth(4.5f);
+        c.drawPath(letters, line);
+        c.restore();
+    }
+
+    /** Header ka chhota logo; splash isi me morph hota hai. */
+    static final class Logo extends View {
+        private final Bag bag;
+        private final Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        Logo(Context c) {
+            super(c);
+            int brand = c.getColor(R.color.brand);
+            bag = new Bag(brand);
+            bg.setColor(brand);
+        }
+
+        @Override protected void onDraw(Canvas c) {
+            float s = getWidth();
+            c.drawRoundRect(0, 0, s, s, s * Intro.CORNER, s * Intro.CORNER, bg);
+            bag.draw(c, s / 2, s / 2, s * 1.5f, 1, 1, 0);
+        }
+    }
+}

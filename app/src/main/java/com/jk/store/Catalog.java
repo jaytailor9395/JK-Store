@@ -1,0 +1,109 @@
+package com.jk.store;
+
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** Apps ki list laata hai; offline ho to pichli saved list dikhata hai. */
+final class Catalog {
+    interface Done { void done(boolean online); }
+
+    static List<App> apps = new ArrayList<>();
+    static final Handler UI = new Handler(Looper.getMainLooper());
+    private static final ExecutorService BG = Executors.newSingleThreadExecutor();
+
+    static App find(String pkg) {
+        for (App a : apps) if (a.pkg.equals(pkg)) return a;
+        return null;
+    }
+
+    static void loadSaved(Context c) {
+        try (InputStream in = new FileInputStream(file(c))) {
+            apps = parse(read(in));
+        } catch (Exception ignored) {
+            // Pehli baar khula hai: saved list abhi nahi hai.
+        }
+    }
+
+    static void refresh(Context context, Done cb) {
+        Context c = context.getApplicationContext();
+        BG.execute(() -> {
+            List<App> fresh = null;
+            try {
+                fresh = fetch(c);
+            } catch (Exception e) {
+                android.util.Log.w("JKStore", "catalog", e);
+            }
+            final List<App> result = fresh;
+            UI.post(() -> {
+                if (result != null) {
+                    apps = result;
+                    UpdateJob.markSeen(c, result);
+                }
+                cb.done(result != null);
+            });
+        });
+    }
+
+    /** Network se nayi list; background thread par hi chalao. */
+    static synchronized List<App> fetch(Context c) throws Exception {
+        byte[] b = get(BuildConfig.BASE_URL + "store/apps.json");
+        List<App> list = parse(b);
+        try (FileOutputStream out = new FileOutputStream(file(c))) { out.write(b); }
+        return list;
+    }
+
+    private static File file(Context c) { return new File(c.getFilesDir(), "apps.json"); }
+
+    private static List<App> parse(byte[] b) throws Exception {
+        JSONArray arr = new JSONObject(new String(b, "UTF-8")).getJSONArray("apps");
+        List<App> out = new ArrayList<>();
+        for (int i = 0; i < arr.length(); i++) out.add(App.from(arr.getJSONObject(i), BuildConfig.BASE_URL));
+        return out;
+    }
+
+    static HttpURLConnection open(String url) throws IOException {
+        if (!url.startsWith("https://")) throw new IOException("https only");
+        HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+        h.setConnectTimeout(15000);
+        h.setReadTimeout(30000);
+        if (h.getResponseCode() != 200) {
+            int code = h.getResponseCode();
+            h.disconnect();
+            throw new IOException("HTTP " + code);
+        }
+        return h;
+    }
+
+    static byte[] get(String url) throws IOException {
+        HttpURLConnection h = open(url);
+        try (InputStream in = h.getInputStream()) {
+            return read(in);
+        } finally {
+            h.disconnect();
+        }
+    }
+
+    private static byte[] read(InputStream in) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[16384];
+        for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+        return out.toByteArray();
+    }
+
+    private Catalog() {}
+}

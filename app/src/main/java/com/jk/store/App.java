@@ -1,0 +1,73 @@
+package com.jk.store;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/** Store ki ek app. */
+final class App {
+    String pkg, name, developer, category, summary, description, whatsNew, versionName, sha256, apk, icon, updated;
+    long versionCode, size;
+    int minSdk;
+    final List<String> shots = new ArrayList<>();
+    final List<String> abis = new ArrayList<>();
+
+    static App from(JSONObject o, String base) throws JSONException {
+        App a = new App();
+        a.pkg = o.getString("package");
+        a.name = o.getString("name");
+        a.developer = o.optString("developer");
+        a.category = o.optString("category", "Apps");
+        a.summary = o.optString("summary");
+        a.description = o.optString("description");
+        a.whatsNew = o.optString("whatsNew");
+        a.versionName = o.optString("versionName");
+        a.versionCode = o.getLong("versionCode");
+        a.minSdk = o.optInt("minSdk", 1);
+        a.size = o.optLong("size");
+        a.sha256 = o.getString("sha256");
+        a.updated = o.optString("updated");
+        a.apk = abs(o.getString("apk"), base);
+        a.icon = abs(o.optString("icon"), base);
+        JSONArray s = o.optJSONArray("screenshots");
+        for (int i = 0; s != null && i < s.length(); i++) a.shots.add(abs(s.getString(i), base));
+        JSONArray n = o.optJSONArray("abis");
+        for (int i = 0; n != null && i < n.length(); i++) a.abis.add(n.getString(i));
+        return a;
+    }
+
+    private static String abs(String u, String base) {
+        return u.isEmpty() || u.startsWith("https://") ? u : base + u;
+    }
+
+    /** Phone me installed version, ya -1. */
+    long installed(Context c) {
+        try {
+            return Compat.versionCode(c.getPackageManager().getPackageInfo(pkg, 0));
+        } catch (PackageManager.NameNotFoundException e) {
+            return -1;
+        }
+    }
+
+    boolean hasUpdate(Context c) {
+        long v = installed(c);
+        return v >= 0 && v < versionCode;
+    }
+
+    boolean supported() {
+        if (Build.VERSION.SDK_INT < minSdk) return false;
+        if (abis.isEmpty()) return true;
+        for (String s : Build.SUPPORTED_ABIS) if (abis.contains(s)) return true;
+        return false;
+    }
+
+    String sizeText() {
+        return size < 1048576 ? Math.max(1, size / 1024) + " KB"
+                : String.format(java.util.Locale.US, "%.1f MB", size / 1048576.0);
+    }
+}
