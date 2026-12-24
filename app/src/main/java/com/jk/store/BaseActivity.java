@@ -5,6 +5,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.graphics.Outline;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -43,6 +44,30 @@ abstract class BaseActivity extends Activity {
     }
 
     abstract void render();
+
+    /** Screen ke kinaron par system ki jagah: left, top, right, bottom. */
+    int[] edge = new int[4];
+
+    /** Poori screen istemal karo; onEdge apni views ko bars aur notch se bachata hai. */
+    void edgeToEdge(View root, Runnable onEdge) {
+        Compat.noNavScrim(getWindow());
+        bars(false, false);
+        root.setOnApplyWindowInsetsListener((v, i) -> {
+            edge = Compat.insets(i);
+            onEdge.run();
+            return i;
+        });
+    }
+
+    /** Laal ke upar safed icon, baaki jagah theme ke hisaab se. */
+    void bars(boolean topRed, boolean bottomRed) {
+        boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                | (night || topRed ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR)
+                | (night || bottomRed ? 0 : View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR));
+    }
 
     void clearButtons() { buttons.clear(); }
 

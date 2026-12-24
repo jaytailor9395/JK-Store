@@ -61,7 +61,7 @@ final class Welcome extends FrameLayout {
     private final CheckBox agree;
     private final ValueAnimator clock;
     private ValueAnimator mover;
-    private float pos, fillUp, time = 1.5f, box0, top, bottom;
+    private float pos, fillUp, time = 1.5f, box0, top, bottom, ml, mr, skipX;
     private boolean entered, leaving;
     private float downX, downY, downPos;
     private int lastBars = -1;
@@ -154,20 +154,27 @@ final class Welcome extends FrameLayout {
         if (changed) post(this::place);
     }
 
-    private void place() {
-        View content = a.findViewById(android.R.id.content);
-        int[] xy = new int[2];
-        content.getLocationInWindow(xy);
-        top = xy[1];
-        bottom = Math.max(0, getHeight() - xy[1] - content.getHeight());
-        int side = a.dp(24), under = (int) bottom + a.dp(92);
+    /** Aada rakha ho to laal hissa baayen, text daayen; warna upar-neeche. */
+    private boolean wide() { return getWidth() > getHeight(); }
+
+    void place() {
+        if (getWidth() == 0) return;
+        top = a.edge[1];
+        bottom = a.edge[3];
+        float spare = (getWidth() - 640 * d) / 2; // tablet par text beech me
+        ml = Math.max(24 * d + a.edge[0], spare);
+        mr = Math.max(24 * d + a.edge[2], spare);
+        int under = (int) bottom + a.dp(92);
+        float textLeft = wide() ? panelRight() + 32 * d : ml, textRight = wide() ? 24 * d + a.edge[2] : mr;
         for (int i = 1; i <= LAST; i++) {
             LayoutParams p = (LayoutParams) pages[i].getLayoutParams();
-            p.setMargins(side, i == LAST ? (int) top + a.dp(20) : (int) panel() + a.dp(32), side, under);
+            if (i == LAST) p.setMargins((int) ml, (int) top + a.dp(20), (int) mr, under);
+            else p.setMargins((int) textLeft, (int) (wide() ? top + 40 * d : panel() + 32 * d), (int) textRight, under);
             pages[i].setLayoutParams(p);
         }
-        ((LayoutParams) skip.getLayoutParams()).setMargins(a.dp(8), 0, 0, (int) bottom + a.dp(24));
-        ((LayoutParams) next.getLayoutParams()).setMargins(0, 0, side, (int) bottom + a.dp(24));
+        skipX = textLeft - 16 * d;
+        ((LayoutParams) skip.getLayoutParams()).setMargins((int) skipX, 0, 0, (int) bottom + a.dp(24));
+        ((LayoutParams) next.getLayoutParams()).setMargins(0, 0, (int) mr, (int) bottom + a.dp(24));
         requestLayout();
         apply();
     }
@@ -242,7 +249,7 @@ final class Welcome extends FrameLayout {
         boolean ready = q < .5f || agree.isChecked();
         next.setTextColor((ready ? onAccent : a.getColor(R.color.muted)) & 0xFFFFFF | (int) (255 * Math.abs(2 * q - 1)) << 24);
         next.setBackground(a.box(ready ? R.color.accent : R.color.line, 14));
-        int w = getWidth() == 0 ? a.dp(116) : (int) mix(a.dp(116), getWidth() - a.dp(48), q);
+        int w = getWidth() == 0 ? a.dp(116) : (int) mix(a.dp(116), getWidth() - ml - mr, q);
         if (next.getLayoutParams().width != w) {
             next.getLayoutParams().width = w;
             next.requestLayout();
@@ -254,32 +261,37 @@ final class Welcome extends FrameLayout {
 
     // ---------------------------------------------------------------- drawing
 
-    private float panel() { return getHeight() * .54f; }
+    private float panel() { return wide() ? getHeight() - bottom - 12 * d : getHeight() * .54f; }
+    private float panelRight() { return wide() ? getWidth() * .46f : getWidth(); }
 
     /** Ek padaav ki poori tasveer: [l,t,r,b,corner, bagX,bagY,bagBox, ringX,ringY,ringR, (x,y,size,angle) x3]. */
     private float[] state(int i) {
-        float w = getWidth(), h = getHeight(), cx = w / 2, pb = panel(), mid = (top + pb) / 2;
+        float w = getWidth(), h = getHeight(), pb = panel(), pr = panelRight(), pl = wide() ? a.edge[0] : 0;
+        float cx = (pl + pr) / 2, mid = (top + pb) / 2;
+        // Chhoti screen par chitra chhota, tablet par bada.
+        float u = d * Math.max(.55f, Math.min(1.5f, Math.min((pb - top) / d / 300, (pr - pl) / d / 320)));
         float[] s;
         switch (i) {
             case 0: {
                 float y = h / 2;
+                cx = w / 2;
                 return new float[] {0, 0, w, h, 0, cx, y, box0, cx, y, 40 * d,
                         cx, y, 0, -70, cx, y, 0, 50, cx, y, 0, 80};
             }
             case 1: {
-                float y = mid + 28 * d;
-                return new float[] {0, -60 * d, w, pb, 44 * d, cx, y, 250 * d, cx, y, 50 * d,
-                        cx - 104 * d, y - 62 * d, 66 * d, -13, cx + 88 * d, y - 100 * d, 58 * d, 11, cx + 116 * d, y + 16 * d, 48 * d, -9};
+                float y = mid + 28 * u, out = 60 * d;
+                return new float[] {wide() ? -out : 0, -out, pr, wide() ? h + out : pb, 44 * d, cx, y, 250 * u, cx, y, 50 * u,
+                        cx - 104 * u, y - 62 * u, 66 * u, -13, cx + 88 * u, y - 100 * u, 58 * u, 11, cx + 116 * u, y + 16 * u, 48 * u, -9};
             }
             case 2: {
-                float y = pb - 66 * d, ty = mid - 34 * d;
-                return new float[] {24 * d, top + 12 * d, w - 24 * d, pb, 56 * d, cx, y, 150 * d, cx, ty, 66 * d,
-                        cx, ty, 84 * d, 0, cx, y, 0, 60, cx, y, 0, -60};
+                float y = pb - 66 * u, ty = mid - 34 * u;
+                return new float[] {pl + 24 * d, top + 12 * d, pr - 24 * d, pb, 56 * d, cx, y, 150 * u, cx, ty, 66 * u,
+                        cx, ty, 84 * u, 0, cx, y, 0, 60, cx, y, 0, -60};
             }
             case 3: {
-                float D = Math.min(w - 72 * d, pb - top - 12 * d), y = mid + 6 * d, R = D * .35f;
+                float D = Math.min(Math.min(pr - pl - 72 * d, pb - top - 12 * d), 440 * d), y = mid + 6 * d, R = D * .35f;
                 s = new float[] {cx - D / 2, y - D / 2, cx + D / 2, y + D / 2, D / 2, cx, y, D * .56f, cx, y, R,
-                        0, 0, 46 * d, 0, 0, 0, 46 * d, 0, 0, 0, 46 * d, 0};
+                        0, 0, 46 * u, 0, 0, 0, 46 * u, 0, 0, 0, 46 * u, 0};
                 for (int k = 0; k < 3; k++) {
                     double g = Math.toRadians(-90 + k * 120 + time * 24);
                     s[11 + k * 4] = cx + R * (float) Math.cos(g);
@@ -288,7 +300,7 @@ final class Welcome extends FrameLayout {
                 return s;
             }
             default: {
-                float x = 24 * d, y = top + 20 * d, z = 64 * d, bx = x + z / 2, by = y + z / 2;
+                float x = ml, y = top + 20 * d, z = 64 * d, bx = x + z / 2, by = y + z / 2;
                 return new float[] {x, y, x + z, y + z, z * Intro.CORNER, bx, by, z * 1.5f, bx, by, 8 * d,
                         bx, by, 0, 40, bx, by, 0, -40, bx, by, 0, 40};
             }
@@ -391,7 +403,7 @@ final class Welcome extends FrameLayout {
     private void dots(Canvas c) {
         float al = clamp((pos - .5f) * 2) * clamp(1 - 2 * (pos - 3));
         if (al == 0) return;
-        float gap = 16 * d, x = getWidth() / 2f - 54 * d, // Skip aur Next ke beech
+        float gap = 16 * d, x = (skipX + 72 * d + getWidth() - mr - 116 * d) / 2 - 27 * d, // Skip aur Next ke beech
                  y = getHeight() - bottom - 50 * d, r = 4 * d;
         for (int i = 1; i <= 3; i++) {
             float on = clamp(1 - Math.abs(pos - i)), w = 14 * d * on;

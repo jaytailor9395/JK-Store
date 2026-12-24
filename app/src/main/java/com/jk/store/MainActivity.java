@@ -3,7 +3,6 @@ package com.jk.store;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
@@ -25,6 +24,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.TreeSet;
 import java.util.function.BooleanSupplier;
+import java.util.function.Function;
 import java.util.function.IntConsumer;
 
 public final class MainActivity extends BaseActivity {
@@ -46,7 +46,6 @@ public final class MainActivity extends BaseActivity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().setBackgroundDrawableResource(R.color.bg);
-        Compat.noNavScrim(getWindow());
         LinearLayout root = column();
         root.setFocusableInTouchMode(true);
 
@@ -55,7 +54,6 @@ public final class MainActivity extends BaseActivity {
         Bag.Logo logo = new Bag.Logo(this);
         header.addView(logo, dp(40), dp(40));
         header.addView(title, lp(WRAP, WRAP, 0, 12, 0, 0, 0));
-        root.addView(header, lp(MATCH, WRAP, 0, 20, 14, 20, 12));
 
         search = new EditText(this);
         search.setHint("Search apps");
@@ -75,7 +73,11 @@ public final class MainActivity extends BaseActivity {
             @Override public void onTextChanged(CharSequence s, int a, int c, int d) {}
             @Override public void afterTextChanged(Editable e) { render(); }
         });
-        root.addView(search, lp(MATCH, dp(50), 0, 20, 0, 20, 12));
+        // Aada phone: height kam hai, isliye search header ke saath ek hi line me.
+        boolean low = getResources().getConfiguration().screenHeightDp < 480;
+        if (low) header.addView(search, lp(0, dp(50), 1, 24, 0, 0, 0));
+        root.addView(header, lp(MATCH, WRAP, 0, 20, low ? 8 : 14, 20, 12));
+        if (!low) root.addView(search, lp(MATCH, dp(50), 0, 20, 0, 20, 12));
 
         chipBar = new HorizontalScrollView(this);
         chipBar.setHorizontalScrollBarEnabled(false);
@@ -100,6 +102,12 @@ public final class MainActivity extends BaseActivity {
         tabs.addView(tabMine, new LinearLayout.LayoutParams(0, dp(56), 1));
         root.addView(tabs, MATCH, WRAP);
         setContentView(root);
+        edgeToEdge(root, () -> {
+            root.setPadding(edge[0], edge[1], edge[2], 0);
+            tabs.setPadding(0, 0, 0, edge[3]); // tab bar ka rang nav bar ke neeche tak
+            if (welcome != null) welcome.place();
+        });
+        if (b != null) mine = b.getBoolean("mine");
 
         this.logo = logo;
         this.header = title;
@@ -108,7 +116,7 @@ public final class MainActivity extends BaseActivity {
         if (Catalog.apps.isEmpty()) Catalog.loadSaved(this);
         boolean fresh = b == null && Compat.animationsOn();
         if (prefs().getInt("terms", 0) < Welcome.TERMS_VERSION) { showWelcome(fresh, b); return; }
-        if (!fresh) { bars(false, false); body.post(this::startTour); return; }
+        if (!fresh) { body.post(this::startTour); return; }
         render(); // apps ki jagah pehle se pata ho, tabhi udkar sahi baithengi
         busy = true;
         Intro in = new Intro(this);
@@ -166,6 +174,7 @@ public final class MainActivity extends BaseActivity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        out.putBoolean("mine", mine);
         if (welcome != null) out.putFloat("page", welcome.position());
     }
 
@@ -203,15 +212,6 @@ public final class MainActivity extends BaseActivity {
         if (prefs().getBoolean("asked", false)) return;
         prefs().edit().putBoolean("asked", true).apply();
         Compat.askNotifications(this);
-    }
-
-    /** Laal ke upar safed icon, baaki jagah theme ke hisaab se. */
-    private void bars(boolean topRed, boolean bottomRed) {
-        boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
-        getWindow().getDecorView().setSystemUiVisibility(
-                (night || topRed ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR)
-                | (night || bottomRed ? 0 : View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR));
     }
 
     @Override protected void onResume() {
@@ -325,7 +325,7 @@ public final class MainActivity extends BaseActivity {
             list.addView(hs);
         }
         heading(!q.isEmpty() ? "Results" : category.equals(ALL) ? "All apps" : category);
-        for (App a : show) appRow(a, a.summary.isEmpty() ? a.category : a.summary);
+        grid(show, a -> a.summary.isEmpty() ? a.category : a.summary);
     }
 
     private void autoRow() {
@@ -365,11 +365,11 @@ public final class MainActivity extends BaseActivity {
             });
             r.addView(all);
             list.addView(r, lp(MATCH, WRAP, 0, 20, 12, 8, 0));
-            for (App a : upd) appRow(a, "Version " + a.versionName);
+            grid(upd, a -> "Version " + a.versionName);
         }
         if (!have.isEmpty()) {
             heading("Installed");
-            for (App a : have) appRow(a, "Version " + a.versionName);
+            grid(have, a -> "Version " + a.versionName);
         }
     }
 
@@ -378,7 +378,19 @@ public final class MainActivity extends BaseActivity {
         list.addView(t, lp(MATCH, WRAP, 0, 20, 20, 20, 12));
     }
 
-    private void appRow(App a, String sub) {
+    /** Phone par 1 line, chaudi screen / tablet par 2 ya 3 saath-saath. */
+    private void grid(List<App> apps, Function<App, String> sub) {
+        int cols = Math.max(1, Math.min(3, getResources().getConfiguration().screenWidthDp / 340));
+        for (int i = 0; i < apps.size(); i += cols) {
+            LinearLayout line = row();
+            for (int k = i; k < i + cols; k++)
+                line.addView(k < apps.size() ? appRow(apps.get(k), sub.apply(apps.get(k))) : new View(this),
+                        new LinearLayout.LayoutParams(0, WRAP, 1));
+            list.addView(line);
+        }
+    }
+
+    private View appRow(App a, String sub) {
         LinearLayout r = row();
         r.setPadding(dp(20), dp(10), dp(20), dp(10));
         r.setBackground(box(R.color.bg, 0));
@@ -392,7 +404,7 @@ public final class MainActivity extends BaseActivity {
         if (firstButton == null) firstButton = action;
         r.addView(action);
         r.setOnClickListener(v -> openDetail(a));
-        list.addView(r);
+        return r;
     }
 
     private void openDetail(App a) {

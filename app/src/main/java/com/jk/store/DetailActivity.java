@@ -28,6 +28,13 @@ public final class DetailActivity extends BaseActivity {
         sc.addView(body);
         root.addView(sc, new LinearLayout.LayoutParams(MATCH, 0, 1));
         setContentView(root);
+        sc.setClipToPadding(false);
+        edgeToEdge(root, () -> {
+            // Tablet par text bahut lamba na ho: beech me 720dp tak.
+            int spare = Math.max(0, (getResources().getDisplayMetrics().widthPixels - edge[0] - edge[2] - dp(720)) / 2);
+            root.setPadding(edge[0] + spare, edge[1], edge[2] + spare, 0);
+            sc.setPadding(0, 0, 0, edge[3]); // content nav bar ke neeche se scroll hota hai
+        });
     }
 
     @Override void render() {

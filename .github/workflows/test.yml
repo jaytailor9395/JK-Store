@@ -10,6 +10,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: android7, api: 24, target: default, profile: Nexus 5 }
+          - { name: android15, api: 35, target: google_apis, profile: pixel_6 }
+          - { name: tablet, api: 34, target: google_apis, profile: pixel_tablet }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -19,7 +26,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - run: gradle :app:assembleDebug --no-daemon
+      - run: gradle :app:assembleDebug :app:assembleRelease --no-daemon
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -27,22 +34,19 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
-          target: google_apis
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
           arch: x86_64
-          profile: pixel_6
+          profile: ${{ matrix.profile }}
           disable-animations: false
           script: python3 tools/smoke.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: shots
-          path: shots
-      - name: Shots ko test-shots branch me rakho
+      - name: Shots aur bina-sign APK ko alag branch me rakho
         if: always()
         run: |
+          mkdir -p shots
+          cp app/build/outputs/apk/release/app-release-unsigned.apk shots/ || true
           cd shots
-          git init -q -b test-shots
+          git init -q -b "test-${{ matrix.name }}"
           git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Test shots"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-shots
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Test ${{ matrix.name }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "test-${{ matrix.name }}"

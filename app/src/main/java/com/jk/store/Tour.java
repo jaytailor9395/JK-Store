@@ -84,6 +84,9 @@ final class Tour extends FrameLayout {
 
     void start() {
         if (targets.isEmpty()) { ending = true; onEnd.run(); return; }
+        card.getLayoutParams().width = cardWidth();
+        ((LayoutParams) card.getLayoutParams()).gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+        card.requestLayout();
         float[] f = full();
         System.arraycopy(f, 0, hole, 0, 5);
         go(0);
@@ -112,7 +115,8 @@ final class Tour extends FrameLayout {
         measureCard();
         float gap = 16 * d, h = card.getMeasuredHeight();
         // Neeche jagah ho to neeche, warna upar.
-        float y = to[3] + gap + h < getHeight() - 60 * d ? to[3] + gap : to[1] - gap - h;
+        float y = to[3] + gap + h < getHeight() - a.edge[3] - 12 * d ? to[3] + gap : to[1] - gap - h;
+        y = Math.max(a.edge[1] + 8 * d, Math.min(y, getHeight() - a.edge[3] - 8 * d - h));
         if (first) cardAt = y + 24 * d;
         move(to, 1, y, first, first ? 700 : 520, null, i);
     }
@@ -125,8 +129,10 @@ final class Tour extends FrameLayout {
         card.announceForAccessibility(words.get(i)[0] + ". " + words.get(i)[1]);
     }
 
+    private int cardWidth() { return Math.min(getWidth() - a.dp(40) - a.edge[0] - a.edge[2], a.dp(420)); }
+
     private void measureCard() {
-        card.measure(MeasureSpec.makeMeasureSpec(getWidth() - a.dp(40), MeasureSpec.EXACTLY),
+        card.measure(MeasureSpec.makeMeasureSpec(cardWidth(), MeasureSpec.EXACTLY),
                 MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
     }
 
