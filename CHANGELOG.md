@@ -1,4 +1,7 @@
 JK Store 1.0
+- Install button ka morph: gola, ring, tick, Open
+- About, Help aur documentation, Community, Problem batao, Kya naya hai, Rate us
+- Screenshot allow / band karne ka option
 - Splash se home tak ek lagataar morph: bag se apps nikal kar apni jagah baithti hain, laal screen header ka logo ban jaati hai
 - Edge-to-edge screen, Android 7 se 15 tak, chhote phone se tablet tak, seedha aur aada dono
 - Android 7 par purane certificate ki wajah se list na khulne ki dikkat theek

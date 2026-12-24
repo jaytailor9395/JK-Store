@@ -219,7 +219,8 @@ sh("settings put secure install_non_market_apps 1")
 time.sleep(1)
 rec = subprocess.Popen(["adb", "shell", "screenrecord --time-limit 14 --bit-rate 12000000 /sdcard/i.mp4"])
 time.sleep(1.5)
-find_tap("Install")
+if not has("com.jk.sample.a") and not tap_text("Install", dialog=True):  # purane Android par pehla tap hi kaafi hota hai
+    tap_text("Install")
 for i in range(3):
     shot(f"14-morph{i}")
 wait_for("com.jk.sample.a", 1, "14-installing")
@@ -388,7 +389,7 @@ def fill_report():
 page("Help aur documentation", "43-help", open_answer, "Update kaise milega?")
 page("Problem batao", "44-report", fill_report, "Kuch aur")
 page("Community", "45-community", None, "Telegram")
-page("About JK Store", "46-about", None, "Credits")
+page("About JK Store", "46-about", None, "Developer")
 page("Kya naya hai", "47-news", None, "Version 1.0")
 tap_text("Settings")
 sh("input swipe 500 600 500 1600 200")

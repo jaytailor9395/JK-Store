@@ -1,66 +1,65 @@
-# JK Store
+<p align="center"><img src="docs/img/banner.png" alt="JK Store: apna khud ka Android app store" width="100%"></p>
 
-Apna khud ka Android app store. Alag server nahi chahiye: APK GitHub Releases me rehti hain, app me sirf store dikhta hai.
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.0-C8321A" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/Android-7%2B-1B7447" alt="Android 7+">
+  <img src="https://img.shields.io/badge/bhasha-4-1F5FBF" alt="4 bhasha">
+  <img src="https://img.shields.io/badge/size-~130%20KB-7A3B9E" alt="Size lagbhag 130 KB">
+  <img src="https://img.shields.io/badge/Made%20in-India-A85400" alt="Made in India">
+</p>
 
-## Ek baar ka setup
-1. Repo **public** rakho (private hua to app APK download nahi kar payegi).
-2. Settings > Secrets and variables > Actions > New repository secret. Name: `JK_SIGNING`, value: signing key file ka poora text.
-3. Actions > **JK Store app build** > Run workflow. APK Releases me `JK-Store.apk` naam se milegi.
+<p align="center"><b>JK ki saari apps, ek jagah.</b> Dhoondho, ek tap me install karo, aur naya version aate hi khabar pao.</p>
 
-## Nayi app ya update daalna
-1. Releases > Draft a new release.
-2. Naya tag likho, jaise `my-app-1.0`. "What's new" text description me likho.
-3. APK attach karke **Publish** dabao. 1-2 minute me list ban jati hai, app me dikhne me 5 minute aur lag sakte hain.
+<h3 align="center"><a href="https://github.com/jaytailor9395/JK-Store/releases">Download karo</a> &nbsp;·&nbsp; <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp; <a href="#kya-kya-hai">Features</a> &nbsp;·&nbsp; <a href="docs/GUIDE.md">Guide</a></h3>
 
-Naam, version, size aur icon APK se khud aate hain. Update ke liye APK ka `versionCode` bada aur signing key **wahi** honi chahiye.
+## Ek button, poora safar
 
-App hatani ho to uski saari releases delete karo.
+Install dabate hi button gola banta hai, ring bharti hai, girta hua teer tick ban jaata hai, aur phir wahi button **Open** ho jaata hai.
 
-## Extra jaankari (optional)
-`store/<package name>/` folder me:
-- `info.json`: name, developer, category, summary, description (namoona: `store/com.jk.store/info.json`)
-- `icon.png`: agar APK wala icon theek na aaye
-- `screenshots/1.png`, `2.png` ...
+<p align="center"><img src="docs/img/download.gif" alt="Install button ka gola, ring, tick aur Open me badalna" width="520"></p>
 
-## Dhyan rakho
-- Signing key kho gayi to JK Store ka update kabhi install nahi hoga. Uska backup rakho aur kabhi repo me mat daalo.
-- App ke andar GitHub ka naam nahi dikhta, par repo public hai, isliye link jaanne wala use khol sakta hai.
-- Sirf wahi apps daalo jo tumhari hain ya jinhe baantne ki permission hai.
+## Screenshots
 
-## Onboarding, terms aur tour
-- Sirf pehli baar dikhte hain. Dobara dekhne ke liye phone ki Settings me JK Store ka data clear karo.
-- Text: `Welcome.java` me `PAGES` aur `TERMS`; tour ka text `MainActivity.java` ke `startTour()` me.
-- Terms badlo to `TERMS_VERSION` 1 badha do, tab sabse ek baar dobara sehmati li jayegi.
+<table>
+<tr><td align="center" width="25%"><img src="docs/img/home.png" width="200" alt="Home"><br><b>Home</b><br><sub>Banner, nayi apps, poori list</sub></td><td align="center" width="25%"><img src="docs/img/app.png" width="200" alt="App page"><br><b>App page</b><br><sub>Downloads, size, version, reviews</sub></td><td align="center" width="25%"><img src="docs/img/search.png" width="200" alt="Search"><br><b>Search</b><br><sub>Naam ya category se</sub></td><td align="center" width="25%"><img src="docs/img/notifications.png" width="200" alt="Notifications"><br><b>Notifications</b><br><sub>Naye version ki khabar</sub></td></tr>
+<tr><td align="center" width="25%"><img src="docs/img/settings.png" width="200" alt="Settings"><br><b>Settings</b><br><sub>Updates, theme, bhasha, lock</sub></td><td align="center" width="25%"><img src="docs/img/dark.png" width="200" alt="Dark theme"><br><b>Dark theme</b><br><sub>Raat ke liye aaram</sub></td><td align="center" width="25%"><img src="docs/img/gujarati.png" width="200" alt="Gujarati"><br><b>Gujarati</b><br><sub>Hinglish, English aur Hindi bhi</sub></td><td align="center" width="25%"><img src="docs/img/profile.png" width="200" alt="Profile"><br><b>Profile</b><br><sub>Bina login, sirf phone me</sub></td></tr>
+<tr><td align="center" width="25%"><img src="docs/img/help.png" width="200" alt="Help"><br><b>Help</b><br><sub>Sawal aur jawab</sub></td><td align="center" width="25%"><img src="docs/img/report.png" width="200" alt="Problem batao"><br><b>Problem batao</b><br><sub>Phone ki jaankari ke saath</sub></td><td align="center" width="25%"><img src="docs/img/community.png" width="200" alt="Community"><br><b>Community</b><br><sub>Jaldi aa raha hai</sub></td><td align="center" width="25%"><img src="docs/img/about.png" width="200" alt="About"><br><b>About</b><br><sub>Developer aur credits</sub></td></tr>
+</table>
 
-## Notifications aur auto update
-- App band ho tab bhi lagbhag har ghante list check hoti hai. Naya version ya nayi app mile to notification aati hai. Battery saver me der ho sakti hai.
-- Auto update Android 12+ par, Wi-Fi par, screen band hone par, aur sirf un apps ka jo JK Store se install hui hain. Baaki me notification dabakar Update karna hota hai.
+<sub>Screenshots Android 15 emulator ke hain. "Namoona A" aur "Namoona B" sirf test ki apps hain.</sub>
 
-## Banner
-`store/banners.json` me list likho. Khali ho to sabse nayi app khud banner ban jaati hai.
+## Kya kya hai
 
-```json
-[
-  { "app": "com.jk.store", "title": "JK Store aa gaya", "text": "Saari apps ek jagah", "image": "" },
-  { "app": "com.jk.store", "title": "", "text": "", "image": "store/banners/offer.png" }
-]
-```
-`app` = dabane par kaunsi app khule. `image` khali ho to laal banner app icon ke saath banta hai. Photo ka size 1600x700 achha rahega.
+| | |
+|---|---|
+| **Apps** | Install, update, uninstall, Update all, search, categories, banner, download ki ginti |
+| **Khabar** | Naye version aur nayi app ki notification, ghanti me poori list, shaant samay |
+| **Auto update** | Wi-Fi par, Android 12 ya naye phone me, raat ka samay chun sakte ho |
+| **Apni pasand** | 4 bhasha, 6 rang, light aur dark theme, 4 akshar size, kam animation |
+| **Suraksha** | Har file ki SHA-256 jaanch, app lock, screenshot band karne ka option |
+| **Madad** | Help, Problem batao, Community, About, Kya naya hai, Privacy policy |
+| **Har screen** | Edge to edge, phone aur tablet, seedha aur aada |
 
-## Download ki ginti
-GitHub har APK ke download ginta hai. Update aur dobara download bhi isme gine jaate hain. Har 3 ghante me badalti hai.
+**Jaldi aa raha hai:** WhatsApp, Telegram, Discord, Instagram, Facebook aur Twitter page, rating aur review.
 
-## Rating aur review (Firebase, free)
-GitHub par bina login koi review likh nahi sakta, isliye reviews Firebase Firestore me rehte hain.
-1. console.firebase.google.com par project banao.
-2. Build > Authentication > Sign-in method me **Anonymous** on karo.
-3. Build > Firestore Database > Create database (production mode). Rules tab me `store/firestore.rules` ka text daal kar Publish karo.
-4. Project settings me ek Web app jodo. `projectId` aur `apiKey` ko `store/reviews.json` me likho.
+## Install kaise karein
 
-Ye `apiKey` public hoti hai, repo me rakhna theek hai. Galat review Firestore console se delete kar sakte ho. APK dobara banane ki zaroorat nahi.
+1. [Releases](https://github.com/jaytailor9395/JK-Store/releases) se `JK-Store.apk` download karo.
+2. File kholo. Phone pooche to browser ko "Allow" karo.
+3. Install dabao. Bas, store taiyar hai.
 
-## Sampark (Settings me "Sampark karo" aur "Problem batao")
-`store/contact.json` me `email` ya `whatsapp` (country code ke saath, jaise 919876543210) likho. Dono khali hon to ye do lines nahi dikhti. APK dobara banane ki zaroorat nahi.
+## Privacy
 
-## Bhasha
-Hinglish text code me hai; English, Hindi, Gujarati `app/src/main/res/raw/lang.json` me. Naya text jodo to teeno bhasha wahan likho.
+Login nahi, number ya email nahi maangta. Kaunsi app installed hai, ye sirf phone me dekha jaata hai. Poori baat app me Settings > Privacy policy me hai.
+
+## Banane walon ke liye
+
+- Java, sirf Android framework, koi bahari library nahi. `gradle :app:assembleDebug` (Gradle 8.9, JDK 17).
+- App daalna, banner, reviews, links aur signing: [docs/GUIDE.md](docs/GUIDE.md)
+- Har badlav: [CHANGELOG.md](CHANGELOG.md)
+
+## Credits
+
+**Idea aur store:** JK &nbsp;·&nbsp; **Code aur design:** JK, Claude AI ki madad se &nbsp;·&nbsp; **Kolam:** Bharat ki paramparik rangoli
+
+<p align="center">Made in India</p>
