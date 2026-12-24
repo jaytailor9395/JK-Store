@@ -476,8 +476,10 @@ if shows("Recent"):  # purane Android me pehle folder chunna padta hai
     tap_text("Downloads")
     time.sleep(2)
 shot("62b-save-screen")
-tap_text("SAVE", dialog=True) or tap_text("Save", dialog=True)
-time.sleep(3)
+for _ in range(3):  # purane Android me pehla tap sirf side menu band karta hai
+    if not (tap_text("SAVE", dialog=True) or tap_text("Save", dialog=True)):
+        break
+    time.sleep(3)
 if not shows("Backup banao"):
     bad.append("backup save ke baad wapas nahi aaya")
     sh("input keyevent 4")
@@ -493,6 +495,9 @@ if not tap_text("JK-Store-backup.json", dialog=True):
     time.sleep(2)
     tap_text("JK-Store-backup.json", dialog=True)
 time.sleep(3)
+if not shows("Backup banao"):
+    tap_text("JK-Store-backup.json", dialog=True)
+    time.sleep(3)
 shot("63-restore")
 want("1 app install karo", "restore")
 back()
