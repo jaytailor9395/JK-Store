@@ -71,7 +71,7 @@ final class Banner extends HorizontalScrollView {
 
     private static View card(BaseActivity a, Item b) {
         FrameLayout f = new FrameLayout(a);
-        f.setBackgroundColor(a.getColor(R.color.brand));
+        f.setBackgroundColor(a.col(R.color.brand));
         a.round(f, 24);
         f.setContentDescription(b.title + ". " + b.text);
         App app = Catalog.find(b.pkg);

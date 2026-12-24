@@ -24,6 +24,7 @@ final class Catalog {
 
     static List<App> apps = new ArrayList<>();
     static volatile List<Banner.Item> banners = new ArrayList<>();
+    static volatile String email = "", whatsapp = ""; // store/contact.json
     static final Handler UI = new Handler(Looper.getMainLooper());
     private static final ExecutorService BG = Executors.newSingleThreadExecutor();
 
@@ -81,6 +82,9 @@ final class Catalog {
         JSONObject r = o.optJSONObject("reviews");
         Reviews.project = r == null ? "" : r.optString("project");
         Reviews.key = r == null ? "" : r.optString("apiKey");
+        JSONObject k = o.optJSONObject("contact");
+        email = k == null ? "" : k.optString("email").trim();
+        whatsapp = k == null ? "" : k.optString("whatsapp").replaceAll("[^0-9]", "");
         return out;
     }
 

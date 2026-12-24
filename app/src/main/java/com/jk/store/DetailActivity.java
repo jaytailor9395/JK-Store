@@ -22,7 +22,7 @@ public final class DetailActivity extends BaseActivity {
         LinearLayout root = column();
         TextView back = text("←", 24, R.color.ink, false);
         back.setGravity(Gravity.CENTER);
-        back.setContentDescription("Back");
+        back.setContentDescription(Lang.t("Back"));
         back.setBackground(box(R.color.bg, 24));
         back.setOnClickListener(v -> finish());
         root.addView(back, lp(dp(48), dp(48), 0, 8, 8, 0, 0));
@@ -52,13 +52,13 @@ public final class DetailActivity extends BaseActivity {
         top.addView(icon(a, 80), dp(80), dp(80));
         LinearLayout m = column();
         m.addView(text(a.name, 22, R.color.ink, true));
-        String by = a.developer.isEmpty() ? a.category : a.developer + "  ·  " + a.category;
+        String by = a.developer.isEmpty() ? a.category : a.developer + "  ·  " + Lang.t(a.category);
         if (!by.isEmpty()) m.addView(text(by, 14, R.color.accent, true), lp(WRAP, WRAP, 0, 0, 2, 0, 0));
         top.addView(m, lp(0, WRAP, 1, 16, 0, 0, 0));
         body.addView(top, lp(MATCH, WRAP, 0, 20, 0, 20, 0));
 
         LinearLayout facts = row();
-        if (a.ratings > 0) fact(facts, App.stars(a.rating), a.ratings + " reviews");
+        if (a.ratings > 0) fact(facts, App.stars(a.rating), Lang.f("%d reviews", a.ratings));
         fact(facts, a.downloadsText(), "Downloads");
         fact(facts, a.sizeText(), "Size");
         fact(facts, a.versionName, "Version");
@@ -85,7 +85,7 @@ public final class DetailActivity extends BaseActivity {
                 ImageView v = new ImageView(this);
                 v.setAdjustViewBounds(true);
                 v.setMinimumWidth(dp(130));
-                v.setBackgroundColor(getColor(R.color.surface));
+                v.setBackgroundColor(col(R.color.surface));
                 v.setContentDescription("Screenshot " + (i + 1));
                 round(v, 12);
                 Images.into(v, a.shots.get(i), dp(480), null);
@@ -128,7 +128,7 @@ public final class DetailActivity extends BaseActivity {
         LinearLayout head = row();
         LinearLayout h = column();
         h.addView(text("Rating aur reviews", 18, R.color.ink, true));
-        h.addView(text(page.count == 0 ? "Abhi koi review nahi" : App.stars(page.avg) + "  ·  " + page.count + " reviews",
+        h.addView(text(page.count == 0 ? Lang.t("Abhi koi review nahi") : App.stars(page.avg) + "  ·  " + Lang.f("%d reviews", page.count),
                 14, R.color.muted, false), lp(WRAP, WRAP, 0, 0, 2, 0, 0));
         head.addView(h, new LinearLayout.LayoutParams(0, WRAP, 1));
         if (a.installed(this) >= 0) { // sirf jisne app li hai wahi review de
@@ -150,8 +150,8 @@ public final class DetailActivity extends BaseActivity {
         c.setPadding(dp(16), dp(12), dp(16), dp(14));
         c.setBackground(box(R.color.surface, 14));
         LinearLayout top = row();
-        String who = r.name.isEmpty() ? "JK Store user" : r.name;
-        top.addView(oneLine(text(mine ? who + " (tum)" : who, 14, R.color.ink, true)), new LinearLayout.LayoutParams(0, WRAP, 1));
+        String who = r.name.isEmpty() ? Lang.t("JK Store user") : r.name;
+        top.addView(oneLine(text(mine ? Lang.f("%s (tum)", who) : who, 14, R.color.ink, true)), new LinearLayout.LayoutParams(0, WRAP, 1));
         top.addView(text(r.date, 12, R.color.muted, false));
         c.addView(top);
         TextView s = text("★★★★★".substring(0, r.stars) + "☆☆☆☆☆".substring(r.stars), 14, R.color.accent, false);
@@ -190,11 +190,11 @@ public final class DetailActivity extends BaseActivity {
         ScrollView sc = new ScrollView(this);
         sc.addView(c);
         AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(a.name).setView(sc)
-                .setPositiveButton("Bhejo", null).setNegativeButton("Cancel", null);
-        if (old != null) b.setNeutralButton("Hatao", (d, w) -> Reviews.delete(this, a.pkg, ok -> sent(ok, "Review hat gaya")));
+                .setPositiveButton(Lang.t("Bhejo"), null).setNegativeButton(Lang.t("Cancel"), null);
+        if (old != null) b.setNeutralButton(Lang.t("Hatao"), (d, w) -> Reviews.delete(this, a.pkg, ok -> sent(ok, "Review hat gaya")));
         AlertDialog d = b.show();
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            if (pick[0] == 0) { Installer.toast(getApplicationContext(), "Pehle star chuno"); return; }
+            if (pick[0] == 0) { Installer.toast(getApplicationContext(), Lang.t("Pehle star chuno")); return; }
             d.dismiss();
             Reviews.save(this, a.pkg, pick[0], name.getText().toString().trim(), words.getText().toString().trim(),
                     ok -> sent(ok, "Review lag gaya, shukriya!"));
@@ -203,17 +203,17 @@ public final class DetailActivity extends BaseActivity {
 
     private EditText field(String hint, String value, int max) {
         EditText e = new EditText(this);
-        e.setHint(hint);
+        e.setHint(Lang.t(hint));
         e.setText(value);
         e.setTextSize(15);
-        e.setTextColor(getColor(R.color.ink));
-        e.setHintTextColor(getColor(R.color.muted));
+        e.setTextColor(col(R.color.ink));
+        e.setHintTextColor(col(R.color.muted));
         e.setFilters(new InputFilter[] {new InputFilter.LengthFilter(max)});
         return e;
     }
 
     private void sent(boolean ok, String done) {
-        Installer.toast(getApplicationContext(), ok ? done : "Nahi ho paya. Internet check karke dobara try karo.");
+        Installer.toast(getApplicationContext(), Lang.t(ok ? done : "Nahi ho paya. Internet check karke dobara try karo."));
         if (ok && !isDestroyed()) render();
     }
 

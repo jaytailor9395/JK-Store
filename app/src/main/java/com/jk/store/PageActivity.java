@@ -18,7 +18,7 @@ abstract class PageActivity extends BaseActivity {
         head = row();
         TextView back = text("←", 24, R.color.ink, false);
         back.setGravity(Gravity.CENTER);
-        back.setContentDescription("Back");
+        back.setContentDescription(Lang.t("Back"));
         back.setBackground(box(R.color.bg, 24));
         back.setOnClickListener(v -> finish());
         head.addView(back, dp(48), dp(48));

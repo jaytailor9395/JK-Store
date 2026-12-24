@@ -104,7 +104,7 @@ time.sleep(.6)
 shot("4-ticked")
 tap_text("Agree and continue")
 time.sleep(5)
-for i in range(8):
+for i in range(9):
     shot(f"5-tour{i}")
     if not (tap_text("Next") or tap_text("Done")):
         break
@@ -162,10 +162,10 @@ def find_tap(text):
 tap_text("Settings")
 time.sleep(1)
 shot("20-settings")
-tap_text("Dark")
+find_tap("Dark")
 time.sleep(3)
 shot("21-settings-dark")
-tap_text("Phone jaisa")
+find_tap("Phone jaisa")
 time.sleep(3)
 tap_text("Search")
 time.sleep(2)
@@ -263,6 +263,93 @@ for page, desc in (("27-notifications", "Notifications"), ("28-profile", "Profil
     sh("input keyevent 4")
     time.sleep(1.5)
 shot("30-home-final")
+
+def tap_desc(desc):
+    sh("uiautomator dump /sdcard/u.xml")
+    m = re.search(r'content-desc="' + desc + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat /sdcard/u.xml"))
+    if not m:
+        bad.append(desc + " nahi mila")
+        return
+    a, b, c, d = map(int, m.groups())
+    sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+
+
+def shows(text):
+    sh("uiautomator dump /sdcard/u.xml")
+    return f'text="{text}"' in sh("cat /sdcard/u.xml")
+
+
+# naye settings
+tap_text("Settings")
+time.sleep(1)
+shot("31-settings-1")
+tap_text("Abhi naya version dekho")
+time.sleep(2)
+find_tap("Bhasha")
+time.sleep(1)
+shot("32-bhasha")
+tap_text("ગુજરાતી")
+time.sleep(3)
+shot("33-gujarati-settings")
+if not tap_text("હોમ"):
+    bad.append("Gujarati nahi lagi")
+time.sleep(1.5)
+shot("34-gujarati-home")
+tap_text("સેટિંગ")
+time.sleep(1)
+find_tap("ભાષા")
+time.sleep(1)
+tap_text("हिन्दी")
+time.sleep(3)
+shot("35-hindi")
+find_tap("भाषा")
+time.sleep(1)
+tap_text("Hinglish")
+time.sleep(3)
+tap_desc("Neela")
+time.sleep(3)
+shot("36-neela")
+find_tap("Akshar ka size")
+time.sleep(1)
+tap_text("Bahut bada")
+time.sleep(3)
+tap_text("Home")
+time.sleep(1.5)
+shot("37-neela-bada-home")
+tap_text("Settings")
+time.sleep(1)
+if "set to" in sh("locksettings set-pin 1234"):
+    find_tap("App lock")
+    time.sleep(1)
+    sh(f"am force-stop {PKG}")
+    start()
+    if shows("Home"):
+        bad.append("lock ke baad bhi andar dikha")
+    shot("38-lock")
+    sh("input text 1234")
+    sh("input keyevent 66")
+    time.sleep(4)
+    shot("39-lock-khula")
+    if not shows("Home"):
+        bad.append("PIN ke baad nahi khula")
+    tap_text("Settings")
+    time.sleep(1)
+else:
+    print("LOCK test is Android par nahi")
+for t, n in (("JK Store share karo", "40-share"), ("Privacy policy", "41-privacy")):
+    find_tap(t)
+    time.sleep(3)
+    shot(n)
+    sh("input keyevent 4")
+    time.sleep(1.5)
+find_tap("Sab reset karo")
+time.sleep(1)
+tap_text("Reset karo") or tap_text("RESET KARO") or bad.append("reset nahi mila")
+time.sleep(3)
+shot("42-reset")
+if 'name="color"' in sh(f"run-as {PKG} cat shared_prefs/jk.xml"):
+    bad.append("reset nahi hua")
+sh("locksettings clear --old 1234")
 
 log = adb("logcat", "-d").stdout.decode(errors="replace")
 with open("shots/log.txt", "w") as f:

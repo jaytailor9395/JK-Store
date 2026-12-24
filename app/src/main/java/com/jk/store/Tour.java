@@ -122,11 +122,11 @@ final class Tour extends FrameLayout {
     }
 
     private void words(int i) {
-        title.setText(words.get(i)[0]);
-        msg.setText(words.get(i)[1]);
+        title.setText(Lang.t(words.get(i)[0]));
+        msg.setText(Lang.t(words.get(i)[1]));
         count.setText((i + 1) + " / " + targets.size());
-        next.setText(i == targets.size() - 1 ? "Done" : "Next");
-        card.announceForAccessibility(words.get(i)[0] + ". " + words.get(i)[1]);
+        next.setText(Lang.t(i == targets.size() - 1 ? "Done" : "Next"));
+        card.announceForAccessibility(title.getText() + ". " + msg.getText());
     }
 
     private int cardWidth() { return Math.min(getWidth() - a.dp(40) - a.edge[0] - a.edge[2], a.dp(420)); }

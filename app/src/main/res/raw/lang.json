@@ -1,0 +1,1012 @@
+{
+"Home": [
+"Home",
+"होम",
+"હોમ"
+],
+"Search": [
+"Search",
+"खोजें",
+"શોધો"
+],
+"My apps": [
+"My apps",
+"मेरे ऐप",
+"મારી એપ"
+],
+"Settings": [
+"Settings",
+"सेटिंग",
+"સેટિંગ"
+],
+"Install": [
+"Install",
+"इंस्टॉल",
+"ઇન્સ્ટોલ"
+],
+"Update": [
+"Update",
+"अपडेट",
+"અપડેટ"
+],
+"Open": [
+"Open",
+"खोलें",
+"ખોલો"
+],
+"Uninstall": [
+"Uninstall",
+"हटाएँ",
+"કાઢી નાખો"
+],
+"Not supported": [
+"Not supported",
+"नहीं चलेगा",
+"નહીં ચાલે"
+],
+"Installing…": [
+"Installing…",
+"इंस्टॉल हो रहा है…",
+"ઇન્સ્ટોલ થાય છે…"
+],
+"Cancel · %d%%": [
+"Cancel · %d%%",
+"रोकें · %d%%",
+"રોકો · %d%%"
+],
+"Next": [
+"Next",
+"आगे",
+"આગળ"
+],
+"Skip": [
+"Skip",
+"छोड़ें",
+"છોડો"
+],
+"Done": [
+"Done",
+"हो गया",
+"થઈ ગયું"
+],
+"Cancel": [
+"Cancel",
+"रद्द करें",
+"રદ કરો"
+],
+"Theek hai": [
+"OK",
+"ठीक है",
+"બરાબર"
+],
+"Retry": [
+"Retry",
+"फिर कोशिश",
+"ફરી પ્રયાસ"
+],
+"Back": [
+"Back",
+"वापस",
+"પાછા"
+],
+"Profile": [
+"Profile",
+"प्रोफ़ाइल",
+"પ્રોફાઇલ"
+],
+"Notifications": [
+"Notifications",
+"सूचनाएँ",
+"સૂચનાઓ"
+],
+"Search apps": [
+"Search apps",
+"ऐप खोजें",
+"એપ શોધો"
+],
+"All": [
+"All",
+"सभी",
+"બધી"
+],
+"Apps": [
+"Apps",
+"ऐप",
+"એપ"
+],
+"Sports": [
+"Sports",
+"खेल",
+"રમતગમત"
+],
+"Tools": [
+"Tools",
+"टूल",
+"ટૂલ્સ"
+],
+"Games": [
+"Games",
+"गेम",
+"ગેમ"
+],
+"Entertainment": [
+"Entertainment",
+"मनोरंजन",
+"મનોરંજન"
+],
+"Internet nahi hai. Pichli list dikh rahi hai.": [
+"No internet. Showing the last saved list.",
+"इंटरनेट नहीं है। पिछली सूची दिख रही है।",
+"ઇન્ટરનેટ નથી. છેલ્લી યાદી દેખાય છે."
+],
+"Apps aa rahi hain…": [
+"Loading apps…",
+"ऐप आ रहे हैं…",
+"એપ આવી રહી છે…"
+],
+"Abhi store me koi app nahi hai.": [
+"No apps in the store yet.",
+"अभी स्टोर में कोई ऐप नहीं है।",
+"હજી સ્ટોરમાં કોઈ એપ નથી."
+],
+"Categories": [
+"Categories",
+"श्रेणियाँ",
+"વિભાગો"
+],
+"%d app": [
+"%d app",
+"%d ऐप",
+"%d એપ"
+],
+"%d apps": [
+"%d apps",
+"%d ऐप",
+"%d એપ"
+],
+"\"%s\" naam ki koi app nahi mili.": [
+"No app found for \"%s\".",
+"\"%s\" नाम का कोई ऐप नहीं मिला।",
+"\"%s\" નામની કોઈ એપ મળી નહીં."
+],
+"Results": [
+"Results",
+"नतीजे",
+"પરિણામ"
+],
+"New and updated": [
+"New and updated",
+"नए और अपडेट हुए",
+"નવી અને અપડેટ થયેલી"
+],
+"All apps": [
+"All apps",
+"सभी ऐप",
+"બધી એપ"
+],
+"Updates": [
+"Updates",
+"अपडेट",
+"અપડેટ"
+],
+"Update all": [
+"Update all",
+"सब अपडेट करें",
+"બધી અપડેટ કરો"
+],
+"Installed": [
+"Installed",
+"इंस्टॉल किए हुए",
+"ઇન્સ્ટોલ થયેલી"
+],
+"Version %s": [
+"Version %s",
+"वर्शन %s",
+"વર્ઝન %s"
+],
+"JK Store ki koi app is phone me nahi mili.": [
+"No JK Store apps on this phone yet.",
+"JK Store का कोई ऐप इस फ़ोन में नहीं मिला।",
+"JK Store ની કોઈ એપ આ ફોનમાં મળી નહીં."
+],
+"%d nayi notifications": [
+"%d new notifications",
+"%d नई सूचनाएँ",
+"%d નવી સૂચનાઓ"
+],
+"App ki poori jaankari": [
+"All about the app",
+"ऐप की पूरी जानकारी",
+"એપની પૂરી માહિતી"
+],
+"Icon dabao: screenshots, size aur kya naya hai, sab dikhega.": [
+"Tap the icon to see screenshots, size and what's new.",
+"आइकन दबाएँ: स्क्रीनशॉट, साइज़ और नया क्या है, सब दिखेगा।",
+"આઇકન દબાવો: સ્ક્રીનશોટ, સાઇઝ અને શું નવું છે, બધું દેખાશે."
+],
+"Ek button, sab kaam": [
+"One button for everything",
+"एक बटन, सब काम",
+"એક બટન, બધું કામ"
+],
+"Yahi button Install, Update aur Open karta hai.": [
+"This button installs, updates and opens the app.",
+"यही बटन इंस्टॉल, अपडेट और खोलने का काम करता है।",
+"આ જ બટન ઇન્સ્ટોલ, અપડેટ અને ખોલવાનું કામ કરે છે."
+],
+"Nayi khabar": [
+"What's happening",
+"नई ख़बर",
+"નવા સમાચાર"
+],
+"Nayi app ya naya version aate hi ghanti par nishan aayega.": [
+"The bell shows a mark when a new app or version arrives.",
+"नया ऐप या नया वर्शन आते ही घंटी पर निशान आएगा।",
+"નવી એપ કે નવું વર્ઝન આવતાં જ ઘંટડી પર નિશાન આવશે."
+],
+"Tumhari apps": [
+"Your apps",
+"आपके ऐप",
+"તમારી એપ"
+],
+"Installed apps aur unki updates yahan milengi.": [
+"Your installed apps and their updates are here.",
+"इंस्टॉल किए ऐप और उनके अपडेट यहाँ मिलेंगे।",
+"ઇન્સ્ટોલ થયેલી એપ અને તેના અપડેટ અહીં મળશે."
+],
+"App dhoondho": [
+"Find an app",
+"ऐप खोजें",
+"એપ શોધો"
+],
+"Naam likho ya category chuno.": [
+"Type a name or pick a category.",
+"नाम लिखें या श्रेणी चुनें।",
+"નામ લખો કે વિભાગ પસંદ કરો."
+],
+"Apni pasand": [
+"Make it yours",
+"अपनी पसंद",
+"તમારી પસંદ"
+],
+"Bhasha, rang, theme aur updates yahan se badlo.": [
+"Change language, colour, theme and updates here.",
+"भाषा, रंग, थीम और अपडेट यहाँ से बदलें।",
+"ભાષા, રંગ, થીમ અને અપડેટ અહીંથી બદલો."
+],
+"%d reviews": [
+"%d reviews",
+"%d रिव्यू",
+"%d રિવ્યુ"
+],
+"Downloads": [
+"Downloads",
+"डाउनलोड",
+"ડાઉનલોડ"
+],
+"Size": [
+"Size",
+"साइज़",
+"સાઇઝ"
+],
+"Version": [
+"Version",
+"वर्शन",
+"વર્ઝન"
+],
+"About this app": [
+"About this app",
+"इस ऐप के बारे में",
+"આ એપ વિશે"
+],
+"What's new": [
+"What's new",
+"नया क्या है",
+"શું નવું છે"
+],
+"Last updated": [
+"Last updated",
+"आख़िरी अपडेट",
+"છેલ્લું અપડેટ"
+],
+"Rating aur reviews": [
+"Ratings and reviews",
+"रेटिंग और रिव्यू",
+"રેટિંગ અને રિવ્યુ"
+],
+"Load ho rahe hain…": [
+"Loading…",
+"लोड हो रहे हैं…",
+"લોડ થાય છે…"
+],
+"Reviews abhi load nahi hue. Internet check karke page dobara kholo.": [
+"Reviews didn't load. Check your internet and open the page again.",
+"रिव्यू लोड नहीं हुए। इंटरनेट देखकर पेज फिर खोलें।",
+"રિવ્યુ લોડ થયા નહીં. ઇન્ટરનેટ તપાસીને પેજ ફરી ખોલો."
+],
+"Abhi koi review nahi": [
+"No reviews yet",
+"अभी कोई रिव्यू नहीं",
+"હજી કોઈ રિવ્યુ નથી"
+],
+"Review likho": [
+"Write a review",
+"रिव्यू लिखें",
+"રિવ્યુ લખો"
+],
+"Badlo": [
+"Edit",
+"बदलें",
+"બદલો"
+],
+"JK Store user": [
+"JK Store user",
+"JK Store यूज़र",
+"JK Store યુઝર"
+],
+"%s (tum)": [
+"%s (you)",
+"%s (आप)",
+"%s (તમે)"
+],
+"Naam (chaho to)": [
+"Name (optional)",
+"नाम (चाहें तो)",
+"નામ (ઇચ્છો તો)"
+],
+"App kaisi lagi?": [
+"How is the app?",
+"ऐप कैसा लगा?",
+"એપ કેવી લાગી?"
+],
+"Naam aur review sabko dikhenge.": [
+"Everyone can see your name and review.",
+"नाम और रिव्यू सबको दिखेंगे।",
+"નામ અને રિવ્યુ બધાને દેખાશે."
+],
+"Bhejo": [
+"Send",
+"भेजें",
+"મોકલો"
+],
+"Hatao": [
+"Delete",
+"हटाएँ",
+"કાઢો"
+],
+"Review hat gaya": [
+"Review deleted",
+"रिव्यू हट गया",
+"રિવ્યુ નીકળી ગયો"
+],
+"Pehle star chuno": [
+"Choose a star rating first",
+"पहले स्टार चुनें",
+"પહેલાં સ્ટાર પસંદ કરો"
+],
+"Review lag gaya, shukriya!": [
+"Review posted, thank you!",
+"रिव्यू लग गया, शुक्रिया!",
+"રિવ્યુ મુકાઈ ગયો, આભાર!"
+],
+"Nahi ho paya. Internet check karke dobara try karo.": [
+"That didn't work. Check your internet and try again.",
+"नहीं हो पाया। इंटरनेट देखकर फिर कोशिश करें।",
+"થયું નહીં. ઇન્ટરનેટ તપાસીને ફરી પ્રયાસ કરો."
+],
+"Sab hatao": [
+"Clear all",
+"सब हटाएँ",
+"બધું કાઢો"
+],
+"Abhi kuch naya nahi. Nayi app ya naya version aate hi yahan dikhega.": [
+"Nothing new yet. New apps and versions will show up here.",
+"अभी कुछ नया नहीं। नया ऐप या वर्शन आते ही यहाँ दिखेगा।",
+"હજી કંઈ નવું નથી. નવી એપ કે વર્ઝન આવતાં જ અહીં દેખાશે."
+],
+"Abhi": [
+"Just now",
+"अभी",
+"હમણાં"
+],
+"Tumhara naam": [
+"Your name",
+"आपका नाम",
+"તમારું નામ"
+],
+"Naam likho": [
+"Type your name",
+"नाम लिखें",
+"નામ લખો"
+],
+"Login ki zaroorat nahi. Naam aur rang sirf isi phone me rehte hain. Review likhte waqt yahi naam pehle se bhara milega.": [
+"No login needed. Your name and colour stay on this phone. The name is filled in for you when you write a review.",
+"लॉगिन की ज़रूरत नहीं। नाम और रंग सिर्फ़ इसी फ़ोन में रहते हैं। रिव्यू लिखते समय यही नाम पहले से भरा मिलेगा।",
+"લોગિનની જરૂર નથી. નામ અને રંગ ફક્ત આ ફોનમાં રહે છે. રિવ્યુ લખતી વખતે આ નામ પહેલેથી ભરેલું મળશે."
+],
+"Installed apps": [
+"Installed apps",
+"इंस्टॉल ऐप",
+"ઇન્સ્ટોલ થયેલી એપ"
+],
+"Updates baaki": [
+"Updates pending",
+"बाकी अपडेट",
+"બાકી અપડેટ"
+],
+"Saari JK apps, ek jagah": [
+"All JK apps in one place",
+"सारे JK ऐप, एक जगह",
+"બધી JK એપ, એક જગ્યાએ"
+],
+"Har app isi bag me milegi. Dhoondho, dekho aur pasand aaye to le lo.": [
+"Every app is in this bag. Browse, look and take what you like.",
+"हर ऐप इसी बैग में मिलेगा। खोजें, देखें और पसंद आए तो ले लें।",
+"દરેક એપ આ જ બેગમાં મળશે. શોધો, જુઓ અને ગમે તો લઈ લો."
+],
+"Ek tap me install": [
+"Install in one tap",
+"एक टैप में इंस्टॉल",
+"એક ટેપમાં ઇન્સ્ટોલ"
+],
+"Install dabao. Download ke baad file ki jaanch hoti hai, phir app phone me aa jaati hai.": [
+"Tap Install. The file is checked after download, then the app lands on your phone.",
+"इंस्टॉल दबाएँ। डाउनलोड के बाद फ़ाइल की जाँच होती है, फिर ऐप फ़ोन में आ जाता है।",
+"ઇન્સ્ટોલ દબાવો. ડાઉનલોડ પછી ફાઇલ તપાસાય છે, પછી એપ ફોનમાં આવી જાય છે."
+],
+"Hamesha naya version": [
+"Always up to date",
+"हमेशा नया वर्शन",
+"હંમેશાં નવું વર્ઝન"
+],
+"Naya version aane par notification milegi. Wi-Fi par apps khud bhi update ho sakti hain.": [
+"You get a notification for new versions. Apps can also update by themselves on Wi-Fi.",
+"नया वर्शन आने पर सूचना मिलेगी। Wi-Fi पर ऐप ख़ुद भी अपडेट हो सकते हैं।",
+"નવું વર્ઝન આવે ત્યારે સૂચના મળશે. Wi-Fi પર એપ જાતે પણ અપડેટ થઈ શકે છે."
+],
+"Terms & Conditions": [
+"Terms & Conditions",
+"नियम और शर्तें",
+"નિયમો અને શરતો"
+],
+"Maine terms padh liye, main sehmat hoon": [
+"I have read the terms and I agree",
+"मैंने शर्तें पढ़ लीं, मैं सहमत हूँ",
+"મેં શરતો વાંચી છે, હું સહમત છું"
+],
+"Agree and continue": [
+"Agree and continue",
+"सहमत हूँ, आगे बढ़ें",
+"સહમત છું, આગળ વધો"
+],
+"Pehle terms par tick karo": [
+"Tick the box first",
+"पहले शर्तों पर टिक करें",
+"પહેલાં શરતો પર ટિક કરો"
+],
+"JK Store se tum JK ki apps download, install aur update kar sakte ho. Install se pehle Android tumse permission leta hai.": [
+"JK Store lets you download, install and update JK apps. Android asks for your permission before installing.",
+"JK Store से आप JK के ऐप डाउनलोड, इंस्टॉल और अपडेट कर सकते हैं। इंस्टॉल से पहले Android आपसे अनुमति लेता है।",
+"JK Store થી તમે JK ની એપ ડાઉનલોડ, ઇન્સ્ટોલ અને અપડેટ કરી શકો છો. ઇન્સ્ટોલ પહેલાં Android તમારી પરવાનગી લે છે."
+],
+"Tumhara data": [
+"Your data",
+"आपका डेटा",
+"તમારો ડેટા"
+],
+"JK Store tumse number ya email nahi maangta. Profile ka naam sirf phone me rehta hai. Kaunsi app installed hai, ye sirf phone me hi dekha jaata hai, kahin bheja nahi jaata. Download ke waqt hosting service ko IP address jaisi aam jaankari dikh sakti hai.": [
+"JK Store does not ask for your number or email. Your profile name stays on your phone. Which apps are installed is checked only on the phone and is not sent anywhere. While downloading, the hosting service may see general details such as your IP address.",
+"JK Store आपसे नंबर या ईमेल नहीं माँगता। प्रोफ़ाइल का नाम सिर्फ़ फ़ोन में रहता है। कौन सा ऐप इंस्टॉल है, यह सिर्फ़ फ़ोन में ही देखा जाता है, कहीं भेजा नहीं जाता। डाउनलोड के समय होस्टिंग सेवा को IP एड्रेस जैसी आम जानकारी दिख सकती है।",
+"JK Store તમારી પાસે નંબર કે ઈમેલ માગતું નથી. પ્રોફાઇલનું નામ ફક્ત ફોનમાં રહે છે. કઈ એપ ઇન્સ્ટોલ છે તે ફક્ત ફોનમાં જ જોવાય છે, ક્યાંય મોકલાતું નથી. ડાઉનલોડ વખતે હોસ્ટિંગ સેવાને IP એડ્રેસ જેવી સામાન્ય માહિતી દેખાઈ શકે છે."
+],
+"Rating aur review": [
+"Ratings and reviews",
+"रेटिंग और रिव्यू",
+"રેટિંગ અને રિવ્યુ"
+],
+"Review dena zaroori nahi. Doge to star, text aur naam (agar likho) sabko dikhega aur Google Firebase par rahega, ek anjaan ID ke saath. Apna review kabhi bhi badal ya hata sakte ho. Gaali, spam ya kisi ki niji jaankari mat likho; aise review hataye ja sakte hain.": [
+"Reviews are optional. If you write one, the stars, text and name (if you give one) are visible to everyone and stored on Google Firebase with an anonymous ID. You can change or delete your review at any time. Do not post abuse, spam or anyone's private information; such reviews may be removed.",
+"रिव्यू देना ज़रूरी नहीं। देंगे तो स्टार, टेक्स्ट और नाम (अगर लिखें) सबको दिखेगा और एक अनजान ID के साथ Google Firebase पर रहेगा। अपना रिव्यू कभी भी बदल या हटा सकते हैं। गाली, स्पैम या किसी की निजी जानकारी न लिखें; ऐसे रिव्यू हटाए जा सकते हैं।",
+"રિવ્યુ આપવો ફરજિયાત નથી. આપશો તો સ્ટાર, લખાણ અને નામ (જો લખો) બધાને દેખાશે અને એક અજાણ્યા ID સાથે Google Firebase પર રહેશે. તમારો રિવ્યુ ગમે ત્યારે બદલી કે કાઢી શકો છો. ગાળ, સ્પામ કે કોઈની અંગત માહિતી ન લખો; એવા રિવ્યુ કાઢી શકાય છે."
+],
+"Internet": [
+"Internet",
+"इंटरनेट",
+"ઇન્ટરનેટ"
+],
+"Download me tumhara mobile data lag sakta hai. Store naye version dekhne ke liye background me list check karta hai. Auto update sirf Wi-Fi par chalta hai aur Settings me band ho sakta hai.": [
+"Downloads may use your mobile data. The store checks its list in the background for new versions. Auto update runs only on Wi-Fi and can be turned off in Settings.",
+"डाउनलोड में आपका मोबाइल डेटा लग सकता है। स्टोर नए वर्शन देखने के लिए बैकग्राउंड में सूची देखता है। ऑटो अपडेट सिर्फ़ Wi-Fi पर चलता है और सेटिंग में बंद हो सकता है।",
+"ડાઉનલોડમાં તમારો મોબાઇલ ડેટા વપરાઈ શકે છે. સ્ટોર નવા વર્ઝન જોવા માટે બેકગ્રાઉન્ડમાં યાદી તપાસે છે. ઓટો અપડેટ ફક્ત Wi-Fi પર ચાલે છે અને સેટિંગમાં બંધ થઈ શકે છે."
+],
+"Sahi istemal": [
+"Fair use",
+"सही इस्तेमाल",
+"યોગ્ય ઉપયોગ"
+],
+"Store ya iski apps ko gair-kanooni kaam ke liye use mat karo, aur bina permission badal kar aage mat baanto.": [
+"Do not use the store or its apps for anything illegal, and do not modify and redistribute them without permission.",
+"स्टोर या इसके ऐप को ग़ैर-क़ानूनी काम के लिए इस्तेमाल न करें, और बिना अनुमति बदलकर आगे न बाँटें।",
+"સ્ટોર કે તેની એપનો ગેરકાયદે કામ માટે ઉપયોગ ન કરો, અને પરવાનગી વગર બદલીને આગળ ન વહેંચો."
+],
+"Zimmedari": [
+"Liability",
+"ज़िम्मेदारी",
+"જવાબદારી"
+],
+"Apps jaisi hain waisi di jaati hain. Koi app kabhi band ho sakti hai ya badal sakti hai. Kanoon se mile tumhare adhikar bane rehte hain.": [
+"Apps are provided as they are. Any app may change or stop at any time. Your rights under the law still apply.",
+"ऐप जैसे हैं वैसे दिए जाते हैं। कोई भी ऐप कभी बंद हो सकता है या बदल सकता है। क़ानून से मिले आपके अधिकार बने रहते हैं।",
+"એપ જેવી છે તેવી અપાય છે. કોઈ પણ એપ ક્યારેય બંધ થઈ શકે કે બદલાઈ શકે છે. કાયદાએ આપેલા તમારા અધિકાર ચાલુ રહે છે."
+],
+"Badlav": [
+"Changes",
+"बदलाव",
+"ફેરફાર"
+],
+"Ye terms badle to JK Store tumse dobara poochega.": [
+"If these terms change, JK Store will ask you again.",
+"ये शर्तें बदलीं तो JK Store आपसे फिर पूछेगा।",
+"આ શરતો બદલાશે તો JK Store તમને ફરી પૂછશે."
+],
+"Ek baar JK Store ko 'Allow' karo, phir wapas aao.": [
+"Turn on 'Allow' for JK Store once, then come back.",
+"एक बार JK Store को 'Allow' करें, फिर वापस आएँ।",
+"એક વાર JK Store ને 'Allow' કરો, પછી પાછા આવો."
+],
+"%s: download nahi ho paya. Internet check karke dobara try karo.": [
+"%s: download failed. Check your internet and try again.",
+"%s: डाउनलोड नहीं हो पाया। इंटरनेट देखकर फिर कोशिश करें।",
+"%s: ડાઉનલોડ થયું નહીં. ઇન્ટરનેટ તપાસીને ફરી પ્રયાસ કરો."
+],
+"Ye app seedhe open nahi hoti.": [
+"This app can't be opened directly.",
+"यह ऐप सीधे नहीं खुलता।",
+"આ એપ સીધી ખૂલતી નથી."
+],
+"%s install ho gaya": [
+"%s installed",
+"%s इंस्टॉल हो गया",
+"%s ઇન્સ્ટોલ થઈ ગયું"
+],
+"%s: purani app alag key se bani hai. Use uninstall karke dobara install karo.": [
+"%s: the installed copy was signed with a different key. Uninstall it, then install again.",
+"%s: पुराना ऐप अलग key से बना है। उसे हटाकर फिर इंस्टॉल करें।",
+"%s: જૂની એપ અલગ key થી બની છે. તેને કાઢીને ફરી ઇન્સ્ટોલ કરો."
+],
+"Phone me jagah kam hai.": [
+"Not enough space on the phone.",
+"फ़ोन में जगह कम है।",
+"ફોનમાં જગ્યા ઓછી છે."
+],
+"%s is phone par nahi chalegi.": [
+"%s doesn't work on this phone.",
+"%s इस फ़ोन पर नहीं चलेगा।",
+"%s આ ફોન પર નહીં ચાલે."
+],
+"%s install nahi ho paya.": [
+"%s could not be installed.",
+"%s इंस्टॉल नहीं हो पाया।",
+"%s ઇન્સ્ટોલ થઈ શક્યું નહીં."
+],
+"Version %s aa gaya. Update karne ke liye dabao.": [
+"Version %s is here. Tap to update.",
+"वर्शन %s आ गया। अपडेट करने के लिए दबाएँ।",
+"વર્ઝન %s આવી ગયું. અપડેટ કરવા દબાવો."
+],
+"%s ka naya version": [
+"New version of %s",
+"%s का नया वर्शन",
+"%s નું નવું વર્ઝન"
+],
+"Nayi app: %s": [
+"New app: %s",
+"नया ऐप: %s",
+"નવી એપ: %s"
+],
+"Dekhne ke liye dabao.": [
+"Tap to see it.",
+"देखने के लिए दबाएँ।",
+"જોવા માટે દબાવો."
+],
+"%s update ho gayi": [
+"%s was updated",
+"%s अपडेट हो गया",
+"%s અપડેટ થઈ ગઈ"
+],
+"Naya version lag gaya. Dekhne ke liye dabao.": [
+"The new version is installed. Tap to see it.",
+"नया वर्शन लग गया। देखने के लिए दबाएँ।",
+"નવું વર્ઝન લાગી ગયું. જોવા માટે દબાવો."
+],
+"Auto update": [
+"Auto update",
+"ऑटो अपडेट",
+"ઓટો અપડેટ"
+],
+"Sirf Wi-Fi par. Android 12 se naye phone me.": [
+"Only on Wi-Fi. Needs Android 12 or newer.",
+"सिर्फ़ Wi-Fi पर। Android 12 या नए फ़ोन में।",
+"ફક્ત Wi-Fi પર. Android 12 કે નવા ફોનમાં."
+],
+"Auto update ka samay": [
+"Auto update time",
+"ऑटो अपडेट का समय",
+"ઓટો અપડેટનો સમય"
+],
+"Kabhi bhi": [
+"Any time",
+"कभी भी",
+"ગમે ત્યારે"
+],
+"Raat 12 se 6": [
+"12 to 6 at night",
+"रात 12 से 6",
+"રાત્રે 12 થી 6"
+],
+"Naya version kab dekhe": [
+"Check for updates",
+"नया वर्शन कब देखें",
+"નવું વર્ઝન ક્યારે જુએ"
+],
+"Har 1 ghante": [
+"Every hour",
+"हर 1 घंटे",
+"દર 1 કલાકે"
+],
+"Har 6 ghante": [
+"Every 6 hours",
+"हर 6 घंटे",
+"દર 6 કલાકે"
+],
+"Din me ek baar": [
+"Once a day",
+"दिन में एक बार",
+"દિવસમાં એક વાર"
+],
+"Download sirf Wi-Fi par": [
+"Download only on Wi-Fi",
+"डाउनलोड सिर्फ़ Wi-Fi पर",
+"ડાઉનલોડ ફક્ત Wi-Fi પર"
+],
+"Mobile data par pehle poochega": [
+"Asks first on mobile data",
+"मोबाइल डेटा पर पहले पूछेगा",
+"મોબાઇલ ડેટા પર પહેલાં પૂછશે"
+],
+"Tum abhi mobile data par ho. Phir bhi download karein?": [
+"You're on mobile data. Download anyway?",
+"आप अभी मोबाइल डेटा पर हैं। फिर भी डाउनलोड करें?",
+"તમે હમણાં મોબાઇલ ડેટા પર છો. છતાં ડાઉનલોડ કરવું છે?"
+],
+"Download karo": [
+"Download",
+"डाउनलोड करें",
+"ડાઉનલોડ કરો"
+],
+"Abhi naya version dekho": [
+"Check now",
+"अभी नया वर्शन देखें",
+"હમણાં નવું વર્ઝન જુઓ"
+],
+"Dabao aur turant pata karo": [
+"Tap to find out right away",
+"दबाएँ और तुरंत पता करें",
+"દબાવો અને તરત જાણો"
+],
+"Dekh raha hoon…": [
+"Checking…",
+"देख रहा है…",
+"જોઈ રહ્યું છે…"
+],
+"Sab kuch naya hai": [
+"Everything is up to date",
+"सब कुछ नया है",
+"બધું નવું જ છે"
+],
+"%d update mili. My apps me dekho.": [
+"%d update(s) found. See My apps.",
+"%d अपडेट मिले। मेरे ऐप में देखें।",
+"%d અપડેટ મળ્યાં. મારી એપમાં જુઓ."
+],
+"Cache saaf karo": [
+"Clear cache",
+"कैश साफ़ करें",
+"કેશ સાફ કરો"
+],
+"%s jagah gheri hai": [
+"Using %s",
+"%s जगह घेरी है",
+"%s જગ્યા રોકી છે"
+],
+"Cache saaf ho gaya": [
+"Cache cleared",
+"कैश साफ़ हो गया",
+"કેશ સાફ થઈ ગયો"
+],
+"Naye version aur nayi app ki khabar": [
+"News about new versions and apps",
+"नए वर्शन और नए ऐप की ख़बर",
+"નવા વર્ઝન અને નવી એપના સમાચાર"
+],
+"Nayi app aane par": [
+"When a new app arrives",
+"नया ऐप आने पर",
+"નવી એપ આવે ત્યારે"
+],
+"Naya version aane par": [
+"When a new version arrives",
+"नया वर्शन आने पर",
+"નવું વર્ઝન આવે ત્યારે"
+],
+"Update ho jaane par": [
+"When an update finishes",
+"अपडेट हो जाने पर",
+"અપડેટ થઈ જાય ત્યારે"
+],
+"Shaant samay": [
+"Quiet hours",
+"शांत समय",
+"શાંત સમય"
+],
+"Raat 10 se subah 7 tak notification nahi": [
+"No notifications from 10 pm to 7 am",
+"रात 10 से सुबह 7 तक कोई सूचना नहीं",
+"રાત્રે 10 થી સવારે 7 સુધી સૂચના નહીં"
+],
+"Dikhawat": [
+"Appearance",
+"दिखावट",
+"દેખાવ"
+],
+"Theme": [
+"Theme",
+"थीम",
+"થીમ"
+],
+"Phone jaisa": [
+"Like phone",
+"फ़ोन जैसा",
+"ફોન જેવી"
+],
+"Light": [
+"Light",
+"लाइट",
+"લાઇટ"
+],
+"Dark": [
+"Dark",
+"डार्क",
+"ડાર્ક"
+],
+"Bhasha": [
+"Language",
+"भाषा",
+"ભાષા"
+],
+"App ka rang": [
+"App colour",
+"ऐप का रंग",
+"એપનો રંગ"
+],
+"Akshar ka size": [
+"Text size",
+"अक्षर का साइज़",
+"અક્ષરની સાઇઝ"
+],
+"Chhota": [
+"Small",
+"छोटा",
+"નાનો"
+],
+"Normal": [
+"Normal",
+"सामान्य",
+"સામાન્ય"
+],
+"Bada": [
+"Large",
+"बड़ा",
+"મોટો"
+],
+"Bahut bada": [
+"Extra large",
+"बहुत बड़ा",
+"ઘણો મોટો"
+],
+"Animation kam karo": [
+"Reduce animation",
+"एनिमेशन कम करें",
+"એનિમેશન ઓછું કરો"
+],
+"Purane phone me app tez lagegi": [
+"Feels faster on older phones",
+"पुराने फ़ोन में ऐप तेज़ लगेगा",
+"જૂના ફોનમાં એપ ઝડપી લાગશે"
+],
+"Laal": [
+"Red",
+"लाल",
+"લાલ"
+],
+"Neela": [
+"Blue",
+"नीला",
+"વાદળી"
+],
+"Hara": [
+"Green",
+"हरा",
+"લીલો"
+],
+"Baingani": [
+"Purple",
+"बैंगनी",
+"જાંબલી"
+],
+"Narangi": [
+"Orange",
+"नारंगी",
+"નારંગી"
+],
+"Teal": [
+"Teal",
+"टील",
+"ટીલ"
+],
+"Suraksha": [
+"Security",
+"सुरक्षा",
+"સુરક્ષા"
+],
+"App lock": [
+"App lock",
+"ऐप लॉक",
+"એપ લોક"
+],
+"Fingerprint ya phone ke PIN se khulegi": [
+"Opens with your fingerprint or phone PIN",
+"फ़िंगरप्रिंट या फ़ोन के PIN से खुलेगा",
+"ફિંગરપ્રિન્ટ કે ફોનના PIN થી ખૂલશે"
+],
+"Pehle phone me PIN, pattern ya fingerprint lagao.": [
+"Set a PIN, pattern or fingerprint on your phone first.",
+"पहले फ़ोन में PIN, पैटर्न या फ़िंगरप्रिंट लगाएँ।",
+"પહેલાં ફોનમાં PIN, પેટર્ન કે ફિંગરપ્રિન્ટ મૂકો."
+],
+"JK Store lock hai": [
+"JK Store is locked",
+"JK Store लॉक है",
+"JK Store લોક છે"
+],
+"Kholo": [
+"Unlock",
+"खोलें",
+"ખોલો"
+],
+"App kholne ke liye phone ka lock kholo": [
+"Use your phone lock to open the app",
+"ऐप खोलने के लिए फ़ोन का लॉक खोलें",
+"એપ ખોલવા ફોનનું લોક ખોલો"
+],
+"Madad aur jaankari": [
+"Help and info",
+"मदद और जानकारी",
+"મદદ અને માહિતી"
+],
+"JK Store share karo": [
+"Share JK Store",
+"JK Store शेयर करें",
+"JK Store શેર કરો"
+],
+"App ki file dost ko bhejo": [
+"Send the app file to a friend",
+"ऐप की फ़ाइल दोस्त को भेजें",
+"એપની ફાઇલ મિત્રને મોકલો"
+],
+"Sampark karo": [
+"Contact us",
+"संपर्क करें",
+"સંપર્ક કરો"
+],
+"Problem batao": [
+"Report a problem",
+"समस्या बताएँ",
+"સમસ્યા જણાવો"
+],
+"Phone ki jaankari ke saath message taiyar hoga": [
+"Prepares a message with your phone details",
+"फ़ोन की जानकारी के साथ संदेश तैयार होगा",
+"ફોનની માહિતી સાથે સંદેશ તૈયાર થશે"
+],
+"Problem yahan likho:": [
+"Describe the problem here:",
+"समस्या यहाँ लिखें:",
+"સમસ્યા અહીં લખો:"
+],
+"Iske liye koi app nahi mili.": [
+"No app found for this.",
+"इसके लिए कोई ऐप नहीं मिला।",
+"આ માટે કોઈ એપ મળી નહીં."
+],
+"Kya naya hai": [
+"What's new",
+"नया क्या है",
+"શું નવું છે"
+],
+"Har version me kya badla": [
+"What changed in each version",
+"हर वर्शन में क्या बदला",
+"દરેક વર્ઝનમાં શું બદલાયું"
+],
+"Apps install, update aur uninstall. Search, categories aur banner. Notifications, auto update aur profile. Char bhasha, chhe rang, app lock aur dark theme.": [
+"Install, update and uninstall apps. Search, categories and banners. Notifications, auto update and profile. Four languages, six colours, app lock and dark theme.",
+"ऐप इंस्टॉल, अपडेट और हटाना। खोज, श्रेणियाँ और बैनर। सूचनाएँ, ऑटो अपडेट और प्रोफ़ाइल। चार भाषाएँ, छह रंग, ऐप लॉक और डार्क थीम।",
+"એપ ઇન્સ્ટોલ, અપડેટ અને કાઢવી. શોધ, વિભાગો અને બેનર. સૂચનાઓ, ઓટો અપડેટ અને પ્રોફાઇલ. ચાર ભાષા, છ રંગ, એપ લોક અને ડાર્ક થીમ."
+],
+"Privacy policy": [
+"Privacy policy",
+"प्राइवेसी पॉलिसी",
+"પ્રાઇવસી પોલિસી"
+],
+"Tumhara data kahan rehta hai": [
+"Where your data lives",
+"आपका डेटा कहाँ रहता है",
+"તમારો ડેટા ક્યાં રહે છે"
+],
+"Permissions": [
+"Permissions",
+"अनुमतियाँ",
+"પરવાનગીઓ"
+],
+"Installed apps dekhne ki permission sirf Install, Update ya Open button dikhane ke liye hai. Notification ki permission kabhi bhi band kar sakte ho.": [
+"Permission to see installed apps is used only to show the Install, Update or Open button. You can turn off notifications at any time.",
+"इंस्टॉल ऐप देखने की अनुमति सिर्फ़ इंस्टॉल, अपडेट या खोलें बटन दिखाने के लिए है। सूचना की अनुमति कभी भी बंद कर सकते हैं।",
+"ઇન્સ્ટોલ થયેલી એપ જોવાની પરવાનગી ફક્ત ઇન્સ્ટોલ, અપડેટ કે ખોલો બટન બતાવવા માટે છે. સૂચનાની પરવાનગી ગમે ત્યારે બંધ કરી શકો છો."
+],
+"Data hatana": [
+"Deleting data",
+"डेटा हटाना",
+"ડેટા કાઢવો"
+],
+"Phone ka data app uninstall karte hi hat jaata hai. Review app ke page se khud hata sakte ho, uninstall karne se pehle.": [
+"Data on the phone is removed when you uninstall the app. You can delete your reviews from the app's page before uninstalling.",
+"फ़ोन का डेटा ऐप हटाते ही हट जाता है। रिव्यू ऐप के पेज से ख़ुद हटा सकते हैं, ऐप हटाने से पहले।",
+"ફોનનો ડેટા એપ કાઢતાં જ નીકળી જાય છે. રિવ્યુ એપના પેજ પરથી જાતે કાઢી શકો છો, એપ કાઢતા પહેલાં."
+],
+"Dobara padho": [
+"Read again",
+"फिर पढ़ें",
+"ફરી વાંચો"
+],
+"App ka tour": [
+"App tour",
+"ऐप का टूर",
+"એપની ટૂર"
+],
+"Phir se dekho": [
+"See it again",
+"फिर से देखें",
+"ફરીથી જુઓ"
+],
+"Sab reset karo": [
+"Reset settings",
+"सब रीसेट करें",
+"બધું રીસેટ કરો"
+],
+"Settings pehle jaisi ho jayengi": [
+"Puts settings back to default",
+"सेटिंग पहले जैसी हो जाएँगी",
+"સેટિંગ પહેલાં જેવી થઈ જશે"
+],
+"Saari settings pehle jaisi karein? Tumhari apps, naam aur reviews waise hi rahenge.": [
+"Reset all settings? Your apps, name and reviews stay as they are.",
+"सारी सेटिंग पहले जैसी करें? आपके ऐप, नाम और रिव्यू वैसे ही रहेंगे।",
+"બધી સેટિંગ પહેલાં જેવી કરવી છે? તમારી એપ, નામ અને રિવ્યુ એમ જ રહેશે."
+],
+"Reset karo": [
+"Reset",
+"रीसेट करें",
+"રીસેટ કરો"
+]
+}

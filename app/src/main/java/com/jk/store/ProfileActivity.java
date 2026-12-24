@@ -42,12 +42,12 @@ public final class ProfileActivity extends PageActivity {
 
         body.addView(text("Tumhara naam", 13, R.color.muted, true), lp(MATCH, WRAP, 0, 20, 16, 20, 6));
         name = new EditText(this);
-        name.setHint("Naam likho");
+        name.setHint(Lang.t("Naam likho"));
         name.setText(myName());
         name.setSingleLine(true);
         name.setTextSize(16);
-        name.setTextColor(getColor(R.color.ink));
-        name.setHintTextColor(getColor(R.color.muted));
+        name.setTextColor(col(R.color.ink));
+        name.setHintTextColor(col(R.color.muted));
         name.setBackground(box(R.color.surface, 14));
         name.setPadding(dp(16), 0, dp(16), 0);
         name.setFilters(new InputFilter[] {new InputFilter.LengthFilter(Reviews.MAX_NAME)});

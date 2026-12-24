@@ -33,8 +33,10 @@ final class Compat {
             p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
     }
 
+    static boolean calm; // Settings: Animation kam karo
+
     static boolean animationsOn() {
-        return Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled();
+        return !calm && (Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
     }
 
     static void noNavScrim(android.view.Window w) {
@@ -87,6 +89,13 @@ final class Compat {
         } catch (PackageManager.NameNotFoundException e) {
             return false;
         }
+    }
+
+    /** Lock on ho to recent apps me andar ka kuch na dikhe. */
+    static void hideFromRecents(android.app.Activity a, boolean hide) {
+        if (Build.VERSION.SDK_INT >= 33) { a.setRecentsScreenshotEnabled(!hide); return; }
+        int f = android.view.WindowManager.LayoutParams.FLAG_SECURE;
+        if (hide) a.getWindow().addFlags(f); else a.getWindow().clearFlags(f);
     }
 
     private Compat() {}

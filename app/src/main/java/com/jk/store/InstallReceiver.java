@@ -8,6 +8,7 @@ import android.content.pm.PackageInstaller;
 /** Android batata hai ki install ka kya hua. */
 public final class InstallReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent i) {
+        Lang.load(c);
         String pkg = i.getStringExtra("pkg"), name = i.getStringExtra("name");
         boolean quiet = i.getBooleanExtra("quiet", false);
         int st = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
@@ -38,21 +39,21 @@ public final class InstallReceiver extends BroadcastReceiver {
         if (st == PackageInstaller.STATUS_SUCCESS) Notify.clear(app, pkg);
         switch (st) {
             case PackageInstaller.STATUS_SUCCESS:
-                Installer.toast(app, name + " install ho gaya");
+                Installer.toast(app, Lang.f("%s install ho gaya", name));
                 break;
             case PackageInstaller.STATUS_FAILURE_ABORTED:
                 break; // user ne khud cancel kiya
             case PackageInstaller.STATUS_FAILURE_CONFLICT:
-                Installer.toast(app, name + ": purani app alag key se bani hai. Use uninstall karke dobara install karo.");
+                Installer.toast(app, Lang.f("%s: purani app alag key se bani hai. Use uninstall karke dobara install karo.", name));
                 break;
             case PackageInstaller.STATUS_FAILURE_STORAGE:
-                Installer.toast(app, "Phone me jagah kam hai.");
+                Installer.toast(app, Lang.t("Phone me jagah kam hai."));
                 break;
             case PackageInstaller.STATUS_FAILURE_INCOMPATIBLE:
-                Installer.toast(app, name + " is phone par nahi chalegi.");
+                Installer.toast(app, Lang.f("%s is phone par nahi chalegi.", name));
                 break;
             default:
-                Installer.toast(app, name + " install nahi ho paya.");
+                Installer.toast(app, Lang.f("%s install nahi ho paya.", name));
         }
     }
 }

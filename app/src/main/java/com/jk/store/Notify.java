@@ -8,29 +8,33 @@ import android.content.Intent;
 
 /** Phone ki notifications. Har app ki ek hi notification rehti hai, nayi purani ko badal deti hai. */
 final class Notify {
-    static String updateText(App a) { return "Version " + a.versionName + " aa gaya. Update karne ke liye dabao."; }
+    static String updateText(App a) { return Lang.f("Version %s aa gaya. Update karne ke liye dabao.", a.versionName); }
 
     static void update(Context c, App a) {
-        show(c, a.pkg, a.name + " ka naya version", updateText(a), a.whatsNew);
+        show(c, "notify_update", a.pkg, Lang.f("%s ka naya version", a.name), updateText(a), a.whatsNew);
     }
 
     static void newApp(Context c, App a) {
-        show(c, a.pkg, "JK Store me nayi app: " + a.name, a.summary.isEmpty() ? "Dekhne ke liye dabao." : a.summary, "");
+        show(c, "notify_new", a.pkg, Lang.f("Nayi app: %s", a.name), a.summary.isEmpty() ? Lang.t("Dekhne ke liye dabao.") : a.summary, "");
     }
 
     static void updated(Context c, String pkg, String name) {
-        show(c, pkg, name + " update ho gayi", "Naya version lag gaya. Dekhne ke liye dabao.", "");
+        show(c, "notify_done", pkg, Lang.f("%s update ho gayi", name), Lang.t("Naya version lag gaya. Dekhne ke liye dabao."), "");
+    }
+
+    /** Raat 10 se subah 7, agar Settings me "Shaant samay" on ho. */
+    static boolean quiet(Context c) {
+        int h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        return UpdateJob.prefs(c).getBoolean("quiet", false) && (h >= 22 || h < 7);
     }
 
     static void clear(Context c, String pkg) {
         c.getSystemService(NotificationManager.class).cancel(pkg, 1);
     }
 
-    static boolean on(Context c) { return UpdateJob.prefs(c).getBoolean("notify", true); }
-
-    private static void show(Context c, String pkg, String title, String text, String more) {
+    private static void show(Context c, String kind, String pkg, String title, String text, String more) {
         History.add(c, pkg, title, text);
-        if (!on(c)) return;
+        if (!UpdateJob.prefs(c).getBoolean("notify", true) || !UpdateJob.prefs(c).getBoolean(kind, true) || quiet(c)) return;
         Intent i = new Intent(c, DetailActivity.class).putExtra("pkg", pkg)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent tap = PendingIntent.getActivity(c, pkg.hashCode(), i,

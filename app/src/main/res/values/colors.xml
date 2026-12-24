@@ -9,4 +9,9 @@
     <color name="accent_soft">#FBE6E0</color>
     <color name="brand">#C8321A</color>
     <color name="on_brand">#FFFFFF</color>
+    <color name="accent_1">#1F5FBF</color><color name="soft_1">#E2ECFA</color><color name="on_1">#FFFFFF</color><color name="brand_1">#1F5FBF</color>
+    <color name="accent_2">#1B7447</color><color name="soft_2">#DFF2E7</color><color name="on_2">#FFFFFF</color><color name="brand_2">#1B7447</color>
+    <color name="accent_3">#7A3B9E</color><color name="soft_3">#F1E6F7</color><color name="on_3">#FFFFFF</color><color name="brand_3">#7A3B9E</color>
+    <color name="accent_4">#A85400</color><color name="soft_4">#FBEAD7</color><color name="on_4">#FFFFFF</color><color name="brand_4">#A85400</color>
+    <color name="accent_5">#0E6E78</color><color name="soft_5">#DCF0F2</color><color name="on_5">#FFFFFF</color><color name="brand_5">#0E6E78</color>
 </resources>

@@ -46,7 +46,7 @@ public final class NotificationsActivity extends PageActivity {
             m.addView(text(x.title, 15, R.color.ink, true));
             m.addView(text(x.text, 13, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 2, 0, 0));
             long now = System.currentTimeMillis();
-            String when = now - x.time < DateUtils.MINUTE_IN_MILLIS ? "Abhi"
+            String when = now - x.time < DateUtils.MINUTE_IN_MILLIS ? Lang.t("Abhi")
                     : DateUtils.getRelativeTimeSpanString(x.time, now, DateUtils.MINUTE_IN_MILLIS).toString();
             m.addView(text(when, 12, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 2, 0, 0));
             r.addView(m, lp(0, WRAP, 1, a == null ? 0 : 14, 0, 0, 0));

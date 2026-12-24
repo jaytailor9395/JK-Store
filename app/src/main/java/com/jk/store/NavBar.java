@@ -29,13 +29,13 @@ final class NavBar extends LinearLayout {
         this.a = a;
         d = getResources().getDisplayMetrics().density;
         top = a.dp(low ? 2 : 8);
-        pill.setColor(a.getColor(R.color.accent_soft));
-        badge.setColor(a.getColor(R.color.accent));
-        num.setColor(a.getColor(R.color.on_accent));
+        pill.setColor(a.col(R.color.accent_soft));
+        badge.setColor(a.col(R.color.accent));
+        num.setColor(a.col(R.color.on_accent));
         num.setTypeface(BaseActivity.BOLD);
         num.setTextSize(10 * d);
         num.setTextAlign(Paint.Align.CENTER);
-        setBackgroundColor(a.getColor(R.color.bg));
+        setBackgroundColor(a.col(R.color.bg));
         tabs = new TextView[names.length];
         for (int i = 0; i < names.length; i++) {
             int n = i;
@@ -65,7 +65,7 @@ final class NavBar extends LinearLayout {
         int from = now;
         now = i;
         for (int k = 0; k < tabs.length; k++) {
-            int c = a.getColor(k == i ? R.color.accent : R.color.muted);
+            int c = a.col(k == i ? R.color.accent : R.color.muted);
             tabs[k].setTextColor(c);
             tabs[k].setCompoundDrawableTintList(ColorStateList.valueOf(c));
             tabs[k].setSelected(k == i);

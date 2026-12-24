@@ -162,7 +162,7 @@ if __name__ == "__main__":
     conf = load("reviews.json", {})
     add_ratings(apps, conf)
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"apps": apps, "banners": load("banners.json", []), "reviews": conf}, f, ensure_ascii=False, indent=1)
+        json.dump({"apps": apps, "banners": load("banners.json", []), "reviews": conf, "contact": load("contact.json", {})}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"{len(apps)} apps store me hain")
     for x in failed:

@@ -58,3 +58,9 @@ GitHub par bina login koi review likh nahi sakta, isliye reviews Firebase Firest
 4. Project settings me ek Web app jodo. `projectId` aur `apiKey` ko `store/reviews.json` me likho.
 
 Ye `apiKey` public hoti hai, repo me rakhna theek hai. Galat review Firestore console se delete kar sakte ho. APK dobara banane ki zaroorat nahi.
+
+## Sampark (Settings me "Sampark karo" aur "Problem batao")
+`store/contact.json` me `email` ya `whatsapp` (country code ke saath, jaise 919876543210) likho. Dono khali hon to ye do lines nahi dikhti. APK dobara banane ki zaroorat nahi.
+
+## Bhasha
+Hinglish text code me hai; English, Hindi, Gujarati `app/src/main/res/raw/lang.json` me. Naya text jodo to teeno bhasha wahan likho.

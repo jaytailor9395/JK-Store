@@ -25,16 +25,18 @@ public final class UpdateJob extends JobService {
 
     static void schedule(Context c) {
         JobScheduler js = (JobScheduler) c.getSystemService(JOB_SCHEDULER_SERVICE);
-        for (JobInfo j : js.getAllPendingJobs()) if (j.getId() == ID) return;
+        long every = HOUR * SettingsPage.HOURS[Math.max(0, Math.min(2, prefs(c).getInt("every", 0)))];
+        for (JobInfo j : js.getAllPendingJobs()) if (j.getId() == ID && j.getIntervalMillis() == every) return;
         js.schedule(new JobInfo.Builder(ID, new ComponentName(c, UpdateJob.class))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setPeriodic(HOUR)
+                .setPeriodic(every)
                 .setPersisted(true) // phone restart ke baad bhi
                 .build());
     }
 
     @Override public boolean onStartJob(JobParameters p) {
         stopped = false;
+        Lang.load(this);
         new Thread(() -> {
             boolean retry = false;
             try {
@@ -55,13 +57,14 @@ public final class UpdateJob extends JobService {
 
     private void check() throws Exception {
         List<App> apps = Catalog.fetch(this);
+        boolean quiet = Notify.quiet(this); // subah wali jaanch me batayenge
         for (App a : apps) {
             if (stopped) return;
             if (a.hasUpdate(this) && a.supported()) {
-                if (firstTime(this, a)) Notify.update(this, a);
+                if (!quiet && firstTime(this, a)) Notify.update(this, a);
                 if (canAuto(a)) Installer.runQuiet(this, a);
             } else if (a.installed(this) < 0 && prefs(this).getLong("seen_" + a.pkg, -1) < 0) {
-                if (firstTime(this, a) && a.supported()) Notify.newApp(this, a);
+                if (!quiet && a.supported() && firstTime(this, a)) Notify.newApp(this, a);
             }
         }
     }
@@ -80,9 +83,9 @@ public final class UpdateJob extends JobService {
         boolean first = prefs(c).getAll().keySet().stream().noneMatch(k -> k.startsWith("seen_"));
         for (App a : apps) { // phone par notification nahi, par ghanti me khabar rahe
             if (first || !a.supported() || prefs(c).getLong("seen_" + a.pkg, -1) >= a.versionCode) continue;
-            if (a.hasUpdate(c)) History.add(c, a.pkg, a.name + " ka naya version", Notify.updateText(a));
+            if (a.hasUpdate(c)) History.add(c, a.pkg, Lang.f("%s ka naya version", a.name), Notify.updateText(a));
             else if (a.installed(c) < 0 && !prefs(c).contains("seen_" + a.pkg))
-                History.add(c, a.pkg, "Nayi app: " + a.name, a.summary.isEmpty() ? "Dekhne ke liye dabao." : a.summary);
+                History.add(c, a.pkg, Lang.f("Nayi app: %s", a.name), a.summary.isEmpty() ? Lang.t("Dekhne ke liye dabao.") : a.summary);
         }
         for (App a : apps) e.putLong("seen_" + a.pkg, a.versionCode);
         e.apply();
@@ -91,7 +94,8 @@ public final class UpdateJob extends JobService {
     private boolean canAuto(App a) {
         ConnectivityManager net = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
         PowerManager power = (PowerManager) getSystemService(POWER_SERVICE);
-        return autoOn(this) && !net.isActiveNetworkMetered() && !power.isInteractive()
+        int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        return autoOn(this) && (prefs(this).getInt("auto_night", 0) == 0 || hour < 6) && !net.isActiveNetworkMetered() && !power.isInteractive()
                 && Compat.canInstall(this) && Compat.quietPossible(this, a.pkg);
     }
 }

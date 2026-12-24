@@ -1,9 +1,14 @@
 package com.jk.store;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.LruCache;
 import android.widget.ImageView;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -22,7 +27,7 @@ final class Images {
         if (hit != null) { show(v, hit, onLoaded); return; }
         BG.execute(() -> {
             try {
-                byte[] b = Catalog.get(url);
+                byte[] b = bytes(v.getContext(), url);
                 BitmapFactory.Options o = new BitmapFactory.Options();
                 o.inJustDecodeBounds = true;
                 BitmapFactory.decodeByteArray(b, 0, b.length, o);
@@ -37,6 +42,42 @@ final class Images {
                 android.util.Log.w("JKStore", "image", e);
             }
         });
+    }
+
+    private static final long DAY = 24 * 60 * 60 * 1000L;
+
+    private static File dir(Context c) { return new File(c.getCacheDir(), "img"); }
+
+    /** Phone me rakhi photo; ek din purani ho to nayi laao, internet na ho to purani hi sahi. */
+    private static byte[] bytes(Context c, String url) throws IOException {
+        File f = new File(dir(c), Integer.toHexString(url.hashCode()) + "-" + url.length());
+        boolean have = f.exists();
+        if (!have || System.currentTimeMillis() - f.lastModified() > DAY) {
+            try {
+                byte[] b = Catalog.get(url);
+                f.getParentFile().mkdirs();
+                File t = new File(f.getPath() + "." + Thread.currentThread().getId());
+                try (FileOutputStream out = new FileOutputStream(t)) { out.write(b); }
+                t.renameTo(f);
+                return b;
+            } catch (IOException e) {
+                if (!have) throw e;
+            }
+        }
+        try (FileInputStream in = new FileInputStream(f)) { return Catalog.read(in); }
+    }
+
+    static String size(Context c) {
+        long n = 0;
+        File[] all = dir(c).listFiles();
+        if (all != null) for (File f : all) n += f.length();
+        return n < 1048576 ? (n + 1023) / 1024 + " KB" : String.format(java.util.Locale.US, "%.1f MB", n / 1048576.0);
+    }
+
+    static void clear(Context c) {
+        CACHE.evictAll();
+        File[] all = dir(c).listFiles();
+        if (all != null) for (File f : all) f.delete();
     }
 
     private static void show(ImageView v, Bitmap b, Runnable r) {

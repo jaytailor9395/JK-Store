@@ -44,7 +44,7 @@ final class Welcome extends FrameLayout {
         {"Apps", "JK Store se tum JK ki apps download, install aur update kar sakte ho. Install se pehle Android tumse permission leta hai."},
         {"Tumhara data", "JK Store tumse number ya email nahi maangta. Profile ka naam sirf phone me rehta hai. Kaunsi app installed hai, ye sirf phone me hi dekha jaata hai, kahin bheja nahi jaata. Download ke waqt hosting service ko IP address jaisi aam jaankari dikh sakti hai."},
         {"Rating aur review", "Review dena zaroori nahi. Doge to star, text aur naam (agar likho) sabko dikhega aur Google Firebase par rahega, ek anjaan ID ke saath. Apna review kabhi bhi badal ya hata sakte ho. Gaali, spam ya kisi ki niji jaankari mat likho; aise review hataye ja sakte hain."},
-        {"Internet", "Download me tumhara mobile data lag sakta hai. Store naye version dekhne ke liye background me list check karta hai. Auto update sirf Wi-Fi par chalta hai aur My apps me band ho sakta hai."},
+        {"Internet", "Download me tumhara mobile data lag sakta hai. Store naye version dekhne ke liye background me list check karta hai. Auto update sirf Wi-Fi par chalta hai aur Settings me band ho sakta hai."},
         {"Sahi istemal", "Store ya iski apps ko gair-kanooni kaam ke liye use mat karo, aur bina permission badal kar aage mat baanto."},
         {"Zimmedari", "Apps jaisi hain waisi di jaati hain. Koi app kabhi band ho sakti hai ya badal sakti hai. Kanoon se mile tumhare adhikar bane rehte hain."},
         {"Badlav", "Ye terms badle to JK Store tumse dobara poochega."},
@@ -77,14 +77,14 @@ final class Welcome extends FrameLayout {
         box0 = 288 * d;
         brand = a.getColor(R.color.brand);
         soft = 0xFFFBE6E0;
-        muted = a.getColor(R.color.line);
-        onAccent = a.getColor(R.color.on_accent);
+        muted = a.col(R.color.line);
+        onAccent = a.col(R.color.on_accent);
         bag = new Bag(brand);
         made = new MadeInIndia(a, 0xFFFFFFFF, true);
         line.setStyle(Paint.Style.STROKE);
         line.setStrokeCap(Paint.Cap.ROUND);
         line.setStrokeJoin(Paint.Join.ROUND);
-        setBackgroundColor(a.getColor(R.color.bg));
+        setBackgroundColor(a.col(R.color.bg));
         setClickable(true);
 
         for (int i = 0; i < PAGES.length; i++) {
@@ -115,10 +115,10 @@ final class Welcome extends FrameLayout {
         sc.setVerticalFadingEdgeEnabled(true);
         terms.addView(sc, new LinearLayout.LayoutParams(MATCH, 0, 1));
         agree = new CheckBox(a);
-        agree.setText("Maine terms padh liye, main sehmat hoon");
+        agree.setText(Lang.t("Maine terms padh liye, main sehmat hoon"));
         agree.setTextSize(15);
-        agree.setTextColor(a.getColor(R.color.ink));
-        agree.setButtonTintList(ColorStateList.valueOf(a.getColor(R.color.accent)));
+        agree.setTextColor(a.col(R.color.ink));
+        agree.setButtonTintList(ColorStateList.valueOf(a.col(R.color.accent)));
         agree.setMinHeight(a.dp(52));
         agree.setOnCheckedChangeListener((v, on) -> apply());
         terms.addView(agree, MATCH, WRAP);
@@ -228,7 +228,7 @@ final class Welcome extends FrameLayout {
         if (now < LAST) { go(now + 1); return; }
         if (!agree.isChecked()) {
             ObjectAnimator.ofFloat(agree, "translationX", 0, 10 * d, -8 * d, 5 * d, 0).setDuration(320).start();
-            agree.announceForAccessibility("Pehle terms par tick karo");
+            agree.announceForAccessibility(Lang.t("Pehle terms par tick karo"));
             return;
         }
         leaving = true;
@@ -258,9 +258,9 @@ final class Welcome extends FrameLayout {
         skip.setVisibility(skip.getAlpha() == 0 ? INVISIBLE : VISIBLE);
         next.setAlpha(in);
         next.setTranslationY((1 - in) * 40 * d);
-        next.setText(q > .5f ? "Agree and continue" : "Next");
+        next.setText(Lang.t(q > .5f ? "Agree and continue" : "Next"));
         boolean ready = q < .5f || agree.isChecked();
-        next.setTextColor((ready ? onAccent : a.getColor(R.color.muted)) & 0xFFFFFF | (int) (255 * Math.abs(2 * q - 1)) << 24);
+        next.setTextColor((ready ? onAccent : a.col(R.color.muted)) & 0xFFFFFF | (int) (255 * Math.abs(2 * q - 1)) << 24);
         next.setBackground(a.box(ready ? R.color.accent : R.color.line, 14));
         int w = getWidth() == 0 ? a.dp(116) : (int) mix(a.dp(116), getWidth() - ml - mr, q);
         if (next.getLayoutParams().width != w) {
@@ -425,7 +425,7 @@ final class Welcome extends FrameLayout {
                  y = getHeight() - bottom - 50 * d, r = 4 * d;
         for (int i = 1; i <= 3; i++) {
             float on = clamp(1 - Math.abs(pos - i)), w = 14 * d * on;
-            fill.setColor((on > .5f ? a.getColor(R.color.accent) : muted) & 0xFFFFFF | (int) (255 * al) << 24);
+            fill.setColor((on > .5f ? a.col(R.color.accent) : muted) & 0xFFFFFF | (int) (255 * al) << 24);
             c.drawRoundRect(x, y - r, x + 2 * r + w, y + r, r, r, fill);
             x += gap + w;
         }

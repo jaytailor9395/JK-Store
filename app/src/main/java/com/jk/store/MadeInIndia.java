@@ -82,7 +82,7 @@ final class MadeInIndia {
 
         Strip(BaseActivity a) {
             super(a);
-            art = new MadeInIndia(a, a.getColor(R.color.ink), false);
+            art = new MadeInIndia(a, a.col(R.color.ink), false);
             setContentDescription("Version " + BuildConfig.VERSION_NAME + ", Made in India");
         }
 

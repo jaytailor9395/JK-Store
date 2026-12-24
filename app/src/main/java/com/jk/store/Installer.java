@@ -75,7 +75,7 @@ final class Installer {
             install(c, a, f, quiet);
         } catch (Exception e) {
             android.util.Log.w("JKStore", "install", e);
-            if (!quiet) toast(c, a.name + ": download nahi ho paya. Internet check karke dobara try karo.");
+            if (!quiet) toast(c, Lang.f("%s: download nahi ho paya. Internet check karke dobara try karo.", a.name));
             set(a.pkg, IDLE);
         } finally {
             f.delete();
@@ -134,7 +134,7 @@ final class Installer {
 
     static void open(Context c, App a) {
         Intent i = c.getPackageManager().getLaunchIntentForPackage(a.pkg);
-        if (i != null) c.startActivity(i); else toast(c, "Ye app seedhe open nahi hoti.");
+        if (i != null) c.startActivity(i); else toast(c, Lang.t("Ye app seedhe open nahi hoti."));
     }
 
     static void uninstall(Context c, App a) {

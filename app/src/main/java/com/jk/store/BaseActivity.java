@@ -33,8 +33,14 @@ abstract class BaseActivity extends Activity {
     private static int visible;
     static boolean visible() { return visible > 0; }
 
-    @Override protected void onStart() { super.onStart(); visible++; Installer.listen(onState); }
-    @Override protected void onStop() { super.onStop(); visible--; Installer.unlisten(onState); }
+    @Override protected void onStart() {
+        super.onStart();
+        if (visible == 0 && leftAt > 0 && android.os.SystemClock.elapsedRealtime() - leftAt > 60000) open = false; // 1 minute bahar rahe
+        visible++;
+        Installer.listen(onState);
+        guard();
+    }
+    @Override protected void onStop() { super.onStop(); if (--visible == 0) leftAt = android.os.SystemClock.elapsedRealtime(); Installer.unlisten(onState); }
 
     @Override protected void onResume() {
         super.onResume();
@@ -71,6 +77,95 @@ abstract class BaseActivity extends Activity {
                 | (night || bottomRed ? 0 : View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR));
     }
 
+    private static final int[] ACCENTS = {R.color.accent, R.color.accent_1, R.color.accent_2, R.color.accent_3, R.color.accent_4, R.color.accent_5};
+    private static final int[] SOFTS = {R.color.accent_soft, R.color.soft_1, R.color.soft_2, R.color.soft_3, R.color.soft_4, R.color.soft_5};
+    private static final int[] ONS = {R.color.on_accent, R.color.on_1, R.color.on_2, R.color.on_3, R.color.on_4, R.color.on_5};
+    static final int[] BRANDS = {R.color.brand, R.color.brand_1, R.color.brand_2, R.color.brand_3, R.color.brand_4, R.color.brand_5};
+    private static final int[] STYLES = {0, R.style.Accent1, R.style.Accent2, R.style.Accent3, R.style.Accent4, R.style.Accent5};
+    private int look;
+
+    /** Rang, Settings me chune hue "App ka rang" ke hisaab se. */
+    int col(int id) {
+        if (id == R.color.accent) id = ACCENTS[look];
+        else if (id == R.color.accent_soft) id = SOFTS[look];
+        else if (id == R.color.on_accent) id = ONS[look];
+        else if (id == R.color.brand) id = BRANDS[look];
+        return getColor(id);
+    }
+
+    void tint(android.widget.Switch s) {
+        int[][] st = {{android.R.attr.state_checked}, {}};
+        s.setThumbTintList(new ColorStateList(st, new int[] {col(R.color.accent), col(R.color.muted)}));
+        s.setTrackTintList(new ColorStateList(st, new int[] {col(R.color.accent), col(R.color.muted)}));
+    }
+
+    @Override protected void onCreate(android.os.Bundle b) {
+        look = Math.max(0, Math.min(STYLES.length - 1, prefs().getInt("color", 0)));
+        if (look > 0) getTheme().applyStyle(STYLES[look], true);
+        super.onCreate(b);
+    }
+
+    // ---------------------------------------------------------------- app lock
+
+    private static boolean open, asking;
+    private static long leftAt;
+    private View shield;
+
+    static boolean locked(Context c) {
+        return !open && c.getSharedPreferences("jk", MODE_PRIVATE).getBoolean("lock", false)
+                && c.getSystemService(android.app.KeyguardManager.class).isDeviceSecure();
+    }
+
+    boolean shielded() { return shield != null; }
+
+    void unlocked() {
+        open = true;
+        guard();
+    }
+
+    private void guard() {
+        Compat.hideFromRecents(this, prefs().getBoolean("lock", false));
+        ViewGroup root = (ViewGroup) getWindow().getDecorView();
+        View content = findViewById(android.R.id.content);
+        if (!locked(this)) {
+            if (shield != null) root.removeView(shield);
+            shield = null;
+            content.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+            return;
+        }
+        if (shield == null) {
+            LinearLayout l = column();
+            l.setGravity(Gravity.CENTER);
+            l.setBackgroundColor(col(R.color.bg));
+            l.setClickable(true);
+            l.addView(new Bag.Logo(this), dp(88), dp(88));
+            l.addView(text("JK Store lock hai", 20, R.color.ink, true), lp(WRAP, WRAP, 0, 0, 20, 0, 24));
+            TextView b = text("Kholo", 16, R.color.on_accent, true);
+            b.setGravity(Gravity.CENTER);
+            b.setBackground(box(R.color.accent, 14));
+            b.setOnClickListener(v -> ask());
+            l.addView(b, dp(180), dp(52));
+            root.addView(shield = l, MATCH, MATCH);
+            content.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        }
+        if (!asking) ask();
+    }
+
+    private void ask() {
+        android.content.Intent i = getSystemService(android.app.KeyguardManager.class)
+                .createConfirmDeviceCredentialIntent("JK Store", Lang.t("App kholne ke liye phone ka lock kholo"));
+        if (i == null) { unlocked(); return; } // phone ka lock hi hata diya gaya
+        asking = true;
+        startActivityForResult(i, 77);
+    }
+
+    @Override protected void onActivityResult(int request, int result, android.content.Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != 77) return;
+        asking = false;
+        if (result == RESULT_OK) unlocked();
+    }
+
     static final int[] FACES = {0xFFC8321A, 0xFF1F6F5C, 0xFF2F5DA8, 0xFF8A4B14, 0xFF7A2E6B, 0xFF3D4A57};
 
     SharedPreferences prefs() { return getSharedPreferences("jk", MODE_PRIVATE); }
@@ -79,11 +174,14 @@ abstract class BaseActivity extends Activity {
     /** Settings me chuna hua theme: 0 phone jaisa, 1 light, 2 dark. */
     @Override protected void attachBaseContext(Context c) {
         super.attachBaseContext(c);
-        int t = c.getSharedPreferences("jk", MODE_PRIVATE).getInt("theme", 0);
-        if (t == 0) return;
+        SharedPreferences p = c.getSharedPreferences("jk", MODE_PRIVATE);
+        Lang.load(c);
+        Compat.calm = p.getBoolean("calm", false);
+        int t = p.getInt("theme", 0), z = Math.max(0, Math.min(SettingsPage.SIZES.length - 1, p.getInt("size", 1)));
+        if (t == 0 && z == 1) return;
         Configuration n = new Configuration();
-        n.fontScale = 0; // baaki sab phone ka hi rahe
-        n.uiMode = t == 2 ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO;
+        n.fontScale = z == 1 ? 0 : c.getResources().getConfiguration().fontScale * SettingsPage.SIZES[z];
+        if (t > 0) n.uiMode = t == 2 ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO;
         applyOverrideConfiguration(n);
     }
 
@@ -132,32 +230,46 @@ abstract class BaseActivity extends Activity {
         boolean solid = false;
         b.setEnabled(true);
         if (s == Installer.INSTALLING) {
-            b.setText("Installing…");
+            b.setText(Lang.t("Installing…"));
             b.setEnabled(false);
         } else if (s >= 0) {
-            b.setText(wide ? "Cancel · " + s + "%" : s + "%");
+            b.setText(wide ? Lang.f("Cancel · %d%%", s) : s + "%");
             b.setContentDescription("Download " + s + " percent, tap to cancel");
             b.setOnClickListener(v -> Installer.cancel(a));
         } else if (have >= a.versionCode) {
-            b.setText("Open");
+            b.setText(Lang.t("Open"));
             b.setOnClickListener(v -> Installer.open(this, a));
         } else if (!a.supported()) {
-            b.setText("Not supported");
+            b.setText(Lang.t("Not supported"));
             b.setEnabled(false);
         } else {
             solid = true;
-            b.setText(have >= 0 ? "Update" : "Install");
+            b.setText(Lang.t(have >= 0 ? "Update" : "Install"));
             b.setOnClickListener(v -> tapInstall(a));
         }
         if (s < 0 || s == Installer.INSTALLING) b.setContentDescription(null);
-        b.setTextColor(getColor(!b.isEnabled() ? R.color.muted : solid ? R.color.on_accent : R.color.accent));
+        b.setTextColor(col(!b.isEnabled() ? R.color.muted : solid ? R.color.on_accent : R.color.accent));
         b.setBackground(box(!b.isEnabled() ? R.color.surface : solid ? R.color.accent : R.color.accent_soft, 10));
     }
 
+    boolean savingData() {
+        return prefs().getBoolean("wifi_only", false)
+                && getSystemService(android.net.ConnectivityManager.class).isActiveNetworkMetered();
+    }
+
+    void askData(Runnable go) {
+        new android.app.AlertDialog.Builder(this).setMessage(Lang.t("Tum abhi mobile data par ho. Phir bhi download karein?"))
+                .setNegativeButton(Lang.t("Cancel"), null).setPositiveButton(Lang.t("Download karo"), (d, w) -> go.run()).show();
+    }
+
     void tapInstall(App a) {
+        if (savingData()) askData(() -> beginInstall(a)); else beginInstall(a);
+    }
+
+    private void beginInstall(App a) {
         if (Compat.canInstall(this)) { Installer.start(this, a); return; }
         waiting = a;
-        Installer.toast(getApplicationContext(), "Ek baar JK Store ko 'Allow' karo, phir wapas aao.");
+        Installer.toast(getApplicationContext(), Lang.t("Ek baar JK Store ko 'Allow' karo, phir wapas aao."));
         startActivity(Compat.allowInstallScreen(this));
     }
 
@@ -165,9 +277,9 @@ abstract class BaseActivity extends Activity {
 
     TextView text(String s, int sp, int color, boolean bold) {
         TextView t = new TextView(this);
-        t.setText(s);
+        t.setText(Lang.t(s));
         t.setTextSize(sp);
-        t.setTextColor(getColor(color));
+        t.setTextColor(col(color));
         if (bold) t.setTypeface(BOLD);
         return t;
     }
@@ -180,7 +292,7 @@ abstract class BaseActivity extends Activity {
 
     RippleDrawable box(int color, int radius) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(getColor(color));
+        g.setColor(col(color));
         g.setCornerRadius(dp(radius));
         return new RippleDrawable(ColorStateList.valueOf(0x22808080), g, g);
     }
@@ -216,7 +328,7 @@ abstract class BaseActivity extends Activity {
         FrameLayout f = new FrameLayout(this);
         TextView letter = text(a.name.isEmpty() ? "?" : a.name.substring(0, 1).toUpperCase(), size / 2, R.color.accent, true);
         letter.setGravity(Gravity.CENTER);
-        letter.setBackgroundColor(getColor(R.color.accent_soft));
+        letter.setBackgroundColor(col(R.color.accent_soft));
         f.addView(letter, MATCH, MATCH);
         ImageView img = new ImageView(this);
         img.setScaleType(ImageView.ScaleType.CENTER_CROP);

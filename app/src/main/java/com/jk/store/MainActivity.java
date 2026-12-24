@@ -1,7 +1,6 @@
 package com.jk.store;
 
 import android.animation.ObjectAnimator;
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -33,7 +32,7 @@ import java.util.function.IntConsumer;
 
 public final class MainActivity extends BaseActivity {
     private static final String ALL = "All";
-    static final int HOME = 0, MINE = 1, SETTINGS = 2, SEARCH = 3;
+    static final int HOME = 0, SEARCH = 1, MINE = 2, SETTINGS = 3;
     private LinearLayout list, chips;
     private HorizontalScrollView chipBar;
     private NavBar nav;
@@ -68,17 +67,17 @@ public final class MainActivity extends BaseActivity {
         corner.addView(bell, dp(48), dp(48));
         face = new FrameLayout(this);
         face.setPadding(dp(6), dp(6), dp(6), dp(6));
-        face.setContentDescription("Profile");
+        face.setContentDescription(Lang.t("Profile"));
         face.setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
         corner.addView(face, dp(48), dp(48));
         header.addView(corner);
 
         search = new EditText(this);
-        search.setHint("Search apps");
+        search.setHint(Lang.t("Search apps"));
         search.setTextSize(16);
         search.setSingleLine(true);
-        search.setTextColor(getColor(R.color.ink));
-        search.setHintTextColor(getColor(R.color.muted));
+        search.setTextColor(col(R.color.ink));
+        search.setHintTextColor(col(R.color.muted));
         search.setBackground(box(R.color.surface, 14));
         search.setPadding(dp(16), 0, dp(16), 0);
         search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
@@ -109,10 +108,10 @@ public final class MainActivity extends BaseActivity {
         root.addView(sc, new LinearLayout.LayoutParams(MATCH, 0, 1));
 
         View line = new View(this);
-        line.setBackgroundColor(getColor(R.color.line));
+        line.setBackgroundColor(col(R.color.line));
         root.addView(line, MATCH, 1);
-        nav = new NavBar(this, new String[] {"Home", "My apps", "Settings", "Search"},
-                new int[] {R.drawable.ic_home, R.drawable.ic_apps, R.drawable.ic_settings, R.drawable.ic_search}, low, this::pick);
+        nav = new NavBar(this, new String[] {"Home", "Search", "My apps", "Settings"},
+                new int[] {R.drawable.ic_home, R.drawable.ic_search, R.drawable.ic_apps, R.drawable.ic_settings}, low, this::pick);
         root.addView(nav, MATCH, WRAP);
         setContentView(root);
         edgeToEdge(root, () -> {
@@ -123,13 +122,16 @@ public final class MainActivity extends BaseActivity {
             nav.setPadding(0, 0, 0, edge[3]); // tab bar ka rang nav bar ke neeche tak
             if (welcome != null) welcome.place();
         });
-        if (b != null) tab = b.getInt("tab");
+        if (b != null) {
+            tab = b.getInt("tab");
+            sc.post(() -> sc.scrollTo(0, b.getInt("scroll")));
+        }
 
         this.logo = logo;
         heads = Arrays.asList(title, corner);
         body = sc;
         if (Catalog.apps.isEmpty()) Catalog.loadSaved(this);
-        boolean fresh = b == null && Compat.animationsOn();
+        boolean fresh = b == null && Compat.animationsOn() && !locked(this);
         if (prefs().getInt("terms", 0) < Welcome.TERMS_VERSION) { showWelcome(fresh, b); return; }
         if (!fresh) { body.post(this::startTour); return; }
         render(); // apps ki jagah pehle se pata ho, tabhi udkar sahi baithengi
@@ -190,6 +192,7 @@ public final class MainActivity extends BaseActivity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt("tab", tab);
+        out.putInt("scroll", body.getScrollY());
         if (welcome != null) out.putFloat("page", welcome.position());
     }
 
@@ -218,8 +221,9 @@ public final class MainActivity extends BaseActivity {
             t.add(heroIcons.isEmpty() ? null : heroIcons.get(0), "App ki poori jaankari", "Icon dabao: screenshots, size aur kya naya hai, sab dikhega.");
             t.add(firstButton, "Ek button, sab kaam", "Yahi button Install, Update aur Open karta hai.");
             t.add(bell, "Nayi khabar", "Nayi app ya naya version aate hi ghanti par nishan aayega.");
-            t.add(nav.tab(MINE), "Tumhari apps", "Installed apps aur unki updates yahan milengi.");
             t.add(nav.tab(SEARCH), "App dhoondho", "Naam likho ya category chuno.");
+            t.add(nav.tab(MINE), "Tumhari apps", "Installed apps aur unki updates yahan milengi.");
+            t.add(nav.tab(SETTINGS), "Apni pasand", "Bhasha, rang, theme aur updates yahan se badlo.");
             t.start();
         });
     }
@@ -236,7 +240,8 @@ public final class MainActivity extends BaseActivity {
     }
 
     @Override public void onBackPressed() {
-        if (welcome != null) { if (!welcome.back()) super.onBackPressed(); }
+        if (shielded()) super.onBackPressed();
+        else if (welcome != null) { if (!welcome.back()) super.onBackPressed(); }
         else if (tour != null) tour.end();
         else if (tab == SEARCH && search.length() > 0) search.setText("");
         else if (tab != HOME) pick(HOME);
@@ -282,14 +287,14 @@ public final class MainActivity extends BaseActivity {
         bell.removeAllViews();
         ImageView i = new ImageView(this);
         i.setImageResource(R.drawable.ic_bell);
-        i.setImageTintList(ColorStateList.valueOf(getColor(R.color.ink)));
+        i.setImageTintList(ColorStateList.valueOf(col(R.color.ink)));
         i.setPadding(dp(12), dp(12), dp(12), dp(12));
         bell.addView(i, MATCH, MATCH);
         if (n > 0) {
             TextView b = text(n > 9 ? "9+" : String.valueOf(n), 10, R.color.on_accent, true);
             b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 10);
             b.setGravity(Gravity.CENTER);
-            b.setBackground(circle(getColor(R.color.accent)));
+            b.setBackground(circle(col(R.color.accent)));
             FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(dp(17), dp(17), Gravity.TOP | Gravity.END);
             p.setMargins(0, dp(6), dp(6), 0);
             bell.addView(b, p);
@@ -300,7 +305,7 @@ public final class MainActivity extends BaseActivity {
             }
         }
         unread = n;
-        bell.setContentDescription(n > 0 ? "Notifications, " + n + " nayi" : "Notifications");
+        bell.setContentDescription(n > 0 ? Lang.f("%d nayi notifications", n) : Lang.t("Notifications"));
         face.removeAllViews();
         View v = avatar(36);
         v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
@@ -321,7 +326,7 @@ public final class MainActivity extends BaseActivity {
         corner();
         search.setVisibility(tab == SEARCH ? View.VISIBLE : View.GONE);
 
-        if (tab == SETTINGS) { chipBar.setVisibility(View.GONE); renderSettings(); return; }
+        if (tab == SETTINGS) { chipBar.setVisibility(View.GONE); new SettingsPage(this).show(); return; }
         if (!online && !loading) notice("Internet nahi hai. Pichli list dikh rahi hai.", "Retry");
         String q = search.getText().toString().trim().toLowerCase(Locale.ROOT);
         renderChips();
@@ -348,7 +353,7 @@ public final class MainActivity extends BaseActivity {
     }
 
     private boolean matches(App a, String q) {
-        return q.isEmpty() || (a.name + " " + a.summary + " " + a.category + " " + a.developer).toLowerCase(Locale.ROOT).contains(q);
+        return q.isEmpty() || (a.name + " " + a.summary + " " + a.category + " " + Lang.t(a.category) + " " + a.developer).toLowerCase(Locale.ROOT).contains(q);
     }
 
     private void renderSearch(String q) {
@@ -360,13 +365,13 @@ public final class MainActivity extends BaseActivity {
             for (String c : cats) {
                 int n = 0;
                 for (App a : Catalog.apps) if (a.category.equals(c)) n++;
-                setting(c, n + (n == 1 ? " app" : " apps"), text("›", 24, R.color.muted, false), v -> { category = c; pick(HOME); });
+                setting(c, Lang.f(n == 1 ? "%d app" : "%d apps", n), text("›", 24, R.color.muted, false), v -> { category = c; pick(HOME); });
             }
             return;
         }
         List<App> show = new ArrayList<>();
         for (App a : Catalog.apps) if (matches(a, q)) show.add(a);
-        if (show.isEmpty()) { empty("\"" + q + "\" naam ki koi app nahi mili."); return; }
+        if (show.isEmpty()) { empty(Lang.f("\"%s\" naam ki koi app nahi mili.", q)); return; }
         heading("Results");
         grid(show, a -> a.summary.isEmpty() ? a.category : a.summary);
     }
@@ -406,78 +411,42 @@ public final class MainActivity extends BaseActivity {
 
     // ---------------------------------------------------------------- settings
 
-    private void renderSettings() {
-        heading("Updates");
-        setting("Auto update", "Sirf Wi-Fi par. Android 12 se naye phone me.", toggle("auto", null), null);
-        setting("Notifications", "Naye version aur nayi app ki khabar", toggle("notify", () -> Compat.askNotifications(this)), null);
+    void add(View v, LinearLayout.LayoutParams p) { list.addView(v, p); }
 
-        heading("Theme");
-        LinearLayout r = row();
-        int now = prefs().getInt("theme", 0);
-        String[] names = {"Phone jaisa", "Light", "Dark"};
-        for (int i = 0; i < 3; i++) {
-            int n = i;
-            TextView t = text(names[i], 14, n == now ? R.color.accent : R.color.muted, true);
-            t.setGravity(Gravity.CENTER);
-            t.setBackground(box(n == now ? R.color.accent_soft : R.color.surface, 12));
-            t.setSelected(n == now);
-            t.setOnClickListener(v -> {
-                if (n == now) return;
-                prefs().edit().putInt("theme", n).apply();
-                recreate();
-            });
-            r.addView(t, lp(0, dp(48), 1, 4, 0, 4, 0));
-        }
-        list.addView(r, lp(MATCH, WRAP, 0, 16, 0, 16, 0));
-
-        heading("JK Store");
-        setting("Terms & Conditions", "Dobara padho", text("›", 24, R.color.muted, false), v -> showTerms());
-        setting("App ka tour", "Phir se dekho", text("›", 24, R.color.muted, false), v -> {
-            prefs().edit().putBoolean("tour", false).apply();
-            category = ALL;
-            pick(HOME);
-            body.postDelayed(this::startTour, 320);
-        });
-        list.addView(new MadeInIndia.Strip(this), lp(MATCH, WRAP, 0, 0, 32, 0, 0));
+    void replayTour() {
+        prefs().edit().putBoolean("tour", false).apply();
+        category = ALL;
+        pick(HOME);
+        body.postDelayed(this::startTour, 320);
     }
 
-    private Switch toggle(String key, Runnable onTurnOn) {
-        Switch s = new Switch(this);
-        s.setChecked(prefs().getBoolean(key, true));
-        s.setOnCheckedChangeListener((v, on) -> {
-            prefs().edit().putBoolean(key, on).apply();
-            if (on && onTurnOn != null) onTurnOn.run();
+    void checkNow() {
+        Installer.toast(getApplicationContext(), Lang.t("Dekh raha hoon…"));
+        Catalog.refresh(this, ok -> {
+            online = ok;
+            int n = 0;
+            for (App a : Catalog.apps) if (a.hasUpdate(this)) n++;
+            Installer.toast(getApplicationContext(), !ok ? Lang.t("Nahi ho paya. Internet check karke dobara try karo.")
+                    : n == 0 ? Lang.t("Sab kuch naya hai") : Lang.f("%d update mili. My apps me dekho.", n));
+            if (!isDestroyed()) render();
         });
-        return s;
     }
 
-    private void setting(String title, String sub, View right, View.OnClickListener tap) {
+    void setting(String title, String sub, View right, View.OnClickListener tap) {
         LinearLayout r = row();
         r.setPadding(dp(20), dp(12), dp(20), dp(12));
         r.setMinimumHeight(dp(64));
         r.setBackground(box(R.color.bg, 0));
         LinearLayout m = column();
         m.addView(text(title, 16, R.color.ink, true));
-        m.addView(text(sub, 13, R.color.muted, false));
+        if (sub != null) m.addView(text(sub, 13, R.color.muted, false));
         r.addView(m, lp(0, WRAP, 1, 0, 0, 12, 0));
         r.addView(right);
         if (right instanceof Switch) {
-            right.setContentDescription(title);
+            right.setContentDescription(Lang.t(title));
             r.setOnClickListener(v -> ((Switch) right).toggle());
         } else r.setOnClickListener(tap);
         list.addView(r);
-    }
-
-    private void showTerms() {
-        LinearLayout c = column();
-        c.setPadding(dp(24), dp(4), dp(24), dp(8));
-        for (String[] x : Welcome.TERMS) {
-            c.addView(text(x[0], 16, R.color.ink, true), lp(MATCH, WRAP, 0, 0, 14, 0, 2));
-            c.addView(text(x[1], 14, R.color.muted, false));
-        }
-        ScrollView sc = new ScrollView(this);
-        sc.addView(c);
-        new AlertDialog.Builder(this).setTitle("Terms & Conditions").setView(sc).setPositiveButton("Theek hai", null).show();
     }
 
     private void renderMine() {
@@ -498,20 +467,22 @@ public final class MainActivity extends BaseActivity {
             all.setPadding(dp(12), 0, dp(12), 0);
             all.setMinHeight(dp(48));
             all.setOnClickListener(v -> {
+                Runnable go = () -> { for (App a : upd) if (a.supported()) Installer.start(this, a); };
                 if (!Compat.canInstall(this)) tapInstall(upd.get(0));
-                else for (App a : upd) if (a.supported()) Installer.start(this, a);
+                else if (savingData()) askData(go);
+                else go.run();
             });
             r.addView(all);
             list.addView(r, lp(MATCH, WRAP, 0, 20, 12, 8, 0));
-            grid(upd, a -> "Version " + a.versionName);
+            grid(upd, a -> Lang.f("Version %s", a.versionName));
         }
         if (!have.isEmpty()) {
             heading("Installed");
-            grid(have, a -> "Version " + a.versionName);
+            grid(have, a -> Lang.f("Version %s", a.versionName));
         }
     }
 
-    private void heading(String s) {
+    void heading(String s) {
         TextView t = text(s, 18, R.color.ink, true);
         list.addView(t, lp(MATCH, WRAP, 0, 20, 20, 20, 12));
     }
@@ -523,7 +494,7 @@ public final class MainActivity extends BaseActivity {
             Banner.Item b = new Banner.Item();
             b.pkg = newest.pkg;
             b.title = newest.name;
-            b.text = newest.summary.isEmpty() ? "Version " + newest.versionName : newest.summary;
+            b.text = newest.summary.isEmpty() ? Lang.f("Version %s", newest.versionName) : newest.summary;
             b.image = "";
             items = Collections.singletonList(b);
         }
