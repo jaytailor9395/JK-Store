@@ -78,3 +78,7 @@ Sab `store/contact.json` me. APK dobara banane ki zaroorat nahi.
 
 ## Bhasha
 Hinglish text code me hai; English, Hindi, Gujarati `app/src/main/res/raw/lang.json` me. Naya text jodo to teeno bhasha wahan likho.
+
+## Share link ka page (ek baar)
+Settings > Pages > Source: **Deploy from a branch**, Branch: `main`, folder: `/docs`, phir Save. Uske baad Actions > **Store list update** > Run workflow.
+QR aur share link tab is page par khulte hain: JK Store ho to app ka page, na ho to download. Page band ho to link sirf un phone me khulta hai jinme JK Store hai.

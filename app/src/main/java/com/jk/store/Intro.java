@@ -20,7 +20,7 @@ import java.util.List;
 final class Intro extends View {
     static final float CORNER = .24f;
     private static final int TOTAL = 1500, BARS_AT = 860;
-    static final int HELLO = 1350; // version aur Made in India padhne ka samay
+    static final int HELLO = 2000; // version aur Made in India padhne ka samay
     private static final PathInterpolator MOVE = new PathInterpolator(.5f, 0, .1f, 1), OUT = new PathInterpolator(.15f, .8f, .2f, 1);
 
     private final Bag bag;
@@ -133,7 +133,7 @@ final class Intro extends View {
         float size = Math.min(mix(box, ls * 1.5f, p), min * 1.5f);
 
         for (int i = tiles.size() - 1; i >= 0; i--) tile(c, i, w / 2, h / 2);
-        if (started && t < 120) made.draw(c, w / 2, h - bottomEdge - 28 * dp, OUT.getInterpolation(part(-HELLO, 700)), 1 - part(-160, 260));
+        if (started && t < 120) made.draw(c, w / 2, h - bottomEdge - 28 * dp, OUT.getInterpolation(part(-HELLO, 650)), MOVE.getInterpolation(part(-HELLO + 560, 620)), (t + HELLO) / 1000, 1 - part(-160, 260));
         bag.draw(c, (left + right) / 2, (top + bottom) / 2, size, sx, sy, 9 * Math.max(0, spring) - 3 * press);
     }
 

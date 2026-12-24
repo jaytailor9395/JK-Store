@@ -36,6 +36,10 @@ public final class InstallReceiver extends BroadcastReceiver {
         Diary.note(st == PackageInstaller.STATUS_SUCCESS || st == PackageInstaller.STATUS_FAILURE_ABORTED ? "INSTALL" : Diary.BAD,
                 pkg + (st == PackageInstaller.STATUS_SUCCESS ? " lag gaya" : " nahi laga, code " + st + " " + i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)));
         String from = i.getStringExtra("from");
+        if (st == PackageInstaller.STATUS_SUCCESS) {
+            Shelf.installed(app, pkg, name, from, i.getStringExtra("to"));
+            HomeWidget.refresh(app);
+        }
         if (st == PackageInstaller.STATUS_SUCCESS && from != null && !from.isEmpty()) { // My apps me "1.0 se 2.0" dikhane ke liye
             UpdateJob.prefs(app).edit().putString("was_" + pkg, from + "\n" + i.getStringExtra("to") + "\n" + System.currentTimeMillis()).apply();
         }

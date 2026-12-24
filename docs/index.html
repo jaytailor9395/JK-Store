@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JK Store</title>
+<meta name="description" content="JK ki saari apps, ek jagah">
+<style>
+:root{--bg:#fff;--ink:#1d1917;--muted:#6b625d;--soft:#f6f2ef;--red:#c8321a}
+@media(prefers-color-scheme:dark){:root{--bg:#141110;--ink:#f3edea;--muted:#a99f99;--soft:#221d1b;--red:#d9482f}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;padding:24px}
+main{width:100%;max-width:400px;text-align:center}
+img,svg.logo{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 20px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 24px;color:var(--muted)}
+a{display:block;padding:15px 20px;border-radius:16px;font-weight:600;text-decoration:none;margin-top:12px}
+.go{background:var(--red);color:#fff}
+.get{background:var(--soft);color:var(--ink)}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+small{display:block;margin-top:28px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<svg class="logo" id="logo" viewBox="18 18 72 72" role="img" aria-label="JK Store"><path fill="#C8321A" d="M0 0h108v108H0z"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#fff" stroke-width="4" d="M44 43v-5a10 10 0 0 1 20 0v5"/><path fill="#fff" d="M34 42h40l3 31a4 4 0 0 1-4 4H35a4 4 0 0 1-4-4z"/><path stroke="#C8321A" stroke-width="4.5" d="M49 50v13a5 5 0 0 1-10 0M57 50v18M68 50 57 60M61 57l8 11"/></g></svg>
+<img id="icon" alt="" hidden>
+<h1 id="name">JK Store</h1>
+<p id="about">JK ki saari apps, ek jagah</p>
+<a class="go" id="open" hidden>JK Store me kholo</a>
+<a class="get" id="get" hidden>JK Store download karo</a>
+<small>Made in India</small>
+</main>
+<script>
+(async () => {
+  const id = new URLSearchParams(location.search).get("a") || "", ok = /^[A-Za-z0-9_.]{1,200}$/.test(id);
+  const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1];
+  const base = `https://raw.githubusercontent.com/${owner}/${repo}/main/`, $ = x => document.getElementById(x);
+  const https = u => /^https:\/\//.test(u || "") ? u : u ? base + u : "";
+  if (ok) {
+    $("open").href = /Android/i.test(navigator.userAgent)
+      ? `intent://app?id=${id}#Intent;scheme=jkstore;package=com.jk.store;end` : `jkstore://app?id=${id}`;
+    $("open").hidden = false;
+  }
+  try {
+    const list = (await (await fetch(base + "store/apps.json")).json()).apps;
+    const app = ok && list.find(a => a.package === id), store = list.find(a => a.package === "com.jk.store");
+    if (app) {
+      $("name").textContent = document.title = app.name;
+      $("about").textContent = app.summary || "JK Store par";
+      if (app.icon) { $("icon").src = https(app.icon); $("icon").hidden = false; $("logo").style.display = "none"; }
+    }
+    if (store) { $("get").href = https(store.apk); $("get").hidden = false; }
+  } catch (e) { /* list na mile to bhi "kholo" chalta hai */ }
+})();
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  pages: read # share link ke page ka pata
 
 concurrency:
   group: catalog

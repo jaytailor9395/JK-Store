@@ -27,7 +27,7 @@ final class Catalog {
     static List<App> apps = new ArrayList<>();
     static volatile List<Banner.Item> banners = new ArrayList<>();
     // store/contact.json se
-    static volatile String email = "", whatsapp = "", devName = "JK", devAbout = "";
+    static volatile String email = "", whatsapp = "", devName = "JK", devAbout = "", site = "";
     static volatile Map<String, String> links = new HashMap<>();
     static final Handler UI = new Handler(Looper.getMainLooper());
     private static final ExecutorService BG = Executors.newSingleThreadExecutor();
@@ -59,6 +59,7 @@ final class Catalog {
                 if (result != null) {
                     apps = result;
                     UpdateJob.markSeen(c, result);
+                    HomeWidget.refresh(c);
                 }
                 cb.done(result != null);
             });
@@ -93,6 +94,8 @@ final class Catalog {
         String dev = k == null ? "" : k.optString("developer").trim();
         devName = dev.isEmpty() ? "JK" : dev;
         devAbout = k == null ? "" : k.optString("about").trim();
+        String w = k == null ? "" : k.optString("site").trim(); // share link ka page
+        site = w.startsWith("https://") ? w : "";
         Map<String, String> l = new HashMap<>();
         for (String p : InfoActivity.PLACES) {
             String id = p.toLowerCase(java.util.Locale.ROOT), u = k == null || k.optJSONObject("links") == null ? "" : k.optJSONObject("links").optString(id);
@@ -101,6 +104,9 @@ final class Catalog {
         links = l;
         return out;
     }
+
+    /** App ka page kholne wala link: site ho to website ka, warna seedha JK Store ka. */
+    static String link(App a) { return site.isEmpty() ? "jkstore://app?id=" + a.pkg : site + (site.contains("?") ? "&" : "?") + "a=" + a.pkg; }
 
     static HttpURLConnection open(String url) throws IOException {
         if (!url.startsWith("https://")) throw new IOException("https only");

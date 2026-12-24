@@ -1,4 +1,12 @@
 JK Store 1.0
+- Home: scroll par simatti search patti, khinch kar refresh (JK bag ke saath), Aaj ki app, Top 10, update ki patti, app dabaye rakhne par menu
+- Category: apna icon aur rang, palatti apps, top app, chhantne ki patti, "Naya" nishan, khiska kar agli category
+- Settings me ID card jaisa profile, Made in India par lehrata tiranga
+- JK Verified jaanch, version history, aisi hi aur apps, QR se share, save ki hui apps
+- Bol kar search, sujhaav, pichli search, galat spelling par bhi sahi app
+- My apps: kitni jagah, update history, backup aur restore
+- Phone par widget, icon ke shortcut, teen icon (laal, kaala, tiranga)
+- Install par khushi, badge, halka vibration
 - Morph motion: jo card dabao wahi page banta hai, back par wapas card
 - Category tab, vibhag wali Settings, My apps me version ka animation aur chuni hui update
 - App log: poore app ka log banao, dekho, share ya save karo

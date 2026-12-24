@@ -45,7 +45,7 @@ final class NavBar extends LinearLayout {
             t.setPadding(0, top + a.dp(4), 0, 0);
             t.setCompoundDrawablePadding(a.dp(low ? 3 : 6));
             t.setCompoundDrawablesWithIntrinsicBounds(0, icons[i], 0, 0);
-            t.setOnClickListener(v -> pick.accept(n));
+            t.setOnClickListener(v -> { a.buzz(v); pick.accept(n); });
             addView(tabs[i] = t, new LayoutParams(0, a.dp(low ? 50 : 64), 1));
         }
     }

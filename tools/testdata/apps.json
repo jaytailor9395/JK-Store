@@ -64,7 +64,73 @@
    "screenshots": [],
    "downloads": 512,
    "rating": 4.1,
-   "ratings": 7
+   "ratings": 7,
+   "history": [
+    {
+     "versionName": "2.0",
+     "updated": "2026-12-24T00:00:00Z",
+     "whatsNew": "Naya design aur tez speed"
+    },
+    {
+     "versionName": "1.2",
+     "updated": "2026-12-10T00:00:00Z",
+     "whatsNew": "Chhoti dikkatein theek"
+    },
+    {
+     "versionName": "1.1",
+     "updated": "2026-11-28T00:00:00Z",
+     "whatsNew": "Dark theme"
+    },
+    {
+     "versionName": "1.0",
+     "updated": "2026-11-15T00:00:00Z",
+     "whatsNew": "Pehla version"
+    }
+   ]
+  },
+  {
+   "package": "com.jk.sample.d",
+   "name": "Namoona Cricket",
+   "versionCode": 1,
+   "versionName": "1.0",
+   "minSdk": 24,
+   "abis": [],
+   "size": 5300000,
+   "sha256": "351cdadc1789a735d4c6268cc293e6c8a39182f1ec7e796587803a63bf0b7b4c",
+   "apk": "tools/testdata/a1.apk",
+   "icon": "tools/testdata/icon-d.png",
+   "updated": "2026-12-20T00:00:00Z",
+   "whatsNew": "Test",
+   "developer": "JK Test",
+   "category": "Games",
+   "summary": "Gali cricket ka maza",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [],
+   "downloads": 8420,
+   "rating": 4.7,
+   "ratings": 31
+  },
+  {
+   "package": "com.jk.sample.e",
+   "name": "Namoona Puzzle",
+   "versionCode": 1,
+   "versionName": "1.0",
+   "minSdk": 24,
+   "abis": [],
+   "size": 2100000,
+   "sha256": "351cdadc1789a735d4c6268cc293e6c8a39182f1ec7e796587803a63bf0b7b4c",
+   "apk": "tools/testdata/a1.apk",
+   "icon": "tools/testdata/icon-e.png",
+   "updated": "2026-12-23T00:00:00Z",
+   "whatsNew": "Test",
+   "developer": "JK Test",
+   "category": "Games",
+   "summary": "Dimaag ki kasrat",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [],
+   "downloads": 305,
+   "rating": 3.9,
+   "ratings": 5
   }
  ],
  "banners": [

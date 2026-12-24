@@ -28,11 +28,39 @@
             android:theme="@style/AppTheme.Launch"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+        </activity>
+        <!-- Settings > Store ka icon: ek waqt me ek hi chalu -->
+        <activity-alias android:name=".IconRed" android:targetActivity=".MainActivity" android:enabled="true" android:exported="true"
+            android:icon="@mipmap/ic_launcher" android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconBlack" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_black" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconFlag" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_flag" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity android:name=".LinkActivity" android:exported="true" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="jkstore" android:host="app" />
+            </intent-filter>
         </activity>
+        <activity android:name=".JumpActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:taskAffinity="" />
+        <activity android:name=".MineActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".DetailActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".NotificationsActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".ProfileActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
@@ -44,5 +72,11 @@
         <provider android:name=".ApkProvider" android:authorities="${applicationId}.share"
             android:exported="false" android:grantUriPermissions="true" />
         <receiver android:name=".InstallReceiver" android:exported="false" />
+        <receiver android:name=".HomeWidget" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+        </receiver>
     </application>
 </manifest>

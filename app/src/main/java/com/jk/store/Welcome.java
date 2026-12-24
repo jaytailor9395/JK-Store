@@ -333,8 +333,8 @@ final class Welcome extends FrameLayout {
         if (!leaving) {
             stage(c, s);
             dots(c);
-            float show = Math.min(1, hello * Intro.HELLO / 700);
-            made.draw(c, getWidth() / 2f, getHeight() - bottom - 28 * d, 1 - (1 - show) * (1 - show), 1 - clamp(pos * 6));
+            float ms = hello * Intro.HELLO, show = Math.min(1, ms / 650), f = clamp((ms - 560) / 620);
+            made.draw(c, getWidth() / 2f, getHeight() - bottom - 28 * d, 1 - (1 - show) * (1 - show), f * f * (3 - 2 * f), ms / 1000, 1 - clamp(pos * 6));
         }
         super.dispatchDraw(c);
         if (leaving) { // Agree button uth kar laal parda banta hai, logo beech me aakar usme ghul jaata hai

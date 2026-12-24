@@ -69,6 +69,7 @@ final class ActionButton extends View {
 
     private void tap() {
         if (dead || k.mode == PUT || k.mode == DONE) return;
+        a.buzz(this);
         if (k.mode == LOAD) Installer.cancel(app);
         else if (solid) a.tapInstall(app);
         else Installer.open(a, app);
@@ -91,6 +92,7 @@ final class ActionButton extends View {
             if (k.mode == PUT && ready && Compat.animationsOn()) {
                 k.mode = DONE;
                 k.doneAt = SystemClock.uptimeMillis();
+                a.cheer(this);
             } else if (k.mode != DONE || !ready) {
                 k.mode = WAIT;
             }

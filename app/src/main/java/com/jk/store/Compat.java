@@ -98,5 +98,52 @@ final class Compat {
         if (noShots || hide && Build.VERSION.SDK_INT < 33) a.getWindow().addFlags(f); else a.getWindow().clearFlags(f);
     }
 
+    // ---------------------------------------------------------------- icon, shortcut, widget
+
+    private static final String[] FACES = {"com.jk.store.IconRed", "com.jk.store.IconBlack", "com.jk.store.IconFlag"};
+
+    static int face(Context c) {
+        for (int i = 1; i < FACES.length; i++)
+            if (c.getPackageManager().getComponentEnabledSetting(new android.content.ComponentName(c, FACES[i])) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) return i;
+        return 0;
+    }
+
+    /** Pehle naya chalu, phir baaki band: icon kabhi gayab na ho. */
+    static void face(android.app.Activity c, int n) {
+        for (int k = 0; k < 2; k++) for (int i = 0; i < FACES.length; i++) {
+            if ((i == n) != (k == 0)) continue;
+            c.getPackageManager().setComponentEnabledSetting(new android.content.ComponentName(c, FACES[i]),
+                    i == n ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+        }
+        shortcuts(c);
+    }
+
+    /** Icon dabaye rakhne par: Search, My apps, Update all. */
+    static void shortcuts(android.app.Activity c) {
+        if (Build.VERSION.SDK_INT < 25) return;
+        android.content.pm.ShortcutManager m = c.getSystemService(android.content.pm.ShortcutManager.class);
+        if (m == null) return;
+        String[] to = {"search", "mine", "all"}, name = {"Search", "My apps", "Update all"};
+        int[] icon = {R.drawable.ic_s_search, R.drawable.ic_s_apps, R.drawable.ic_s_update};
+        java.util.List<android.content.pm.ShortcutInfo> all = new java.util.ArrayList<>();
+        for (int i = 0; i < 3; i++) all.add(new android.content.pm.ShortcutInfo.Builder(c, to[i]).setShortLabel(Lang.t(name[i])).setRank(i)
+                .setActivity(new android.content.ComponentName(c, FACES[face(c)])).setIcon(android.graphics.drawable.Icon.createWithResource(c, icon[i]))
+                .setIntent(new Intent(Intent.ACTION_VIEW).setClass(c, JumpActivity.class).putExtra("to", to[i])).build());
+        try {
+            m.setDynamicShortcuts(all);
+        } catch (RuntimeException e) { // icon abhi-abhi badla ho ya launcher mana kare
+            Diary.fail("shortcut", e);
+        }
+    }
+
+    static boolean canPin(Context c) {
+        return Build.VERSION.SDK_INT >= 26 && c.getSystemService(android.appwidget.AppWidgetManager.class) != null
+                && c.getSystemService(android.appwidget.AppWidgetManager.class).isRequestPinAppWidgetSupported();
+    }
+
+    static boolean pin(Context c) {
+        return canPin(c) && c.getSystemService(android.appwidget.AppWidgetManager.class).requestPinAppWidget(new android.content.ComponentName(c, HomeWidget.class), null, null);
+    }
+
     private Compat() {}
 }

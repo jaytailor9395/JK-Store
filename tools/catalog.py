@@ -87,14 +87,14 @@ def releases():
 
 def build(rels, fetch, old):
     known = {a.get("assetId"): a for a in old}
-    best, failed, total = {}, [], {}
+    best, failed, total, past = {}, [], {}, {}
     for rel in rels:
         for asset in rel["assets"]:
             if not asset["name"].lower().endswith(".apk"):
                 continue
             a = known.get(asset["id"])
             if a:
-                a = {k: v for k, v in a.items() if k not in ("name", "developer", "category", "summary", "description", "icon")}
+                a = {k: v for k, v in a.items() if k not in ("name", "history", "developer", "category", "summary", "description", "icon")}
                 a["name"] = a["label"]
             else:
                 with tempfile.TemporaryDirectory() as tmp:
@@ -110,11 +110,12 @@ def build(rels, fetch, old):
             a.update(assetId=asset["id"], apk=asset["browser_download_url"],
                      updated=asset["updated_at"], whatsNew=(rel.get("body") or "").strip())
             total[a["package"]] = total.get(a["package"], 0) + asset.get("download_count", 0)
+            past.setdefault(a["package"], {})[a["versionCode"]] = {"versionName": a["versionName"], "updated": a["updated"], "whatsNew": a["whatsNew"]}
             rank = lambda x: (x["versionCode"], len(x["abis"]) or 99, x["updated"])
             cur = best.get(a["package"])
             if cur is None or rank(a) > rank(cur):
                 best[a["package"]] = a
-    apps = [{**a, "downloads": total[p], **details(p)} for p, a in best.items()]
+    apps = [{**a, "downloads": total[p], "history": [past[p][v] for v in sorted(past[p], reverse=True)[:20]], **details(p)} for p, a in best.items()]
     return sorted(apps, key=lambda a: a["name"].lower()), failed
 
 
@@ -150,6 +151,15 @@ def add_ratings(apps, conf, ask=firestore_rating):
             print(f"::warning::{a['package']} ki rating nahi mili, purani rakhi: {e}")
 
 
+def site():
+    """GitHub Pages chalu ho to share link usi page ka; warna khaali (tab app ka apna link chalta hai)."""
+    try:
+        r = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/pages", "-q", ".html_url"], check=True, capture_output=True, text=True).stdout.strip()
+        return r.replace("http://", "https://", 1)
+    except (subprocess.CalledProcessError, OSError):
+        return ""
+
+
 def gh_fetch(asset, path):
     with open(path, "wb") as f:
         subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream",
@@ -161,8 +171,10 @@ if __name__ == "__main__":
     apps, failed = build(releases(), gh_fetch, old)
     conf = load("reviews.json", {})
     add_ratings(apps, conf)
+    contact = load("contact.json", {})
+    contact["site"] = contact.get("site") or site()
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"apps": apps, "banners": load("banners.json", []), "reviews": conf, "contact": load("contact.json", {})}, f, ensure_ascii=False, indent=1)
+        json.dump({"apps": apps, "banners": load("banners.json", []), "reviews": conf, "contact": contact}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"{len(apps)} apps store me hain")
     for x in failed:

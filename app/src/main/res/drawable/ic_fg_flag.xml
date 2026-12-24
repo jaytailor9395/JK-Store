@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tiranga icon ka bag -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#06038D" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M44,43 V38 A10,10 0 0 1 64,38 V43" />
+    <path android:fillColor="#06038D" android:pathData="M34,42 H74 L77,73 A4,4 0 0 1 73,77 H35 A4,4 0 0 1 31,73 Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M49,50 V63 A5,5 0 0 1 39,63 M57,50 V68 M68,50 L57,60 M61,57 L69,68" />
+</vector>

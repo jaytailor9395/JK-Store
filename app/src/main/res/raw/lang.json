@@ -1597,7 +1597,7 @@
 "Sab": [
 "All",
 "सब",
-"બધું"
+"બધી"
 ],
 "Download aur install": [
 "Downloads and installs",
@@ -1643,5 +1643,450 @@
 "Full app log",
 "पूरे ऐप का लॉग",
 "આખી એપનો લોગ"
+],
+"%d ab store me nahi hain": [
+"%d no longer in the store",
+"%d अब स्टोर में नहीं हैं",
+"%d હવે સ્ટોરમાં નથી"
+],
+"%d apps install karo": [
+"Install %d apps",
+"%d ऐप इंस्टॉल करें",
+"%d એપ ઇન્સ્ટોલ કરો"
+],
+"%d pehle se install hain": [
+"%d already installed",
+"%d पहले से इंस्टॉल हैं",
+"%d પહેલેથી ઇન્સ્ટોલ છે"
+],
+"%d update baaki": [
+"%d updates pending",
+"%d अपडेट बाकी",
+"%d અપડેટ બાકી"
+],
+"%s downloads": [
+"%s downloads",
+"%s डाउनलोड",
+"%s ડાઉનલોડ"
+],
+"Pehli app": [
+"First app",
+"पहला ऐप",
+"પહેલી એપ"
+],
+"Update hero": [
+"Update hero",
+"अपडेट हीरो",
+"અપડેટ હીરો"
+],
+"5 apps": [
+"5 apps",
+"5 ऐप",
+"5 એપ"
+],
+"JK Fan": [
+"JK Fan",
+"JK फ़ैन",
+"JK ફેન"
+],
+"JK Store se ek app install karo": [
+"Install one app from JK Store",
+"JK Store से एक ऐप इंस्टॉल करें",
+"JK Store થી એક એપ ઇન્સ્ટોલ કરો"
+],
+"Ek app update karo": [
+"Update one app",
+"एक ऐप अपडेट करें",
+"એક એપ અપડેટ કરો"
+],
+"5 apps install karo": [
+"Install 5 apps",
+"5 ऐप इंस्टॉल करें",
+"5 એપ ઇન્સ્ટોલ કરો"
+],
+"10 apps install karo": [
+"Install 10 apps",
+"10 ऐप इंस्टॉल करें",
+"10 એપ ઇન્સ્ટોલ કરો"
+],
+"Aaj ki app": [
+"App of the day",
+"आज का ऐप",
+"આજની એપ"
+],
+"Aaj ki app aur updates ki ginti": [
+"App of the day and update count",
+"आज का ऐप और अपडेट की गिनती",
+"આજની એપ અને અપડેટની ગણતરી"
+],
+"Abhi kuch nahi. JK Store se install ya update karoge to yahan dikhega.": [
+"Nothing yet. Apps you install or update from JK Store will show here.",
+"अभी कुछ नहीं। JK Store से इंस्टॉल या अपडेट करेंगे तो यहाँ दिखेगा।",
+"હમણાં કંઈ નથી. JK Store થી ઇન્સ્ટોલ કે અપડેટ કરશો તો અહીં દેખાશે."
+],
+"Abhi phone me nahi hai": [
+"Not on this phone yet",
+"अभी फ़ोन में नहीं है",
+"હમણાં ફોનમાં નથી"
+],
+"Aisi hi aur apps": [
+"More apps like this",
+"ऐसे ही और ऐप",
+"આવી જ બીજી એપ"
+],
+"App files ki kul jagah": [
+"Total size of app files",
+"ऐप फ़ाइलों की कुल जगह",
+"એપ ફાઇલોની કુલ જગ્યા"
+],
+"Aur bhi": [
+"More",
+"और भी",
+"વધુ"
+],
+"Baaki apps": [
+"Other apps",
+"बाकी ऐप",
+"બાકીની એપ"
+],
+"Backup aur restore": [
+"Backup and restore",
+"बैकअप और रीस्टोर",
+"બેકઅપ અને રિસ્ટોર"
+],
+"Backup banao": [
+"Make a backup",
+"बैकअप बनाएँ",
+"બેકઅપ બનાવો"
+],
+"Backup file chuno": [
+"Choose backup file",
+"बैकअप फ़ाइल चुनें",
+"બેકઅપ ફાઇલ પસંદ કરો"
+],
+"Backup file chuno, phir ek tap me saari apps install.": [
+"Choose the backup file, then install all apps in one tap.",
+"बैकअप फ़ाइल चुनें, फिर एक टैप में सारे ऐप इंस्टॉल।",
+"બેકઅપ ફાઇલ પસંદ કરો, પછી એક ટેપમાં બધી એપ ઇન્સ્ટોલ."
+],
+"Backup me mili apps": [
+"Apps in the backup",
+"बैकअप में मिले ऐप",
+"બેકઅપમાં મળેલી એપ"
+],
+"Backup save ho gaya": [
+"Backup saved",
+"बैकअप सेव हो गया",
+"બેકઅપ સેવ થઈ ગયું"
+],
+"Badge": [
+"Badges",
+"बैज",
+"બેજ"
+],
+"Band karo": [
+"Close",
+"बंद करें",
+"બંધ કરો"
+],
+"Bol kar dhoondho": [
+"Search by voice",
+"बोलकर खोजें",
+"બોલીને શોધો"
+],
+"Bol kar search, sujhaav aur galat spelling par bhi sahi app": [
+"Voice search, suggestions and the right app even with a wrong spelling",
+"बोलकर खोज, सुझाव और ग़लत स्पेलिंग पर भी सही ऐप",
+"બોલીને શોધ, સૂચન અને ખોટા સ્પેલિંગ પર પણ સાચી એપ"
+],
+"Button dabane par": [
+"When you tap a button",
+"बटन दबाने पर",
+"બટન દબાવતા"
+],
+"Halka vibration": [
+"Light vibration",
+"हल्का वाइब्रेशन",
+"હળવું વાઇબ્રેશન"
+],
+"Nayi": [
+"New",
+"नए",
+"નવી"
+],
+"Top": [
+"Top",
+"टॉप",
+"ટોપ"
+],
+"Rating": [
+"Rating",
+"रेटिंग",
+"રેટિંગ"
+],
+"Chhoti size": [
+"Small size",
+"छोटा साइज़",
+"નાની સાઇઝ"
+],
+"Dost ke phone me JK Store hona chahiye.": [
+"Your friend's phone needs JK Store.",
+"दोस्त के फ़ोन में JK Store होना चाहिए।",
+"મિત્રના ફોનમાં JK Store હોવું જોઈએ."
+],
+"Dost ko ye QR scan karne do": [
+"Let your friend scan this QR",
+"दोस्त को यह QR स्कैन करने दें",
+"મિત્રને આ QR સ્કેન કરવા દો"
+],
+"Link bhejo": [
+"Send link",
+"लिंक भेजें",
+"લિંક મોકલો"
+],
+"%s, JK Store par:": [
+"%s, on JK Store:",
+"%s, JK Store पर:",
+"%s, JK Store પર:"
+],
+"File save karo": [
+"Save file",
+"फ़ाइल सेव करें",
+"ફાઇલ સેવ કરો"
+],
+"Icon badal gaya. Dikhne me thoda samay lag sakta hai.": [
+"Icon changed. It may take a moment to show.",
+"आइकन बदल गया। दिखने में थोड़ा समय लग सकता है।",
+"આઇકન બદલાઈ ગયો. દેખાતાં થોડી વાર લાગી શકે."
+],
+"Install se pehle har file ka fingerprint JK Store ki list se milaya jaata hai. Zara bhi badli ho to install nahi hoti.": [
+"Before installing, every file's fingerprint is matched with the JK Store list. If it has changed at all, it is not installed.",
+"इंस्टॉल से पहले हर फ़ाइल का फ़िंगरप्रिंट JK Store की सूची से मिलाया जाता है। ज़रा भी बदली हो तो इंस्टॉल नहीं होती।",
+"ઇન્સ્ટોલ પહેલાં દરેક ફાઇલની ફિંગરપ્રિન્ટ JK Store ની યાદી સાથે મેળવાય છે. જરા પણ બદલાઈ હોય તો ઇન્સ્ટોલ થતી નથી."
+],
+"Is category ki top app": [
+"Top app in this category",
+"इस श्रेणी का टॉप ऐप",
+"આ વિભાગની ટોપ એપ"
+],
+"Is phone me file chunne wali app nahi hai.": [
+"This phone has no app to choose files.",
+"इस फ़ोन में फ़ाइल चुनने वाला ऐप नहीं है।",
+"આ ફોનમાં ફાઇલ પસંદ કરવાની એપ નથી."
+],
+"Is phone me voice search nahi hai. Likh kar dhoondho.": [
+"This phone has no voice search. Type instead.",
+"इस फ़ोन में वॉइस सर्च नहीं है। लिखकर खोजें।",
+"આ ફોનમાં વોઇસ સર્ચ નથી. લખીને શોધો."
+],
+"App ka naam bolo": [
+"Say the app name",
+"ऐप का नाम बोलें",
+"એપનું નામ બોલો"
+],
+"JK Store widget lagao": [
+"Add the JK Store widget",
+"JK Store विजेट लगाएँ",
+"JK Store વિજેટ લગાવો"
+],
+"Kaala": [
+"Black",
+"काला",
+"કાળો"
+],
+"Tiranga": [
+"Tricolour",
+"तिरंगा",
+"તિરંગો"
+],
+"Store ka icon": [
+"Store icon",
+"स्टोर का आइकन",
+"સ્ટોરનો આઇકન"
+],
+"Phone ki home screen": [
+"Phone home screen",
+"फ़ोन की होम स्क्रीन",
+"ફોનની હોમ સ્ક્રીન"
+],
+"Widget home screen par ungli dabakar lagao.": [
+"Press and hold the home screen to add the widget.",
+"होम स्क्रीन पर उँगली दबाकर विजेट लगाएँ।",
+"હોમ સ્ક્રીન પર આંગળી દબાવીને વિજેટ લગાવો."
+],
+"Kaunsi app kab badli": [
+"Which app changed and when",
+"कौन सा ऐप कब बदला",
+"કઈ એપ ક્યારે બદલાઈ"
+],
+"Khinchti search patti, Aaj ki app aur Top 10": [
+"Morphing search bar, App of the day and Top 10",
+"सिमटती सर्च पट्टी, आज का ऐप और टॉप 10",
+"સંકોચાતી સર્ચ પટ્ટી, આજની એપ અને ટોપ 10"
+],
+"Kitni jagah": [
+"Storage",
+"कितनी जगह",
+"કેટલી જગ્યા"
+],
+"Kya tum ye dhoondh rahe ho?": [
+"Did you mean this?",
+"क्या आप यह खोज रहे हैं?",
+"શું તમે આ શોધો છો?"
+],
+"Member %s se": [
+"Member since %s",
+"%s से सदस्य",
+"%s થી સભ્ય"
+],
+"Naya member": [
+"New member",
+"नया सदस्य",
+"નવા સભ્ય"
+],
+"Mil gaya!": [
+"Earned!",
+"मिल गया!",
+"મળી ગયો!"
+],
+"Naya": [
+"New",
+"नया",
+"નવું"
+],
+"Naye phone me saari apps ek tap me": [
+"All your apps on a new phone in one tap",
+"नए फ़ोन में सारे ऐप एक टैप में",
+"નવા ફોનમાં બધી એપ એક ટેપમાં"
+],
+"Naye phone me wapas laao": [
+"Bring back on a new phone",
+"नए फ़ोन में वापस लाएँ",
+"નવા ફોનમાં પાછી લાવો"
+],
+"Mic dabane par awaaz tumhare phone ki voice service (jaise Google) samajhti hai. JK Store awaaz record ya save nahi karta.": [
+"When you tap the mic, your phone's voice service (such as Google) understands your voice. JK Store does not record or save it.",
+"माइक दबाने पर आवाज़ आपके फ़ोन की वॉइस सर्विस (जैसे Google) समझती है। JK Store आवाज़ रिकॉर्ड या सेव नहीं करता।",
+"માઇક દબાવતા અવાજ તમારા ફોનની વોઇસ સર્વિસ (જેમ કે Google) સમજે છે. JK Store અવાજ રેકોર્ડ કે સેવ કરતું નથી."
+],
+"Voice search": [
+"Voice search",
+"वॉइस सर्च",
+"વોઇસ સર્ચ"
+],
+"Phone me purana version hai, pehle update karo": [
+"The phone has an older version, update first",
+"फ़ोन में पुराना वर्शन है, पहले अपडेट करें",
+"ફોનમાં જૂનું વર્ઝન છે, પહેલાં અપડેટ કરો"
+],
+"Phone wali file JK Store ki file se alag hai": [
+"The file on the phone differs from the JK Store file",
+"फ़ोन वाली फ़ाइल JK Store की फ़ाइल से अलग है",
+"ફોનની ફાઇલ JK Store ની ફાઇલથી અલગ છે"
+],
+"Phone wali file jaanch raha hoon…": [
+"Checking the file on the phone…",
+"फ़ोन वाली फ़ाइल जाँच रहा हूँ…",
+"ફોનની ફાઇલ તપાસું છું…"
+],
+"✓ Phone me lagi file asli hai": [
+"✓ The file on the phone is genuine",
+"✓ फ़ोन में लगी फ़ाइल असली है",
+"✓ ફોનમાંની ફાઇલ અસલી છે"
+],
+"JK Verified": [
+"JK Verified",
+"JK Verified",
+"JK Verified"
+],
+"Pichli search": [
+"Recent searches",
+"पिछली खोज",
+"પાછલી શોધ"
+],
+"QR se share, save ki hui apps aur version history": [
+"QR sharing, saved apps and version history",
+"QR से शेयर, सेव किए ऐप और वर्शन हिस्ट्री",
+"QR થી શેર, સેવ કરેલી એપ અને વર્ઝન હિસ્ટ્રી"
+],
+"Widget, badge, backup aur tiranga icon": [
+"Widget, badges, backup and a tricolour icon",
+"विजेट, बैज, बैकअप और तिरंगा आइकन",
+"વિજેટ, બેજ, બેકઅપ અને તિરંગો આઇકન"
+],
+"Saare version dekho": [
+"See all versions",
+"सारे वर्शन देखें",
+"બધાં વર્ઝન જુઓ"
+],
+"Version history": [
+"Version history",
+"वर्शन हिस्ट्री",
+"વર્ઝન હિસ્ટ્રી"
+],
+"Update history": [
+"Update history",
+"अपडेट हिस्ट्री",
+"અપડેટ હિસ્ટ્રી"
+],
+"Version %s install hui": [
+"Installed version %s",
+"वर्शन %s इंस्टॉल हुआ",
+"વર્ઝન %s ઇન્સ્ટોલ થઈ"
+],
+"Save ho gayi. My apps me milegi.": [
+"Saved. Find it in My apps.",
+"सेव हो गया। मेरे ऐप में मिलेगा।",
+"સેવ થઈ ગઈ. મારી એપમાં મળશે."
+],
+"Save karo": [
+"Save",
+"सेव करें",
+"સેવ કરો"
+],
+"Save se hatao": [
+"Remove from saved",
+"सेव से हटाएँ",
+"સેવમાંથી કાઢો"
+],
+"Save se hat gayi": [
+"Removed from saved",
+"सेव से हट गया",
+"સેવમાંથી નીકળી ગઈ"
+],
+"Save ki hui apps": [
+"Saved apps",
+"सेव किए ऐप",
+"સેવ કરેલી એપ"
+],
+"Save nahi ho paya. Dobara try karo.": [
+"Could not save. Try again.",
+"सेव नहीं हो पाया। दोबारा कोशिश करें।",
+"સેવ ન થયું. ફરી પ્રયત્ન કરો."
+],
+"Share": [
+"Share",
+"शेयर",
+"શેર"
+],
+"Top 10": [
+"Top 10",
+"टॉप 10",
+"ટોપ 10"
+],
+"Tumhari %d apps ki list ek chhoti file me save hogi. Drive ya WhatsApp par rakh lo.": [
+"The list of your %d apps is saved in a small file. Keep it on Drive or WhatsApp.",
+"आपके %d ऐप की सूची एक छोटी फ़ाइल में सेव होगी। Drive या WhatsApp पर रख लें।",
+"તમારી %d એપની યાદી એક નાની ફાઇલમાં સેવ થશે. Drive કે WhatsApp પર રાખી લો."
+],
+"Ye JK Store ka backup nahi hai.": [
+"This is not a JK Store backup.",
+"यह JK Store का बैकअप नहीं है।",
+"આ JK Store નું બેકઅપ નથી."
+],
+"Ye app abhi store me nahi hai.": [
+"This app is not in the store right now.",
+"यह ऐप अभी स्टोर में नहीं है।",
+"આ એપ હમણાં સ્ટોરમાં નથી."
 ]
 }

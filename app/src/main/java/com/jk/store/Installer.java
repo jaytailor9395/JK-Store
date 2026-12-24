@@ -136,6 +136,26 @@ final class Installer {
         }
     }
 
+    /** Phone me lagi file ka fingerprint list se milao: 1 wahi hai, 0 purana version, -1 alag. */
+    static void check(Context context, App a, java.util.function.IntConsumer done) {
+        Context c = context.getApplicationContext();
+        BG.execute(() -> {
+            int r = a.installed(c) < a.versionCode ? 0 : -1;
+            if (r != 0) try (InputStream in = new FileInputStream(c.getPackageManager().getApplicationInfo(a.pkg, 0).sourceDir)) {
+                MessageDigest md = MessageDigest.getInstance("SHA-256");
+                byte[] buf = new byte[65536];
+                for (int n; (n = in.read(buf)) > 0; ) md.update(buf, 0, n);
+                StringBuilder hex = new StringBuilder();
+                for (byte b : md.digest()) hex.append(String.format("%02x", b));
+                if (hex.toString().equalsIgnoreCase(a.sha256)) r = 1;
+            } catch (Exception e) {
+                Diary.fail("verify", e);
+            }
+            int end = r;
+            Catalog.UI.post(() -> done.accept(end));
+        });
+    }
+
     static void open(Context c, App a) {
         Intent i = c.getPackageManager().getLaunchIntentForPackage(a.pkg);
         if (i != null) c.startActivity(i); else toast(c, Lang.t("Ye app seedhe open nahi hoti."));

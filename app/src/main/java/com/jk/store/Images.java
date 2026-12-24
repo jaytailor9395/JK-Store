@@ -44,6 +44,23 @@ final class Images {
         });
     }
 
+    /** Widget ke liye; background thread par hi. */
+    static Bitmap load(Context c, String url, int px) throws IOException {
+        byte[] b = bytes(c, url);
+        Bitmap raw = BitmapFactory.decodeByteArray(b, 0, b.length);
+        if (raw == null) throw new IOException("photo nahi khuli");
+        Bitmap out = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas k = new android.graphics.Canvas(out);
+        android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.FILTER_BITMAP_FLAG);
+        android.graphics.BitmapShader s = new android.graphics.BitmapShader(raw, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP);
+        android.graphics.Matrix m = new android.graphics.Matrix();
+        m.setScale(px / (float) raw.getWidth(), px / (float) raw.getHeight());
+        s.setLocalMatrix(m);
+        p.setShader(s);
+        k.drawRoundRect(0, 0, px, px, px * .22f, px * .22f, p);
+        return out;
+    }
+
     private static final long DAY = 24 * 60 * 60 * 1000L;
 
     private static File dir(Context c) { return new File(c.getCacheDir(), "img"); }

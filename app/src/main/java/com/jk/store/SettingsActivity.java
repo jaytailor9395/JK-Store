@@ -25,11 +25,12 @@ public final class SettingsActivity extends PageActivity {
     static final int[] HOURS = {1, 6, 24};
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
-            "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary"};
+            "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz"};
     private static final String[][] PRIVACY = {
         Welcome.TERMS[1], Welcome.TERMS[2],
         {"Permissions", "Installed apps dekhne ki permission sirf Install, Update ya Open button dikhane ke liye hai. Notification ki permission kabhi bhi band kar sakte ho."},
         {"Data hatana", "Phone ka data app uninstall karte hi hat jaata hai. Review app ke page se khud hata sakte ho, uninstall karne se pehle."},
+        {"Voice search", "Mic dabane par awaaz tumhare phone ki voice service (jaise Google) samajhti hai. JK Store awaaz record ya save nahi karta."},
         {"App log", "App log sirf phone me rehta hai aur tabhi kahin jaata hai jab tum use share karo. Isme tumhara naam ya review ka text nahi hota."},
     };
 
@@ -151,6 +152,10 @@ public final class SettingsActivity extends PageActivity {
         choice("Akshar ka size", "size", 1, this::relook, "Chhota", "Normal", "Bada", "Bahut bada");
         group("Motion");
         toggle("Animation kam karo", "Purane phone me app tez lagegi", "calm", false, this::relook);
+        toggle("Halka vibration", "Button dabane par", "buzz", true, null);
+        group("Phone ki home screen");
+        faces();
+        if (Compat.canPin(this)) setting("JK Store widget lagao", "Aaj ki app aur updates ki ginti", arrow(), v -> { if (!Compat.pin(this)) say("Widget home screen par ungli dabakar lagao."); });
     }
 
     private void help() {
@@ -370,6 +375,40 @@ public final class SettingsActivity extends PageActivity {
             r.addView(t, a.lp(0, a.dp(48), 1, 4, 0, 4, 0));
         }
         a.add(r, a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 10, 12, 10, 12));
+    }
+
+    /** Store ke icon ke teen roop. */
+    private void faces() {
+        LinearLayout r = row();
+        String[] names = {"Laal", "Kaala", "Tiranga"};
+        int[] art = {R.mipmap.ic_launcher, R.mipmap.ic_black, R.mipmap.ic_flag};
+        int now = Compat.face(this);
+        for (int i = 0; i < 3; i++) {
+            int n = i;
+            LinearLayout c = column();
+            c.setGravity(Gravity.CENTER);
+            c.setPadding(0, dp(12), 0, dp(10));
+            c.setBackground(box(n == now ? R.color.accent_soft : R.color.surface, 16));
+            android.widget.ImageView v = new android.widget.ImageView(this);
+            v.setImageResource(art[i]);
+            c.addView(v, dp(56), dp(56));
+            TextView t = text(names[i], 14, n == now ? R.color.accent : R.color.muted, true);
+            t.setGravity(Gravity.CENTER);
+            c.addView(t, lp(MATCH, WRAP, 0, 0, 6, 0, 0));
+            c.setSelected(n == now);
+            c.setOnClickListener(x -> {
+                if (n == now) return;
+                buzz(x);
+                Compat.face(this, n);
+                Diary.note("SETTING", "icon = " + n);
+                say("Icon badal gaya. Dikhne me thoda samay lag sakta hai.");
+                render();
+            });
+            r.addView(c, lp(0, WRAP, 1, 4, 0, 4, 0));
+        }
+        TextView t = text("Store ka icon", 16, R.color.ink, true);
+        add(t, lp(MATCH, WRAP, 0, 18, 14, 18, 8));
+        add(r, lp(MATCH, WRAP, 0, 8, 0, 8, 8));
     }
 
     private void colors() {

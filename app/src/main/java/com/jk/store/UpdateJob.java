@@ -59,6 +59,8 @@ public final class UpdateJob extends JobService {
 
     private void check() throws Exception {
         List<App> apps = Catalog.fetch(this);
+        if (Catalog.apps.isEmpty()) Catalog.UI.post(() -> { if (Catalog.apps.isEmpty()) Catalog.apps = apps; });
+        HomeWidget.refresh(this);
         boolean quiet = Notify.quiet(this); // subah wali jaanch me batayenge
         for (App a : apps) {
             if (stopped) return;

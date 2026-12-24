@@ -261,7 +261,11 @@ shot("11-home-apps")
 rotate(True)
 shot("12-home-aada")
 rotate(False)
-find_tap("Install")
+tap_text("Category")
+time.sleep(1.5)
+tap_text("Tools")
+time.sleep(2)
+find_tap("Install")  # Tools ki top app: Namoona A
 time.sleep(2)
 shot("13-allow-screen")
 sh("input keyevent 4")
@@ -282,6 +286,9 @@ rec.wait()
 adb("pull", "/sdcard/i.mp4", "shots/install.mp4")
 sh("input keyevent 4") if not tap_text("Done") and "packageinstaller" in sh("dumpsys window | grep mCurrentFocus") else None
 time.sleep(2)
+
+if not shows("Home"):
+    back()
 
 # My apps: do update hain, sirf C chun kar karo
 tap_text("My apps")
@@ -359,6 +366,184 @@ for page, desc in (("27-notifications", "(?:Notifications|[0-9]+ nayi notificati
     sh("input keyevent 4")
     time.sleep(1.5)
 shot("30-home-final")
+
+
+def want(text, why):
+    if not shows(text):
+        bad.append(f"{why}: '{text}' nahi dikha")
+
+
+def swipe(x1, y1, x2, y2, ms=400):
+    w, h = size()
+    sh(f"input swipe {int(w * x1)} {int(h * y1)} {int(w * x2)} {int(h * y2)} {ms}")
+    time.sleep(1.3)
+
+
+def spot(text):
+    sh("uiautomator dump /sdcard/u.xml")
+    m = re.search(r'text="' + re.escape(text) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat /sdcard/u.xml"))
+    if not m:
+        bad.append(text + " nahi mila")
+        alive()
+        return None
+    a, b, c, d = map(int, m.groups())
+    return (a + c) // 2, (b + d) // 2
+
+
+# --- home: khinch kar refresh, simatti search patti
+w, h = size()
+p = subprocess.Popen(["adb", "shell", f"input swipe {w // 2} {int(h * .36)} {w // 2} {int(h * .8)} 700"])
+time.sleep(.55)
+shot("51-khincha")
+p.wait()
+shot("51b-refresh")
+time.sleep(2)
+for i in range(4):
+    swipe(.5, .7, .5, .45)
+    shot(f"52-home-{i}")
+tap_desc("Search apps")
+time.sleep(2)
+sh("input text crikcet")
+time.sleep(1.5)
+sh("input keyevent 4")
+time.sleep(1)
+shot("53-galat-spelling")
+want("Namoona Cricket", "galat spelling")
+want("Kya tum ye dhoondh rahe ho?", "galat spelling")
+# daba kar menu, phir save
+xy = spot("Namoona Cricket")
+if xy:
+    sh(f"input swipe {xy[0]} {xy[1]} {xy[0]} {xy[1]} 900")
+    time.sleep(1.2)
+    shot("54-menu")
+    want("Share", "menu")
+    tap_text("Save karo")
+    time.sleep(1)
+find_tap("Namoona Cricket")
+time.sleep(2)
+shot("55-cricket")
+tap_desc("Share")
+time.sleep(2)
+shot("56-qr")
+want("Link bhejo", "QR")
+sh("input keyevent 4")
+time.sleep(1)
+back()
+tap_text("Home")
+time.sleep(1)
+tap_text("Search")
+time.sleep(1.5)
+sh("input keyevent 4")
+time.sleep(1)
+shot("57-pichli-search")
+want("Pichli search", "purani search")
+# category: khisko, chhanto
+tap_text("Category")
+time.sleep(1.5)
+tap_text("Games")
+time.sleep(2)
+shot("58-games")
+tap_text("Chhoti size")
+time.sleep(1.5)
+shot("58b-chhoti-size")
+swipe(.85, .6, .1, .6, 250)
+shot("59-khiska")
+want("Namoona B", "category khiskana")
+back()
+# My apps: save, jagah, history, backup
+tap_text("My apps")
+time.sleep(1.5)
+for i in range(2):
+    swipe(.5, .75, .5, .3)
+    shot(f"60-my-apps-{i}")
+find_tap("Update history")
+time.sleep(2)
+shot("61-history")
+want("Version 1.0 install hui", "history")
+back()
+find_tap("Backup aur restore")
+time.sleep(2)
+shot("62-backup")
+tap_text("File save karo")
+time.sleep(4)
+shot("62b-save-screen")
+tap_text("SAVE", dialog=True) or tap_text("Save", dialog=True)
+time.sleep(3)
+if not shows("Backup banao"):
+    bad.append("backup save ke baad wapas nahi aaya")
+    sh("input keyevent 4")
+sh("pm uninstall com.jk.sample.a")
+time.sleep(1)
+find_tap("Backup file chuno")
+time.sleep(4)
+shot("62c-file-chuno")
+tap_text("JK-Store-backup.json", dialog=True)
+time.sleep(3)
+shot("63-restore")
+want("1 apps install karo", "restore")
+back()
+# link se seedha app page: khuli app me aur band app se
+for n in range(2):
+    print(sh(f"am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d 'jkstore://app?id=com.jk.sample.c'").strip())
+    time.sleep(3 if n == 0 else 7)
+    shot(f"64-link-{n}")
+    want("Downloads", "link")
+    if n == 0:
+        sh(f"am force-stop {PKG}")
+        time.sleep(1)
+tap_text("JK Verified")
+time.sleep(2.5)
+shot("65-verified")
+want("✓ Phone me lagi file asli hai", "asli file ki jaanch")
+sh("input keyevent 4")
+time.sleep(1)
+find_tap("Saare version dekho")
+time.sleep(1.5)
+shot("66-versions")
+back()
+if int(sh("getprop ro.build.version.sdk")) >= 25 and "Update all" not in sh(f"dumpsys shortcut {PKG}"):
+    bad.append("icon ke shortcut nahi bane")
+# naya icon aur widget
+part("Dikhawat")
+find_tap("Tiranga")
+time.sleep(3)
+shot("67-icon")
+if "IconFlag" not in sh(f"cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}") + sh(f"dumpsys package {PKG}").split("enabledComponents")[-1][:200]:
+    bad.append("icon nahi badla")
+if shows("Widget lagao") or find_tap("JK Store widget lagao"):
+    time.sleep(3)
+    shot("68-widget-dialog")
+    for t in ("Add to home screen", "Add automatically", "ADD AUTOMATICALLY", "Add to Home screen"):
+        if tap_text(t, dialog=True):
+            break
+    time.sleep(3)
+    sh("input keyevent 3")
+    time.sleep(3)
+    shot("69-phone-home")
+sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
+time.sleep(4)
+if not shows("Phone ki home screen") and not shows("Tiranga"):
+    start()
+    part("Dikhawat")
+find_tap("Laal")
+time.sleep(3)
+back()
+# nayi app ka nishan
+sh(f"am force-stop {PKG}")
+sh(f"run-as {PKG} sed -i /com.jk.sample.e/d shared_prefs/shelf.xml")
+start()
+tap_text("Category")
+time.sleep(1.5)
+shot("70-naya-nishan")
+want("Naya", "nayi app ka nishan")
+tap_text("Settings")
+time.sleep(1.5)
+for i in range(3):
+    swipe(.5, .75, .5, .25)
+time.sleep(2)
+shot("71-tiranga-0")
+time.sleep(.4)
+shot("71-tiranga-1")
 
 # naye settings
 part("Updates aur download")

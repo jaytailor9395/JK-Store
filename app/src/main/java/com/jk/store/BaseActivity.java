@@ -37,6 +37,8 @@ abstract class BaseActivity extends Activity {
     };
 
     void stateChanged() {}
+    Cover cover; // khula hua menu ya sheet
+    final java.util.Map<String, View> rows = new java.util.HashMap<>();
     private App waiting; // "Allow" screen se wapas aane par yahi install hogi
 
     private static int visible;
@@ -227,7 +229,7 @@ abstract class BaseActivity extends Activity {
         return v;
     }
 
-    void clearButtons() { buttons.clear(); }
+    void clearButtons() { buttons.clear(); rows.clear(); }
 
     View actionButton(App a, boolean wide) {
         ActionButton b = new ActionButton(this, a, wide);
@@ -262,6 +264,8 @@ abstract class BaseActivity extends Activity {
         if (firstButton == null) firstButton = action;
         r.addView(action);
         r.setOnClickListener(v -> openDetail(a, r, ic));
+        hold(r, a, ic);
+        rows.put(a.pkg, r);
         return r;
     }
 
@@ -325,6 +329,169 @@ abstract class BaseActivity extends Activity {
         Diary.note("OPEN", a.pkg);
         go(new Intent(this, DetailActivity.class).putExtra("pkg", a.pkg), from, icon, 0, col(R.color.bg), .2f);
     }
+
+    @Override public void onBackPressed() {
+        if (cover != null) cover.close(); else super.onBackPressed();
+    }
+
+    /** Halka sa vibration; Settings se band ho sakta hai. */
+    void buzz(View v) {
+        if (prefs().getBoolean("buzz", true)) v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+    }
+
+    /** Install ya update poora: button ki jagah se khushi. */
+    void cheer(View from) {
+        if (!Compat.animationsOn()) return;
+        from.post(() -> {
+            if (isDestroyed() || !from.isShown()) return;
+            int[] p = new int[2];
+            from.getLocationInWindow(p);
+            buzz(from);
+            ((ViewGroup) getWindow().getDecorView()).addView(new Lively.Party(this, p[0] + from.getWidth() / 2f, p[1] + from.getHeight() / 2f), MATCH, MATCH);
+        });
+    }
+
+    // ---------------------------------------------------------------- app ka menu, share aur jaanch
+
+    void hold(View v, App a, View from) {
+        v.setOnLongClickListener(x -> { quick(a, from); return true; });
+    }
+
+    /** App dabaye rakho: Install, Share, Save. */
+    private void quick(App a, View from) {
+        if (cover != null) return;
+        boolean have = a.installed(this) >= 0, update = a.hasUpdate(this), keep = Shelf.saved(this, a.pkg);
+        Cover.menu(this, from, c -> {
+            LinearLayout top = row();
+            top.setPadding(dp(16), dp(16), dp(16), dp(12));
+            top.addView(icon(a, 48), dp(48), dp(48));
+            LinearLayout m = column();
+            m.addView(oneLine(text(a.name, 16, R.color.ink, true)));
+            m.addView(oneLine(text(Lang.t(a.category) + "  ·  " + a.sizeText(), 13, R.color.muted, false)));
+            top.addView(m, lp(0, WRAP, 1, 12, 0, 0, 0));
+            c.panel.addView(top);
+            if (a.supported()) option(c, R.drawable.ic_update, have && !update ? "Open" : update ? "Update" : "Install", () -> {
+                if (have && !update) Installer.open(this, a); else tapInstall(a);
+            });
+            option(c, R.drawable.ic_share, "Share", () -> share(a));
+            option(c, R.drawable.ic_heart, keep ? "Save se hatao" : "Save karo", () -> save(a));
+            c.panel.addView(new View(this), MATCH, dp(8));
+        });
+    }
+
+    private void option(Cover c, int icon, String name, Runnable go) {
+        TextView t = text(name, 16, R.color.ink, false);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setMinHeight(dp(52));
+        t.setPadding(dp(22), 0, dp(16), 0);
+        t.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0);
+        t.setCompoundDrawablePadding(dp(18));
+        t.setCompoundDrawableTintList(ColorStateList.valueOf(col(R.color.accent)));
+        t.setBackground(box(R.color.bg, 0));
+        t.setOnClickListener(v -> { buzz(v); c.close(); go.run(); });
+        c.panel.addView(t, MATCH, WRAP);
+    }
+
+    void save(App a) {
+        boolean on = Shelf.flip(this, a.pkg);
+        Installer.toast(getApplicationContext(), Lang.t(on ? "Save ho gayi. My apps me milegi." : "Save se hat gayi"));
+        saveChanged();
+    }
+
+    void saveChanged() {}
+
+    void share(App a) {
+        if (cover != null) return;
+        String link = Catalog.link(a);
+        Cover.sheet(this, c -> {
+            TextView t = text(a.name, 21, R.color.ink, true), s = text("Dost ko ye QR scan karne do", 14, R.color.muted, false);
+            t.setGravity(Gravity.CENTER);
+            s.setGravity(Gravity.CENTER);
+            c.panel.addView(t, lp(MATCH, WRAP, 0, 24, 4, 24, 2));
+            c.panel.addView(s, lp(MATCH, WRAP, 0, 24, 0, 24, 16));
+            View q = new Lively.Code(this, link);
+            round(q, 20);
+            c.panel.addView(q, lp(dp(232), dp(232), 0, 0, 0, 0, 16));
+            ((LinearLayout.LayoutParams) q.getLayoutParams()).gravity = Gravity.CENTER_HORIZONTAL;
+            if (Catalog.site.isEmpty()) {
+                TextView n = text("Dost ke phone me JK Store hona chahiye.", 13, R.color.muted, false);
+                n.setGravity(Gravity.CENTER);
+                c.panel.addView(n, lp(MATCH, WRAP, 0, 24, 0, 24, 14));
+            }
+            TextView go = button("Link bhejo", true);
+            go.setOnClickListener(v -> {
+                buzz(v);
+                c.close();
+                Diary.note("SHARE", a.pkg);
+                startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
+                        .putExtra(Intent.EXTRA_TEXT, Lang.f("%s, JK Store par:", a.name) + " " + link), Lang.t("Share karo")));
+            });
+            c.panel.addView(go, lp(MATCH, WRAP, 0, 24, 0, 24, 0));
+        });
+    }
+
+    /** "JK Verified" ka matlab, aur phone me lagi file ki asli jaanch. */
+    void verified(App a) {
+        if (cover != null) return;
+        Cover.sheet(this, c -> {
+            View s = new Lively.Seal(this);
+            c.panel.addView(s, lp(dp(72), dp(72), 0, 0, 4, 0, 12));
+            ((LinearLayout.LayoutParams) s.getLayoutParams()).gravity = Gravity.CENTER_HORIZONTAL;
+            TextView t = text("JK Verified", 21, R.color.ink, true), w = text("Install se pehle har file ka fingerprint JK Store ki list se milaya jaata hai. Zara bhi badli ho to install nahi hoti.", 15, R.color.muted, false);
+            t.setGravity(Gravity.CENTER);
+            w.setGravity(Gravity.CENTER);
+            c.panel.addView(t, lp(MATCH, WRAP, 0, 24, 0, 24, 6));
+            c.panel.addView(w, lp(MATCH, WRAP, 0, 28, 0, 28, 14));
+            TextView now = text(a.installed(this) < 0 ? "Abhi phone me nahi hai" : "Phone wali file jaanch raha hoon…", 15, R.color.ink, true);
+            now.setGravity(Gravity.CENTER);
+            now.setPadding(dp(16), dp(14), dp(16), dp(14));
+            now.setBackground(box(R.color.surface, 16));
+            c.panel.addView(now, lp(MATCH, WRAP, 0, 24, 0, 24, 10));
+            TextView id = text("SHA-256  " + a.sha256.replaceAll("(.{16})(?=.)", "$1 "), 12, R.color.muted, false);
+            id.setGravity(Gravity.CENTER);
+            id.setTypeface(Typeface.MONOSPACE);
+            c.panel.addView(id, lp(MATCH, WRAP, 0, 24, 0, 24, 0));
+            if (a.installed(this) >= 0) Installer.check(this, a, r -> now.setText(Lang.t(r == 1 ? "✓ Phone me lagi file asli hai" : r == 0 ? "Phone me purana version hai, pehle update karo" : "Phone wali file JK Store ki file se alag hai")));
+        });
+    }
+
+    /** Bada card: "Aaj ki app" aur category ki top app. */
+    View spotlight(App a, String label, int tone) {
+        int tint = getColor(TINT[tone % TINT.length]), ink = getColor(INK[tone % INK.length]);
+        FrameLayout f = new FrameLayout(this);
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(tint);
+        g.setCornerRadius(dp(28));
+        f.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22808080), g, g));
+        LinearLayout r = row();
+        r.setPadding(dp(20), dp(20), dp(20), dp(20));
+        LinearLayout m = column();
+        TextView l = text(label, 13, R.color.ink, true);
+        l.setTextColor(ink);
+        m.addView(l);
+        TextView n = text(a.name, 24, R.color.ink, true);
+        n.setMaxLines(2);
+        n.setEllipsize(TextUtils.TruncateAt.END);
+        m.addView(n, lp(MATCH, WRAP, 0, 0, 6, 0, 0));
+        TextView s = text(a.summary.isEmpty() ? a.description : a.summary, 14, R.color.muted, false);
+        s.setMaxLines(2);
+        s.setEllipsize(TextUtils.TruncateAt.END);
+        m.addView(s, lp(MATCH, WRAP, 0, 0, 4, 0, 14));
+        View act = actionButton(a, false);
+        if (firstButton == null) firstButton = act;
+        m.addView(act);
+        r.addView(m, new LinearLayout.LayoutParams(0, WRAP, 1));
+        View ic = icon(a, 108);
+        r.addView(new Lively.Bob(this, ic), lp(dp(108), dp(108), 0, 16, 0, 0, 0));
+        r.setClipChildren(false);
+        f.addView(r, MATCH, WRAP);
+        f.setOnClickListener(v -> go(new Intent(this, DetailActivity.class).putExtra("pkg", a.pkg), f, ic, 28, tint, .2f));
+        hold(f, a, ic);
+        return f;
+    }
+
+    static final int[] TINT = {R.color.accent_soft, R.color.soft_1, R.color.soft_2, R.color.soft_3, R.color.soft_4, R.color.soft_5};
+    static final int[] INK = {R.color.accent, R.color.accent_1, R.color.accent_2, R.color.accent_3, R.color.accent_4, R.color.accent_5};
 
     void info(String page, View from) {
         go(new Intent(this, InfoActivity.class).putExtra("page", page), from, null, 18, col(R.color.surface), 0);

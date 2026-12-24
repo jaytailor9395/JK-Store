@@ -16,6 +16,9 @@ import android.widget.TextView;
 public final class DetailActivity extends BaseActivity {
     private LinearLayout body;
     private Reviews.Page page;
+    private LinearLayout bar;
+    private Lively.Heart heart;
+    private boolean allVersions;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -25,7 +28,9 @@ public final class DetailActivity extends BaseActivity {
         back.setContentDescription(Lang.t("Back"));
         back.setBackground(box(R.color.bg, 24));
         back.setOnClickListener(v -> finish());
-        root.addView(back, lp(dp(48), dp(48), 0, 8, 8, 0, 0));
+        bar = row();
+        bar.addView(back, dp(48), dp(48));
+        root.addView(bar, lp(MATCH, WRAP, 0, 8, 8, 8, 0));
         ScrollView sc = new ScrollView(this);
         body = column();
         body.setPadding(0, dp(8), 0, dp(32));
@@ -43,12 +48,18 @@ public final class DetailActivity extends BaseActivity {
 
     @Override LinearLayout sheet() { return body; }
 
+    @Override void saveChanged() {
+        App a = Catalog.find(getIntent().getStringExtra("pkg"));
+        if (a != null && heart != null) heart.set(Shelf.saved(this, a.pkg));
+    }
+
     @Override void render() {
         App a = Catalog.find(getIntent().getStringExtra("pkg"));
         if (a == null) { finish(); return; }
         clearButtons();
         Notify.clear(this, a.pkg);
         body.removeAllViews();
+        tools(a);
 
         LinearLayout top = row();
         View ic = icon(a, 80);
@@ -58,6 +69,13 @@ public final class DetailActivity extends BaseActivity {
         m.addView(text(a.name, 22, R.color.ink, true));
         String by = a.developer.isEmpty() ? a.category : a.developer + "  ·  " + Lang.t(a.category);
         if (!by.isEmpty()) m.addView(text(by, 14, R.color.accent, true), lp(WRAP, WRAP, 0, 0, 2, 0, 0));
+        LinearLayout ok = row();
+        ok.setGravity(Gravity.CENTER_VERTICAL);
+        ok.setMinimumHeight(dp(36));
+        ok.addView(new Lively.Seal(this), dp(20), dp(20));
+        ok.addView(text("JK Verified", 13, R.color.muted, true), lp(WRAP, WRAP, 0, 6, 0, 0, 0));
+        ok.setOnClickListener(v -> verified(a));
+        m.addView(ok);
         top.addView(m, lp(0, WRAP, 1, 16, 0, 0, 0));
         body.addView(top, lp(MATCH, WRAP, 0, 20, 0, 20, 0));
 
@@ -100,12 +118,81 @@ public final class DetailActivity extends BaseActivity {
         }
         section("About this app", a.description.isEmpty() ? a.summary : a.description);
         section("What's new", a.whatsNew);
+        versions(a);
         section("Last updated", a.updated.length() >= 10 ? a.updated.substring(0, 10) : a.updated);
         if (Reviews.on()) {
             LinearLayout box = column();
             body.addView(box, lp(MATCH, WRAP, 0, 20, 24, 20, 0));
             reviews(box, a);
         }
+        similar(a);
+    }
+
+    /** Upar daayein: save aur share. */
+    private void tools(App a) {
+        if (heart != null) return;
+        bar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        heart = new Lively.Heart(this, Shelf.saved(this, a.pkg));
+        heart.setBackground(box(R.color.bg, 24));
+        heart.setOnClickListener(v -> { buzz(v); save(a); });
+        bar.addView(heart, dp(48), dp(48));
+        ImageView s = new ImageView(this);
+        s.setImageResource(R.drawable.ic_share);
+        s.setImageTintList(android.content.res.ColorStateList.valueOf(col(R.color.ink)));
+        s.setPadding(dp(12), dp(12), dp(12), dp(12));
+        s.setBackground(box(R.color.bg, 24));
+        s.setContentDescription(Lang.t("Share"));
+        s.setOnClickListener(v -> { buzz(v); share(a); });
+        bar.addView(s, dp(48), dp(48));
+    }
+
+    /** Purane version ka safar. */
+    private void versions(App a) {
+        if (a.history.size() < 2) return;
+        body.addView(text("Version history", 18, R.color.ink, true), lp(MATCH, WRAP, 0, 20, 24, 20, 8));
+        int n = allVersions ? a.history.size() : Math.min(3, a.history.size());
+        for (int i = 0; i < n; i++) {
+            String[] h = a.history.get(i);
+            LinearLayout r = row(), m = column(), t = row();
+            r.setGravity(Gravity.TOP);
+            r.addView(new Lively.Rail(this, i == 0, i == n - 1), dp(28), MATCH);
+            t.addView(text(Lang.f("Version %s", h[0]), 16, R.color.ink, true), new LinearLayout.LayoutParams(0, WRAP, 1));
+            t.addView(text(h[1].length() >= 10 ? h[1].substring(0, 10) : h[1], 13, R.color.muted, false));
+            m.addView(t);
+            if (!h[2].isEmpty()) m.addView(text(h[2], 14, R.color.muted, false));
+            r.addView(m, lp(0, WRAP, 1, 10, 0, 0, i == n - 1 ? 0 : 16));
+            body.addView(r, lp(MATCH, WRAP, 0, 16, 0, 20, 0));
+        }
+        if (n == a.history.size()) return;
+        TextView more = button("Saare version dekho", false);
+        more.setOnClickListener(v -> { buzz(v); allVersions = true; render(); });
+        body.addView(more, lp(MATCH, WRAP, 0, 20, 14, 20, 0));
+    }
+
+    /** Usi category ki baaki apps. */
+    private void similar(App a) {
+        java.util.List<App> s = new java.util.ArrayList<>();
+        for (App x : Catalog.apps) if (x != a && x.category.equals(a.category)) s.add(x);
+        if (s.isEmpty()) return;
+        java.util.Collections.sort(s, (x, y) -> Long.compare(y.downloads, x.downloads));
+        body.addView(text("Aisi hi aur apps", 18, R.color.ink, true), lp(MATCH, WRAP, 0, 20, 28, 20, 12));
+        HorizontalScrollView hs = new HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout r = row();
+        r.setGravity(Gravity.TOP);
+        r.setPadding(dp(20), 0, dp(4), 0);
+        for (App x : s.subList(0, Math.min(8, s.size()))) {
+            LinearLayout c = column();
+            View ic = icon(x, 92);
+            c.addView(ic, dp(92), dp(92));
+            c.addView(oneLine(text(x.name, 14, R.color.ink, false)), lp(dp(92), WRAP, 0, 0, 8, 0, 0));
+            c.addView(text(x.sizeText(), 12, R.color.muted, false));
+            c.setOnClickListener(v -> openDetail(x, ic, ic));
+            hold(c, x, ic);
+            r.addView(c, lp(WRAP, WRAP, 0, 0, 0, 14, 0));
+        }
+        hs.addView(r);
+        body.addView(hs);
     }
 
     // ---------------------------------------------------------------- rating aur review

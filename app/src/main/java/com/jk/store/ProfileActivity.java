@@ -73,6 +73,31 @@ public final class ProfileActivity extends PageActivity {
         stat(s, have, "Installed apps");
         stat(s, updates, "Updates baaki");
         body.addView(s, lp(MATCH, WRAP, 0, 14, 24, 14, 0));
+        badges();
+    }
+
+    /** Mile hue badge rang me, baaki ka raasta patti me. */
+    private void badges() {
+        heading("Badge");
+        int[] now = Shelf.progress(this);
+        for (int i = 0; i < now.length; i++) {
+            boolean won = now[i] >= Shelf.GOAL[i];
+            LinearLayout r = row(), m = column();
+            r.setBackground(box(R.color.surface, 18));
+            r.setPadding(dp(14), dp(12), dp(16), dp(12));
+            FrameLayout medal = new FrameLayout(this);
+            medal.setBackground(circle(won ? getColor(BRANDS[i]) : col(R.color.line)));
+            TextView t = text(won ? "★" : String.valueOf(Shelf.GOAL[i]), 20, won ? R.color.on_brand : R.color.muted, true);
+            t.setGravity(Gravity.CENTER);
+            medal.addView(t, MATCH, MATCH);
+            r.addView(medal, dp(48), dp(48));
+            m.addView(text(Shelf.BADGES[i], 16, R.color.ink, true));
+            m.addView(text(won ? "Mil gaya!" : Shelf.HOW[i], 13, R.color.muted, false));
+            if (!won) m.addView(new Lively.Share(this, new long[] {now[i], Shelf.GOAL[i] - now[i]}, new int[] {getColor(INK[i]), col(R.color.line)}), lp(MATCH, dp(6), 0, 0, 8, 0, 2));
+            r.addView(m, lp(0, WRAP, 1, 14, 0, 0, 0));
+            if (!won) r.addView(text(now[i] + "/" + Shelf.GOAL[i], 14, R.color.muted, true), lp(WRAP, WRAP, 0, 12, 0, 0, 0));
+            body.addView(r, lp(MATCH, WRAP, 0, 20, 0, 20, 10));
+        }
     }
 
     private void showFace() {

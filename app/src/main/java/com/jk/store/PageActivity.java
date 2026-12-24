@@ -2,15 +2,20 @@ package com.jk.store;
 
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 /** Peeche ke teer aur title wala saada page (notifications, profile). */
 abstract class PageActivity extends BaseActivity {
     LinearLayout body, head;
+    TextView name;
+    Pull scroll;
 
     abstract String title();
+
+    /** Title ke neeche tikne wali patti (jaise filter); zaroorat na ho to null. */
+    View belowHead() { return null; }
 
     @Override LinearLayout sheet() { return body; }
 
@@ -24,9 +29,11 @@ abstract class PageActivity extends BaseActivity {
         back.setBackground(box(R.color.bg, 24));
         back.setOnClickListener(v -> finish());
         head.addView(back, dp(48), dp(48));
-        head.addView(text(title(), 22, R.color.ink, true), lp(0, WRAP, 1, 8, 0, 0, 0));
+        head.addView(name = text(title(), 22, R.color.ink, true), lp(0, WRAP, 1, 8, 0, 0, 0));
         root.addView(head, lp(MATCH, WRAP, 0, 8, 8, 12, 4));
-        ScrollView sc = new ScrollView(this);
+        View more = belowHead();
+        if (more != null) root.addView(more, lp(MATCH, WRAP, 0, 0, 0, 0, 4));
+        Pull sc = scroll = new Pull(this);
         sc.setClipToPadding(false);
         body = column();
         sc.addView(body);

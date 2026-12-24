@@ -17,6 +17,7 @@ final class App {
     int minSdk;
     final List<String> shots = new ArrayList<>();
     final List<String> abis = new ArrayList<>();
+    final List<String[]> history = new ArrayList<>(); // version, tareekh, kya badla; naya upar
 
     static App from(JSONObject o, String base) throws JSONException {
         App a = new App();
@@ -42,6 +43,11 @@ final class App {
         for (int i = 0; s != null && i < s.length(); i++) a.shots.add(abs(s.getString(i), base));
         JSONArray n = o.optJSONArray("abis");
         for (int i = 0; n != null && i < n.length(); i++) a.abis.add(n.getString(i));
+        JSONArray h = o.optJSONArray("history");
+        for (int i = 0; h != null && i < h.length(); i++) {
+            JSONObject x = h.getJSONObject(i);
+            a.history.add(new String[] {x.optString("versionName"), x.optString("updated"), x.optString("whatsNew")});
+        }
         return a;
     }
 
