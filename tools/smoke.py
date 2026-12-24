@@ -26,6 +26,10 @@ def shot(name):
 def alive():
     """App crash hui to wahin ruko, wajah chhapo."""
     log = adb("logcat", "-d", "-b", "crash").stdout.decode(errors="replace")
+    if "system_server" in log or "DeadSystemException" in log:  # emulator khud gira, hamari app nahi: ek baar aur
+        print("EMULATOR KA SYSTEM GIRA, dobara", flush=True)
+        open("shots/retry", "w").close()
+        sys.exit(3)
     if "FATAL EXCEPTION" in log and PKG in log:
         print("CRASH:", log[-5000:], flush=True)
         with open("shots/crash.txt", "w") as f:
@@ -112,6 +116,11 @@ def onboarding(tag):
 dp = int(re.findall(r"(\d+)", sh("wm density"))[-1]) / 160
 W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
 print("screen", W, H, "dp", dp)
+if "again" in sys.argv:
+    time.sleep(60)
+    adb("wait-for-device")
+    for x in (PKG, "com.jk.sample.a", "com.jk.sample.b", "com.jk.sample.c"):
+        adb("uninstall", x)
 print(adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk").stdout.decode())
 adb("logcat", "-G", "16M")
 adb("logcat", "-c")
@@ -669,6 +678,7 @@ def fill_report():
     time.sleep(1)
 
 
+sh("locksettings clear --old 1234")  # tareekh badalne par phone khud lock na ho
 # --- broadcast
 tap_text("Home")
 time.sleep(1.5)
@@ -746,6 +756,8 @@ adb("wait-for-device")
 real = int(time.time())
 sh("date 102912002027.00")
 if "2027" in sh("date"):
+    sh("input keyevent 224")
+    sh("input keyevent 82")
     sh(f"am force-stop {PKG}")
     start()
     t = now_line()

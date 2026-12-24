@@ -9,7 +9,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
@@ -39,7 +39,7 @@ jobs:
           arch: x86_64
           profile: ${{ matrix.profile }}
           disable-animations: false
-          script: python3 tools/smoke.py
+          script: python3 tools/smoke.py || { [ -f shots/retry ] && rm shots/retry && python3 tools/smoke.py again; }
       - name: Shots aur bina-sign APK ko alag branch me rakho
         if: always()
         run: |
