@@ -20,12 +20,13 @@ import java.util.List;
 
 /** Settings ka ek vibhag: updates, notifications, dikhawat, suraksha, log, madad ya jaankari. */
 public final class SettingsActivity extends PageActivity {
-    static final String[] PARTS = {"Updates aur download", "Notifications", "Dikhawat", "Suraksha", "App log", "Madad", "Jaankari"};
-    static final int[] ICONS = {R.drawable.ic_update, R.drawable.ic_bell, R.drawable.ic_paint, R.drawable.ic_shield, R.drawable.ic_log, R.drawable.ic_help, R.drawable.ic_info};
+    static final String[] PARTS = {"Updates aur download", "Notifications", "Dikhawat", "Suraksha", "App log", "Madad", "Jaankari", "Festival"};
+    static final int[] ORDER = {0, 1, 2, 7, 3, 4, 5, 6}; // screen par kis kram me
+    static final int[] ICONS = {R.drawable.ic_update, R.drawable.ic_bell, R.drawable.ic_paint, R.drawable.ic_shield, R.drawable.ic_log, R.drawable.ic_help, R.drawable.ic_info, R.drawable.ic_fest};
     static final int[] HOURS = {1, 6, 24};
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
-            "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz"};
+            "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast"};
     private static final String[][] PRIVACY = {
         Welcome.TERMS[1], Welcome.TERMS[2],
         {"Permissions", "Installed apps dekhne ki permission sirf Install, Update ya Open button dikhane ke liye hai. Notification ki permission kabhi bhi band kar sakte ho."},
@@ -48,6 +49,7 @@ public final class SettingsActivity extends PageActivity {
             case 2: return "Theme, rang, bhasha aur akshar";
             case 3: return p.getBoolean("lock", false) ? "App lock on hai" : "App lock aur screenshot";
             case 4: return "Poore app ka log banao aur share karo";
+            case 7: { int f = Fest.now(a); return !Fest.on(a) ? "Tahevar ki design band hai" : f < 0 ? "Tahevar aate hi app sajegi" : Lang.f("Abhi: %s", Fest.NAME[f]); }
             case 5: return "Sawal, problem, community aur share";
             default: return "About, kya naya hai, privacy aur terms";
         }
@@ -59,7 +61,7 @@ public final class SettingsActivity extends PageActivity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (b != null) only = b.getString("only", "");
+        if (b != null) { only = b.getString("only", ""); allDays = b.getBoolean("days"); }
         View i = bubble(ICONS[part()], part(), 40);
         head.addView(i, 1, lp(dp(40), dp(40), 0, 4, 0, 4, 0));
         morphIcon(i);
@@ -68,6 +70,7 @@ public final class SettingsActivity extends PageActivity {
     @Override protected void onSaveInstanceState(Bundle b) {
         super.onSaveInstanceState(b);
         b.putString("only", only);
+        b.putBoolean("days", allDays);
     }
 
     private SharedPreferences p() { return prefs(); }
@@ -100,6 +103,7 @@ public final class SettingsActivity extends PageActivity {
             case 3: group(null); lock(); break;
             case 4: diary(); break;
             case 5: help(); break;
+            case 7: festival(); break;
             default: about();
         }
         group = null;
@@ -138,6 +142,7 @@ public final class SettingsActivity extends PageActivity {
         toggle("Nayi app aane par", null, "notify_new", true, null);
         toggle("Naya version aane par", null, "notify_update", true, null);
         toggle("Update ho jaane par", null, "notify_done", true, null);
+        toggle("JK Channel ka message", null, "notify_cast", true, null);
         group("Aaram ka samay");
         toggle("Shaant samay", "Raat 10 se subah 7 tak notification nahi", "quiet", false, null);
     }
@@ -163,6 +168,7 @@ public final class SettingsActivity extends PageActivity {
         page(InfoActivity.HELP, "Sawal aur unke jawab");
         page(InfoActivity.REPORT, "Phone ki jaankari ke saath message taiyar hoga");
         group("Judo aur batao");
+        setting("JK Channel", "JK ke saare message ek jagah", arrow(), v -> CastView.channel(this, v));
         page(InfoActivity.COMMUNITY, "WhatsApp, Telegram, Discord aur baaki");
         rate();
         setting("JK Store share karo", "App ki file dost ko bhejo", arrow(), v -> share());
@@ -377,6 +383,78 @@ public final class SettingsActivity extends PageActivity {
         a.add(r, a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 10, 12, 10, 12));
     }
 
+    // ---------------------------------------------------------------- tahevar
+
+    private void festival() {
+        int now = Fest.now(this), day = Fest.today(this);
+        Fest.Day cur = Fest.at(day);
+        body.addView(now >= 0 ? Festive.card(this, now, Fest.testing(this) ? "Testing" : "Abhi chal raha hai", Fest.WISH[now], Fest.line(this, now))
+                : text("Abhi koi tahevar nahi. 5 din pehle design apne aap aayegi aur 5 din baad chali jayegi.", 15, R.color.muted, false),
+                lp(MATCH, now >= 0 ? dp(168) : WRAP, 0, 20, 8, 20, 0));
+        group(null);
+        toggle("Tahevar ki design", "5 din pehle se 5 din baad tak, apne aap", "fest", true, this::relook);
+        long t = Clock.now();
+        setting("India ka samay (server se)", t == 0 ? "Internet aate hi milega" : Clock.text(t), text("IST", 13, R.color.muted, true), v -> render());
+        if (Fest.TESTING) testing(now);
+        group("Aane wale tahevar");
+        int n = 0;
+        for (Fest.Day d : Fest.all()) {
+            if (d.to < day || !allDays && n >= 6) continue;
+            n++;
+            LinearLayout r = row();
+            r.setPadding(dp(16), dp(10), dp(18), dp(10));
+            r.addView(new Festive.Stamp(this, d.id), dp(42), dp(42));
+            LinearLayout m = column();
+            m.addView(text(Fest.NAME[d.id], 16, R.color.ink, true));
+            m.addView(text(Lang.f("Design: %s se %s", Clock.date(d.from - Fest.AROUND, "d MMM"), Clock.date(d.to + Fest.AROUND, "d MMM")), 13, R.color.muted, false));
+            r.addView(m, lp(0, WRAP, 1, 14, 0, 8, 0));
+            r.addView(text(Clock.date(d.from, "d MMM yyyy"), 14, d == cur ? R.color.accent : R.color.ink, true));
+            sheet().addView(r);
+        }
+        if (!allDays) setting("2031 tak ki saari tareekhein", Lang.f("%d tahevar", Fest.all().size()), arrow(), v -> { allDays = true; render(); });
+        body.addView(text("Kuch tahevar chand ya panchang par hain, unme 1 din ka farak ho sakta hai.", 13, R.color.muted, false), lp(MATCH, WRAP, 0, 24, 12, 24, 0));
+    }
+
+    private boolean allDays;
+
+    /** Sirf jaanch ke liye: koi bhi tahevar abhi dekho. */
+    private void testing(int now) {
+        SharedPreferences p = p();
+        int test = p.getInt("fest_test", -1), date = p.getInt("fest_date", 0);
+        group("Testing");
+        if (Fest.testing(this)) setting("Automatic par wapas jao", test >= 0 ? Lang.f("Abhi: %s", Fest.NAME[test]) : Lang.f("Abhi ki tareekh: %s", Clock.date(date, "d MMM yyyy")), text("↺", 22, R.color.accent, true), v -> test(-1, 0));
+        int cols = Math.max(3, Math.min(6, roomDp() / 118));
+        LinearLayout line = null;
+        for (int i = 0; i < Fest.ID.length; i++) {
+            int id = i;
+            LinearLayout c = column();
+            c.setGravity(Gravity.CENTER_HORIZONTAL);
+            c.setPadding(dp(4), dp(10), dp(4), dp(10));
+            c.setBackground(box(test == i ? R.color.accent_soft : R.color.surface, 16));
+            c.addView(new Festive.Stamp(this, i), dp(50), dp(50));
+            TextView n = text(Fest.NAME[i], 12, test == i ? R.color.accent : R.color.ink, true);
+            n.setGravity(Gravity.CENTER);
+            n.setMinLines(2);
+            c.addView(n, lp(MATCH, WRAP, 0, 0, 6, 0, 0));
+            c.setSelected(test == i);
+            c.setOnClickListener(v -> { buzz(v); test(id, 0); });
+            if (i % cols == 0) add(line = row(), lp(MATCH, WRAP, 0, 8, i == 0 ? 8 : 0, 8, 0));
+            line.addView(c, lp(0, WRAP, 1, 2, 2, 2, 2));
+        }
+        while (line.getChildCount() < cols) line.addView(new View(this), lp(0, 1, 1, 2, 0, 2, 0));
+        setting("Tareekh daal kar dekho", date == 0 ? "Us din app kaisi dikhegi" : Clock.date(date, "d MMM yyyy"), arrow(), v -> {
+            String[] x = Clock.date(Fest.today(this) == 0 ? Clock.day(2027, 1, 14) : Fest.today(this), "yyyy-MM-dd").split("-");
+            new android.app.DatePickerDialog(this, (q, y, m, d) -> test(-1, Clock.day(y, m + 1, d)), Integer.parseInt(x[0]), Integer.parseInt(x[1]) - 1, Integer.parseInt(x[2])).show();
+        });
+        setting("Splash dobara dekho", "Home par jaakar chalegi", arrow(), v -> { MainActivity.wantSplash = true; finish(); });
+    }
+
+    private void test(int id, int day) {
+        p().edit().putInt("fest_test", id).putInt("fest_date", day).putBoolean("fest", true).apply();
+        Diary.note("SETTING", "festival test = " + (id >= 0 ? Fest.ID[id] : day > 0 ? Clock.date(day, "yyyy-MM-dd") : "automatic"));
+        relook();
+    }
+
     /** Store ke icon ke teen roop. */
     private void faces() {
         LinearLayout r = row();
@@ -437,6 +515,7 @@ public final class SettingsActivity extends PageActivity {
             r.addView(hit, new LinearLayout.LayoutParams(0, a.dp(48), 1));
         }
         c.addView(r, a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 0, 0, 0, 0));
+        if (fest >= 0) c.addView(text("Tahevar ke dauraan uska rang chalta hai, baad me tumhara.", 13, R.color.muted, false), lp(MATCH, WRAP, 0, 8, 2, 8, 4));
         a.add(c, a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 10, 8, 10, 8));
     }
 

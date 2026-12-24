@@ -147,5 +147,76 @@
    "image": "tools/testdata/banner.png"
   }
  ],
- "reviews": {}
+ "reviews": {},
+ "festivals": [],
+ "broadcast": [
+  {
+   "id": "t1",
+   "title": "Navi app aave chhe",
+   "text": "JK Sport ka naya roop jaldi",
+   "show": [
+    "card",
+    "notification"
+   ],
+   "from": "2026-12-24 09:00",
+   "to": "2031-12-31 23:59",
+   "countdown": "2031-12-31 20:00",
+   "button": "App dekho",
+   "open": "app:com.jk.sample.c"
+  },
+  {
+   "id": "t2",
+   "title": "",
+   "text": "Aaj raat 8 baje live match, app khuli rakhna aur doston ko bhi batana",
+   "show": [
+    "patti"
+   ],
+   "from": "2026-12-24 08:00",
+   "to": "2031-12-31 23:59"
+  },
+  {
+   "id": "t3",
+   "title": "Badi khabar",
+   "text": "JK Store ab tahevar par khud sajta hai. Settings me Festival kholo.",
+   "show": [
+    "popup"
+   ],
+   "from": "2026-12-24 07:00",
+   "to": "2031-12-31 23:59",
+   "button": "JK Channel kholo",
+   "open": "channel"
+  },
+  {
+   "id": "t4",
+   "title": "Happy Diwali",
+   "text": "JK ki taraf se shubhkamnayein",
+   "festival": "diwali",
+   "show": [],
+   "from": "2026-12-24 06:00"
+  },
+  {
+   "id": "t5",
+   "title": "Bhavishya wala",
+   "text": "Abhi nahi dikhna chahiye",
+   "show": [
+    "card",
+    "patti",
+    "popup"
+   ],
+   "from": "2031-12-30 06:00"
+  },
+  {
+   "id": "t6",
+   "title": "Sirf khaas app walon ko",
+   "text": "Ye nahi dikhna chahiye",
+   "show": [
+    "card"
+   ],
+   "from": "2026-12-24 10:00",
+   "to": "2031-12-31 23:59",
+   "apps": [
+    "com.nahi.hai"
+   ]
+  }
+ ]
 }

@@ -4,7 +4,7 @@
 Naam, version, size, icon APK ke andar se aate hain.
 Extra jaankari (optional): store/<package>/info.json, icon.png, screenshots/*.png
 """
-import glob, hashlib, json, os, re, subprocess, sys, tempfile, urllib.request, zipfile
+import datetime, glob, hashlib, json, os, re, subprocess, sys, tempfile, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(ROOT, "store")
@@ -160,6 +160,35 @@ def site():
         return ""
 
 
+def news(name, need, old, failed):
+    """broadcast.json / festivals.json. Galti ho to purani list chalti rahe aur Actions me laal nishan aaye."""
+    try:
+        rows = load(name, [])
+        if not isinstance(rows, list):
+            raise ValueError("sabse bahar [ ] hona chahiye")
+        seen = set()
+        for i, x in enumerate(rows, 1):
+            for k, rule in need.items():
+                v = x.get(k, "")
+                if not (isinstance(v, str) and re.fullmatch(rule, v)):
+                    raise ValueError(f"{i} number me '{k}' theek nahi: {v!r}")
+                for m in re.findall(r"\d{4}-\d\d-\d\d(?: \d\d:\d\d)?", v if k in ("from", "to", "countdown", "date", "end") else ""):
+                    datetime.datetime.strptime(m, "%Y-%m-%d %H:%M" if " " in m else "%Y-%m-%d")
+            if "id" in need and name == "broadcast.json":
+                if x["id"] in seen:
+                    raise ValueError(f"id {x['id']!r} do baar hai")
+                seen.add(x["id"])
+        return rows
+    except (ValueError, AttributeError) as e:
+        failed.append(f"store/{name}: {e}")
+        return old
+
+
+WHEN = r"\d{4}-\d\d-\d\d( \d\d:\d\d)?"
+CAST = {"id": r"[\w-]{1,40}", "from": WHEN, "to": f"({WHEN})?", "countdown": f"({WHEN})?"}
+FEST = {"id": r"[a-z]+", "date": r"\d{4}-\d\d-\d\d", "end": r"(\d{4}-\d\d-\d\d)?"}
+
+
 def gh_fetch(asset, path):
     with open(path, "wb") as f:
         subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream",
@@ -167,16 +196,19 @@ def gh_fetch(asset, path):
 
 
 if __name__ == "__main__":
-    old = json.load(open(OUT, encoding="utf-8"))["apps"] if os.path.exists(OUT) else []
+    was = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {"apps": []}
+    old = was["apps"]
     apps, failed = build(releases(), gh_fetch, old)
     conf = load("reviews.json", {})
     add_ratings(apps, conf)
     contact = load("contact.json", {})
     contact["site"] = contact.get("site") or site()
+    casts, fests = news("broadcast.json", CAST, was.get("broadcast", []), failed), news("festivals.json", FEST, was.get("festivals", []), failed)
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"apps": apps, "banners": load("banners.json", []), "reviews": conf, "contact": contact}, f, ensure_ascii=False, indent=1)
+        json.dump({"apps": apps, "banners": load("banners.json", []), "reviews": conf, "contact": contact,
+                   "festivals": fests, "broadcast": casts}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"{len(apps)} apps store me hain")
     for x in failed:
-        print(f"::error::APK add nahi hui - {x}")
+        print(f"::error::Add nahi hua - {x}")
     sys.exit(1 if failed else 0)

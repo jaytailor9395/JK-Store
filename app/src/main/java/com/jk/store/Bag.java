@@ -12,7 +12,7 @@ final class Bag {
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG), line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path body = new Path(), handle = new Path(), letters = new Path(), big = new Path();
     private final Matrix at = new Matrix();
-    private final int brand;
+    int brand;
 
     Bag(int brand) {
         this.brand = brand;
@@ -62,10 +62,14 @@ final class Bag {
     static final class Logo extends View {
         private final Bag bag;
         private final Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final int fest;
+        private final Scenery art = new Scenery(1);
 
         Logo(Context c) {
             super(c);
-            int brand = c.getColor(R.color.brand);
+            boolean app = c instanceof BaseActivity;
+            fest = app ? ((BaseActivity) c).fest : -1;
+            int brand = fest >= 0 ? ((BaseActivity) c).col(R.color.brand) : c.getColor(R.color.brand);
             bag = new Bag(brand);
             bg.setColor(brand);
         }
@@ -74,6 +78,7 @@ final class Bag {
             float s = getWidth();
             c.drawRoundRect(0, 0, s, s, s * Intro.CORNER, s * Intro.CORNER, bg);
             bag.draw(c, s / 2, s / 2, s * 1.5f, 1, 1, 0);
+            if (fest >= 0) art.mark(fest, c, 0, 0, s, 2.6f); // topi, patang, diya: kone se thoda bahar
         }
     }
 }

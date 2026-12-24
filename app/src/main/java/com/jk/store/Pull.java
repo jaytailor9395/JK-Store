@@ -22,6 +22,7 @@ final class Pull extends ScrollView {
     private static final PathInterpolator EASE = new PathInterpolator(.2f, .7f, .2f, 1);
     private final BaseActivity a;
     private final Bag bag;
+    private final Scenery art;
     private final Paint red = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float d, slop, need;
     Runnable refresh, moved;
@@ -40,7 +41,8 @@ final class Pull extends ScrollView {
         d = getResources().getDisplayMetrics().density;
         slop = ViewConfiguration.get(a).getScaledTouchSlop();
         need = 76 * d;
-        int brand = a.getColor(R.color.brand);
+        int brand = a.fest >= 0 ? a.col(R.color.brand) : a.getColor(R.color.brand);
+        art = new Scenery(d);
         bag = new Bag(brand);
         red.setColor(brand);
     }
@@ -178,6 +180,7 @@ final class Pull extends ScrollView {
             float w = s / 2 * sx, h = s / 2 * sy, foot = cy + s / 2;
             c.drawRoundRect(cx - w, foot - 2 * h, cx + w, foot, s * Intro.CORNER, s * Intro.CORNER, red);
             bag.draw(c, cx, cy, s * 1.5f, sx, sy, lift - 3);
+            if (a.fest >= 0) art.mark(a.fest, c, cx - s / 2, foot - 2 * h, s, SystemClock.uptimeMillis() % 60000 / 1000f);
             c.restore();
         }
         super.dispatchDraw(c);

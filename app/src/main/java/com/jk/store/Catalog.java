@@ -60,6 +60,7 @@ final class Catalog {
                     apps = result;
                     UpdateJob.markSeen(c, result);
                     HomeWidget.refresh(c);
+                    Cast.deliver(c, true);
                 }
                 cb.done(result != null);
             });
@@ -85,6 +86,8 @@ final class Catalog {
         List<Banner.Item> top = new ArrayList<>();
         Banner.Item.parse(o.optJSONArray("banners"), BuildConfig.BASE_URL, top);
         banners = top;
+        Fest.fix(o.optJSONArray("festivals"));
+        Cast.parse(o.optJSONArray("broadcast"), BuildConfig.BASE_URL);
         JSONObject r = o.optJSONObject("reviews");
         Reviews.project = r == null ? "" : r.optString("project");
         Reviews.key = r == null ? "" : r.optString("apiKey");
@@ -118,6 +121,7 @@ final class Catalog {
             h.disconnect();
             throw new IOException("HTTP " + code);
         }
+        Clock.heard(h.getDate());
         return h;
     }
 

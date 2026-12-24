@@ -1,4 +1,6 @@
 JK Store 1.0
+- Tahevar: saal bhar 14 design, 5 din pehle se 5 din baad tak apne aap, server ke India time se, 2031 tak
+- JK Channel broadcast: notification, suchna card, popup, chalti patti, countdown. Reaction aur poll jaldi
 - Home: scroll par simatti search patti, khinch kar refresh (JK bag ke saath), Aaj ki app, Top 10, update ki patti, app dabaye rakhne par menu
 - Category: apna icon aur rang, palatti apps, top app, chhantne ki patti, "Naya" nishan, khiska kar agli category
 - Settings me ID card jaisa profile, Made in India par lehrata tiranga

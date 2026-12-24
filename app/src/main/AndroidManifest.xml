@@ -60,6 +60,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".JumpActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:taskAffinity="" />
+        <activity android:name=".ChannelActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".MineActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".DetailActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".NotificationsActivity" android:theme="@style/AppTheme.Page" android:exported="false" />

@@ -71,6 +71,39 @@ final class Cover extends FrameLayout {
         return c;
     }
 
+    /** Beech me khulne wala popup, from se nikal kar. */
+    static Cover popup(BaseActivity a, View from, java.util.function.Consumer<Cover> fill) {
+        Cover c = new Cover(a, false, 28);
+        fill.accept(c);
+        android.widget.ScrollView sc = new android.widget.ScrollView(a);
+        sc.addView(c.panel);
+        sc.setClipToOutline(true);
+        sc.setElevation(a.dp(12));
+        sc.setBackground(c.panel.getBackground());
+        int scrW = a.getWindow().getDecorView().getWidth(), w = Math.min(scrW - a.dp(48), a.dp(400));
+        LayoutParams q = new LayoutParams(w, BaseActivity.WRAP, Gravity.CENTER);
+        q.topMargin = a.edge[1] + a.dp(16);
+        q.bottomMargin = a.edge[3] + a.dp(16);
+        c.addView(sc, q);
+        c.show();
+        if (Compat.animationsOn()) {
+            sc.setVisibility(INVISIBLE);
+            c.post(() -> {
+                int[] f = new int[2], me = new int[2];
+                from.getLocationInWindow(f);
+                sc.getLocationInWindow(me);
+                sc.setPivotX(f[0] + from.getWidth() / 2f - me[0]);
+                sc.setPivotY(f[1] + from.getHeight() / 2f - me[1]);
+                sc.setScaleX(.04f);
+                sc.setScaleY(.04f);
+                sc.setAlpha(0);
+                sc.setVisibility(VISIBLE);
+                sc.animate().scaleX(1).scaleY(1).alpha(1).setDuration(460).setInterpolator(new OvershootInterpolator(.7f)).start();
+            });
+        }
+        return c;
+    }
+
     static Cover sheet(BaseActivity a, java.util.function.Consumer<Cover> fill) {
         Cover c = new Cover(a, true, 28);
         View grip = new View(a);

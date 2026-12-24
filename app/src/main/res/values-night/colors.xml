@@ -12,4 +12,6 @@
     <color name="accent_3">#D3A4F0</color><color name="soft_3">#3A2149</color><color name="on_3">#240A33</color>
     <color name="accent_4">#FFB366</color><color name="soft_4">#452A0F</color><color name="on_4">#2B1500</color>
     <color name="accent_5">#6CD0DB</color><color name="soft_5">#12373C</color><color name="on_5">#00252A</color>
+    <color name="accent_6">#FF8FBF</color><color name="soft_6">#4A1A32</color><color name="on_6">#3A0620</color>
+    <color name="accent_7">#AAB6FF</color><color name="soft_7">#252C55</color><color name="on_7">#0C1240</color>
 </resources>

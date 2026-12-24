@@ -88,19 +88,21 @@ abstract class BaseActivity extends Activity {
                 | (night || bottomRed ? 0 : View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR));
     }
 
-    private static final int[] ACCENTS = {R.color.accent, R.color.accent_1, R.color.accent_2, R.color.accent_3, R.color.accent_4, R.color.accent_5};
-    private static final int[] SOFTS = {R.color.accent_soft, R.color.soft_1, R.color.soft_2, R.color.soft_3, R.color.soft_4, R.color.soft_5};
-    private static final int[] ONS = {R.color.on_accent, R.color.on_1, R.color.on_2, R.color.on_3, R.color.on_4, R.color.on_5};
+    private static final int[] ACCENTS = {R.color.accent, R.color.accent_1, R.color.accent_2, R.color.accent_3, R.color.accent_4, R.color.accent_5, R.color.accent_6, R.color.accent_7};
+    private static final int[] SOFTS = {R.color.accent_soft, R.color.soft_1, R.color.soft_2, R.color.soft_3, R.color.soft_4, R.color.soft_5, R.color.soft_6, R.color.soft_7};
+    private static final int[] ONS = {R.color.on_accent, R.color.on_1, R.color.on_2, R.color.on_3, R.color.on_4, R.color.on_5, R.color.on_6, R.color.on_7};
     static final int[] BRANDS = {R.color.brand, R.color.brand_1, R.color.brand_2, R.color.brand_3, R.color.brand_4, R.color.brand_5};
-    private static final int[] STYLES = {0, R.style.Accent1, R.style.Accent2, R.style.Accent3, R.style.Accent4, R.style.Accent5};
+    private static final int[] BRAND8 = {R.color.brand, R.color.brand_1, R.color.brand_2, R.color.brand_3, R.color.brand_4, R.color.brand_5, R.color.brand_6, R.color.brand_7};
+    private static final int[] STYLES = {0, R.style.Accent1, R.style.Accent2, R.style.Accent3, R.style.Accent4, R.style.Accent5, R.style.Accent6, R.style.Accent7};
     private int look;
+    int fest = -1; // chalta tahevar, -1 = aam din
 
     /** Rang, Settings me chune hue "App ka rang" ke hisaab se. */
     int col(int id) {
         if (id == R.color.accent) id = ACCENTS[look];
         else if (id == R.color.accent_soft) id = SOFTS[look];
         else if (id == R.color.on_accent) id = ONS[look];
-        else if (id == R.color.brand) id = BRANDS[look];
+        else if (id == R.color.brand) id = BRAND8[look];
         return getColor(id);
     }
 
@@ -111,7 +113,10 @@ abstract class BaseActivity extends Activity {
     }
 
     @Override protected void onCreate(android.os.Bundle b) {
-        look = Math.max(0, Math.min(STYLES.length - 1, prefs().getInt("color", 0)));
+        Clock.start(this);
+        if (Catalog.apps.isEmpty()) Catalog.loadSaved(this);
+        fest = Fest.now(this);
+        look = fest >= 0 ? Scenery.LOOK[fest] : Math.max(0, Math.min(BRANDS.length - 1, prefs().getInt("color", 0)));
         if (look > 0) getTheme().applyStyle(STYLES[look], true);
         super.onCreate(b);
         Diary.start(this);

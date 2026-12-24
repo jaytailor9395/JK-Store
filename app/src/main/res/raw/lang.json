@@ -370,9 +370,9 @@
 "મોકલો"
 ],
 "Hatao": [
-"Delete",
+"Remove",
 "हटाएँ",
-"કાઢો"
+"હટાવો"
 ],
 "Review hat gaya": [
 "Review deleted",
@@ -2098,5 +2098,370 @@
 "The list of your %d app is saved in a small file. Keep it on Drive or WhatsApp.",
 "आपके %d ऐप की सूची एक छोटी फ़ाइल में सेव होगी। Drive या WhatsApp पर रख लें।",
 "તમારી %d એપની યાદી એક નાની ફાઇલમાં સેવ થશે. Drive કે WhatsApp પર રાખી લો."
+],
+"New Year": [
+"New Year",
+"नया साल",
+"નવું વર્ષ"
+],
+"Uttarayan": [
+"Uttarayan",
+"उत्तरायण",
+"ઉત્તરાયણ"
+],
+"Republic Day": [
+"Republic Day",
+"गणतंत्र दिवस",
+"પ્રજાસત્તાક દિવસ"
+],
+"Eid": [
+"Eid",
+"ईद",
+"ઈદ"
+],
+"Mahashivratri": [
+"Mahashivratri",
+"महाशिवरात्रि",
+"મહાશિવરાત્રી"
+],
+"Holi": [
+"Holi",
+"होली",
+"હોળી"
+],
+"Independence Day": [
+"Independence Day",
+"स्वतंत्रता दिवस",
+"સ્વતંત્રતા દિવસ"
+],
+"Raksha Bandhan": [
+"Raksha Bandhan",
+"रक्षाबंधन",
+"રક્ષાબંધન"
+],
+"Janmashtami": [
+"Janmashtami",
+"जन्माष्टमी",
+"જન્માષ્ટમી"
+],
+"Ganesh Chaturthi": [
+"Ganesh Chaturthi",
+"गणेश चतुर्थी",
+"ગણેશ ચતુર્થી"
+],
+"Navratri": [
+"Navratri",
+"नवरात्रि",
+"નવરાત્રી"
+],
+"Dussehra": [
+"Dussehra",
+"दशहरा",
+"દશેરા"
+],
+"Diwali": [
+"Diwali",
+"दिवाली",
+"દિવાળી"
+],
+"Christmas": [
+"Christmas",
+"क्रिसमस",
+"ક્રિસમસ"
+],
+"Happy New Year": [
+"Happy New Year",
+"नया साल मुबारक",
+"નવા વર્ષની શુભેચ્છા"
+],
+"Happy Uttarayan": [
+"Happy Uttarayan",
+"शुभ उत्तरायण",
+"શુભ ઉત્તરાયણ"
+],
+"Happy Republic Day": [
+"Happy Republic Day",
+"शुभ गणतंत्र दिवस",
+"શુભ પ્રજાસત્તાક દિવસ"
+],
+"Eid Mubarak": [
+"Eid Mubarak",
+"ईद मुबारक",
+"ઈદ મુબારક"
+],
+"Har Har Mahadev": [
+"Har Har Mahadev",
+"हर हर महादेव",
+"હર હર મહાદેવ"
+],
+"Happy Holi": [
+"Happy Holi",
+"शुभ होली",
+"શુભ હોળી"
+],
+"Happy Independence Day": [
+"Happy Independence Day",
+"शुभ स्वतंत्रता दिवस",
+"શુભ સ્વતંત્રતા દિવસ"
+],
+"Happy Raksha Bandhan": [
+"Happy Raksha Bandhan",
+"शुभ रक्षाबंधन",
+"શુભ રક્ષાબંધન"
+],
+"Jai Shri Krishna": [
+"Jai Shri Krishna",
+"जय श्री कृष्ण",
+"જય શ્રી કૃષ્ણ"
+],
+"Ganpati Bappa Morya": [
+"Ganpati Bappa Morya",
+"गणपति बप्पा मोरया",
+"ગણપતિ બાપ્પા મોરયા"
+],
+"Happy Navratri": [
+"Happy Navratri",
+"शुभ नवरात्रि",
+"શુભ નવરાત્રી"
+],
+"Happy Dussehra": [
+"Happy Dussehra",
+"शुभ दशहरा",
+"શુભ દશેરા"
+],
+"Happy Diwali": [
+"Happy Diwali",
+"शुभ दिवाली",
+"શુભ દિવાળી"
+],
+"Merry Christmas": [
+"Merry Christmas",
+"मेरी क्रिसमस",
+"મેરી ક્રિસમસ"
+],
+"JK Store ki taraf se shubhkamnayein": [
+"Best wishes from JK Store",
+"JK Store की ओर से शुभकामनाएँ",
+"JK Store તરફથી શુભેચ્છા"
+],
+"Bas kal hai!": [
+"It's tomorrow!",
+"बस कल है!",
+"બસ કાલે જ છે!"
+],
+"%d din baaki": [
+"%d days to go",
+"%d दिन बाकी",
+"%d દિવસ બાકી"
+],
+"Aaj hai! Sabko shubhkamnayein": [
+"It's today! Best wishes to all",
+"आज है! सबको शुभकामनाएँ",
+"આજે છે! સૌને શુભેચ્છા"
+],
+"Festival": [
+"Festival",
+"त्योहार",
+"તહેવાર"
+],
+"Tahevar ki design": [
+"Festival design",
+"त्योहार की डिज़ाइन",
+"તહેવારની ડિઝાઇન"
+],
+"Tahevar ki design band hai": [
+"Festival design is off",
+"त्योहार की डिज़ाइन बंद है",
+"તહેવારની ડિઝાઇન બંધ છે"
+],
+"Tahevar aate hi app sajegi": [
+"The app dresses up for festivals",
+"त्योहार आते ही ऐप सजेगा",
+"તહેવાર આવતાં જ એપ સજશે"
+],
+"Abhi: %s": [
+"Now: %s",
+"अभी: %s",
+"હમણાં: %s"
+],
+"Abhi chal raha hai": [
+"On now",
+"अभी चल रहा है",
+"હમણાં ચાલુ છે"
+],
+"Testing": [
+"Testing",
+"टेस्टिंग",
+"ટેસ્ટિંગ"
+],
+"Abhi koi tahevar nahi. 5 din pehle design apne aap aayegi aur 5 din baad chali jayegi.": [
+"No festival right now. The design comes by itself 5 days before and leaves 5 days after.",
+"अभी कोई त्योहार नहीं। 5 दिन पहले डिज़ाइन अपने आप आएगी और 5 दिन बाद चली जाएगी।",
+"હમણાં કોઈ તહેવાર નથી. 5 દિવસ પહેલાં ડિઝાઇન આપમેળે આવશે અને 5 દિવસ પછી જશે."
+],
+"5 din pehle se 5 din baad tak, apne aap": [
+"From 5 days before to 5 days after, by itself",
+"5 दिन पहले से 5 दिन बाद तक, अपने आप",
+"5 દિવસ પહેલાંથી 5 દિવસ પછી સુધી, આપમેળે"
+],
+"India ka samay (server se)": [
+"India time (from server)",
+"भारत का समय (सर्वर से)",
+"ભારતનો સમય (સર્વરથી)"
+],
+"Internet aate hi milega": [
+"Comes once you are online",
+"इंटरनेट आते ही मिलेगा",
+"ઇન્ટરનેટ આવતાં જ મળશે"
+],
+"Aane wale tahevar": [
+"Coming festivals",
+"आने वाले त्योहार",
+"આવનારા તહેવાર"
+],
+"Design: %s se %s": [
+"Design: %s to %s",
+"डिज़ाइन: %s से %s",
+"ડિઝાઇન: %s થી %s"
+],
+"2031 tak ki saari tareekhein": [
+"All dates up to 2031",
+"2031 तक की सारी तारीख़ें",
+"2031 સુધીની બધી તારીખો"
+],
+"%d tahevar": [
+"%d festivals",
+"%d त्योहार",
+"%d તહેવાર"
+],
+"Kuch tahevar chand ya panchang par hain, unme 1 din ka farak ho sakta hai.": [
+"Some festivals follow the moon or the panchang, so they can differ by 1 day.",
+"कुछ त्योहार चाँद या पंचांग पर हैं, उनमें 1 दिन का फ़र्क़ हो सकता है।",
+"કેટલાક તહેવાર ચાંદ કે પંચાંગ પર છે, તેમાં 1 દિવસનો ફરક હોઈ શકે."
+],
+"Automatic par wapas jao": [
+"Back to automatic",
+"ऑटोमैटिक पर वापस जाएँ",
+"ઓટોમેટિક પર પાછા જાઓ"
+],
+"Abhi ki tareekh: %s": [
+"Date in use: %s",
+"अभी की तारीख़: %s",
+"હાલની તારીખ: %s"
+],
+"Tareekh daal kar dekho": [
+"Try a date",
+"तारीख़ डालकर देखें",
+"તારીખ નાખીને જુઓ"
+],
+"Us din app kaisi dikhegi": [
+"How the app will look that day",
+"उस दिन ऐप कैसा दिखेगा",
+"તે દિવસે એપ કેવી દેખાશે"
+],
+"Splash dobara dekho": [
+"See the splash again",
+"स्प्लैश फिर देखें",
+"સ્પ્લેશ ફરી જુઓ"
+],
+"Home par jaakar chalegi": [
+"Plays on Home",
+"होम पर जाकर चलेगा",
+"હોમ પર જઈને ચાલશે"
+],
+"Tahevar ke dauraan uska rang chalta hai, baad me tumhara.": [
+"During a festival its colour is used, then yours returns.",
+"त्योहार के दौरान उसका रंग चलता है, बाद में आपका।",
+"તહેવાર દરમિયાન તેનો રંગ ચાલે છે, પછી તમારો."
+],
+"JK Channel": [
+"JK Channel",
+"JK चैनल",
+"JK ચેનલ"
+],
+"JK Channel ka message": [
+"JK Channel messages",
+"JK चैनल का संदेश",
+"JK ચેનલનો મેસેજ"
+],
+"JK ke saare message ek jagah": [
+"All messages from JK in one place",
+"JK के सारे संदेश एक जगह",
+"JK ના બધા મેસેજ એક જગ્યાએ"
+],
+"%d naya message": [
+"%d new message",
+"%d नया संदेश",
+"%d નવો મેસેજ"
+],
+"%d naye message": [
+"%d new messages",
+"%d नए संदेश",
+"%d નવા મેસેજ"
+],
+"JK ki taraf se khabar, seedha tumhare phone me.": [
+"News from JK, straight to your phone.",
+"JK की ओर से ख़बर, सीधे आपके फ़ोन में।",
+"JK તરફથી સમાચાર, સીધા તમારા ફોનમાં."
+],
+"Abhi koi message nahi. Naya aate hi yahan dikhega.": [
+"No messages yet. New ones will show here.",
+"अभी कोई संदेश नहीं। नया आते ही यहाँ दिखेगा।",
+"હમણાં કોઈ મેસેજ નથી. નવો આવતાં જ અહીં દેખાશે."
+],
+"Poll aur reaction": [
+"Polls and reactions",
+"पोल और रिएक्शन",
+"પોલ અને રિએક્શન"
+],
+"Agli app kaunsi bane, tum vote karoge": [
+"You will vote for the next app",
+"अगला ऐप कौन सा बने, आप वोट करेंगे",
+"આગળની એપ કઈ બને, તમે વોટ કરશો"
+],
+"Reaction aur poll jaldi chalu honge": [
+"Reactions and polls are coming soon",
+"रिएक्शन और पोल जल्द चालू होंगे",
+"રિએક્શન અને પોલ જલદી ચાલુ થશે"
+],
+"Ye link kholne wali app nahi mili.": [
+"No app found to open this link.",
+"यह लिंक खोलने वाला ऐप नहीं मिला।",
+"આ લિંક ખોલતી એપ મળી નથી."
+],
+"Din": [
+"Days",
+"दिन",
+"દિવસ"
+],
+"Ghante": [
+"Hours",
+"घंटे",
+"કલાક"
+],
+"Minute": [
+"Minutes",
+"मिनट",
+"મિનિટ"
+],
+"Second": [
+"Seconds",
+"सेकंड",
+"સેકન્ડ"
+],
+"Aa gaya!": [
+"It's here!",
+"आ गया!",
+"આવી ગયું!"
+],
+"Tahevar par app khud sajti hai, 2031 tak": [
+"The app dresses up for festivals, up to 2031",
+"त्योहार पर ऐप ख़ुद सजता है, 2031 तक",
+"તહેવારે એપ જાતે સજે છે, 2031 સુધી"
+],
+"JK Channel, suchna card aur countdown": [
+"JK Channel, notice cards and countdown",
+"JK चैनल, सूचना कार्ड और काउंटडाउन",
+"JK ચેનલ, સૂચના કાર્ડ અને કાઉન્ટડાઉન"
 ]
 }

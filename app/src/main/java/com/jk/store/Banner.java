@@ -50,14 +50,19 @@ final class Banner extends HorizontalScrollView {
         }
     };
 
-    Banner(BaseActivity a, List<Item> items, int width, BiConsumer<App, View> open) {
+    Banner(BaseActivity a, List<Item> items, int width, View lead, BiConsumer<App, View> open) {
         super(a);
-        count = items.size();
+        count = items.size() + (lead == null ? 0 : 1);
         step = width + a.dp(12);
         setHorizontalScrollBarEnabled(false);
         setOverScrollMode(OVER_SCROLL_NEVER);
         LinearLayout r = a.row();
         r.setPadding(a.dp(20), 0, a.dp(8), 0);
+        if (lead != null) { // tahevar ka card sabse pehle
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(width, a.dp(168));
+            p.rightMargin = a.dp(12);
+            r.addView(lead, p);
+        }
         for (Item b : items) {
             View v = card(a, b);
             App app = Catalog.find(b.pkg);

@@ -63,7 +63,8 @@ public final class MainActivity extends BaseActivity {
     private final Set<String> picked = new HashSet<>();
     private int working;
     private static WeakReference<MainActivity> live = new WeakReference<>(null);
-    static boolean wantTour;
+    static boolean wantTour, wantSplash;
+    private Festive.Air air;
 
     @Override LinearLayout sheet() { return list; }
 
@@ -82,6 +83,8 @@ public final class MainActivity extends BaseActivity {
 
         TextView title = oneLine(text("JK Store", 24, R.color.ink, true));
         LinearLayout header = row();
+        header.setClipChildren(false); // tahevar ki topi logo se thodi bahar
+        root.setClipChildren(false);
         Bag.Logo logo = new Bag.Logo(this);
         header.addView(logo, dp(40), dp(40));
         header.addView(title, lp(0, WRAP, 1, 12, 0, 0, 0));
@@ -119,6 +122,7 @@ public final class MainActivity extends BaseActivity {
         });
         boolean low = getResources().getConfiguration().screenHeightDp < 480; // aada phone
         root.addView(header, lp(MATCH, WRAP, 0, 20, low ? 4 : 10, 14, low ? 4 : 10));
+        if (fest >= 0) root.addView(new Festive.Toran(this, fest), lp(MATCH, dp(low ? 22 : 32), 0, 0, 0, 0, low ? 0 : 4));
         searchRow = row();
         searchRow.setBackground(box(R.color.surface, 25));
         searchRow.addView(search, lp(0, dp(50), 1, 0, 0, 0, 0));
@@ -159,6 +163,7 @@ public final class MainActivity extends BaseActivity {
         };
         stage.addView(root, MATCH, MATCH);
         stage.addView(pill = new Dock(this, dock, sc, () -> { buzz(pill); pick(SEARCH); }, this::voice), dp(10), dp(10));
+        if (fest >= 0) stage.addView(air = new Festive.Air(this, fest), MATCH, MATCH);
         setContentView(stage);
         edgeToEdge(root, () -> {
             root.setPadding(edge[0], edge[1], edge[2], 0);
@@ -251,7 +256,7 @@ public final class MainActivity extends BaseActivity {
     private void startTour() {
         if (busy || tour != null || isDestroyed()) return;
         UpdateJob.schedule(getApplicationContext()); // terms maanne ke baad hi
-        if (prefs().getBoolean("tour", false)) { askNotifications(); jump(); return; }
+        if (prefs().getBoolean("tour", false)) { askNotifications(); jump(); popup(); return; }
         busy = true;
         Tour t = new Tour(this, () -> {
             prefs().edit().putBoolean("tour", true).apply();
@@ -284,6 +289,8 @@ public final class MainActivity extends BaseActivity {
     @Override protected void onResume() {
         super.onResume();
         if (System.currentTimeMillis() - lastRefresh > 60000) refresh();
+        if (festMoved()) return;
+        if (wantSplash) { wantSplash = false; body.post(this::replaySplash); }
         if (wantTour) { wantTour = false; replayTour(); }
         if (welcome == null) Compat.shortcuts(this);
         jump();
@@ -310,9 +317,38 @@ public final class MainActivity extends BaseActivity {
             if (!ok) lastRefresh = 0;
             if (isDestroyed()) return;
             body.done();
+            if (festMoved()) return;
             render();
             jump();
+            popup();
         });
+    }
+
+    /** Server se tareekh aayi aur tahevar shuru ya khatam hua: app naye roop me. Animation ke beech me nahi. */
+    private boolean festMoved() {
+        if (isDestroyed() || Fest.now(this) == fest) return false;
+        if (busy || tour != null || cover != null || welcome != null && (welcome.position() < 1 || !welcome.entered())) {
+            body.postDelayed(this::festMoved, 1500);
+            return false;
+        }
+        recreate();
+        return true;
+    }
+
+    /** Broadcast ka khaas popup, ek hi baar. */
+    private void popup() {
+        if (busy || welcome != null || tour != null || cover != null || jump != null || locked(this) || !hasWindowFocus() || !prefs().getBoolean("tour", false)) return;
+        List<Cast> l = Cast.live(this, Cast.POPUP);
+        if (!l.isEmpty()) CastView.popup(this, l.get(0), bell);
+    }
+
+    /** Settings > Festival > Splash dobara dekho. */
+    private void replaySplash() {
+        pick(HOME);
+        busy = true;
+        bars(true, true);
+        Intro in = new Intro(this);
+        overlay(in, () -> play(true, in, 0));
     }
 
     /** Widget, icon ke shortcut ya QR link se aaye to seedha wahin. */
@@ -382,6 +418,7 @@ public final class MainActivity extends BaseActivity {
         }
         render();
         body.scrollTo(0, 0);
+        if (!again && air != null) air.again();
         if (t == SEARCH) {
             search.requestFocus();
             search.post(() -> keys.showSoftInput(search, 0));
@@ -582,7 +619,9 @@ public final class MainActivity extends BaseActivity {
     }
 
     private void renderHome() {
+        for (Cast x : Cast.live(this, Cast.PATTI)) { list.addView(new CastView.Patti(this, x.text.isEmpty() ? x.title : x.title.isEmpty() ? x.text : x.title + "  •  " + x.text), lp(MATCH, WRAP, 0, 20, 2, 20, 12)); break; }
         updateStrip();
+        for (Cast x : Cast.live(this, Cast.CARD)) { list.addView(CastView.card(this, x, this::render), lp(MATCH, WRAP, 0, 20, 2, 20, 12)); break; }
         if (chipBar.getParent() != null) ((ViewGroup) chipBar.getParent()).removeView(chipBar);
         list.addView(chipBar);
         List<App> show = new ArrayList<>();
@@ -650,7 +689,8 @@ public final class MainActivity extends BaseActivity {
 
         int cols = getResources().getConfiguration().screenWidthDp >= 600 ? 2 : 1;
         LinearLayout line = null;
-        for (int i = 0; i < SettingsActivity.PARTS.length; i++) {
+        for (int k = 0; k < SettingsActivity.PARTS.length; k++) {
+            int i = SettingsActivity.ORDER[k];
             String name = SettingsActivity.PARTS[i];
             int n = i;
             LinearLayout c = row();
@@ -664,7 +704,7 @@ public final class MainActivity extends BaseActivity {
             c.addView(t, lp(0, WRAP, 1, 14, 0, 8, 0));
             c.addView(text("›", 24, R.color.muted, false));
             c.setOnClickListener(v -> go(new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 18, col(R.color.surface), .5f));
-            if (i % cols == 0) list.addView(line = row(), lp(MATCH, WRAP, 0, 15, 0, 15, 0));
+            if (k % cols == 0) list.addView(line = row(), lp(MATCH, WRAP, 0, 15, 0, 15, 0));
             line.addView(c, lp(0, WRAP, 1, 5, 5, 5, 5));
         }
         if (line.getChildCount() < cols) line.addView(new View(this), lp(0, 1, 1, 5, 0, 5, 0));
@@ -968,7 +1008,7 @@ public final class MainActivity extends BaseActivity {
             items = Collections.singletonList(b);
         }
         int room = getResources().getDisplayMetrics().widthPixels - edge[0] - edge[2] - dp(40);
-        list.addView(new Banner(this, items, Math.min(room, dp(560)), (a, v) -> go(new Intent(this, DetailActivity.class).putExtra("pkg", a.pkg), v, null, 24, col(R.color.brand), 0)), lp(MATCH, WRAP, 0, 0, 12, 0, 0));
+        list.addView(new Banner(this, items, Math.min(room, dp(560)), fest < 0 ? null : Festive.card(this, fest, "JK Store", Fest.WISH[fest], Fest.line(this, fest)), (a, v) -> go(new Intent(this, DetailActivity.class).putExtra("pkg", a.pkg), v, null, 24, col(R.color.brand), 0)), lp(MATCH, WRAP, 0, 0, 12, 0, 0));
     }
 
     private void empty(String s) {

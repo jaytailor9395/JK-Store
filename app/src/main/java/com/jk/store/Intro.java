@@ -38,14 +38,25 @@ final class Intro extends View {
     private List<View> content;
     private Runnable onBars, onEnd;
     private final MadeInIndia made;
+    private final int fest, brand;
+    private final Scenery art;
+    private final Paint sky = new Paint(), word = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private int length = HELLO; // tahevar me shubhkamna padhne ka thoda aur samay
+    private boolean hello;
     float bottomEdge; // nav bar ki jagah
 
     Intro(Context c) {
         super(c);
-        int brand = c.getColor(R.color.brand);
-        bag = new Bag(brand);
-        red.setColor(brand);
-        made = new MadeInIndia(c, 0xFFFFFFFF, true);
+        fest = c instanceof BaseActivity ? ((BaseActivity) c).fest : -1;
+        brand = fest >= 0 ? ((BaseActivity) c).col(R.color.brand) : c.getColor(R.color.brand);
+        bag = new Bag(c.getColor(R.color.brand));
+        red.setColor(c.getColor(R.color.brand));
+        art = new Scenery(getResources().getDisplayMetrics().density);
+        if (fest >= 0) length = 3000;
+        word.setColor(0xFFFFFFFF);
+        word.setTypeface(BaseActivity.BOLD);
+        word.setTextAlign(Paint.Align.CENTER);
+        made = new MadeInIndia(c, fest == Scenery.CHRISTMAS ? 0xFF17324A : 0xFFFFFFFF, fest != Scenery.CHRISTMAS);
         dp = getResources().getDisplayMetrics().density;
         box = 288 * dp; // Android ke splash icon ka size
         setClickable(true); // animation ke dauraan galti se tap na ho
@@ -57,6 +68,7 @@ final class Intro extends View {
     void start(boolean hello, int iconPx, View logo, List<View> icons, List<View> content, Runnable onBars, Runnable onEnd) {
         if (started) return;
         started = true;
+        this.hello = hello;
         if (iconPx > 0) box = iconPx;
         this.logo = logo;
         this.content = content;
@@ -72,7 +84,7 @@ final class Intro extends View {
             v.setAlpha(0);
         }
         logo.setAlpha(0);
-        int from = hello ? -HELLO : 0;
+        int from = hello ? -length : 0;
         step(from);
         ValueAnimator a = ValueAnimator.ofFloat(from, TOTAL).setDuration(TOTAL - from);
         a.setInterpolator(new LinearInterpolator());
@@ -116,6 +128,12 @@ final class Intro extends View {
 
     @Override protected void onDraw(Canvas c) {
         float w = getWidth(), h = getHeight();
+        if (fest >= 0) { // laal -> tahevar ka aasman -> app ka rang
+            float up = hello ? part(-length, 450) : 0, end = part(hello ? 380 : 0, 420);
+            int now = ActionButton.blend(ActionButton.blend(getContext().getColor(R.color.brand), Scenery.SKY[fest][1], up), brand, end);
+            red.setColor(now);
+            bag.brand = now;
+        }
         // Laal screen: neeche ka kinara pehle simatta hai, phir daayan, isliye liquid lagta hai.
         float bottom = mix(h, ly + ls, MOVE.getInterpolation(part(430, 600)));
         float right = mix(w, lx + ls, MOVE.getInterpolation(part(500, 640)));
@@ -125,6 +143,8 @@ final class Intro extends View {
         float r = Math.min(min / 2, mix(0, Math.max(ls * CORNER, min * .34f * (1 - p) + ls * CORNER * p), part(430, 160)));
         c.drawRoundRect(left, top, right, bottom, r, r, red);
 
+        if (fest >= 0 && hello && t < 700) scenery(c, w, h);
+
         // Bag: dabna, uchhalna, thamna.
         float press = (float) Math.sin(Math.PI / 2 * part(0, 240)) * (1 - part(240, 90));
         float s = part(300, 620);
@@ -133,8 +153,40 @@ final class Intro extends View {
         float size = Math.min(mix(box, ls * 1.5f, p), min * 1.5f);
 
         for (int i = tiles.size() - 1; i >= 0; i--) tile(c, i, w / 2, h / 2);
-        if (started && t < 120) made.draw(c, w / 2, h - bottomEdge - 28 * dp, OUT.getInterpolation(part(-HELLO, 650)), MOVE.getInterpolation(part(-HELLO + 560, 620)), (t + HELLO) / 1000, 1 - part(-160, 260));
+        if (started && t < 120) made.draw(c, w / 2, h - bottomEdge - 28 * dp, OUT.getInterpolation(part(-length, 650)), MOVE.getInterpolation(part(-length + 560, 620)), (t + length) / 1000, 1 - part(-160, 260));
         bag.draw(c, (left + right) / 2, (top + bottom) / 2, size, sx, sy, 9 * Math.max(0, spring) - 3 * press);
+        if (fest >= 0) {
+            float k = (hello ? OUT.getInterpolation(part(-length + 500, 500)) : 1), z = size * .37f; // topi upar se aakar baithti hai, ant me logo par
+            float mx = mix((left + right) / 2 - z / 2, left, p), my = mix((top + bottom) / 2 - size * .19f - (1 - k) * 160 * dp, top, p), ms = mix(z, right - left, p);
+            if (k > 0 && (hello || p > .98f)) art.mark(fest, c, mx, my, ms, p >= 1 ? 2.6f : t / 1000 + 5);
+        }
+    }
+
+    /** Tahevar ka drishya aur shubhkamna, bag ke peeche. */
+    private void scenery(Canvas c, float w, float h) {
+        float in = part(-length + 100, 600), out = part(330, 260), a = in * (1 - out), time = (t + length) / 1000;
+        if (a <= 0) return;
+        if (sky.getShader() == null) sky.setShader(new android.graphics.LinearGradient(0, 0, 0, h, Scenery.SKY[fest][0], Scenery.SKY[fest][1], android.graphics.Shader.TileMode.CLAMP));
+        sky.setAlpha((int) (255 * a));
+        c.drawRect(0, 0, w, h, sky);
+        float floor = h - (hello ? bottomEdge + 28 * dp + made.height() : 0);
+        if (Scenery.GROUND[fest] != 0) {
+            word.setColor(Scenery.GROUND[fest]);
+            word.setAlpha((int) (255 * a));
+            c.drawRect(0, floor - 1, w, h, word);
+        }
+        c.save();
+        c.translate(0, (1 - OUT.getInterpolation(in)) * 40 * dp);
+        art.scene(fest, c, w, floor, time, a, w < h);
+        c.restore();
+        art.fly(fest, c, w, floor, time + 20, 16, 24 * dp, a * .8f);
+        float k = OUT.getInterpolation(part(-length + 750, 600)), size = Math.min(30 * dp, w / 12);
+        word.setColor(0xFFFFFFFF);
+        word.setAlpha((int) (255 * a * k));
+        word.setTextSize(size);
+        String s = Lang.t(Fest.WISH[fest]);
+        while (word.measureText(s) > w * .9f && size > 12 * dp) word.setTextSize(size -= dp);
+        c.drawText(s, w / 2, h / 2 + box * .3f + size + (1 - k) * 24 * dp, word);
     }
 
     /** App bag ke munh se nikal kar golai me udti hui apni asli jagah par baithti hai. */

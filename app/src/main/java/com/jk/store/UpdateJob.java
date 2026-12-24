@@ -38,6 +38,7 @@ public final class UpdateJob extends JobService {
         stopped = false;
         Lang.load(this);
         Diary.start(this);
+        Clock.start(this);
         Diary.note("JOB", "naye version ki jaanch");
         new Thread(() -> {
             boolean retry = false;
@@ -62,6 +63,7 @@ public final class UpdateJob extends JobService {
         if (Catalog.apps.isEmpty()) Catalog.UI.post(() -> { if (Catalog.apps.isEmpty()) Catalog.apps = apps; });
         HomeWidget.refresh(this);
         boolean quiet = Notify.quiet(this); // subah wali jaanch me batayenge
+        if (!quiet) Cast.deliver(this, BaseActivity.visible());
         for (App a : apps) {
             if (stopped) return;
             if (a.hasUpdate(this) && a.supported()) {

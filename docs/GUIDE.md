@@ -82,3 +82,43 @@ Hinglish text code me hai; English, Hindi, Gujarati `app/src/main/res/raw/lang.j
 ## Share link ka page (ek baar)
 Settings > Pages > Source: **Deploy from a branch**, Branch: `main`, folder: `/docs`, phir Save. Uske baad Actions > **Store list update** > Run workflow.
 QR aur share link tab is page par khulte hain: JK Store ho to app ka page, na ho to download. Page band ho to link sirf un phone me khulta hai jinme JK Store hai.
+
+## Broadcast (JK Channel)
+`store/broadcast.json` kholo, pencil dabao, `[ ]` ke andar message likho, Commit karo. 1-2 minute me list banti hai. Samay hamesha **India time** hai.
+
+```json
+[
+  {
+    "id": "msg-1",
+    "title": "Nayi app aa rahi hai",
+    "text": "Is hafte JK Sport TV",
+    "show": ["notification", "card", "popup", "patti"],
+    "from": "2027-01-05 18:00",
+    "to": "2027-01-08 23:59",
+    "countdown": "2027-01-08 20:00",
+    "button": "Dekho",
+    "open": "app:com.jk.sport",
+    "image": "",
+    "festival": "",
+    "apps": []
+  }
+]
+```
+- `id`: har message ka alag. Naya message = nayi id. Purani id dobara mat lagao.
+- `show`: kahan dikhe. `[]` = sirf JK Channel me. Channel me har message aata hai.
+- `from` zaroori hai. `to` khaali = 7 din. `countdown`, `button`, `image`, `festival`, `apps` chaho to.
+- `open`: `app:package`, `https://...` ya `channel`.
+- `festival`: jaise `"diwali"`, tab message tahevar ke card me dikhta hai.
+- `apps`: khaali = sabko. Package likho to sirf unko jinke phone me wo app hai.
+- Notification app band hone par lagbhag har ghante ki jaanch me aati hai, turant nahi.
+- Kai message ek saath `,` se alag. Galti hui to Actions me laal nishan aayega aur purane message chalte rahenge.
+
+## Tahevar
+Design 5 din pehle se 5 din baad tak apne aap aati hai, server ke India time se. Tareekhein 2031 tak app me hain. Badalni ho to `store/festivals.json`:
+
+```json
+[ { "id": "diwali", "date": "2027-10-29", "end": "2027-10-30" } ]
+```
+`id`: newyear, uttarayan, republic, eid, shivratri, holi, independence, rakhi, janmashtami, ganesh, navratri, dussehra, diwali, christmas. 2031 ke baad ke saal bhi yahin jod sakte ho.
+
+Settings > Festival > Testing sabko dene se pehle chhupana ho to `Fest.java` me `TESTING = false`.

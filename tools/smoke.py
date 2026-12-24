@@ -79,7 +79,20 @@ sh("settings put global hide_error_dialogs 1")
 
 def start():
     sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
-    time.sleep(5)
+    time.sleep(6)
+    popup()
+
+
+popped = [0]
+
+
+def popup():
+    """Broadcast ka khaas popup: sirf ek baar aana chahiye."""
+    if "Badi khabar" in (sh("uiautomator dump /sdcard/u.xml") and sh("cat /sdcard/u.xml")):
+        popped[0] += 1
+        shot(f"80-popup-{popped[0]}")
+        tap_text("Theek hai")
+        time.sleep(1)
 
 
 def rotate(on):
@@ -130,7 +143,8 @@ for i in range(9):
         break
     time.sleep(1.5)
 tap_text("Allow")
-time.sleep(1)
+time.sleep(2)
+popup()
 shot("6-home")
 tap_text("My apps")
 time.sleep(1)
@@ -318,10 +332,13 @@ sh(f"am kill {PKG}")
 sh(f"run-as {PKG} kill -9 $(pidof {PKG})")
 time.sleep(1)
 sh(f"run-as {PKG} sed -i /seen_com.jk.sample.b/d shared_prefs/jk.xml")
+sh(f"run-as {PKG} sed -i /gone3_t1/d shared_prefs/cast.xml")
 print("JOB:", sh(f"cmd jobscheduler run -f {PKG} 1").strip())
 time.sleep(8)
 if f"pkg={PKG}" not in sh("dumpsys notification --noredact").split("mArchive")[0]:
     bad.append("update ki notification nahi aayi")
+if "Navi app aave chhe" not in sh("dumpsys notification --noredact"):
+    bad.append("broadcast ki notification nahi aayi")
 sh("cmd statusbar expand-notifications")
 time.sleep(2)
 shot("15-notification")
@@ -651,6 +668,137 @@ def fill_report():
     sh("input keyevent 4")
     time.sleep(1)
 
+
+# --- broadcast
+tap_text("Home")
+time.sleep(1.5)
+shot("81-suchna")
+want("Navi app aave chhe", "suchna card")
+x = sh("cat /sdcard/u.xml")
+if "Aaj raat 8 baje" not in x:
+    bad.append("chalti patti nahi")
+for t in ("Bhavishya wala", "Sirf khaas app"):
+    if t in x:
+        bad.append(f"galat message dikha: {t}")
+if popped[0] != 1:
+    bad.append(f"popup {popped[0]} baar aaya")
+find_tap("Navi app aave chhe")
+time.sleep(2)
+shot("82-channel")
+want("JK Channel", "channel")
+swipe(.5, .7, .5, .3)
+shot("82b-channel")
+want("Badi khabar", "channel")
+back()
+tap_text("Home")
+time.sleep(1)
+tap_desc("Hatao")
+time.sleep(1.5)
+if shows("Navi app aave chhe"):
+    bad.append("suchna card hata nahi")
+
+# --- tahevar: server ke India samay se
+import datetime
+D = datetime.date.fromisoformat
+fest = [t.split() for t in re.findall(r'"(\w+ \d{4}-[\d -]+)"', open("app/src/main/java/com/jk/store/Fest.java").read())]
+names = re.findall(r'"([^"]+)"', re.search(r"NAME = \{(.*?)\}", open("app/src/main/java/com/jk/store/Fest.java").read()).group(1))
+ids = re.findall(r'"([^"]+)"', re.search(r" ID = \{(.*?)\}", open("app/src/main/java/com/jk/store/Fest.java").read()).group(1))
+
+
+def festival(day):
+    best = None
+    for f in fest:
+        a, b = D(f[1]), D(f[-1])
+        k = (a - day).days if day < a else (day - b).days if day > b else 0
+        if k <= 5 and (best is None or k <= best[0]):
+            best = (k, names[ids.index(f[0])])
+    return best and best[1]
+
+
+today = festival((datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date())
+print("AAJ KA TAHEVAR:", today)
+
+
+def now_line():
+    """Settings ke card par abhi kya likha hai."""
+    tap_text("Settings")
+    time.sleep(1.5)
+    find_tap("Festival")
+    time.sleep(2)
+    sh("uiautomator dump /sdcard/u.xml")
+    t = re.findall(r'text="([^"]*)"', sh("cat /sdcard/u.xml"))
+    return t
+
+
+wishes = dict(zip(names, re.findall(r'"([^"]+)"', re.search(r"WISH = \{(.*?)\}", open("app/src/main/java/com/jk/store/Fest.java").read()).group(1))))
+t = now_line()
+shot("83-festival")
+if today and wishes[today] not in t:
+    bad.append(f"aaj ka tahevar {today} nahi dikha")
+swipe(.5, .8, .5, .2)
+shot("83b-festival")
+back()
+# phone ki tareekh Diwali par: kuch nahi badalna chahiye
+sh("settings put global auto_time 0")
+adb("root")
+time.sleep(3)
+adb("wait-for-device")
+real = int(time.time())
+sh("date 102912002027.00")
+if "2027" in sh("date"):
+    sh(f"am force-stop {PKG}")
+    start()
+    t = now_line()
+    shot("84-galat-tareekh")
+    if "Happy Diwali" in t or (today and wishes[today] not in t):
+        bad.append("phone ki tareekh badalne se design badli")
+    back()
+    sh(f"date -u @{int(time.time())}") or sh(time.strftime("date -u %m%d%H%M%Y.%S", time.gmtime()))
+else:
+    print("PHONE KI TAREEKH NAHI BADLI, test chhoda")
+sh("settings put global auto_time 1")
+sh(time.strftime("date -u %m%d%H%M%Y.%S", time.gmtime()))
+time.sleep(1)
+every = names if int(sh("getprop ro.build.version.sdk")) == 35 else ["Diwali", "Holi", "Christmas"]
+for n in every:
+    part("Festival")
+    find_tap(n)
+    time.sleep(3.5)
+    want(wishes[n], "testing")
+    if n in ("Diwali", "Christmas", "Holi", "Eid", "Uttarayan", "New Year"):
+        find_tap("Splash dobara dekho")
+        time.sleep(1.6)
+        for i in range(3):
+            shot(f"86-splash-{ids[names.index(n)]}-{i}")
+        time.sleep(4)
+    else:
+        back()
+        tap_text("Home")
+        time.sleep(1.5)
+    shot(f"85-{ids[names.index(n)]}")
+    alive()
+part("Festival")
+find_tap("Automatic par wapas jao")
+time.sleep(3)
+back()
+for day, w in (("2027-10-26", "Diwali"), ("2027-07-01", None), ("2028-09-23", "Navratri"), ("2031-08-10", "Janmashtami"), ("2026-12-30", "New Year")):
+    n = (D(day) - D("1970-01-01")).days
+    sh(f"am force-stop {PKG}")
+    sh(f"run-as {PKG} sed -i 's/<int name=.fest_date. value=.[0-9]*. .>/<int name=\"fest_date\" value=\"{n}\" \\/>/' shared_prefs/jk.xml")
+    start()
+    t = now_line()
+    if w and wishes[w] not in t or not w and any(x in t for x in wishes.values()):
+        bad.append(f"{day} par {w} nahi")
+    back()
+part("Festival")
+find_tap("Automatic par wapas jao")
+time.sleep(3)
+find_tap("Tahevar ki design")
+time.sleep(3)
+back()
+tap_text("Home")
+time.sleep(1.5)
+shot("87-aam-design")
 
 part("Madad")
 shot("42-madad")

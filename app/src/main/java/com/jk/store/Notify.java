@@ -22,6 +22,11 @@ final class Notify {
         show(c, "notify_done", pkg, Lang.f("%s update ho gayi", name), Lang.t("Naya version lag gaya. Dekhne ke liye dabao."), "");
     }
 
+    static void cast(Context c, Cast x) {
+        String title = x.title.isEmpty() ? "JK Channel" : x.title;
+        post(c, "notify_cast", "cast", title, x.text, "", new Intent(c, ChannelActivity.class));
+    }
+
     /** Raat 10 se subah 7, agar Settings me "Shaant samay" on ho. */
     static boolean quiet(Context c) {
         int h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
@@ -33,11 +38,14 @@ final class Notify {
     }
 
     private static void show(Context c, String kind, String pkg, String title, String text, String more) {
+        post(c, kind, pkg, title, text, more, new Intent(c, DetailActivity.class).putExtra("pkg", pkg));
+    }
+
+    private static void post(Context c, String kind, String pkg, String title, String text, String more, Intent i) {
         History.add(c, pkg, title, text);
         Diary.note("NOTIFY", title);
         if (!UpdateJob.prefs(c).getBoolean("notify", true) || !UpdateJob.prefs(c).getBoolean(kind, true) || quiet(c)) return;
-        Intent i = new Intent(c, DetailActivity.class).putExtra("pkg", pkg)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent tap = PendingIntent.getActivity(c, pkg.hashCode(), i,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification n = Compat.notification(c)
