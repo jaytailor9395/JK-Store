@@ -7,6 +7,16 @@
  },
  "contact": {
   "email": "",
-  "whatsapp": ""
+  "whatsapp": "",
+  "developer": "JK",
+  "about": "",
+  "links": {
+   "whatsapp": "",
+   "telegram": "",
+   "discord": "",
+   "instagram": "",
+   "facebook": "",
+   "twitter": ""
+  }
  }
 }
