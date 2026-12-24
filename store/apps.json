@@ -4,5 +4,9 @@
  "reviews": {
   "project": "",
   "apiKey": ""
+ },
+ "contact": {
+  "email": "",
+  "whatsapp": ""
  }
 }
