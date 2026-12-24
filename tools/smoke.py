@@ -823,7 +823,7 @@ shot("88-app-test")
 tap_text("Auto test chalao")
 for _ in range(40):
     time.sleep(3)
-    if shows("Auto test chalao"):
+    if shows("Auto test chalao") and len(results()) >= 26:
         break
 shot("88b-auto")
 got = results()
@@ -834,21 +834,28 @@ if len(got) < 25:
 for k, v in got.items():
     if v == "2":
         bad.append(f"app test fail: {k} " + "".join(re.findall(f'name="n_{k}">([^<]*)', notes)))
-find_tap("Dekho")  # pehla: splash
-time.sleep(7)
+tap_text("Agla test: Splash animation")
+time.sleep(8)
 shot("88c-patti")
 want("✓ Pass", "test ki patti")
 tap_text("✓ Pass")
-time.sleep(2.5)
+time.sleep(3)
 shot("88d-wapas")
 if results().get("splash") != "1":
     bad.append("pass ka nishan nahi laga")
-xy = spot("Neeche khinch kar refresh")
-if xy:
-    tap_text("✕ Fail")
+tap_text("Agla test: App ka tour")
+time.sleep(4)
+for _ in range(9):
+    if not (tap_text("Next") or tap_text("Done")):
+        break
     time.sleep(1.5)
-    if "2" not in results().values():
-        bad.append("fail ka nishan nahi laga")
+time.sleep(1)
+tap_text("✕ Fail")
+time.sleep(3)
+if results().get("tour") != "2":
+    bad.append("fail ka nishan nahi laga")
+want("Agla test: Home ki screen", "agla test")
+shot("88e-agla")
 back()
 
 part("Madad")

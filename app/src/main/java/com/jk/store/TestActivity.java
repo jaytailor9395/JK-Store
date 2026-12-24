@@ -6,8 +6,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -16,7 +14,6 @@ public final class TestActivity extends PageActivity {
     private static final ExecutorService BG = Executors.newSingleThreadExecutor();
     private static final int[] TONE = {R.color.muted, R.color.brand_2, R.color.brand, R.color.muted};
     private static volatile String running = "";
-    private final Map<String, View> cards = new HashMap<>();
 
     @Override String title() { return "App test"; }
 
@@ -24,17 +21,11 @@ public final class TestActivity extends PageActivity {
         String back = Tests.active;
         super.onResume();
         Tests.active = null;
-        if (back != null) scroll.postDelayed(() -> show(back), 350);
-    }
-
-    private void show(String id) {
-        View v = cards.get(id);
-        if (v != null) scroll.smoothScrollTo(0, Math.max(0, v.getTop() - dp(120)));
+        if (back != null) scroll.postDelayed(() -> scroll.smoothScrollTo(0, 0), 350); // agla test upar taiyar
     }
 
     @Override void render() {
         body.removeAllViews();
-        cards.clear();
         int[] n = new int[4];
         for (Tests.Test t : Tests.ALL) n[Tests.state(this, t.id)]++;
         LinearLayout sum = column();
@@ -51,6 +42,14 @@ public final class TestActivity extends PageActivity {
         go.setEnabled(running.isEmpty());
         go.setOnClickListener(v -> { buzz(v); auto(); });
         sum.addView(go, MATCH, WRAP);
+        Tests.Test next = null;
+        for (Tests.Test t : Tests.ALL) if (t.check == null && Tests.state(this, t.id) == Tests.NEW) { next = t; break; }
+        if (next != null) { // aankh se dekhne wala agla, seedha wahin
+            Tests.Test t = next;
+            TextView eye = button("Agla test: " + t.name, true);
+            eye.setOnClickListener(v -> { buzz(v); see(t, v); });
+            sum.addView(eye, lp(MATCH, WRAP, 0, 0, 10, 0, 0));
+        }
         LinearLayout two = row();
         TextView share = button("Report bhejo", false), wipe = button("Naye sire se", false);
         share.setOnClickListener(v -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, Tests.report(this)), Lang.t("Share karo"))));
@@ -64,7 +63,6 @@ public final class TestActivity extends PageActivity {
         for (Tests.Test t : Tests.ALL) {
             if (!g.equals(t.group)) heading(g = t.group);
             View c = card(t);
-            cards.put(t.id, c);
             body.addView(c, lp(MATCH, WRAP, 0, 20, 0, 20, 8));
         }
     }
