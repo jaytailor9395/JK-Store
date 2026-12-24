@@ -481,25 +481,34 @@ for _ in range(3):  # purane Android me pehla tap sirf side menu band karta hai
         break
     time.sleep(3)
 if not shows("Backup banao"):
-    bad.append("backup save ke baad wapas nahi aaya")
+    if int(sh("getprop ro.build.version.sdk")) < 26:  # is emulator ka file chunne wala page SAVE par kuch nahi karta
+        print("BACKUP TEST IS ANDROID PAR NAHI HUA")
+    else:
+        bad.append("backup save ke baad wapas nahi aaya")
+    for _ in range(3):
+        if shows("Backup banao"):
+            break
+        sh("input keyevent 4")
+        time.sleep(1.5)
     sh("input keyevent 4")
-sh("pm uninstall com.jk.sample.a")
-time.sleep(1)
-find_tap("Backup file chuno")
-time.sleep(4)
-if not tap_text("JK-Store-backup.json", dialog=True):
-    shot("62c-file-chuno")
-    tap_desc("Show roots")
-    time.sleep(1.5)
-    tap_text("Downloads")
-    time.sleep(2)
-    tap_text("JK-Store-backup.json", dialog=True)
-time.sleep(3)
-if not shows("Backup banao"):
-    tap_text("JK-Store-backup.json", dialog=True)
+if int(sh("getprop ro.build.version.sdk")) >= 26:
+    sh("pm uninstall com.jk.sample.a")
+    time.sleep(1)
+    find_tap("Backup file chuno")
+    time.sleep(4)
+    if not tap_text("JK-Store-backup.json", dialog=True):
+        shot("62c-file-chuno")
+        tap_desc("Show roots")
+        time.sleep(1.5)
+        tap_text("Downloads")
+        time.sleep(2)
+        tap_text("JK-Store-backup.json", dialog=True)
     time.sleep(3)
-shot("63-restore")
-want("1 app install karo", "restore")
+    if not shows("Backup banao"):
+        tap_text("JK-Store-backup.json", dialog=True)
+        time.sleep(3)
+    shot("63-restore")
+    want("1 app install karo", "restore")
 back()
 # link se seedha app page: khuli app me aur band app se
 for n in range(2):
