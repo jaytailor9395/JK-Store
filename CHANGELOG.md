@@ -4,6 +4,9 @@ JK Store 1.0
 - Android 7 par purane certificate ki wajah se list na khulne ki dikkat theek
 - Pehli baar: onboarding, Terms & Conditions (sirf ek baar) aur home ka tour, sab morph hote hue
 - Naye version ki notification (app band ho tab bhi) aur Wi-Fi par auto update
+- Home par bada banner, khud aage badhta hai
+- Har app ke download ki ginti
+- Rating aur review (Firebase jodne ke baad chalu)
 - Home, search aur categories
 - App page: screenshots, jaankari, Install / Update / Open / Uninstall
 - My apps: installed apps aur "Update all"

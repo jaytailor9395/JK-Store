@@ -23,6 +23,7 @@ final class Catalog {
     interface Done { void done(boolean online); }
 
     static List<App> apps = new ArrayList<>();
+    static volatile List<Banner.Item> banners = new ArrayList<>();
     static final Handler UI = new Handler(Looper.getMainLooper());
     private static final ExecutorService BG = Executors.newSingleThreadExecutor();
 
@@ -70,9 +71,16 @@ final class Catalog {
     private static File file(Context c) { return new File(c.getFilesDir(), "apps.json"); }
 
     private static List<App> parse(byte[] b) throws Exception {
-        JSONArray arr = new JSONObject(new String(b, "UTF-8")).getJSONArray("apps");
+        JSONObject o = new JSONObject(new String(b, "UTF-8"));
+        JSONArray arr = o.getJSONArray("apps");
         List<App> out = new ArrayList<>();
         for (int i = 0; i < arr.length(); i++) out.add(App.from(arr.getJSONObject(i), BuildConfig.BASE_URL));
+        List<Banner.Item> top = new ArrayList<>();
+        Banner.Item.parse(o.optJSONArray("banners"), BuildConfig.BASE_URL, top);
+        banners = top;
+        JSONObject r = o.optJSONObject("reviews");
+        Reviews.project = r == null ? "" : r.optString("project");
+        Reviews.key = r == null ? "" : r.optString("apiKey");
         return out;
     }
 
@@ -98,7 +106,7 @@ final class Catalog {
         }
     }
 
-    private static byte[] read(InputStream in) throws IOException {
+    static byte[] read(InputStream in) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buf = new byte[16384];
         for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);

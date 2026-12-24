@@ -62,7 +62,7 @@ final class Intro extends View {
         lx = xy[0]; ly = xy[1]; ls = logo.getWidth();
         for (View v : icons) {
             locate(v);
-            if (v.getWidth() == 0 || xy[0] >= getWidth() || tiles.size() == 4) break;
+            if (v.getWidth() == 0 || xy[0] >= getWidth() || xy[1] >= getHeight() || tiles.size() == 4) break;
             tiles.add(v);
             spots.add(new float[] {xy[0], xy[1], v.getWidth()});
             v.setAlpha(0);

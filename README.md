@@ -35,3 +35,26 @@ App hatani ho to uski saari releases delete karo.
 ## Notifications aur auto update
 - App band ho tab bhi lagbhag har ghante list check hoti hai. Naya version ya nayi app mile to notification aati hai. Battery saver me der ho sakti hai.
 - Auto update Android 12+ par, Wi-Fi par, screen band hone par, aur sirf un apps ka jo JK Store se install hui hain. Baaki me notification dabakar Update karna hota hai.
+
+## Banner
+`store/banners.json` me list likho. Khali ho to sabse nayi app khud banner ban jaati hai.
+
+```json
+[
+  { "app": "com.jk.store", "title": "JK Store aa gaya", "text": "Saari apps ek jagah", "image": "" },
+  { "app": "com.jk.store", "title": "", "text": "", "image": "store/banners/offer.png" }
+]
+```
+`app` = dabane par kaunsi app khule. `image` khali ho to laal banner app icon ke saath banta hai. Photo ka size 1600x700 achha rahega.
+
+## Download ki ginti
+GitHub har APK ke download ginta hai. Update aur dobara download bhi isme gine jaate hain. Har 3 ghante me badalti hai.
+
+## Rating aur review (Firebase, free)
+GitHub par bina login koi review likh nahi sakta, isliye reviews Firebase Firestore me rehte hain.
+1. console.firebase.google.com par project banao.
+2. Build > Authentication > Sign-in method me **Anonymous** on karo.
+3. Build > Firestore Database > Create database (production mode). Rules tab me `store/firestore.rules` ka text daal kar Publish karo.
+4. Project settings me ek Web app jodo. `projectId` aur `apiKey` ko `store/reviews.json` me likho.
+
+Ye `apiKey` public hoti hai, repo me rakhna theek hai. Galat review Firestore console se delete kar sakte ho. APK dobara banane ki zaroorat nahi.

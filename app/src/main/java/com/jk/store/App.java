@@ -12,7 +12,8 @@ import org.json.JSONObject;
 /** Store ki ek app. */
 final class App {
     String pkg, name, developer, category, summary, description, whatsNew, versionName, sha256, apk, icon, updated;
-    long versionCode, size;
+    long versionCode, size, downloads, ratings;
+    double rating;
     int minSdk;
     final List<String> shots = new ArrayList<>();
     final List<String> abis = new ArrayList<>();
@@ -30,6 +31,9 @@ final class App {
         a.versionCode = o.getLong("versionCode");
         a.minSdk = o.optInt("minSdk", 1);
         a.size = o.optLong("size");
+        a.downloads = o.optLong("downloads");
+        a.rating = o.optDouble("rating", 0);
+        a.ratings = o.optLong("ratings");
         a.sha256 = o.getString("sha256");
         a.updated = o.optString("updated");
         a.apk = abs(o.getString("apk"), base);
@@ -64,6 +68,17 @@ final class App {
         if (abis.isEmpty()) return true;
         for (String s : Build.SUPPORTED_ABIS) if (abis.contains(s)) return true;
         return false;
+    }
+
+    static String stars(double r) { return String.format(java.util.Locale.US, "%.1f ★", r); }
+
+    /** 950, 1.2K, 35K, 2.1M */
+    String downloadsText() {
+        if (downloads < 1000) return String.valueOf(downloads);
+        double n = downloads < 1000000 ? downloads / 1000.0 : downloads / 1000000.0;
+        n = Math.floor(n * 10) / 10;
+        return String.format(java.util.Locale.US, n < 10 && n != Math.floor(n) ? "%.1f" : "%.0f", n >= 10 ? Math.floor(n) : n)
+                + (downloads < 1000000 ? "K" : "M");
     }
 
     String sizeText() {

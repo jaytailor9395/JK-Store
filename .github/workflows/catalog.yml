@@ -5,7 +5,9 @@ on:
     types: [published, edited, deleted]
   push:
     branches: [main]
-    paths: ["store/*/**"]
+    paths: ["store/*/**", "store/banners.json", "store/reviews.json"]
+  schedule:
+    - cron: "23 */3 * * *" # download ki ginti aur rating har 3 ghante
   workflow_dispatch:
 
 permissions:

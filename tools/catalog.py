@@ -4,7 +4,7 @@
 Naam, version, size, icon APK ke andar se aate hain.
 Extra jaankari (optional): store/<package>/info.json, icon.png, screenshots/*.png
 """
-import glob, hashlib, json, os, re, subprocess, sys, tempfile, zipfile
+import glob, hashlib, json, os, re, subprocess, sys, tempfile, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(ROOT, "store")
@@ -87,7 +87,7 @@ def releases():
 
 def build(rels, fetch, old):
     known = {a.get("assetId"): a for a in old}
-    best, failed = {}, []
+    best, failed, total = {}, [], {}
     for rel in rels:
         for asset in rel["assets"]:
             if not asset["name"].lower().endswith(".apk"):
@@ -109,12 +109,45 @@ def build(rels, fetch, old):
                 a["label"] = a["name"]
             a.update(assetId=asset["id"], apk=asset["browser_download_url"],
                      updated=asset["updated_at"], whatsNew=(rel.get("body") or "").strip())
+            total[a["package"]] = total.get(a["package"], 0) + asset.get("download_count", 0)
             rank = lambda x: (x["versionCode"], len(x["abis"]) or 99, x["updated"])
             cur = best.get(a["package"])
             if cur is None or rank(a) > rank(cur):
                 best[a["package"]] = a
-    apps = [{**a, **details(p)} for p, a in best.items()]
+    apps = [{**a, "downloads": total[p], **details(p)} for p, a in best.items()]
     return sorted(apps, key=lambda a: a["name"].lower()), failed
+
+
+def load(name, empty):
+    p = os.path.join(STORE, name)
+    if not os.path.exists(p):
+        return empty
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def firestore_rating(conf, pkg):
+    """(average, ginti) Firestore se."""
+    url = f"https://firestore.googleapis.com/v1/projects/{conf['project']}/databases/(default)/documents/apps/{pkg}:runAggregationQuery"
+    body = {"structuredAggregationQuery": {"structuredQuery": {"from": [{"collectionId": "reviews"}]}, "aggregations": [
+        {"alias": "n", "count": {}}, {"alias": "avg", "avg": {"field": {"fieldPath": "stars"}}}]}}
+    req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        f = json.load(r)[0]["result"]["aggregateFields"]
+    avg = f["avg"].get("doubleValue", f["avg"].get("integerValue", 0))
+    return round(float(avg), 1), int(f["n"]["integerValue"])
+
+
+def add_ratings(apps, conf, ask=firestore_rating):
+    if not (conf.get("project") and conf.get("apiKey")):
+        for a in apps:
+            a.pop("rating", None), a.pop("ratings", None)
+        return
+    for a in apps:
+        try:
+            a["rating"], a["ratings"] = ask(conf, a["package"])
+        except (OSError, KeyError, ValueError, IndexError) as e:
+            print(f"::warning::{a['package']} ki rating nahi mili, purani rakhi: {e}")
 
 
 def gh_fetch(asset, path):
@@ -126,8 +159,10 @@ def gh_fetch(asset, path):
 if __name__ == "__main__":
     old = json.load(open(OUT, encoding="utf-8"))["apps"] if os.path.exists(OUT) else []
     apps, failed = build(releases(), gh_fetch, old)
+    conf = load("reviews.json", {})
+    add_ratings(apps, conf)
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"apps": apps}, f, ensure_ascii=False, indent=1)
+        json.dump({"apps": apps, "banners": load("banners.json", []), "reviews": conf}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"{len(apps)} apps store me hain")
     for x in failed:

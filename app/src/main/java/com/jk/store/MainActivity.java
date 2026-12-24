@@ -303,6 +303,7 @@ public final class MainActivity extends BaseActivity {
         if (q.isEmpty() && category.equals(ALL)) {
             List<App> fresh = new ArrayList<>(show);
             Collections.sort(fresh, (x, y) -> y.updated.compareTo(x.updated));
+            banner(fresh.get(0));
             heading("New and updated");
             HorizontalScrollView hs = new HorizontalScrollView(this);
             hs.setHorizontalScrollBarEnabled(false);
@@ -378,6 +379,21 @@ public final class MainActivity extends BaseActivity {
         list.addView(t, lp(MATCH, WRAP, 0, 20, 20, 20, 12));
     }
 
+    /** store/banners.json khali ho to sabse nayi app apne aap banner ban jaati hai. */
+    private void banner(App newest) {
+        List<Banner.Item> items = Catalog.banners;
+        if (items.isEmpty()) {
+            Banner.Item b = new Banner.Item();
+            b.pkg = newest.pkg;
+            b.title = newest.name;
+            b.text = newest.summary.isEmpty() ? "Version " + newest.versionName : newest.summary;
+            b.image = "";
+            items = Collections.singletonList(b);
+        }
+        int room = getResources().getDisplayMetrics().widthPixels - edge[0] - edge[2] - dp(40);
+        list.addView(new Banner(this, items, Math.min(room, dp(560)), this::openDetail), lp(MATCH, WRAP, 0, 0, 12, 0, 0));
+    }
+
     /** Phone par 1 line, chaudi screen / tablet par 2 ya 3 saath-saath. */
     private void grid(List<App> apps, Function<App, String> sub) {
         int cols = Math.max(1, Math.min(3, getResources().getConfiguration().screenWidthDp / 340));
@@ -398,7 +414,7 @@ public final class MainActivity extends BaseActivity {
         LinearLayout m = column();
         m.addView(oneLine(text(a.name, 16, R.color.ink, true)));
         m.addView(oneLine(text(sub, 13, R.color.muted, false)));
-        m.addView(oneLine(text(a.sizeText(), 13, R.color.muted, false)));
+        m.addView(oneLine(text((a.ratings > 0 ? App.stars(a.rating) + "  ·  " : "") + a.sizeText(), 13, R.color.muted, false)));
         r.addView(m, lp(0, WRAP, 1, 14, 0, 12, 0));
         TextView action = actionButton(a, false);
         if (firstButton == null) firstButton = action;

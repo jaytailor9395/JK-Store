@@ -26,7 +26,7 @@ import android.widget.TextView;
  */
 final class Welcome extends FrameLayout {
     /** Terms badlo to ise 1 badha do; tab sabse ek baar dobara poocha jayega. */
-    static final int TERMS_VERSION = 1;
+    static final int TERMS_VERSION = 2;
 
     interface Host {
         void bars(boolean topRed, boolean bottomRed);
@@ -42,7 +42,8 @@ final class Welcome extends FrameLayout {
     };
     private static final String[][] TERMS = {
         {"Apps", "JK Store se tum JK ki apps download, install aur update kar sakte ho. Install se pehle Android tumse permission leta hai."},
-        {"Tumhara data", "JK Store tumse naam, number ya email nahi maangta. Kaunsi app installed hai, ye sirf phone me hi dekha jaata hai, kahin bheja nahi jaata. Download ke waqt hosting service ko IP address jaisi aam jaankari dikh sakti hai."},
+        {"Tumhara data", "JK Store tumse number ya email nahi maangta. Kaunsi app installed hai, ye sirf phone me hi dekha jaata hai, kahin bheja nahi jaata. Download ke waqt hosting service ko IP address jaisi aam jaankari dikh sakti hai."},
+        {"Rating aur review", "Review dena zaroori nahi. Doge to star, text aur naam (agar likho) sabko dikhega aur Google Firebase par rahega, ek anjaan ID ke saath. Apna review kabhi bhi badal ya hata sakte ho. Gaali, spam ya kisi ki niji jaankari mat likho; aise review hataye ja sakte hain."},
         {"Internet", "Download me tumhara mobile data lag sakta hai. Store naye version dekhne ke liye background me list check karta hai. Auto update sirf Wi-Fi par chalta hai aur My apps me band ho sakta hai."},
         {"Sahi istemal", "Store ya iski apps ko gair-kanooni kaam ke liye use mat karo, aur bina permission badal kar aage mat baanto."},
         {"Zimmedari", "Apps jaisi hain waisi di jaati hain. Koi app kabhi band ho sakti hai ya badal sakti hai. Kanoon se mile tumhare adhikar bane rehte hain."},

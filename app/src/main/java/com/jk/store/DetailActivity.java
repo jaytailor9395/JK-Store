@@ -1,9 +1,12 @@
 package com.jk.store;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
+import android.text.InputFilter;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -12,6 +15,7 @@ import android.widget.TextView;
 
 public final class DetailActivity extends BaseActivity {
     private LinearLayout body;
+    private Reviews.Page page;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -48,14 +52,16 @@ public final class DetailActivity extends BaseActivity {
         top.addView(icon(a, 80), dp(80), dp(80));
         LinearLayout m = column();
         m.addView(text(a.name, 22, R.color.ink, true));
-        if (!a.developer.isEmpty()) m.addView(text(a.developer, 14, R.color.accent, true), lp(WRAP, WRAP, 0, 0, 2, 0, 0));
+        String by = a.developer.isEmpty() ? a.category : a.developer + "  ·  " + a.category;
+        if (!by.isEmpty()) m.addView(text(by, 14, R.color.accent, true), lp(WRAP, WRAP, 0, 0, 2, 0, 0));
         top.addView(m, lp(0, WRAP, 1, 16, 0, 0, 0));
         body.addView(top, lp(MATCH, WRAP, 0, 20, 0, 20, 0));
 
         LinearLayout facts = row();
+        if (a.ratings > 0) fact(facts, App.stars(a.rating), a.ratings + " reviews");
+        fact(facts, a.downloadsText(), "Downloads");
         fact(facts, a.sizeText(), "Size");
         fact(facts, a.versionName, "Version");
-        fact(facts, a.category, "Category");
         body.addView(facts, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
 
         LinearLayout acts = row();
@@ -91,6 +97,124 @@ public final class DetailActivity extends BaseActivity {
         section("About this app", a.description.isEmpty() ? a.summary : a.description);
         section("What's new", a.whatsNew);
         section("Last updated", a.updated.length() >= 10 ? a.updated.substring(0, 10) : a.updated);
+        if (Reviews.on()) {
+            LinearLayout box = column();
+            body.addView(box, lp(MATCH, WRAP, 0, 20, 24, 20, 0));
+            reviews(box, a);
+        }
+    }
+
+    // ---------------------------------------------------------------- rating aur review
+
+    private void reviews(LinearLayout box, App a) {
+        if (page == null) {
+            box.addView(text("Rating aur reviews", 18, R.color.ink, true));
+            box.addView(text("Load ho rahe hain…", 14, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 8, 0, 0));
+        } else {
+            showReviews(box, a);
+        }
+        Reviews.load(this, a.pkg, p -> {
+            if (isDestroyed()) return;
+            if (p != null) page = p;
+            box.removeAllViews();
+            if (page != null) { showReviews(box, a); return; }
+            box.addView(text("Rating aur reviews", 18, R.color.ink, true));
+            box.addView(text("Reviews abhi load nahi hue. Internet check karke page dobara kholo.", 14, R.color.muted, false),
+                    lp(MATCH, WRAP, 0, 0, 8, 0, 0));
+        });
+    }
+
+    private void showReviews(LinearLayout box, App a) {
+        LinearLayout head = row();
+        LinearLayout h = column();
+        h.addView(text("Rating aur reviews", 18, R.color.ink, true));
+        h.addView(text(page.count == 0 ? "Abhi koi review nahi" : App.stars(page.avg) + "  ·  " + page.count + " reviews",
+                14, R.color.muted, false), lp(WRAP, WRAP, 0, 0, 2, 0, 0));
+        head.addView(h, new LinearLayout.LayoutParams(0, WRAP, 1));
+        if (a.installed(this) >= 0) { // sirf jisne app li hai wahi review de
+            TextView w = text(page.mine == null ? "Review likho" : "Badlo", 14, R.color.accent, true);
+            w.setGravity(Gravity.CENTER);
+            w.setMinHeight(dp(44));
+            w.setPadding(dp(16), 0, dp(16), 0);
+            w.setBackground(box(R.color.accent_soft, 10));
+            w.setOnClickListener(v -> writeReview(a, page.mine));
+            head.addView(w);
+        }
+        box.addView(head);
+        if (page.mine != null) oneReview(box, page.mine, true);
+        for (Reviews.Review r : page.latest) oneReview(box, r, false);
+    }
+
+    private void oneReview(LinearLayout box, Reviews.Review r, boolean mine) {
+        LinearLayout c = column();
+        c.setPadding(dp(16), dp(12), dp(16), dp(14));
+        c.setBackground(box(R.color.surface, 14));
+        LinearLayout top = row();
+        String who = r.name.isEmpty() ? "JK Store user" : r.name;
+        top.addView(oneLine(text(mine ? who + " (tum)" : who, 14, R.color.ink, true)), new LinearLayout.LayoutParams(0, WRAP, 1));
+        top.addView(text(r.date, 12, R.color.muted, false));
+        c.addView(top);
+        TextView s = text("★★★★★".substring(0, r.stars) + "☆☆☆☆☆".substring(r.stars), 14, R.color.accent, false);
+        s.setContentDescription(r.stars + " star");
+        c.addView(s, lp(WRAP, WRAP, 0, 0, 2, 0, 0));
+        if (!r.text.isEmpty()) c.addView(text(r.text, 14, R.color.ink, false), lp(MATCH, WRAP, 0, 0, 4, 0, 0));
+        box.addView(c, lp(MATCH, WRAP, 0, 0, 12, 0, 0));
+    }
+
+    private void writeReview(App a, Reviews.Review old) {
+        LinearLayout c = column();
+        c.setPadding(dp(24), dp(8), dp(24), 0);
+        LinearLayout stars = row();
+        stars.setGravity(Gravity.CENTER);
+        int[] pick = {old == null ? 0 : old.stars};
+        TextView[] all = new TextView[5];
+        Runnable paint = () -> { for (int i = 0; i < 5; i++) all[i].setText(i < pick[0] ? "★" : "☆"); };
+        for (int i = 0; i < 5; i++) {
+            int n = i + 1;
+            all[i] = text("☆", 34, R.color.accent, false);
+            all[i].setGravity(Gravity.CENTER);
+            all[i].setContentDescription(n + " star");
+            all[i].setOnClickListener(v -> { pick[0] = n; paint.run(); });
+            stars.addView(all[i], dp(50), dp(56));
+        }
+        paint.run();
+        c.addView(stars, MATCH, WRAP);
+        EditText name = field("Naam (chaho to)", old == null ? "" : old.name, Reviews.MAX_NAME);
+        name.setSingleLine(true);
+        EditText words = field("App kaisi lagi?", old == null ? "" : old.text, Reviews.MAX_TEXT);
+        words.setMinLines(3);
+        words.setGravity(Gravity.TOP);
+        c.addView(name, lp(MATCH, WRAP, 0, 0, 8, 0, 0));
+        c.addView(words, lp(MATCH, WRAP, 0, 0, 8, 0, 0));
+        c.addView(text("Naam aur review sabko dikhenge.", 12, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 8, 0, 0));
+        ScrollView sc = new ScrollView(this);
+        sc.addView(c);
+        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(a.name).setView(sc)
+                .setPositiveButton("Bhejo", null).setNegativeButton("Cancel", null);
+        if (old != null) b.setNeutralButton("Hatao", (d, w) -> Reviews.delete(this, a.pkg, ok -> sent(ok, "Review hat gaya")));
+        AlertDialog d = b.show();
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (pick[0] == 0) { Installer.toast(getApplicationContext(), "Pehle star chuno"); return; }
+            d.dismiss();
+            Reviews.save(this, a.pkg, pick[0], name.getText().toString().trim(), words.getText().toString().trim(),
+                    ok -> sent(ok, "Review lag gaya, shukriya!"));
+        });
+    }
+
+    private EditText field(String hint, String value, int max) {
+        EditText e = new EditText(this);
+        e.setHint(hint);
+        e.setText(value);
+        e.setTextSize(15);
+        e.setTextColor(getColor(R.color.ink));
+        e.setHintTextColor(getColor(R.color.muted));
+        e.setFilters(new InputFilter[] {new InputFilter.LengthFilter(max)});
+        return e;
+    }
+
+    private void sent(boolean ok, String done) {
+        Installer.toast(getApplicationContext(), ok ? done : "Nahi ho paya. Internet check karke dobara try karo.");
+        if (ok && !isDestroyed()) render();
     }
 
     private void fact(LinearLayout r, String value, String label) {

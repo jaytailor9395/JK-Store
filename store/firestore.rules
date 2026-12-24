@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Sab padh sakte hain; har phone har app par sirf apna ek review likh, badal ya hata sakta hai.
+    match /apps/{pkg}/reviews/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['stars', 'text', 'name', 'time'])
+        && request.resource.data.keys().hasAll(['stars', 'text', 'name', 'time'])
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        && request.resource.data.text is string && request.resource.data.text.size() <= 500
+        && request.resource.data.name is string && request.resource.data.name.size() <= 30
+        && request.resource.data.time == request.time;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
