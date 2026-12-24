@@ -186,7 +186,9 @@ final class Intro extends View {
         word.setTextSize(size);
         String s = Lang.t(Fest.WISH[fest]);
         while (word.measureText(s) > w * .9f && size > 12 * dp) word.setTextSize(size -= dp);
-        c.drawText(s, w / 2, h / 2 + box * .3f + size + (1 - k) * 24 * dp, word);
+        float y = h / 2 + box * .3f + size;
+        if (w > h || y > floor - 14 * dp) y = h / 2 - box * .36f; // chhoti ya aadi screen: bag ke upar
+        c.drawText(s, w / 2, y + (1 - k) * 24 * dp, word);
     }
 
     /** App bag ke munh se nikal kar golai me udti hui apni asli jagah par baithti hai. */

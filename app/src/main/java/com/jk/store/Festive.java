@@ -92,12 +92,14 @@ final class Festive {
         f.addView(s, BaseActivity.MATCH, BaseActivity.MATCH);
         LinearLayout t = a.column();
         t.setGravity(Gravity.CENTER_VERTICAL);
-        t.setPadding(a.dp(20), a.dp(14), a.dp(132), a.dp(14));
+        t.setPadding(a.dp(20), a.dp(12), a.dp(150), a.dp(12));
         if (!small.isEmpty()) t.addView(a.text(small, 13, R.color.on_brand, true), a.lp(BaseActivity.WRAP, BaseActivity.WRAP, 0, 0, 0, 0, 4));
         TextView n = a.text(title, 23, R.color.on_brand, true);
+        n.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 23); // card ki oonchai tay hai, bada font bhi andar rahe
         n.setMaxLines(3);
         t.addView(n);
         TextView l = a.text(text, 14, R.color.on_brand, false);
+        l.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 14);
         l.setMaxLines(3);
         l.setEllipsize(android.text.TextUtils.TruncateAt.END);
         t.addView(l, a.lp(BaseActivity.WRAP, BaseActivity.WRAP, 0, 0, 5, 0, 0));

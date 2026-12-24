@@ -54,6 +54,7 @@ final class Notify {
                 .setContentTitle(title)
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(more.isEmpty() ? text : text + "\n\n" + more))
+                .setGroup(pkg) // har khabar alag dikhe, dabane par seedha apne page par
                 .setContentIntent(tap)
                 .setAutoCancel(true)
                 .build();

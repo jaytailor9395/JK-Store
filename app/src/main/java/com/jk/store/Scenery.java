@@ -313,7 +313,7 @@ final class Scenery {
     void scene(int id, Canvas k, float w, float h, float t, float alpha, boolean tall) {
         c = k;
         a = alpha;
-        float m = Math.min(w, h), gx = tall ? w * .5f : w - m * .52f, base = h, z = tall ? m * .52f : m * .74f, gy = tall ? h * .2f : h * .5f;
+        float m = Math.min(w, h), gx = tall ? w * .5f : w - Math.min(m * .52f, w * .24f), base = h, z = tall ? m * .52f : Math.min(m * .74f, w * .3f), gy = tall ? h * .2f : h * .5f;
         switch (id) {
             case CHRISTMAS:
                 hill(w, h, tall ? .09f : .2f, 0xFFF3FAF7);
@@ -336,7 +336,7 @@ final class Scenery {
                 break;
             case REPUBLIC: case INDEPENDENCE:
                 sprite(FLAG, gx, gy, z * (tall ? .8f : .95f), 0, t, 1);
-                for (int i = 0; i < 4; i++) sprite(BALLOON, tall ? w * (.1f + .27f * i) : gx + z * (i - 1.5f) * .5f, (tall ? h * (i % 3 == 0 ? .25f : .36f) : h * (i % 3 == 0 ? .5f : .78f)) + 5 * d * sin(t * 1.6f + i * 2), z * .3f, 6 * sin(t + i), t, i);
+                for (int i = tall ? 0 : 2; i < 4; i++) sprite(BALLOON, tall ? w * (.1f + .27f * i) : gx + z * (i - 1.5f) * .5f, (tall ? h * (i % 3 == 0 ? .25f : .36f) : h * (i % 3 == 0 ? .5f : .78f)) + 5 * d * sin(t * 1.6f + i * 2), z * .3f, 6 * sin(t + i), t, i);
                 break;
             case EID:
                 sprite(MOON, gx, gy - (tall ? h * .04f : 0), z * .72f, -14, t, 1);
@@ -363,7 +363,7 @@ final class Scenery {
             case JANMASHTAMI:
                 line(0xFFE9D8B4, 1.6f * d); seg(tall ? w * .5f : gx, 0, tall ? w * .5f : gx, gy - z * .2f);
                 sprite(POT, gx, gy + z * .1f, z * .64f, 5 * sin(t * 1.5f), t, 1);
-                sprite(FEATHER, tall ? w * .2f : gx - z * .56f, tall ? h * .84f : h * .56f, z * .62f, -18 + 4 * sin(t * 1.3f), t, 1);
+                sprite(FEATHER, tall ? w * .2f : gx + z * .36f, tall ? h * .84f : h * .7f, z * (tall ? .62f : .46f), (tall ? -18 : 20) + 4 * sin(t * 1.3f), t, 1);
                 if (tall) sprite(FEATHER, w * .82f, h * .84f, z * .62f, 18 - 4 * sin(t * 1.3f), t, 1);
                 break;
             case GANESH:

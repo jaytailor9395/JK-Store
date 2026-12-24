@@ -83,8 +83,8 @@ public final class MainActivity extends BaseActivity {
 
         TextView title = oneLine(text("JK Store", 24, R.color.ink, true));
         LinearLayout header = row();
-        header.setClipChildren(false); // tahevar ki topi logo se thodi bahar
-        root.setClipChildren(false);
+        header.setClipChildren(false); // tahevar ki topi logo se thodi bahar, header ke andar hi
+        header.setClipToPadding(false);
         Bag.Logo logo = new Bag.Logo(this);
         header.addView(logo, dp(40), dp(40));
         header.addView(title, lp(0, WRAP, 1, 12, 0, 0, 0));
@@ -121,7 +121,8 @@ public final class MainActivity extends BaseActivity {
             @Override public void afterTextChanged(Editable e) { render(); }
         });
         boolean low = getResources().getConfiguration().screenHeightDp < 480; // aada phone
-        root.addView(header, lp(MATCH, WRAP, 0, 20, low ? 4 : 10, 14, low ? 4 : 10));
+        header.setPadding(dp(20), dp(low ? 4 : 10), dp(14), dp(low ? 4 : 10));
+        root.addView(header, MATCH, WRAP);
         if (fest >= 0) root.addView(new Festive.Toran(this, fest), lp(MATCH, dp(low ? 22 : 32), 0, 0, 0, 0, low ? 0 : 4));
         searchRow = row();
         searchRow.setBackground(box(R.color.surface, 25));

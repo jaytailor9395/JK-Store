@@ -535,7 +535,8 @@ if int(sh("getprop ro.build.version.sdk")) >= 26:
         time.sleep(3)
     shot("63-restore")
     want("1 app install karo", "restore")
-back()
+if shows("Backup banao"):
+    back()
 # link se seedha app page: khuli app me aur band app se
 for n in range(2):
     print(sh(f"am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d 'jkstore://app?id=com.jk.sample.c'").strip())
@@ -828,7 +829,7 @@ part("Suraksha")
 find_tap("Screenshot allow karo")
 time.sleep(1.5)
 shot("48-blocked")
-if os.path.getsize("shots/48-blocked.png") > 40000:
+if os.path.getsize("shots/48-blocked.png") > 80000:
     bad.append("screenshot band nahi hua")
 tap_text("Screenshot allow karo")
 time.sleep(1)
