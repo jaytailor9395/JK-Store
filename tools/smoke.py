@@ -149,7 +149,7 @@ def wait_for(pkg, v, tag):
 
 def find_tap(text):
     """Dikhe nahi to neeche scroll karke dhoondho."""
-    for _ in range(4):
+    for _ in range(14):
         if tap_text(text):
             return True
         w, h = size()
@@ -243,7 +243,7 @@ shot("25-end")
 sh(f"am force-stop {PKG}")
 start()
 shot("26-bell")
-for page, desc in (("27-notifications", "Notifications"), ("28-profile", "Profile")):
+for page, desc in (("27-notifications", "(?:Notifications|[0-9]+ nayi notifications)"), ("28-profile", "Profile")):
     sh("uiautomator dump /sdcard/u.xml")
     m = re.search(r'content-desc="' + desc + r'[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat /sdcard/u.xml"))
     if not m:
@@ -340,7 +340,8 @@ for t, n in (("JK Store share karo", "40-share"), ("Privacy policy", "41-privacy
     find_tap(t)
     time.sleep(3)
     shot(n)
-    sh("input keyevent 4")
+    if not (n == "41-privacy" and tap_text("THEEK HAI")) and not shows("Settings"):
+        sh("input keyevent 4")
     time.sleep(1.5)
 find_tap("Sab reset karo")
 time.sleep(1)
