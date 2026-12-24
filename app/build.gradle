@@ -27,6 +27,7 @@ android {
         }
     }
     buildTypes {
+        debug { applicationIdSuffix ".test" } // test wali app asli ke saath reh sakti hai
         release {
             minifyEnabled false
             if (keyFile) signingConfig signingConfigs.release

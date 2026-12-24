@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Purane Android me naye root certificate nahi hote. Ye wahi public roots hain jo naye phone me pehle se hote hain. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/roots" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -2,7 +2,7 @@
 """Emulator par pehla flow: splash, onboarding, terms, home, tour, dobara khulna. Crash ho to fail."""
 import os, re, subprocess, sys, time
 
-PKG = "com.jk.store"
+PKG = "com.jk.store.test"
 os.makedirs("shots", exist_ok=True)
 
 
@@ -45,48 +45,46 @@ def start():
     time.sleep(5)
 
 
-def margin(w):
-    return max(24 * dp, (w - 640 * dp) / 2)
+def rotate(on):
+    """Screen ko aada/seedha karo (har Android par chalta hai)."""
+    sh(f"wm size {H}x{W}" if on else "wm size reset")
+    time.sleep(4)
 
 
 def onboarding(tag):
-    w, h = size()
-    m = margin(w)
     for i in range(1, 5):
         shot(f"{tag}-page{i}")
         if i < 4:
-            sh(f"input tap {int(w - m - 58 * dp)} {int(h - 86 * dp)}")
+            tap_text("Next")
             time.sleep(2.2)
 
 
 dp = int(re.findall(r"(\d+)", sh("wm density"))[-1]) / 160
-print("screen", size(), "dp", dp)
+W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
+print("screen", W, H, "dp", dp)
 print(adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk").stdout.decode())
 adb("logcat", "-c")
 bad = []
-sh("settings put system accelerometer_rotation 0")
 
 start()
 onboarding("1")
 # ghuma kar: isi jagah se chalna chahiye
-sh("settings put system user_rotation 1")
-time.sleep(3)
+rotate(True)
 shot("2-rotated-terms")
 sh(f"pm clear {PKG}")
+time.sleep(4)
 start()
 onboarding("3-rotated")
-sh("settings put system user_rotation 0")
-time.sleep(3)
+rotate(False)
 
-w, h = size()
-sh(f"input tap {w // 2} {int(h - 86 * dp)}")  # bina tick: aage nahi jaana chahiye
+tap_text("Agree and continue")  # bina tick: aage nahi jaana chahiye
 time.sleep(1)
 if "terms" in sh(f"run-as {PKG} cat shared_prefs/jk.xml"):
     bad.append("bina tick ke terms paas ho gaye")
-sh(f"input tap {int(margin(w) + 36 * dp)} {int(h - 154 * dp)}")
+tap_text("Maine terms padh liye, main sehmat hoon")
 time.sleep(.6)
 shot("4-ticked")
-sh(f"input tap {w // 2} {int(h - 86 * dp)}")
+tap_text("Agree and continue")
 time.sleep(5)
 for i in range(6):
     shot(f"5-tour{i}")
@@ -99,10 +97,9 @@ shot("6-home")
 tap_text("My apps")
 time.sleep(1)
 shot("7-my-apps")
-sh("settings put system user_rotation 1")
-time.sleep(3)
+rotate(True)
 shot("8-rotated-home")
-sh("settings put system user_rotation 0")
+rotate(False)
 
 prefs = sh(f"run-as {PKG} cat shared_prefs/jk.xml")
 for k in ('name="terms"', 'name="tour"'):
@@ -113,6 +110,30 @@ if PKG not in sh("dumpsys jobscheduler"):
 sh(f"am force-stop {PKG}")
 start()
 shot("9-second-open")
+# store ki asli app (signed release) install karke dekho
+if tap_text("Install"):
+    time.sleep(2)
+    shot("10-allow-screen")
+    sh("input keyevent 4")
+    sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
+    sh("settings put secure install_non_market_apps 1")
+    time.sleep(2)
+    if "com.jk.store\n" not in sh("pm list packages com.jk.store").replace("\r", "") + "\n":
+        tap_text("Install")
+    for i in range(15):
+        time.sleep(2)
+        if i in (0, 2):
+            shot(f"11-installing{i}")
+        tap_text("Install") or tap_text("INSTALL") or tap_text("Next") or tap_text("NEXT")
+        if re.search(r"package:com\.jk\.store\s*$", sh("pm list packages com.jk.store"), re.M):
+            break
+    else:
+        bad.append("store se install nahi hua")
+    time.sleep(3)
+    shot("12-installed")
+    print("INSTALL:", re.findall(r"versionName=\S+|installerPackageName=\S+", sh("dumpsys package com.jk.store")))
+else:
+    print("INSTALL test nahi hua: store khali hai")
 sh(f"cmd jobscheduler run -f {PKG} 1")
 time.sleep(4)
 

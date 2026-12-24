@@ -132,7 +132,10 @@ final class Welcome extends FrameLayout {
 
         clock = ValueAnimator.ofFloat(0, 3600).setDuration(3600000);
         clock.setInterpolator(new LinearInterpolator());
-        clock.addUpdateListener(x -> { time = (float) x.getAnimatedValue(); invalidate(); });
+        clock.addUpdateListener(x -> {
+            time = (float) x.getAnimatedValue();
+            if (pos > 0 && pos < LAST) invalidate(); // terms par kuch hilta nahi, battery bachao
+        });
         apply();
     }
 
