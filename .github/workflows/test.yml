@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   test:
@@ -38,3 +38,11 @@ jobs:
         with:
           name: shots
           path: shots
+      - name: Shots ko test-shots branch me rakho
+        if: always()
+        run: |
+          cd shots
+          git init -q -b test-shots
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Test shots"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-shots
