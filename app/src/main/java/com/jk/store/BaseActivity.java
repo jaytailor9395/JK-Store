@@ -39,6 +39,61 @@ abstract class BaseActivity extends Activity {
     void stateChanged() {}
     Cover cover; // khula hua menu ya sheet
     final java.util.Map<String, View> rows = new java.util.HashMap<>();
+    private View testBar;
+
+    /** App test chal raha ho to har screen par Pass / Fail ki patti. */
+    void testBar() {
+        ViewGroup root = (ViewGroup) getWindow().getDecorView();
+        if (testBar != null) root.removeView(testBar);
+        testBar = null;
+        Tests.Test t = Tests.active == null ? null : Tests.find(Tests.active);
+        if (t == null) return;
+        LinearLayout c = column();
+        c.setBackground(box(R.color.ink, 22));
+        c.setElevation(dp(10));
+        c.setPadding(dp(16), dp(10), dp(12), dp(12));
+        TextView n = text(t.name, 15, R.color.bg, true), h = text(t.how, 12, R.color.bg, false);
+        c.addView(oneLine(n));
+        h.setMaxLines(2);
+        c.addView(h, lp(MATCH, WRAP, 0, 0, 0, 0, 8));
+        LinearLayout r = row();
+        r.addView(verdict(t, "✓ Pass", R.color.brand_2, Tests.PASS), lp(0, dp(42), 1, 0, 0, 4, 0));
+        r.addView(verdict(t, "✕ Fail", R.color.brand, Tests.FAIL), lp(0, dp(42), 1, 4, 0, 4, 0));
+        TextView back = text("Wapas", 14, R.color.bg, true);
+        back.setGravity(Gravity.CENTER);
+        back.setOnClickListener(v -> endTest());
+        r.addView(back, lp(0, dp(42), 1, 4, 0, 0, 0));
+        c.addView(r);
+        android.widget.FrameLayout.LayoutParams p = new android.widget.FrameLayout.LayoutParams(Math.min(root.getResources().getDisplayMetrics().widthPixels - dp(24), dp(460)), WRAP, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        p.bottomMargin = Math.max(edge[3], dp(24)) + dp(this instanceof MainActivity ? 72 : 12);
+        root.addView(testBar = c, p);
+    }
+
+    private View verdict(Tests.Test t, String s, int tone, int state) {
+        TextView b = text(s, 15, R.color.on_brand, true);
+        b.setGravity(Gravity.CENTER);
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(getColor(tone));
+        g.setCornerRadius(dp(12));
+        b.setBackground(g);
+        b.setOnClickListener(v -> { buzz(v); Tests.mark(this, t.id, state, ""); endTest(); });
+        return b;
+    }
+
+    /** Test ki list par wapas, usi jagah. */
+    private void endTest() {
+        if (cover != null) cover.close();
+        if (this instanceof TestActivity) {
+            Tests.active = null;
+            testBar();
+            render();
+            return;
+        }
+        startActivity(new Intent(this, TestActivity.class).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+        overridePendingTransition(0, 0);
+        if (!(this instanceof MainActivity)) close();
+    }
+
     private App waiting; // "Allow" screen se wapas aane par yahi install hogi
 
     private static int visible;
@@ -60,6 +115,7 @@ abstract class BaseActivity extends Activity {
         waiting = null;
         if (a != null && Compat.canInstall(this)) Installer.start(this, a);
         render();
+        if (this instanceof TestActivity) { if (testBar != null) { ((ViewGroup) testBar.getParent()).removeView(testBar); testBar = null; } } else testBar();
     }
 
     abstract void render();

@@ -22,6 +22,19 @@ final class Cast {
     final Set<String> apps = new HashSet<>();
 
     static volatile List<Cast> all = new ArrayList<>();
+    static Cast demo; // App test ka namoona, sirf isi phone me
+
+    static Cast sample() {
+        Cast x = new Cast();
+        x.id = "app-test";
+        x.title = "Namoona message";
+        x.text = "Ye sirf test ke liye hai, sirf tumhare phone me dikh raha hai";
+        x.image = "";
+        x.button = "Dekho";
+        x.open = "channel";
+        x.fest = -1;
+        return x;
+    }
 
     static void parse(JSONArray a, String base) {
         List<Cast> l = new ArrayList<>();
@@ -74,6 +87,7 @@ final class Cast {
     static List<Cast> live(Context c, int where) {
         long now = Clock.now();
         List<Cast> l = new ArrayList<>();
+        if (demo != null && where != NOTIFY && where != POPUP) l.add(demo);
         if (now > 0) for (Cast x : all) if (x.show[where] && x.from <= now && now < x.to && x.mine(c) && !p(c).getBoolean("gone" + where + "_" + x.id, false)) l.add(x);
         return l;
     }
@@ -86,7 +100,7 @@ final class Cast {
         return l;
     }
 
-    static void gone(Context c, Cast x, int where) { p(c).edit().putBoolean("gone" + where + "_" + x.id, true).apply(); }
+    static void gone(Context c, Cast x, int where) { if (x == demo) demo = null; else if (!x.id.equals("app-test")) p(c).edit().putBoolean("gone" + where + "_" + x.id, true).apply(); }
 
     /** Ek message ki khabar ek hi baar. Store khula ho to sirf ghanti me, band ho to phone ki notification. */
     static void deliver(Context c, boolean open) {

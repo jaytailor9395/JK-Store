@@ -20,9 +20,9 @@ import java.util.List;
 
 /** Settings ka ek vibhag: updates, notifications, dikhawat, suraksha, log, madad ya jaankari. */
 public final class SettingsActivity extends PageActivity {
-    static final String[] PARTS = {"Updates aur download", "Notifications", "Dikhawat", "Suraksha", "App log", "Madad", "Jaankari", "Festival"};
-    static final int[] ORDER = {0, 1, 2, 7, 3, 4, 5, 6}; // screen par kis kram me
-    static final int[] ICONS = {R.drawable.ic_update, R.drawable.ic_bell, R.drawable.ic_paint, R.drawable.ic_shield, R.drawable.ic_log, R.drawable.ic_help, R.drawable.ic_info, R.drawable.ic_fest};
+    static final String[] PARTS = {"Updates aur download", "Notifications", "Dikhawat", "Suraksha", "App log", "Madad", "Jaankari", "Festival", "App test"};
+    static final int[] ORDER = Fest.TESTING ? new int[] {8, 0, 1, 2, 7, 3, 4, 5, 6} : new int[] {0, 1, 2, 7, 3, 4, 5, 6}; // screen par kis kram me
+    static final int[] ICONS = {R.drawable.ic_update, R.drawable.ic_bell, R.drawable.ic_paint, R.drawable.ic_shield, R.drawable.ic_log, R.drawable.ic_help, R.drawable.ic_info, R.drawable.ic_fest, R.drawable.ic_test};
     static final int[] HOURS = {1, 6, 24};
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
@@ -50,6 +50,7 @@ public final class SettingsActivity extends PageActivity {
             case 3: return p.getBoolean("lock", false) ? "App lock on hai" : "App lock aur screenshot";
             case 4: return "Poore app ka log banao aur share karo";
             case 7: { int f = Fest.now(a); return !Fest.on(a) ? "Tahevar ki design band hai" : f < 0 ? "Tahevar aate hi app sajegi" : Lang.f("Abhi: %s", Fest.NAME[f]); }
+            case 8: return "A se Z tak sab kuch, pass ya fail";
             case 5: return "Sawal, problem, community aur share";
             default: return "About, kya naya hai, privacy aur terms";
         }

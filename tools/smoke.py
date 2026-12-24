@@ -813,6 +813,44 @@ tap_text("Home")
 time.sleep(1.5)
 shot("87-aam-design")
 
+# --- App test: apne aap wale saare pass hone chahiye
+def results():
+    return dict(re.findall(r'<int name="(\w+)" value="(\d)"', sh(f"run-as {PKG} cat shared_prefs/tests.xml")))
+
+
+part("App test")
+shot("88-app-test")
+tap_text("Auto test chalao")
+for _ in range(40):
+    time.sleep(3)
+    if shows("Auto test chalao"):
+        break
+shot("88b-auto")
+got = results()
+notes = sh(f"run-as {PKG} cat shared_prefs/tests.xml")
+print("APP TEST:", got, flush=True)
+if len(got) < 25:
+    bad.append(f"auto test kam chale: {len(got)}")
+for k, v in got.items():
+    if v == "2":
+        bad.append(f"app test fail: {k} " + "".join(re.findall(f'name="n_{k}">([^<]*)', notes)))
+find_tap("Dekho")  # pehla: splash
+time.sleep(7)
+shot("88c-patti")
+want("✓ Pass", "test ki patti")
+tap_text("✓ Pass")
+time.sleep(2.5)
+shot("88d-wapas")
+if results().get("splash") != "1":
+    bad.append("pass ka nishan nahi laga")
+xy = spot("Neeche khinch kar refresh")
+if xy:
+    tap_text("✕ Fail")
+    time.sleep(1.5)
+    if "2" not in results().values():
+        bad.append("fail ka nishan nahi laga")
+back()
+
 part("Madad")
 shot("42-madad")
 page("Help aur documentation", "43-help", open_answer, "Update kaise milega?")

@@ -364,6 +364,8 @@ public final class MainActivity extends BaseActivity {
             return;
         }
         jump = null;
+        if (to.equals("home")) pick(HOME);
+        if (to.equals("cats")) pick(CATS);
         if (to.equals("search")) pick(SEARCH);
         if (to.equals("mine") || to.equals("all")) pick(MINE);
         if (to.equals("all")) {
@@ -690,7 +692,7 @@ public final class MainActivity extends BaseActivity {
 
         int cols = getResources().getConfiguration().screenWidthDp >= 600 ? 2 : 1;
         LinearLayout line = null;
-        for (int k = 0; k < SettingsActivity.PARTS.length; k++) {
+        for (int k = 0; k < SettingsActivity.ORDER.length; k++) {
             int i = SettingsActivity.ORDER[k];
             String name = SettingsActivity.PARTS[i];
             int n = i;
@@ -704,7 +706,7 @@ public final class MainActivity extends BaseActivity {
             t.addView(text(SettingsActivity.about(this, i), 13, R.color.muted, false));
             c.addView(t, lp(0, WRAP, 1, 14, 0, 8, 0));
             c.addView(text("›", 24, R.color.muted, false));
-            c.setOnClickListener(v -> go(new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 18, col(R.color.surface), .5f));
+            c.setOnClickListener(v -> go(n == 8 ? new Intent(this, TestActivity.class) : new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 18, col(R.color.surface), .5f));
             if (k % cols == 0) list.addView(line = row(), lp(MATCH, WRAP, 0, 15, 0, 15, 0));
             line.addView(c, lp(0, WRAP, 1, 5, 5, 5, 5));
         }
