@@ -117,6 +117,9 @@ public final class MainActivity extends BaseActivity {
         setContentView(root);
         edgeToEdge(root, () -> {
             root.setPadding(edge[0], edge[1], edge[2], 0);
+            boolean keyboard = edge[3] > dp(150);
+            nav.setVisibility(keyboard ? View.GONE : View.VISIBLE); // keyboard ke waqt results ko jagah
+            if (keyboard) root.setPadding(edge[0], edge[1], edge[2], edge[3]);
             nav.setPadding(0, 0, 0, edge[3]); // tab bar ka rang nav bar ke neeche tak
             if (welcome != null) welcome.place();
         });
@@ -131,6 +134,7 @@ public final class MainActivity extends BaseActivity {
         if (!fresh) { body.post(this::startTour); return; }
         render(); // apps ki jagah pehle se pata ho, tabhi udkar sahi baithengi
         busy = true;
+        bars(true, true);
         Intro in = new Intro(this);
         overlay(in);
         afterSplash(in::started, px -> play(true, in, px));

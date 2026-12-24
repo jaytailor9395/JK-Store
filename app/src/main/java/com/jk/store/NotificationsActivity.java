@@ -45,8 +45,10 @@ public final class NotificationsActivity extends PageActivity {
             LinearLayout m = column();
             m.addView(text(x.title, 15, R.color.ink, true));
             m.addView(text(x.text, 13, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 2, 0, 0));
-            m.addView(text(DateUtils.getRelativeTimeSpanString(x.time, System.currentTimeMillis(),
-                    DateUtils.MINUTE_IN_MILLIS).toString(), 12, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 2, 0, 0));
+            long now = System.currentTimeMillis();
+            String when = now - x.time < DateUtils.MINUTE_IN_MILLIS ? "Abhi"
+                    : DateUtils.getRelativeTimeSpanString(x.time, now, DateUtils.MINUTE_IN_MILLIS).toString();
+            m.addView(text(when, 12, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 2, 0, 0));
             r.addView(m, lp(0, WRAP, 1, a == null ? 0 : 14, 0, 0, 0));
             if (a != null) r.setOnClickListener(v -> startActivity(new Intent(this, DetailActivity.class).putExtra("pkg", x.pkg)));
             body.addView(r);

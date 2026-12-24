@@ -71,7 +71,7 @@ final class MadeInIndia {
             float z = Math.max(0, Math.min(1, (open - Math.abs(x)) / (12 * d)));
             dot.setColor(i < 2 ? saffron : i > LOOPS - 3 ? green : ink);
             dot.setAlpha((int) (255 * alpha));
-            c.drawCircle(x, 0, z * swell(x) * .24f, dot);
+            c.drawCircle(x, 0, z * Math.max(1.9f * d, swell(x) * .26f), dot);
         }
         c.restore();
     }

@@ -85,8 +85,10 @@ public final class ProfileActivity extends PageActivity {
         c.setBackground(box(R.color.surface, 16));
         c.setPadding(0, dp(16), 0, dp(16));
         TextView v = text(String.valueOf(n), 26, R.color.ink, true), l = text(label, 13, R.color.muted, false);
-        c.addView(v);
-        c.addView(l);
+        v.setGravity(Gravity.CENTER);
+        l.setGravity(Gravity.CENTER);
+        c.addView(v, MATCH, WRAP);
+        c.addView(l, MATCH, WRAP);
         r.addView(c, lp(0, WRAP, 1, 6, 0, 6, 0));
     }
 }
