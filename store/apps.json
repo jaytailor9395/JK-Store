@@ -23,7 +23,7 @@
  "festivals": [],
  "broadcast": [
   {
-   "id": "msg-1",
+   "id": "test-1",
    "title": "Nayi app aa rahi hai",
    "text": "Is hafte JK Sport TV",
    "show": [
@@ -32,11 +32,11 @@
     "popup",
     "patti"
    ],
-   "from": "2027-01-05 18:00",
-   "to": "2027-01-08 23:59",
-   "countdown": "2027-01-08 20:00",
+   "from": "2026-12-25 00:00",
+   "to": "2026-12-27 23:59",
+   "countdown": "2026-12-26 20:00",
    "button": "Dekho",
-   "open": "app:com.jk.sport",
+   "open": "channel",
    "image": "",
    "festival": "",
    "apps": []
