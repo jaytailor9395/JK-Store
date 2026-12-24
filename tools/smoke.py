@@ -19,6 +19,16 @@ def shot(name):
         f.write(adb("exec-out", "screencap", "-p").stdout)
 
 
+def alive():
+    """App crash hui to wahin ruko, wajah chhapo."""
+    log = adb("logcat", "-d", "-b", "crash").stdout.decode(errors="replace")
+    if "FATAL EXCEPTION" in log and PKG in log:
+        print("CRASH:", log[-5000:], flush=True)
+        with open("shots/crash.txt", "w") as f:
+            f.write(log)
+        sys.exit(1)
+
+
 def tap_text(text, dialog=False):
     """dialog=True: sirf Android ke apne popup me dabao, hamari app me nahi."""
     sh("uiautomator dump /sdcard/u.xml")
@@ -39,7 +49,8 @@ def tap_text(text, dialog=False):
         return False
     m = re.search(r'text="' + re.escape(text) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
     if not m:
-        print("NAHI MILA:", text)
+        print("NAHI MILA:", text, flush=True)
+        alive()
         return False
     a, b, c, d = map(int, m.groups())
     sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
@@ -83,6 +94,7 @@ W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
 print("screen", W, H, "dp", dp)
 print(adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk").stdout.decode())
 adb("logcat", "-c")
+adb("logcat", "-b", "crash", "-c")
 
 start()
 onboarding("1")

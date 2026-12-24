@@ -120,9 +120,9 @@ final class ActionButton extends View {
 
     private static float mix(float a, float b, float p) { return a + (b - a) * p; }
 
-    private static int mix(int a, int b, float p) {
+    private static int blend(int a, int b, float p) {
         int r = 0;
-        for (int s = 0; s < 32; s += 8) r |= Math.round(mix(a >>> s & 255, b >>> s & 255, p)) << s;
+        for (int s = 0; s < 32; s += 8) r |= Math.round(mix((float) (a >>> s & 255), (float) (b >>> s & 255), p)) << s;
         return r;
     }
 
@@ -162,7 +162,7 @@ final class ActionButton extends View {
         if (o > .9f) half = Math.max(half, tall);
 
         int idle = dead ? surface : solid ? accent : soft;
-        int bg = mix(mix(idle, soft, o), accent, k.tick * o);
+        int bg = blend(blend(idle, soft, o), accent, k.tick * o);
         fill.setColor(bg);
         float corner = mix(10 * d, tall, Math.min(1, o * 1.6f));
         c.drawRoundRect(cx - half, cy - tall, cx + half, cy + tall, corner, corner, fill);
@@ -194,7 +194,7 @@ final class ActionButton extends View {
         float drop = (1 - g) * (1 - k.spin) * mix(-5, 5, fall) * u, dim = mix((float) Math.sin(Math.PI * fall), 1, Math.max(g, k.spin));
         float bob = k.spin * (1 - g) * (float) Math.sin(t * 7) * 1.5f * u;
         line.setStrokeWidth(2.4f * u);
-        line.setColor(mix(accent, onAccent, g));
+        line.setColor(blend(accent, onAccent, g));
         line.setAlpha((int) (255 * in * dim));
         c.save();
         c.translate(cx, cy + drop + bob);
