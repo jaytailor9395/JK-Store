@@ -471,8 +471,6 @@ shot("62-backup")
 tap_text("File save karo")
 time.sleep(4)
 if shows("Recent"):  # purane Android me pehle folder chunna padta hai
-    sh("input keyevent 4")
-    time.sleep(1)
     tap_desc("Show roots")
     time.sleep(1.5)
     tap_text("Downloads")

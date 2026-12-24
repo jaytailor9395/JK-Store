@@ -237,9 +237,12 @@ abstract class BaseActivity extends Activity {
         return b;
     }
 
+    /** List ke liye kitni chaudai (dp). */
+    int roomDp() { return getResources().getConfiguration().screenWidthDp; }
+
     /** Phone par 1 line, chaudi screen / tablet par 2 ya 3 saath-saath. */
     void grid(List<App> apps, Function<App, String> sub) {
-        int cols = Math.max(1, Math.min(3, getResources().getConfiguration().screenWidthDp / 340));
+        int cols = Math.max(1, Math.min(3, roomDp() / 340));
         for (int i = 0; i < apps.size(); i += cols) {
             LinearLayout line = row();
             for (int k = i; k < i + cols; k++)
@@ -479,7 +482,7 @@ abstract class BaseActivity extends Activity {
         m.addView(s, lp(MATCH, WRAP, 0, 0, 4, 0, 14));
         View act = actionButton(a, false);
         if (firstButton == null) firstButton = act;
-        m.addView(act);
+        m.addView(act, WRAP, WRAP);
         r.addView(m, new LinearLayout.LayoutParams(0, WRAP, 1));
         View ic = icon(a, 108);
         r.addView(new Lively.Bob(this, ic), lp(dp(108), dp(108), 0, 16, 0, 0, 0));

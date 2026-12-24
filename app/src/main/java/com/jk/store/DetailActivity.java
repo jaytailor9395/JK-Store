@@ -18,7 +18,7 @@ public final class DetailActivity extends BaseActivity {
     private Reviews.Page page;
     private LinearLayout bar;
     private Lively.Heart heart;
-    private boolean allVersions;
+    private boolean allVersions, removable;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -47,6 +47,15 @@ public final class DetailActivity extends BaseActivity {
     }
 
     @Override LinearLayout sheet() { return body; }
+
+    /** Install, update ya uninstall ke baad Uninstall button sahi rahe; tick aur khushi pehle dikh jaaye. */
+    @Override void stateChanged() {
+        App a = Catalog.find(getIntent().getStringExtra("pkg"));
+        if (a == null || Installer.state(a.pkg) != Installer.IDLE) return;
+        body.postDelayed(() -> {
+            if (!isDestroyed() && cover == null && removable != (a.installed(this) >= 0 && !a.pkg.equals(getPackageName()))) render();
+        }, 1400);
+    }
 
     @Override void saveChanged() {
         App a = Catalog.find(getIntent().getStringExtra("pkg"));
@@ -87,7 +96,7 @@ public final class DetailActivity extends BaseActivity {
         body.addView(facts, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
 
         LinearLayout acts = row();
-        boolean removable = a.installed(this) >= 0 && !a.pkg.equals(getPackageName());
+        removable = a.installed(this) >= 0 && !a.pkg.equals(getPackageName());
         if (removable) {
             TextView u = text("Uninstall", 14, R.color.accent, true);
             u.setGravity(Gravity.CENTER);

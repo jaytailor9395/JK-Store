@@ -18,6 +18,7 @@ abstract class PageActivity extends BaseActivity {
     View belowHead() { return null; }
 
     @Override LinearLayout sheet() { return body; }
+    @Override int roomDp() { return Math.min(720, super.roomDp()); }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -41,8 +42,10 @@ abstract class PageActivity extends BaseActivity {
         setMorph(root, b);
         edgeToEdge(root, () -> {
             int spare = Math.max(0, (getResources().getDisplayMetrics().widthPixels - edge[0] - edge[2] - dp(720)) / 2);
-            root.setPadding(edge[0] + spare, edge[1], edge[2] + spare, 0);
-            sc.setPadding(0, 0, 0, edge[3] + dp(16));
+            root.setPadding(edge[0], edge[1], edge[2], 0);
+            head.setPadding(spare, 0, spare, 0);
+            if (more != null) more.setPadding(spare, 0, spare, 0);
+            sc.setPadding(spare, 0, spare, edge[3] + dp(16)); // kinaron se bhi scroll aur khisak sake
         });
     }
 }
