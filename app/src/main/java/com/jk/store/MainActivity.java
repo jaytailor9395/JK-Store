@@ -248,8 +248,11 @@ public final class MainActivity extends BaseActivity {
         if (welcome != null) out.putFloat("page", welcome.position());
     }
 
+    @Override boolean covered() { return super.covered() || busy || tour != null || welcome != null; }
+
     private void ready() {
         busy = false;
+        testBar();
         if (renderLater) render();
         body.post(this::startTour);
     }
@@ -259,11 +262,13 @@ public final class MainActivity extends BaseActivity {
         UpdateJob.schedule(getApplicationContext()); // terms maanne ke baad hi
         if (prefs().getBoolean("tour", false)) { askNotifications(); jump(); popup(); return; }
         busy = true;
+        testBar();
         Tour t = new Tour(this, () -> {
             prefs().edit().putBoolean("tour", true).apply();
             Tour old = tour;
             tour = null;
             busy = false;
+            testBar();
             body.post(() -> drop(old));
             if (renderLater) render();
             askNotifications();
@@ -347,6 +352,7 @@ public final class MainActivity extends BaseActivity {
     private void replaySplash() {
         pick(HOME);
         busy = true;
+        testBar();
         bars(true, true);
         Intro in = new Intro(this);
         overlay(in, () -> play(true, in, 0));

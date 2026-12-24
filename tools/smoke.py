@@ -152,8 +152,11 @@ for i in range(9):
         break
     time.sleep(1.5)
 tap_text("Allow")
-time.sleep(2)
-popup()
+for _ in range(4):
+    time.sleep(2)
+    popup()
+    if popped[0]:
+        break
 shot("6-home")
 tap_text("My apps")
 time.sleep(1)

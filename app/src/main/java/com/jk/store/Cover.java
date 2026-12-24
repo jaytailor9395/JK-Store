@@ -135,6 +135,7 @@ final class Cover extends FrameLayout {
     private void show() {
         ((ViewGroup) a.getWindow().getDecorView()).addView(this, BaseActivity.MATCH, BaseActivity.MATCH);
         a.cover = this;
+        a.testBar();
         if (!Compat.animationsOn()) return;
         dim.setAlpha(0);
         dim.animate().alpha(1).setDuration(220).start();
@@ -144,6 +145,7 @@ final class Cover extends FrameLayout {
         if (leaving) return;
         leaving = true;
         a.cover = null;
+        if (!(a instanceof TestActivity) || Tests.active != null) a.testBar();
         if (!Compat.animationsOn()) { drop(); return; }
         dim.animate().alpha(0).setDuration(200).start();
         View v = getChildAt(1);

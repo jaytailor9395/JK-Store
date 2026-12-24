@@ -41,13 +41,16 @@ abstract class BaseActivity extends Activity {
     final java.util.Map<String, View> rows = new java.util.HashMap<>();
     private View testBar;
 
+    /** Splash, tour, menu ya sheet upar ho to patti unke button na dhake. */
+    boolean covered() { return cover != null; }
+
     /** App test chal raha ho to har screen par Pass / Fail ki patti. */
     void testBar() {
         ViewGroup root = (ViewGroup) getWindow().getDecorView();
         if (testBar != null) root.removeView(testBar);
         testBar = null;
         Tests.Test t = Tests.active == null ? null : Tests.find(Tests.active);
-        if (t == null) return;
+        if (t == null || covered()) return;
         LinearLayout c = column();
         c.setBackground(box(R.color.ink, 22));
         c.setElevation(dp(10));
