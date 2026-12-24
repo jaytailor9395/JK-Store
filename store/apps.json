@@ -1,6 +1,19 @@
 {
  "apps": [],
- "banners": [],
+ "banners": [
+  {
+   "app": "com.jk.store",
+   "title": "JK Store aa gaya",
+   "text": "Saari apps ek jagah",
+   "image": ""
+  },
+  {
+   "app": "com.jk.store",
+   "title": "",
+   "text": "",
+   "image": "store/banners/offer.png"
+  }
+ ],
  "reviews": {
   "project": "",
   "apiKey": ""
