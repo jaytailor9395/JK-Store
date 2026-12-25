@@ -189,7 +189,7 @@ final class Guard {
             return hit != null ? bad("App log me " + hit) : when(Diary.PRIVATE.contains("pin"), "Saaf. Share hone wale log me naam, PIN aur list nahi jaati", "PIN log me ja sakta hai");
         }).ask("App log saaf karo", c -> Diary.clear());
         add("perms", MEDIUM, "Permission", c -> {
-            String[] need = {"INTERNET", "ACCESS_NETWORK_STATE", "RECEIVE_BOOT_COMPLETED", "POST_NOTIFICATIONS", "REQUEST_INSTALL_PACKAGES", "REQUEST_DELETE_PACKAGES", "UPDATE_PACKAGES_WITHOUT_USER_ACTION", "QUERY_ALL_PACKAGES", "PACKAGE_USAGE_STATS"};
+            String[] need = {"INTERNET", "ACCESS_NETWORK_STATE", "RECEIVE_BOOT_COMPLETED", "POST_NOTIFICATIONS", "REQUEST_INSTALL_PACKAGES", "REQUEST_DELETE_PACKAGES", "UPDATE_PACKAGES_WITHOUT_USER_ACTION", "QUERY_ALL_PACKAGES", "PACKAGE_USAGE_STATS", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_DATA_SYNC"};
             List<String> more = new ArrayList<>();
             String[] p = c.getPackageManager().getPackageInfo(c.getPackageName(), PackageManager.GET_PERMISSIONS).requestedPermissions;
             for (String s : p == null ? new String[0] : p) if (!Arrays.asList(need).contains(s.substring(s.lastIndexOf('.') + 1))) more.add(s);

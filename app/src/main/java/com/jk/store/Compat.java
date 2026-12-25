@@ -74,6 +74,27 @@ final class Compat {
         return new android.app.Notification.Builder(c, "updates");
     }
 
+    /** Chalta download: bina awaaz, bina popup. */
+    static android.app.Notification.Builder loading(Context c) {
+        if (Build.VERSION.SDK_INT < 26) return new android.app.Notification.Builder(c).setPriority(android.app.Notification.PRIORITY_LOW);
+        c.getSystemService(android.app.NotificationManager.class).createNotificationChannel(
+                new android.app.NotificationChannel("downloads", "Chalte download", android.app.NotificationManager.IMPORTANCE_LOW));
+        android.app.Notification.Builder b = new android.app.Notification.Builder(c, "downloads");
+        if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(android.app.Notification.FOREGROUND_SERVICE_IMMEDIATE);
+        return b;
+    }
+
+    static void startLoads(Context c, Intent i) { if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i); }
+
+    static android.app.PendingIntent loadsIntent(Context c, int id, Intent i) {
+        int f = android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE;
+        return Build.VERSION.SDK_INT >= 26 ? android.app.PendingIntent.getForegroundService(c, id, i, f) : android.app.PendingIntent.getService(c, id, i, f);
+    }
+
+    static void foreground(android.app.Service s, int id, android.app.Notification n) {
+        if (Build.VERSION.SDK_INT >= 29) s.startForeground(id, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC); else s.startForeground(id, n);
+    }
+
     /** Android 13+ par notification ki permission maangni padti hai. */
     static void askNotifications(android.app.Activity a) {
         if (Build.VERSION.SDK_INT >= 33

@@ -1,14 +1,14 @@
 {
- "time": "2026-12-25T12:10:47Z",
- "commit": "9b448a5",
- "files": 173,
+ "time": "2026-12-25T12:55:13Z",
+ "commit": "64fec91",
+ "files": 174,
  "checks": [
   {
    "id": "secret",
    "name": "Hardcoded secret aur key",
    "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "173 files dekhi, koi secret nahi",
+   "evidence": "174 files dekhi, koi secret nahi",
    "fix": ""
   },
   {
@@ -168,7 +168,7 @@
    "name": "Bina zaroorat permission",
    "status": "PASS",
    "severity": "MEDIUM",
-   "evidence": "INTERNET: store ki list; ACCESS_NETWORK_STATE: Wi-Fi ya data; RECEIVE_BOOT_COMPLETED: update jaanch restart ke baad; POST_NOTIFICATIONS: khabar; REQUEST_INSTALL_PACKAGES: app install; REQUEST_DELETE_PACKAGES: app hatana; UPDATE_PACKAGES_WITHOUT_USER_ACTION: auto update; QUERY_ALL_PACKAGES: Install ya Update button; PACKAGE_USAGE_STATS: na chali apps (user on kare tabhi)",
+   "evidence": "INTERNET: store ki list; ACCESS_NETWORK_STATE: Wi-Fi ya data; RECEIVE_BOOT_COMPLETED: update jaanch restart ke baad; POST_NOTIFICATIONS: khabar; REQUEST_INSTALL_PACKAGES: app install; FOREGROUND_SERVICE: app se bahar bhi download chale; FOREGROUND_SERVICE_DATA_SYNC: download wali service ka prakar; REQUEST_DELETE_PACKAGES: app hatana; UPDATE_PACKAGES_WITHOUT_USER_ACTION: auto update; QUERY_ALL_PACKAGES: Install ya Update button; PACKAGE_USAGE_STATS: na chali apps (user on kare tabhi)",
    "fix": ""
   },
   {
