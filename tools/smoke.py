@@ -645,6 +645,7 @@ for _ in range(40):
     time.sleep(3)
     if shows("Auto test chalao") and len(results()) >= 32:
         break
+time.sleep(5)
 shot("88b-auto")
 got = results()
 notes = sh(f"run-as {PKG} cat shared_prefs/tests.xml")

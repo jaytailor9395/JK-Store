@@ -93,6 +93,7 @@ public final class MainActivity extends BaseActivity {
             }
         };
         root.setFocusableInTouchMode(true);
+        Compat.noShade(root);
 
         TextView title = oneLine(text("JK Store", 24, R.color.ink, true));
         LinearLayout header = row();
