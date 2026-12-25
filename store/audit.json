@@ -1,14 +1,14 @@
 {
- "time": "2026-12-25T09:23:27Z",
- "commit": "fec5328",
- "files": 168,
+ "time": "2026-12-25T10:42:08Z",
+ "commit": "52a031c",
+ "files": 171,
  "checks": [
   {
    "id": "secret",
    "name": "Hardcoded secret aur key",
    "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "168 files dekhi, koi secret nahi",
+   "evidence": "171 files dekhi, koi secret nahi",
    "fix": ""
   },
   {
