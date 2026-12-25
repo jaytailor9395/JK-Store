@@ -1,3 +1,6 @@
+JK Store 1.0.1
+- Version history: app ke page par ab ek chhoti patti. Poori list apne alag page par, har version dabane par khulta hai
+
 JK Store 1.0.0
 - Security aur App Health: 11 scan, do alag score, live naap, crash aur atakne ka record, history, PDF report, safe auto-fix
 - Suraksha theek ki: share hone wale log me ab PIN ka hash aur list nahi jaati, PIN ki galti ki ginti app band karne par bhi yaad, store list ki har cheez ki jaanch, share se sirf JK apps, naye phone me copy band

@@ -373,7 +373,7 @@ want("✓ Phone me lagi file asli hai", "asli file ki jaanch")
 sh("input keyevent 4")
 time.sleep(1)
 find_tap("Version history")
-time.sleep(1.5)
+time.sleep(4)
 shot("66-versions")
 back()
 if int(sh("getprop ro.build.version.sdk")) >= 25 and "Update all" not in sh(f"dumpsys shortcut {PKG}"):
