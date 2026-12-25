@@ -39,8 +39,10 @@ final class Diary {
         Thread.UncaughtExceptionHandler old = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((t, e) -> {
             write(line("CRASH", trace(e)));
+            Vitals.crash(app, e);
             if (old != null) old.uncaughtException(t, e);
         });
+        Vitals.start(app);
         note("APP", "JK Store " + BuildConfig.VERSION_NAME + " shuru");
     }
 
@@ -53,7 +55,11 @@ final class Diary {
     static void fail(String what, Throwable e) {
         android.util.Log.w("JKStore", what, e);
         note(BAD, what + ": " + e);
+        if (app != null) Vitals.failed(app, what, e);
     }
+
+    /** Share hone wale log me kabhi nahi: naam, PIN ka hash, list aur chhupi apps. */
+    static final java.util.Set<String> PRIVATE = new java.util.HashSet<>(java.util.Arrays.asList("name", "face", "pin", "pin_wrong", "pin_until", "lists", "hidden"));
 
     static boolean on(Context c) { return UpdateJob.prefs(c).getBoolean("diary", true); }
 
@@ -125,7 +131,7 @@ final class Diary {
                 w.println("== SETTINGS ==");
                 SharedPreferences p = UpdateJob.prefs(c);
                 for (Map.Entry<String, ?> e : new TreeMap<>(p.getAll()).entrySet())
-                    if (!e.getKey().equals("name") && !e.getKey().equals("face")) w.println(e.getKey() + " = " + e.getValue());
+                    if (!PRIVATE.contains(e.getKey())) w.println(e.getKey() + " = " + e.getValue());
                 w.println("\n== JK APPS ==");
                 for (App a : Catalog.apps)
                     w.println(a.pkg + "  store " + a.versionName + " (" + a.versionCode + ")  phone "

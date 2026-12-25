@@ -20,19 +20,20 @@ import java.util.List;
 
 /** Settings ka ek vibhag: updates, notifications, dikhawat, suraksha, log, madad ya jaankari. */
 public final class SettingsActivity extends PageActivity {
-    static final String[] PARTS = {"Updates aur download", "Notifications", "Dikhawat", "Suraksha", "App log", "Madad", "Jaankari", "Festival", "App test", "Jaldi aayega"};
-    static final int[] ORDER = Fest.TESTING ? new int[] {8, 0, 1, 2, 7, 3, 4, 5, 6, 9} : new int[] {0, 1, 2, 7, 3, 4, 5, 6, 9}; // screen par kis kram me
-    static final int[] ICONS = {R.drawable.ic_update, R.drawable.ic_bell, R.drawable.ic_paint, R.drawable.ic_shield, R.drawable.ic_log, R.drawable.ic_help, R.drawable.ic_info, R.drawable.ic_fest, R.drawable.ic_test, R.drawable.ic_soon};
+    static final String[] PARTS = {"Updates aur download", "Notifications", "Dikhawat", "Suraksha", "App log", "Madad", "Jaankari", "Festival", "App test", "Jaldi aayega", "Security aur App Health"};
+    static final int[] ORDER = Fest.TESTING ? new int[] {8, 10, 0, 1, 2, 7, 3, 4, 5, 6, 9} : new int[] {10, 0, 1, 2, 7, 3, 4, 5, 6, 9}; // screen par kis kram me
+    static final int[] ICONS = {R.drawable.ic_update, R.drawable.ic_bell, R.drawable.ic_paint, R.drawable.ic_shield, R.drawable.ic_log, R.drawable.ic_help, R.drawable.ic_info, R.drawable.ic_fest, R.drawable.ic_test, R.drawable.ic_soon, R.drawable.ic_pulse};
     static final int[] HOURS = {1, 6, 24};
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
             "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast",
-            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver"};
+            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix"};
     private static final String[][] PRIVACY = {
         Welcome.TERMS[1], Welcome.TERMS[2],
         {"Permissions", "Installed apps dekhne ki permission sirf Install, Update ya Open button dikhane ke liye hai. Notification ki permission kabhi bhi band kar sakte ho."},
         {"Data hatana", "Phone ka data app uninstall karte hi hat jaata hai. Review app ke page se khud hata sakte ho, uninstall karne se pehle."},
         {"Voice search", "Mic dabane par awaaz tumhare phone ki voice service (jaise Google) samajhti hai. JK Store awaaz record ya save nahi karta."},
+        {"Suraksha ki jaanch", "Network scan me app expired, self-signed.badssl.com jaisi jaanch wali site se judti hai, bas ye dekhne ke liye ki nakli certificate ruk raha hai. Scan ka nateeja phone me hi rehta hai, jab tak tum report share na karo."},
         {"App ka istemal aur points", "App usage ki permission tumhare on karne par hi milti hai. Usse sirf JK Store ki apps ka chalna dekha jaata hai. Points, list aur report sab phone me hi rehte hain."},
         {"App log", "App log sirf phone me rehta hai aur tabhi kahin jaata hai jab tum use share karo. Isme tumhara naam ya review ka text nahi hota."},
     };
@@ -53,6 +54,7 @@ public final class SettingsActivity extends PageActivity {
             case 4: return "Poore app ka log banao aur share karo";
             case 7: { int f = Fest.now(a); return !Fest.on(a) ? "Tahevar ki design band hai" : f < 0 ? "Tahevar aate hi app sajegi" : Lang.f("Abhi: %s", Fest.NAME[f]); }
             case 8: return "A se Z tak sab kuch, pass ya fail";
+            case 10: return GuardActivity.about(a);
             case 9: return "Review, chat, leaderboard aur login";
             case 5: return "Sawal, problem, community aur share";
             default: return "About, kya naya hai, privacy aur terms";

@@ -23,7 +23,7 @@ import org.json.JSONObject;
 /** App test ki list. Auto wale app khud jaanchti hai; baaki user dekh kar pass ya fail karta hai. */
 final class Tests {
     static final int NEW = 0, PASS = 1, FAIL = 2, SKIP = 3;
-    private static final String CERT = "9647f06d8f8315f9dc9d9fb7966b8bb9e9ef0eff347a490a0acf4e4b9e174511";
+    static final String CERT = "9647f06d8f8315f9dc9d9fb7966b8bb9e9ef0eff347a490a0acf4e4b9e174511";
 
     interface Check { String run(Context c) throws Exception; }
 
@@ -263,6 +263,8 @@ final class Tests {
         see("lists", g, "Meri list", "List banao, app daalo, list hatao");
         see("hindi", g, "Hindi ya Gujarati me bolna", "Settings > Dikhawat me bhasha chuno, phir mic se app ka naam bolo");
         see("soon", g, "Jaldi aayega", "9 cheezein Coming soon likhi hon");
+        see("guard", g, "Security aur App Health", "Full System Diagnostic chalao, score aur mudde aayein");
+        see("guardpdf", g, "Report PDF", "PDF share karo dabao, PDF khul kar dekho");
         g = "Aakhri nazar";
         see("turn", g, "Phone aada karna", "Kuch kate nahi, wahi screen rahe");
         see("offline", g, "Bina internet", "Internet band karke app kholo, pichli list dikhe");

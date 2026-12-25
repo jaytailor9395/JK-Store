@@ -133,3 +133,10 @@ Design 5 din pehle se 5 din baad tak apne aap aati hai, server ke India time se.
 `id`: newyear, uttarayan, republic, eid, shivratri, holi, independence, rakhi, janmashtami, ganesh, navratri, dussehra, diwali, christmas. 2031 ke baad ke saal bhi yahin jod sakte ho.
 
 Settings > App test aur Settings > Festival > Testing sabko dene se pehle chhupana ho to `Fest.java` me `TESTING = false`.
+
+## Security aur App Health
+Settings > **Security aur App Health**. Phone ke andar ki jaanch app khud karti hai. Source code, secret aur dependency ki jaanch GitHub par hoti hai (Actions > **Source code audit**, har badlav par aur hafte me ek baar); nateeja `store/audit.json` me aata hai aur app wahi dikhati hai.
+
+Jo naapa nahi ja sakta wo NOT TESTED rehta hai aur score me nahi judta. Score ke niyam app me "Score ke niyam" me likhe hain.
+
+Tumhare karne ke kaam: GitHub par 2-step login on rakho.

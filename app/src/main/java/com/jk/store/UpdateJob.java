@@ -103,6 +103,7 @@ public final class UpdateJob extends JobService {
         boolean quiet = Notify.quiet(this); // subah wali jaanch me batayenge
         if (!quiet) Cast.deliver(this, BaseActivity.visible());
         if (!quiet) Habit.remind(this);
+        if (!quiet) Guard.watch(this);
         for (App a : apps) {
             if (stopped) return;
             if (a.hasUpdate(this) && a.supported()) {

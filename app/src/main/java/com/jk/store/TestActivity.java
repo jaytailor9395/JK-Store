@@ -161,6 +161,7 @@ public final class TestActivity extends PageActivity {
             case "rewind": go(new Intent(this, RewindActivity.class), v, null, 18, col(R.color.surface), 0); break;
             case "prize": case "scratch": go(new Intent(this, PrizeActivity.class), v, null, 18, col(R.color.surface), 0); break;
             case "game": go(new Intent(this, GameActivity.class), v, null, 18, col(R.color.surface), 0); break;
+            case "guard": case "guardpdf": go(new Intent(this, GuardActivity.class), v, null, 18, col(R.color.surface), 0); break;
             case "soon": go(new Intent(this, SoonActivity.class), v, null, 18, col(R.color.surface), 0); break;
             case "hindi": home("search"); break;
             case "saver": case "beta": part(0, v); break;

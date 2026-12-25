@@ -1,0 +1,223 @@
+{
+ "time": "2026-12-25T06:23:01Z",
+ "commit": "fd92212",
+ "files": 159,
+ "checks": [
+  {
+   "id": "secret",
+   "name": "Hardcoded secret aur key",
+   "status": "PASS",
+   "severity": "CRITICAL",
+   "evidence": "159 files dekhi, koi secret nahi",
+   "fix": ""
+  },
+  {
+   "id": "keyfile",
+   "name": "Signing key repo me",
+   "status": "PASS",
+   "severity": "CRITICAL",
+   "evidence": "Koi key file nahi",
+   "fix": ""
+  },
+  {
+   "id": "keyhistory",
+   "name": "Signing key git history me",
+   "status": "PASS",
+   "severity": "CRITICAL",
+   "evidence": "Poori history dekhi, saaf",
+   "fix": ""
+  },
+  {
+   "id": "apikey",
+   "name": "Google API key",
+   "status": "PASS",
+   "severity": "LOW",
+   "evidence": "Koi API key code me nahi",
+   "fix": ""
+  },
+  {
+   "id": "sql",
+   "name": "SQL Injection",
+   "status": "PASS",
+   "severity": "HIGH",
+   "evidence": "App me database hi nahi hai",
+   "fix": ""
+  },
+  {
+   "id": "web",
+   "name": "WebView aur XSS",
+   "status": "PASS",
+   "severity": "HIGH",
+   "evidence": "Koi WebView nahi, isliye JavaScript chal hi nahi sakta",
+   "fix": ""
+  },
+  {
+   "id": "deser",
+   "name": "Insecure Deserialization",
+   "status": "PASS",
+   "severity": "HIGH",
+   "evidence": "Java object kahin nahi padhe jaate, sirf JSON aur apna patch format",
+   "fix": ""
+  },
+  {
+   "id": "trust",
+   "name": "Certificate jaanch band to nahi",
+   "status": "PASS",
+   "severity": "CRITICAL",
+   "evidence": "Kahin bhi Android ki certificate jaanch badli nahi",
+   "fix": ""
+  },
+  {
+   "id": "http",
+   "name": "Bina HTTPS wala link",
+   "status": "PASS",
+   "severity": "MEDIUM",
+   "evidence": "Code me koi http:// link nahi",
+   "fix": ""
+  },
+  {
+   "id": "crypto",
+   "name": "Kamzor encryption ya hash",
+   "status": "PASS",
+   "severity": "HIGH",
+   "evidence": "Sirf SHA-256",
+   "fix": ""
+  },
+  {
+   "id": "random",
+   "name": "Suraksha me kamzor random",
+   "status": "PASS",
+   "severity": "MEDIUM",
+   "evidence": "Theek",
+   "fix": ""
+  },
+  {
+   "id": "world",
+   "name": "Sabke liye khuli file",
+   "status": "PASS",
+   "severity": "HIGH",
+   "evidence": "Sab kuch app ki private jagah me",
+   "fix": ""
+  },
+  {
+   "id": "clip",
+   "name": "Clipboard me jaankari",
+   "status": "PASS",
+   "severity": "LOW",
+   "evidence": "App clipboard ko chhoo-ti nahi",
+   "fix": ""
+  },
+  {
+   "id": "native",
+   "name": "Bahar ka code chalana",
+   "status": "PASS",
+   "severity": "CRITICAL",
+   "evidence": "Koi bahari code load nahi hota",
+   "fix": ""
+  },
+  {
+   "id": "exec",
+   "name": "Shell command",
+   "status": "PASS",
+   "severity": "HIGH",
+   "evidence": "Sirf logcat, tay shabdon me; bahar ka text usme nahi jaata",
+   "fix": ""
+  },
+  {
+   "id": "logcat",
+   "name": "Logcat me niji baat",
+   "status": "PASS",
+   "severity": "MEDIUM",
+   "evidence": "Log me PIN, password ya ID likhne wali koi line nahi",
+   "fix": ""
+  },
+  {
+   "id": "backup",
+   "name": "Backup aur cleartext setting",
+   "status": "PASS",
+   "severity": "MEDIUM",
+   "evidence": "allowBackup aur cleartext dono band",
+   "fix": ""
+  },
+  {
+   "id": "transfer",
+   "name": "Naye phone me copy (Android 12+)",
+   "status": "PASS",
+   "severity": "LOW",
+   "evidence": "@xml/no_copy",
+   "fix": ""
+  },
+  {
+   "id": "debuggable",
+   "name": "Debuggable release",
+   "status": "PASS",
+   "severity": "HIGH",
+   "evidence": "Manifest me debuggable set nahi",
+   "fix": ""
+  },
+  {
+   "id": "exported",
+   "name": "Bahar se khulne wale hisse",
+   "status": "PASS",
+   "severity": "HIGH",
+   "evidence": "Sirf app ka icon aur jkstore:// link",
+   "fix": ""
+  },
+  {
+   "id": "perms",
+   "name": "Bina zaroorat permission",
+   "status": "PASS",
+   "severity": "MEDIUM",
+   "evidence": "INTERNET: store ki list; ACCESS_NETWORK_STATE: Wi-Fi ya data; RECEIVE_BOOT_COMPLETED: update jaanch restart ke baad; POST_NOTIFICATIONS: khabar; REQUEST_INSTALL_PACKAGES: app install; REQUEST_DELETE_PACKAGES: app hatana; UPDATE_PACKAGES_WITHOUT_USER_ACTION: auto update; QUERY_ALL_PACKAGES: Install ya Update button; PACKAGE_USAGE_STATS: na chali apps (user on kare tabhi)",
+   "fix": ""
+  },
+  {
+   "id": "npm",
+   "name": "npm audit",
+   "status": "NOT APPLICABLE",
+   "severity": "INFO",
+   "evidence": "Ye native Android app hai, npm package koi nahi",
+   "fix": ""
+  },
+  {
+   "id": "deps",
+   "name": "Dependency ki jaani hui kamzoriyan",
+   "status": "NOT TESTED",
+   "severity": "HIGH",
+   "evidence": "OSV database tak nahi pahunche: URLError",
+   "fix": ""
+  },
+  {
+   "id": "outdated",
+   "name": "Purane package",
+   "status": "NOT TESTED",
+   "severity": "LOW",
+   "evidence": "Google ki list tak nahi pahunche: URLError",
+   "fix": ""
+  },
+  {
+   "id": "actions",
+   "name": "GitHub Actions tay version par",
+   "status": "PASS",
+   "severity": "MEDIUM",
+   "evidence": "8 action apne poore SHA par bandhe",
+   "fix": ""
+  },
+  {
+   "id": "sdk",
+   "name": "Third-party SDK",
+   "status": "PASS",
+   "severity": "INFO",
+   "evidence": "Koi ad, analytics ya tracking SDK nahi",
+   "fix": ""
+  },
+  {
+   "id": "rules",
+   "name": "Firebase ke niyam",
+   "status": "NOT TESTED",
+   "severity": "HIGH",
+   "evidence": "Niyam ki file hai par Firebase abhi juda nahi, isliye server par jaanch nahi ho sakti",
+   "fix": ""
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+name: Source code audit
+# Code, manifest, secret aur dependency ki jaanch. Nateeja store/audit.json me; app ka "Source Code Audit" wahi dikhata hai.
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "tools/**", ".github/workflows/**", "build.gradle", "settings.gradle"]
+  schedule:
+    - cron: "41 3 * * 1" # hafte me ek baar: nayi kamzoriyan
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audit
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - run: python3 tools/audit.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/audit.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Audit update"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -103,7 +103,11 @@ final class Catalog {
         JSONObject o = new JSONObject(new String(b, "UTF-8"));
         JSONArray arr = o.getJSONArray("apps");
         List<App> out = new ArrayList<>();
-        for (int i = 0; i < arr.length(); i++) out.add(App.from(arr.getJSONObject(i), BuildConfig.BASE_URL));
+        for (int i = 0; i < arr.length(); i++) try {
+            out.add(App.from(arr.getJSONObject(i), BuildConfig.BASE_URL));
+        } catch (org.json.JSONException e) { // ek galat app poori list na roke
+            Diary.fail("list", e);
+        }
         List<Banner.Item> top = new ArrayList<>();
         Banner.Item.parse(o.optJSONArray("banners"), BuildConfig.BASE_URL, top);
         banners = top;
@@ -137,7 +141,7 @@ final class Catalog {
         HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
         h.setConnectTimeout(15000);
         h.setReadTimeout(30000);
-        if (h.getResponseCode() != 200) {
+        if (Vitals.answer(h) != 200) {
             int code = h.getResponseCode();
             h.disconnect();
             throw new IOException("HTTP " + code);
@@ -154,7 +158,7 @@ final class Catalog {
         h.setReadTimeout(30000);
         h.setRequestProperty("Accept-Encoding", "identity"); // beech se lene ke liye asli byte chahiye
         if (from > 0) h.setRequestProperty("Range", "bytes=" + from + "-");
-        int code = h.getResponseCode();
+        int code = Vitals.answer(h);
         if (code != 200 && code != 206) { h.disconnect(); throw new IOException("HTTP " + code); }
         Clock.heard(h.getDate());
         return h;
@@ -169,10 +173,15 @@ final class Catalog {
         }
     }
 
+    private static final int MAX = 40 << 20; // galat server memory na bhar de
+
     static byte[] read(InputStream in) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buf = new byte[16384];
-        for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+        for (int n; (n = in.read(buf)) > 0; ) {
+            out.write(buf, 0, n);
+            if (out.size() > MAX) throw new IOException("bahut badi file");
+        }
         return out.toByteArray();
     }
 

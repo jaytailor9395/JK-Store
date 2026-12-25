@@ -1,4 +1,6 @@
 JK Store 1.0
+- Security aur App Health: 11 scan, do alag score, live naap, crash aur atakne ka record, history, PDF report, safe auto-fix
+- Suraksha theek ki: share hone wale log me ab PIN ka hash aur list nahi jaati, PIN ki galti ki ginti app band karne par bhi yaad, store list ki har cheez ki jaanch, share se sirf JK apps, naye phone me copy band
 - Look: kaala (AMOLED) theme, wallpaper ka rang, 6 font, sheeshe jaisa header aur nav bar, 3D banner, app ke rang ka page, aasman aur mausam, awaazein, neeche ke icon ki harkat
 - App page: screenshot poori screen me zoom, trailer, pehle aur baad me, permission saaf bhasha me, do app ki tulna, size ka farak
 - Download: roko aur wahin se aage badhao, line aur kram, speed aur bacha samay, raat ka download, chhota update (sirf badla hissa)

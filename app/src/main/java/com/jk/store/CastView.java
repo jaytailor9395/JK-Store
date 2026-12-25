@@ -53,7 +53,7 @@ final class CastView {
         if (to.startsWith("app:")) {
             App app = Catalog.find(to.substring(4));
             if (app != null) a.openDetail(app, from, null); else Installer.toast(a.getApplicationContext(), Lang.t("Ye app abhi store me nahi hai."));
-        } else if (to.startsWith("https://")) {
+        } else if (Guard.link(to)) {
             try {
                 a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(to)));
             } catch (android.content.ActivityNotFoundException e) {

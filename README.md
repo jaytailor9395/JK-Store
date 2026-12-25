@@ -50,6 +50,7 @@ Install dabate hi button gola banta hai, ring bharti hai, girta hua teer tick ba
 | **Auto update** | Wi-Fi par, Android 12 ya naye phone me, raat ka samay chun sakte ho |
 | **Apni pasand** | 4 bhasha, 6 rang, wallpaper ka rang, 6 font, light, dark aur kaala theme, 3 icon, widget, badge, kam animation |
 | **Suraksha** | Har file ki SHA-256 jaanch, app lock, install se pehle fingerprint, bachchon ka mode, chhupi apps, screenshot band karne ka option |
+| **Security aur Health** | 11 scan, saboot ke saath nateeja, Security aur App Health score, history, PDF report |
 | **Madad** | Help, Problem batao, App log, Community, About, Kya naya hai, Privacy policy |
 | **Har screen** | Edge to edge, phone aur tablet, seedha aur aada |
 

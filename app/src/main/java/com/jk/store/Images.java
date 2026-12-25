@@ -133,6 +133,9 @@ final class Images {
         return n < 1048576 ? (n + 1023) / 1024 + " KB" : String.format(java.util.Locale.US, "%.1f MB", n / 1048576.0);
     }
 
+    /** Memory wali photo chhodo, phone wali rahe. */
+    static void trim() { CACHE.trimToSize(CACHE.maxSize() / 4); }
+
     static void clear(Context c) {
         CACHE.evictAll();
         File[] all = dir(c).listFiles();

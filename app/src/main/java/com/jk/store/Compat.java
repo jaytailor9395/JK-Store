@@ -151,6 +151,38 @@ final class Compat {
         if (Build.VERSION.SDK_INT >= 29) v.setSystemGestureExclusionRects(java.util.Collections.singletonList(new android.graphics.Rect(0, 0, v.getWidth(), v.getHeight())));
     }
 
+    /** Android ka apna record: app pichhli baar kyun band hui. {samay, wajah, tafseel}; Android 11 se. null = is Android me nahi. */
+    static java.util.List<String[]> exits(Context c) {
+        if (Build.VERSION.SDK_INT < 30) return null;
+        java.util.List<String[]> out = new java.util.ArrayList<>();
+        for (android.app.ApplicationExitInfo e : c.getSystemService(android.app.ActivityManager.class).getHistoricalProcessExitReasons(null, 0, 30)) {
+            int r = e.getReason();
+            String k = r == android.app.ApplicationExitInfo.REASON_CRASH ? "crash" : r == android.app.ApplicationExitInfo.REASON_CRASH_NATIVE ? "native" : r == android.app.ApplicationExitInfo.REASON_ANR ? "anr"
+                    : r == android.app.ApplicationExitInfo.REASON_LOW_MEMORY ? "memory" : r == android.app.ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE ? "resource" : r == android.app.ApplicationExitInfo.REASON_INITIALIZATION_FAILURE ? "init" : "";
+            if (!k.isEmpty()) out.add(new String[] {String.valueOf(e.getTimestamp()), k, String.valueOf(e.getDescription())});
+        }
+        return out;
+    }
+
+    /** Peeche chalne par rok: null = is Android me pata nahi chalta. */
+    static Boolean restricted(Context c) { return Build.VERSION.SDK_INT < 28 ? null : c.getSystemService(android.app.ActivityManager.class).isBackgroundRestricted(); }
+
+    static Boolean privateDns(Context c) {
+        if (Build.VERSION.SDK_INT < 28) return null;
+        android.net.ConnectivityManager m = c.getSystemService(android.net.ConnectivityManager.class);
+        android.net.LinkProperties l = m.getLinkProperties(m.getActiveNetwork());
+        return l == null ? null : l.isPrivateDnsActive();
+    }
+
+    static String installer(Context c) {
+        try {
+            String s = Build.VERSION.SDK_INT >= 30 ? c.getPackageManager().getInstallSourceInfo(c.getPackageName()).getInstallingPackageName() : c.getPackageManager().getInstallerPackageName(c.getPackageName());
+            return s == null ? "" : s;
+        } catch (PackageManager.NameNotFoundException | IllegalArgumentException e) {
+            return "";
+        }
+    }
+
     static boolean canPin(Context c) {
         return Build.VERSION.SDK_INT >= 26 && c.getSystemService(android.appwidget.AppWidgetManager.class) != null
                 && c.getSystemService(android.appwidget.AppWidgetManager.class).isRequestPinAppWidgetSupported();

@@ -28,9 +28,12 @@ final class App {
     /** Purane version se naye tak sirf badla hua hissa. */
     static final class Delta { long from, size; String fromSha, url; }
 
+    static boolean safe(String pkg) { return pkg != null && pkg.matches("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+") && pkg.length() < 200; }
+
     static App from(JSONObject o, String base) throws JSONException {
         App a = new App();
         a.pkg = o.getString("package");
+        if (!safe(a.pkg)) throw new JSONException("package theek nahi"); // isi naam se file banti hai: "../" jaisa kuch na aaye
         a.name = o.getString("name");
         a.developer = o.optString("developer");
         a.category = o.optString("category", "Apps");
@@ -45,6 +48,7 @@ final class App {
         a.rating = o.optDouble("rating", 0);
         a.ratings = o.optLong("ratings");
         a.sha256 = o.getString("sha256");
+        if (!a.sha256.matches("[0-9a-fA-F]{64}") || a.versionCode < 0 || a.size < 0) throw new JSONException(a.pkg + ": jaankari theek nahi");
         a.updated = o.optString("updated");
         a.apk = abs(o.getString("apk"), base);
         a.icon = abs(o.optString("icon"), base);

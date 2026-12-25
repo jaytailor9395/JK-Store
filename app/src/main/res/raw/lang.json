@@ -3903,5 +3903,280 @@
 "The App usage permission works only if you turn it on. It is used only to see how JK Store apps are used. Points, lists and reports all stay on your phone.",
 "ऐप इस्तेमाल की अनुमति आपके चालू करने पर ही मिलती है। उससे सिर्फ़ JK Store के ऐप का चलना देखा जाता है। पॉइंट, सूची और रिपोर्ट सब फ़ोन में ही रहते हैं।",
 "એપ વપરાશની પરવાનગી તમે ચાલુ કરો તો જ મળે છે. તેનાથી ફક્ત JK Store ની એપનો વપરાશ જોવાય છે. પોઇન્ટ, યાદી અને રિપોર્ટ બધું ફોનમાં જ રહે છે."
+],
+"Abhi koi scan nahi hua": [
+"No scan yet",
+"अभी कोई स्कैन नहीं हुआ",
+"હજી કોઈ સ્કેન નથી થયું"
+],
+"Suraksha %s, sehat %s": [
+"Security %s, health %s",
+"सुरक्षा %s, सेहत %s",
+"સુરક્ષા %s, હેલ્થ %s"
+],
+"Score ke niyam": [
+"How scores work",
+"स्कोर के नियम",
+"સ્કોરના નિયમ"
+],
+"Security aur App Health": [
+"Security and App Health",
+"सुरक्षा और ऐप की सेहत",
+"સુરક્ષા અને એપ હેલ્થ"
+],
+"Aakhri scan: %s, %s": [
+"Last scan: %s, %s",
+"आख़िरी स्कैन: %s, %s",
+"છેલ્લું સ્કેન: %s, %s"
+],
+"Scan Center": [
+"Scan Center",
+"स्कैन सेंटर",
+"સ્કેન સેન્ટર"
+],
+"Zaroori jaanch, kuch second": [
+"Key checks in a few seconds",
+"ज़रूरी जाँच, कुछ सेकंड",
+"જરૂરી તપાસ, થોડી સેકન્ડ"
+],
+"App, phone aur code ki poori suraksha": [
+"Full app, phone and code security",
+"ऐप, फ़ोन और कोड की पूरी सुरक्षा",
+"એપ, ફોન અને કોડની પૂરી સુરક્ષા"
+],
+"Input, raaste, link, chhed-chhad": [
+"Input, paths, links, tampering",
+"इनपुट, रास्ते, लिंक, छेड़छाड़",
+"ઇનપુટ, પાથ, લિંક, ચેડાં"
+],
+"HTTPS, TLS, nakli certificate": [
+"HTTPS, TLS, fake certificates",
+"HTTPS, TLS, नकली सर्टिफ़िकेट",
+"HTTPS, TLS, નકલી સર્ટિફિકેટ"
+],
+"Permission, files, log, backup": [
+"Permissions, files, logs, backup",
+"अनुमति, फ़ाइलें, लॉग, बैकअप",
+"પરવાનગી, ફાઇલો, લોગ, બેકઅપ"
+],
+"Root, debugging, patch, lock": [
+"Root, debugging, patch, lock",
+"रूट, डीबगिंग, पैच, लॉक",
+"રૂટ, ડિબગિંગ, પેચ, લોક"
+],
+"GitHub par hui jaanch, saboot ke saath": [
+"Done on GitHub, with evidence",
+"GitHub पर हुई जाँच, सबूत के साथ",
+"GitHub પર થયેલી તપાસ, પુરાવા સાથે"
+],
+"6 hisson ki sehat": [
+"Health of 6 areas",
+"6 हिस्सों की सेहत",
+"6 ભાગની હેલ્થ"
+],
+"CPU, RAM, samay, smoothness": [
+"CPU, RAM, timing, smoothness",
+"CPU, RAM, समय, स्मूदनेस",
+"CPU, RAM, સમય, સ્મૂધનેસ"
+],
+"Crash, ANR, atakna, galtiyan": [
+"Crashes, ANRs, freezes, errors",
+"क्रैश, ANR, अटकना, ग़लतियाँ",
+"ક્રેશ, ANR, અટકવું, ભૂલો"
+],
+"Sab kuch ek saath": [
+"Everything at once",
+"सब कुछ एक साथ",
+"બધું એકસાથે"
+],
+"Abhi ka haal": [
+"Live",
+"अभी का हाल",
+"હાલની સ્થિતિ"
+],
+"Dheere frame": [
+"Slow frames",
+"धीमे फ़्रेम",
+"ધીમી ફ્રેમ"
+],
+"Crash (7 din)": [
+"Crashes (7 days)",
+"क्रैश (7 दिन)",
+"ક્રેશ (7 દિવસ)"
+],
+"App ki suraksha": [
+"App security",
+"ऐप की सुरक्षा",
+"એપની સુરક્ષા"
+],
+"Critical": [
+"Critical",
+"गंभीर",
+"ગંભીર"
+],
+"High": [
+"High",
+"ज़्यादा",
+"વધારે"
+],
+"Medium": [
+"Medium",
+"मध्यम",
+"મધ્યમ"
+],
+"Low": [
+"Low",
+"कम",
+"ઓછું"
+],
+"Warning": [
+"Warning",
+"चेतावनी",
+"ચેતવણી"
+],
+"Not tested": [
+"Not tested",
+"जाँचा नहीं",
+"તપાસ્યું નથી"
+],
+"App ki sehat": [
+"App health",
+"ऐप की सेहत",
+"એપની હેલ્થ"
+],
+"Phone ke mudde (app ki kamzori nahi)": [
+"Phone issues (not an app weakness)",
+"फ़ोन के मुद्दे (ऐप की कमज़ोरी नहीं)",
+"ફોનના મુદ્દા (એપની ખામી નથી)"
+],
+"Mudde": [
+"Issues",
+"मुद्दे",
+"મુદ્દા"
+],
+"Abhi koi mudda nahi": [
+"No issues now",
+"अभी कोई मुद्दा नहीं",
+"હમણાં કોઈ મુદ્દો નથી"
+],
+"%s se": [
+"Since %s",
+"%s से",
+"%s થી"
+],
+"Badlav wapas lo": [
+"Undo this change",
+"बदलाव वापस लें",
+"ફેરફાર પાછો લો"
+],
+"Phone ki Settings me khud dhoondhna padega.": [
+"Please find this in phone Settings yourself.",
+"फ़ोन की सेटिंग में ख़ुद ढूँढना पड़ेगा।",
+"ફોનના સેટિંગમાં જાતે શોધવું પડશે."
+],
+"Ye setting badlegi. Baad me wapas bhi le sakte ho.": [
+"This setting will change. You can undo it later.",
+"यह सेटिंग बदलेगी। बाद में वापस भी ले सकते हैं।",
+"આ સેટિંગ બદલાશે. પછી પાછું પણ લઈ શકો."
+],
+"Taaza ghatnayein": [
+"Latest events",
+"ताज़ा घटनाएँ",
+"તાજી ઘટનાઓ"
+],
+"History": [
+"History",
+"इतिहास",
+"ઇતિહાસ"
+],
+"Security": [
+"Security",
+"सुरक्षा",
+"સુરક્ષા"
+],
+"App Health": [
+"App Health",
+"ऐप की सेहत",
+"એપ હેલ્થ"
+],
+"Pehle aur ab": [
+"Before and now",
+"पहले और अब",
+"પહેલા અને હવે"
+],
+"Isi scan ko dobara chalao to yahan farak dikhega": [
+"Run the same scan again to see what changed",
+"यही स्कैन दोबारा चलाएँ तो यहाँ फ़र्क दिखेगा",
+"આ જ સ્કેન ફરી ચલાવો તો અહીં ફરક દેખાશે"
+],
+"Report aur nazar": [
+"Report and monitoring",
+"रिपोर्ट और निगरानी",
+"રિપોર્ટ અને દેખરેખ"
+],
+"PDF share karo": [
+"Share PDF",
+"PDF शेयर करें",
+"PDF શેર કરો"
+],
+"Rozana nazar": [
+"Daily check",
+"रोज़ की निगरानी",
+"રોજની દેખરેખ"
+],
+"Din me ek baar halki jaanch, gadbad par notification": [
+"A light check once a day, with an alert if something is wrong",
+"दिन में एक बार हल्की जाँच, गड़बड़ पर सूचना",
+"દિવસમાં એક વાર હળવી તપાસ, ગરબડ હોય તો સૂચના"
+],
+"Safe cheezein khud theek karo": [
+"Fix safe things automatically",
+"सुरक्षित चीज़ें ख़ुद ठीक करें",
+"સલામત વસ્તુઓ જાતે ઠીક કરો"
+],
+"Faltu cache aur tooti list. Tumhara data kabhi nahi hatega": [
+"Extra cache and a broken list. Your data is never removed",
+"फ़ालतू कैश और टूटी सूची। आपका डेटा कभी नहीं हटेगा",
+"વધારાનો કેશ અને તૂટેલી યાદી. તમારો ડેટા ક્યારેય નહીં હટે"
+],
+"Number kaise banta hai": [
+"How the number is made",
+"नंबर कैसे बनता है",
+"નંબર કેવી રીતે બને છે"
+],
+"Report nahi bani. Pehle ek scan chalao.": [
+"No report made. Run a scan first.",
+"रिपोर्ट नहीं बनी। पहले एक स्कैन चलाएँ।",
+"રિપોર્ટ બની નહીં. પહેલા સ્કેન ચલાવો."
+],
+"Report phone me save ho gayi": [
+"Report saved on the phone",
+"रिपोर्ट फ़ोन में सेव हो गई",
+"રિપોર્ટ ફોનમાં સેવ થઈ ગઈ"
+],
+"JK Store ko dhyan chahiye": [
+"JK Store needs attention",
+"JK Store को ध्यान चाहिए",
+"JK Store ને ધ્યાન જોઈએ છે"
+],
+"Fail": [
+"Failed",
+"विफल",
+"નિષ્ફળ"
+],
+"Security scan, App Health score aur PDF report": [
+"Security scans, App Health score and PDF report",
+"सुरक्षा स्कैन, ऐप हेल्थ स्कोर और PDF रिपोर्ट",
+"સુરક્ષા સ્કેન, એપ હેલ્થ સ્કોર અને PDF રિપોર્ટ"
+],
+"Suraksha ki jaanch": [
+"Security checks",
+"सुरक्षा की जाँच",
+"સુરક્ષા તપાસ"
+],
+"Network scan me app expired, self-signed.badssl.com jaisi jaanch wali site se judti hai, bas ye dekhne ke liye ki nakli certificate ruk raha hai. Scan ka nateeja phone me hi rehta hai, jab tak tum report share na karo.": [
+"The network scan connects to the test site badssl.com, only to see that fake certificates are blocked. Results stay on your phone unless you share the report.",
+"नेटवर्क स्कैन में ऐप badssl.com नाम की जाँच साइट से जुड़ता है, सिर्फ़ यह देखने के लिए कि नकली सर्टिफ़िकेट रुक रहा है। नतीजा फ़ोन में ही रहता है, जब तक आप रिपोर्ट शेयर न करें।",
+"નેટવર્ક સ્કેનમાં એપ badssl.com નામની તપાસ સાઇટ સાથે જોડાય છે, ફક્ત એ જોવા કે નકલી સર્ટિફિકેટ અટકે છે. પરિણામ ફોનમાં જ રહે છે, જ્યાં સુધી તમે રિપોર્ટ શેર ન કરો."
 ]
 }

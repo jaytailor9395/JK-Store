@@ -2,8 +2,6 @@ package com.jk.store;
 
 import android.app.AlertDialog;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.SystemClock;
 import android.text.InputFilter;
 import android.text.InputType;
 import android.view.Gravity;
@@ -15,9 +13,6 @@ import java.util.Locale;
 
 /** Bachchon ka mode: sirf unke layak apps, aur install, uninstall ya Settings ke liye 4 ank ka PIN. */
 final class Kids {
-    private static int wrong;
-    private static long until;
-
     static boolean on(Context c) { return UpdateJob.prefs(c).getBoolean("kids", false); }
 
     static boolean fits(App a) {
@@ -54,11 +49,13 @@ final class Kids {
     /** Bachchon ka mode band ho to seedha; warna sahi PIN par hi. */
     static void ask(BaseActivity a, Runnable ok) {
         if (!on(a)) { ok.run(); return; }
-        long wait = until - SystemClock.elapsedRealtime();
-        if (wait > 0) { Installer.toast(a.getApplicationContext(), Lang.f("%d second baad try karo", wait / 1000 + 1)); return; }
+        android.content.SharedPreferences p = UpdateJob.prefs(a);
+        long wait = p.getLong("pin_until", 0) - System.currentTimeMillis(); // app band karke bhi ginti nahi mitti
+        if (wait > 0 && wait <= 30000) { Installer.toast(a.getApplicationContext(), Lang.f("%d second baad try karo", wait / 1000 + 1)); return; }
         dialog(a, "PIN daalo", "Bachchon ka mode on hai", "Khol do", true, pin -> {
-            if (right(a, pin)) { wrong = 0; ok.run(); return; }
-            if (++wrong >= 5) { wrong = 0; until = SystemClock.elapsedRealtime() + 30000; }
+            if (right(a, pin)) { p.edit().remove("pin_wrong").remove("pin_until").apply(); ok.run(); return; }
+            int wrong = p.getInt("pin_wrong", 0) + 1;
+            p.edit().putInt("pin_wrong", wrong).putLong("pin_until", wrong % 5 == 0 ? System.currentTimeMillis() + 30000 : 0).commit();
             Installer.toast(a.getApplicationContext(), Lang.t("PIN galat hai"));
         });
     }

@@ -823,7 +823,7 @@ public final class MainActivity extends BaseActivity {
             t.addView(text(SettingsActivity.about(this, i), 13, R.color.muted, false));
             c.addView(t, lp(0, WRAP, 1, 14, 0, 8, 0));
             c.addView(text("›", 24, R.color.muted, false));
-            c.setOnClickListener(v -> go(n == 8 ? new Intent(this, TestActivity.class) : n == 9 ? new Intent(this, SoonActivity.class) : new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 18, col(R.color.surface), .5f));
+            c.setOnClickListener(v -> go(n == 8 ? new Intent(this, TestActivity.class) : n == 9 ? new Intent(this, SoonActivity.class) : n == 10 ? new Intent(this, GuardActivity.class) : new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 18, col(R.color.surface), .5f));
             if (k % cols == 0) list.addView(line = row(), lp(MATCH, WRAP, 0, 15, 0, 15, 0));
             line.addView(c, lp(0, WRAP, 1, 5, 5, 5, 5));
         }

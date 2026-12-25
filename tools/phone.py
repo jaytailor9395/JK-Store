@@ -199,6 +199,88 @@ def spot(text):
     return (a + c) // 2, (b + d) // 2
 
 
+def xml():
+    sh("uiautomator dump /sdcard/u.xml")
+    return sh("cat /sdcard/u.xml")
+
+
+def find_desc(desc):
+    """Content description wala, scroll karke."""
+    for _ in range(12):
+        w, h = size()
+        for m in re.findall(r'content-desc="' + desc + r'"[^>]*bounds="\[(-?\d+),(-?\d+)\]\[(\d+),(\d+)\]"', xml()):
+            a, b, c, d = map(int, m)
+            if d - b > 20 * dp and (b + d) // 2 < h - 100 * dp:
+                sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+                return True
+        sh(f"input swipe {w // 2} {int(h * .7)} {w // 2} {int(h * .45)} 400")
+        time.sleep(1)
+    bad.append(desc + " nahi mila")
+    return False
+
+
+def home():
+    sh(f"am force-stop {PKG}")
+    start()
+
+
+def app(name):
+    """Search se app ka page."""
+    home()
+    tap_text("Search")
+    time.sleep(1.5)
+    sh("input text " + name.replace(" ", "%s"))
+    time.sleep(1)
+    sh("input keyevent 111")
+    time.sleep(1)
+    spots = [m for m in re.findall(r'text="' + name + r'"[^>]*class="android.widget.TextView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())]
+    if not spots:
+        bad.append(name + " search me nahi mili")
+        return
+    a, b, c, d = map(int, spots[-1])
+    sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+    time.sleep(2.5)
+
+
+def pref(name):
+    return sh(f"run-as {PKG} cat shared_prefs/{name}.xml")
+
+
+def setp(kind, key, value):
+    """App band karke pasand badlo."""
+    sh(f"am force-stop {PKG}")
+    time.sleep(.5)
+    x = re.sub(r"\n?\s*<[^>]*name=\"" + key + r"\"[^>]*/>", "", pref("jk"))
+    if value is not None:
+        x = x.replace("</map>", f'<{kind} name="{key}" value="{value}" />\n</map>')
+    adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=x.replace("\r", "").encode())
+
+
+def fresh():
+    """Tour aur terms chhod kar taiyar app."""
+    if "again" in sys.argv:
+        time.sleep(60)
+        adb("wait-for-device")
+        for x in (PKG, "com.jk.sample.a", "com.jk.sample.b", "com.jk.sample.c"):
+            adb("uninstall", x)
+    print(adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk").stdout.decode())
+    adb("logcat", "-G", "16M")
+    adb("logcat", "-c")
+    adb("logcat", "-b", "crash", "-c")
+    sh(f"run-as {PKG} mkdir -p shared_prefs")
+    terms = re.search(r"TERMS_VERSION = (\d+)", open("app/src/main/java/com/jk/store/Welcome.java").read()).group(1)
+    adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=(
+        f'<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n<int name="terms" value="{terms}" />\n<boolean name="tour" value="true" />\n<boolean name="asked" value="true" />\n</map>\n').encode())
+    sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
+    sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
+    sh("settings put secure install_non_market_apps 1")
+    for _ in range(20):  # emulator ka internet der se aata hai
+        if "bytes from" in sh("ping -c1 -W2 github.com") or "bytes from" in sh("ping -c1 -W2 10.0.2.2"):
+            break
+        time.sleep(3)
+    time.sleep(5)
+
+
 def finish():
     """Crash dekho, log rakho, nateeja batao."""
     log = adb("logcat", "-d").stdout.decode(errors="replace")
