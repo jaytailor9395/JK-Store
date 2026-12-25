@@ -30,6 +30,15 @@ final class App {
 
     static boolean safe(String pkg) { return pkg != null && pkg.matches("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+") && pkg.length() < 200; }
 
+    /** Haath me aayi file se bani jaankari; list me app ho to baaki baatein wahin se. */
+    static App file(App like, String pkg, String name, String versionName, long versionCode, long size, String sha, int minSdk) {
+        App a = new App();
+        a.pkg = pkg; a.name = name; a.versionName = versionName == null ? "" : versionName; a.versionCode = versionCode; a.size = size; a.sha256 = sha; a.minSdk = minSdk;
+        a.developer = like == null ? "JK" : like.developer; a.category = like == null ? "Apps" : like.category; a.icon = like == null ? "" : like.icon;
+        a.summary = a.description = a.whatsNew = a.updated = a.apk = a.video = a.before = a.after = "";
+        return a;
+    }
+
     static App from(JSONObject o, String base) throws JSONException {
         App a = new App();
         a.pkg = o.getString("package");

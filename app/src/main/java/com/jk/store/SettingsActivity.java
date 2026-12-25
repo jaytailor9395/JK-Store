@@ -196,6 +196,7 @@ public final class SettingsActivity extends PageActivity {
         page(InfoActivity.COMMUNITY, "WhatsApp, Telegram, Discord aur baaki");
         rate();
         setting("JK Store share karo", "App ki file dost ko bhejo", arrow(), v -> share());
+        setting("Dost se aayi app lagao", "Bina internet aayi file jaanch kar install", arrow(), v -> go(new Intent(a, ReceiveActivity.class), v, null, 18, col(R.color.surface), 0));
     }
 
     private void about() {

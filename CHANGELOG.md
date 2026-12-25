@@ -1,5 +1,8 @@
 JK Store 1.0.1
 - Version history: app ke page par ab ek chhoti patti. Poori list apne alag page par, har version dabane par khulta hai
+- Bina internet bhejo: naya page, teen kadam. App phone me na ho to wahin se install
+- Dost se aayi app: file JK Store me kholo, asli hone ki jaanch hogi, phir install. Internet nahi chahiye. Badli hui file nahi lagti
+- Bahar se lagi app: "JK Store se verify karo", data nahi mitta, dobara download nahi
 
 JK Store 1.0.0
 - Security aur App Health: 11 scan, do alag score, live naap, crash aur atakne ka record, history, PDF report, safe auto-fix

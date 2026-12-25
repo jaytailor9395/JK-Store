@@ -353,6 +353,13 @@ abstract class BaseActivity extends Activity {
         return b;
     }
 
+    /** Bahar se lagi app ko JK Store ke haath se lagane wala button; naya ho to aam Install. */
+    View verifyButton(App a) {
+        ActionButton b = new ActionButton(this, a, true, true);
+        buttons.add(b::refresh);
+        return b;
+    }
+
     /** List ke liye kitni chaudai (dp). */
     int roomDp() { return getResources().getConfiguration().screenWidthDp; }
 
@@ -570,16 +577,11 @@ abstract class BaseActivity extends Activity {
                         .putExtra(Intent.EXTRA_TEXT, Lang.f("%s, JK Store par:", a.name) + " " + link), Lang.t("Share karo")));
             });
             c.panel.addView(go, lp(MATCH, WRAP, 0, 24, 0, 24, 0));
-            if (a.installed(this) < 0 || a.pkg.equals(getPackageName())) return;
             TextView file = button("Bina internet bhejo", false); // Quick Share, Bluetooth: phone wali file hi
             file.setOnClickListener(v -> {
                 buzz(v);
                 c.close();
-                Diary.note("SHARE", a.pkg + " file");
-                android.net.Uri u = ApkProvider.app(this, a);
-                Intent i = new Intent(Intent.ACTION_SEND).setType(ApkProvider.TYPE).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                i.setClipData(android.content.ClipData.newRawUri(a.name, u));
-                startActivity(Intent.createChooser(i, Lang.t("Quick Share ya Bluetooth chuno")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+                startActivity(new Intent(this, SendActivity.class).putExtra("pkg", a.pkg));
             });
             c.panel.addView(file, lp(MATCH, WRAP, 0, 24, 10, 24, 0));
         });
@@ -733,7 +735,7 @@ abstract class BaseActivity extends Activity {
     void tapInstall(App a) { gate(() -> tapInstall2(a)); }
 
     private void tapInstall2(App a) {
-        if (savingData()) askData(() -> beginInstall(a)); else beginInstall(a);
+        if (savingData() && !Installer.ready(this, a) && Origin.here(this, a) == null) askData(() -> beginInstall(a)); else beginInstall(a);
     }
 
     private void beginInstall(App a) {

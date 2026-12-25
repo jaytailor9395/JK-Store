@@ -65,10 +65,23 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="jkstore" android:host="app" />
             </intent-filter>
+            <!-- Dost se bina internet aayi APK -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/vnd.android.package-archive" />
+            </intent-filter>
+            <intent-filter android:label="JK Store">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.android.package-archive" />
+            </intent-filter>
         </activity>
         <activity android:name=".JumpActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:taskAffinity="" />
         <activity android:name=".DownloadsActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".VersionsActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
+        <activity android:name=".SendActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
+        <activity android:name=".ReceiveActivity" android:theme="@style/AppTheme.Page" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
         <activity android:name=".CompareActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".PrizeActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".ReportActivity" android:theme="@style/AppTheme.Page" android:exported="false" />

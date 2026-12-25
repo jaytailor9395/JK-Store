@@ -41,11 +41,16 @@ final class ActionButton extends View {
     private int percent, held; // held: 0 chal raha, 1 ruka, 2 line me
     private long last;
 
-    ActionButton(BaseActivity a, App app, boolean wide) {
+    boolean again; // wahi version, par ek baar JK Store ke haath se
+
+    ActionButton(BaseActivity a, App app, boolean wide) { this(a, app, wide, false); }
+
+    ActionButton(BaseActivity a, App app, boolean wide, boolean again) {
         super(a);
         this.a = a;
         this.app = app;
         this.wide = wide;
+        this.again = again;
         Look l = LOOKS.get(app.pkg);
         if (l == null) LOOKS.put(app.pkg, l = new Look());
         k = l;
@@ -94,7 +99,7 @@ final class ActionButton extends View {
             k.mode = LOAD;
             percent = s;
         } else {
-            boolean ready = have >= app.versionCode || have >= 0 && app.skipped(a);
+            boolean old = again && Origin.needs(a, app), ready = !old && (have >= app.versionCode || have >= 0 && app.skipped(a));
             if (k.mode == PUT && ready && Compat.animationsOn()) {
                 k.mode = DONE;
                 k.doneAt = SystemClock.uptimeMillis();
@@ -104,7 +109,7 @@ final class ActionButton extends View {
             }
             dead = !ready && !app.supported();
             solid = !ready && !dead;
-            label = Lang.t(ready ? "Open" : dead ? "Not supported" : have >= 0 ? "Update" : "Install");
+            label = Lang.t(ready ? "Open" : dead ? "Not supported" : old ? "JK Store se verify karo" : have >= 0 ? "Update" : "Install");
         }
         if (label.isEmpty()) label = Lang.t("Install");
         setEnabled(!dead);

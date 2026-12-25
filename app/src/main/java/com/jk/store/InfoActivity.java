@@ -33,7 +33,7 @@ public final class InfoActivity extends PageActivity {
     };
     /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
     private static final String[][] CHANGES = {
-        {"1.0.1", "Version history ab apne alag page par"},
+        {"1.0.1", "Version history ab apne alag page par", "Bina internet dost ko app bhejo, teen kadam me", "Dost se aayi app jaanch kar JK Store se lagao", "Bahar se lagi app ek tap me verify karo"},
         {"1.0.0", "Apps install, update aur uninstall", "Search, categories aur bada banner", "Download ka naya morph animation", "Notifications aur auto update",
             "Hinglish, English, Hindi aur Gujarati", "Chhe rang, dark theme aur app lock", "Profile, Help aur Community", "Category page aur vibhag wali Settings", "My apps me version ka safar aur chuni hui update", "Poore app ka log",
             "Khinchti search patti, Aaj ki app aur Top 10", "Bol kar search, sujhaav aur galat spelling par bhi sahi app", "QR se share, save ki hui apps aur version history", "Widget, badge, backup aur tiranga icon",
