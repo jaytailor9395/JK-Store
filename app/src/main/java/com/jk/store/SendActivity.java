@@ -76,6 +76,7 @@ public final class SendActivity extends PageActivity {
     private void send(Uri u, String name) {
         Intent i = new Intent(Intent.ACTION_SEND).setType(ApkProvider.TYPE).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         i.setClipData(ClipData.newRawUri(name, u));
-        startActivity(Intent.createChooser(i, Lang.t("Quick Share ya Bluetooth chuno")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+        startActivity(Intent.createChooser(i, Lang.t("Quick Share ya Bluetooth chuno")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, new android.content.ComponentName[] {new android.content.ComponentName(this, LinkActivity.class)}));
     }
 }
