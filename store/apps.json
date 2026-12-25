@@ -2,7 +2,7 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "name": "JK Car Game",
+   "label": "JK Car Game",
    "versionCode": 7,
    "versionName": "1.0.6",
    "minSdk": 24,
@@ -17,7 +17,7 @@
    ],
    "size": 115243755,
    "sha256": "47bae7b731a48e65c693f55af47db384f2336dc234b8c1690388fcef3e9a1c88",
-   "label": "JK Car Game",
+   "name": "JK Car Game",
    "assetId": 942102661,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.6/JK-Car-Game.apk",
    "updated": "2026-12-25T18:27:32Z",
