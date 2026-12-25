@@ -219,7 +219,7 @@ for _ in range(3):
         break
     time.sleep(1.5)
 want("Abhi koi download nahi chal raha.", "download hatana")
-if part_size():
+if "com.jk.sample.d" in sh(f"run-as {PKG} ls cache/dl"):  # baaki ki aadhi files app band karne se bachi hain, wahi chahiye
     bad.append("hatane par bhi aadhi file padi hai: " + sh(f"run-as {PKG} ls -l cache/dl"))
 back()
 setp("int", "together", None)
