@@ -10,7 +10,7 @@ Apna khud ka Android app store. Alag server nahi chahiye: APK GitHub Releases me
 
 ## Nayi app ya update daalna
 1. Releases > Draft a new release.
-2. Naya tag likho, jaise `my-app-1.0`. "What's new" text description me likho.
+2. Naya tag likho, jaise `my-app-1.0.0`. "What's new" text description me likho.
 3. APK attach karke **Publish** dabao. 1-2 minute me list ban jati hai, app me dikhne me 5 minute aur lag sakte hain.
 
 Naam, version, size aur icon APK se khud aate hain. Update ke liye APK ka `versionCode` bada aur signing key **wahi** honi chahiye.
