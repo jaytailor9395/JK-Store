@@ -128,6 +128,7 @@ public final class PrizeActivity extends PageActivity {
 
         @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
             if (w <= 0 || h <= 0) return;
+            Compat.noBack(this);
             foil = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
             on = new Canvas(foil);
             p.setShader(new LinearGradient(0, 0, w, h, new int[] {0xFFB9BEC6, 0xFFE9ECF0, 0xFFA7ADB7, 0xFFDDE1E6}, null, Shader.TileMode.CLAMP));

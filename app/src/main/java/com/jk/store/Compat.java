@@ -146,6 +146,11 @@ final class Compat {
     /** Keyboard ya remote se list par focus aaye to poori list kaali na pade; andar ke button ka nishan rehta hai. */
     static void noShade(android.view.View v) { if (Build.VERSION.SDK_INT >= 26) v.setDefaultFocusHighlightEnabled(false); }
 
+    /** Is view par kinare se khiskana Android ka "back" na ban jaaye (ghisna, lakeer khiskana). */
+    static void noBack(android.view.View v) {
+        if (Build.VERSION.SDK_INT >= 29) v.setSystemGestureExclusionRects(java.util.Collections.singletonList(new android.graphics.Rect(0, 0, v.getWidth(), v.getHeight())));
+    }
+
     static boolean canPin(Context c) {
         return Build.VERSION.SDK_INT >= 26 && c.getSystemService(android.appwidget.AppWidgetManager.class) != null
                 && c.getSystemService(android.appwidget.AppWidgetManager.class).isRequestPinAppWidgetSupported();

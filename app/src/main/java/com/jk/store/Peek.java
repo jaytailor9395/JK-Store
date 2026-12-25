@@ -49,6 +49,11 @@ final class Peek extends FrameLayout {
         return f;
     }
 
+    @Override protected void onLayout(boolean c, int l, int t, int r, int b) {
+        super.onLayout(c, l, t, r, b);
+        Compat.noBack(this);
+    }
+
     @Override protected boolean drawChild(Canvas c, View v, long t) {
         if (v != over) return super.drawChild(c, v, t);
         c.save();

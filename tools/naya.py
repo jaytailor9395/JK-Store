@@ -95,6 +95,11 @@ sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
 sh("settings put secure install_non_market_apps 1")
 
 # --- look
+for _ in range(20):  # emulator ka internet der se aata hai
+    if "bytes from" in sh("ping -c1 -W2 github.com") or "bytes from" in sh("ping -c1 -W2 10.0.2.2"):
+        break
+    time.sleep(3)
+time.sleep(5)
 start()
 time.sleep(3)
 popup()
@@ -315,7 +320,7 @@ if m:
     n = max(4, int((d - b) / (22 * dp)))
     for i in range(n):
         y = b + (d - b) * (i + .5) / n
-        sh(f"input swipe {a + 10} {int(y)} {c - 10} {int(y)} 260")
+        sh(f"input swipe {int(a + 30 * dp)} {int(y)} {int(c - 14 * dp)} {int(y)} 260")
         if i == n // 3:
             shot("43-ghiso")
     time.sleep(3)

@@ -348,6 +348,7 @@ public final class MainActivity extends BaseActivity {
             online = ok;
             if (!ok) lastRefresh = 0;
             if (isDestroyed()) return;
+            if (!ok && Catalog.apps.isEmpty()) body.postDelayed(() -> { if (!isDestroyed() && visible() && !loading && Catalog.apps.isEmpty()) refresh(); }, 8000); // pehli baar internet der se aaya
             body.done();
             Ledger.visit(this);
             if (festMoved()) return;
@@ -1160,6 +1161,6 @@ public final class MainActivity extends BaseActivity {
         g.setPadding(dp(12), 0, dp(12), 0);
         g.setOnClickListener(v -> go(new Intent(this, GameActivity.class), v, null, 12, col(R.color.surface), 0));
         r.addView(g);
-        list.addView(r, lp(MATCH, WRAP, 0, 20, 12, 20, 0));
+        list.addView(r, lp(MATCH, WRAP, 0, 20, 4, 20, 12));
     }
 }
