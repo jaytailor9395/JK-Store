@@ -22,7 +22,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.0/JK-Car-Game.apk",
    "updated": "2026-12-25T09:29:53Z",
    "whatsNew": "First release of JK Car Game.\r\n\r\n- Real map of Utran, Amroli and Mota Varachha\r\n- Utran railway station with trains coming and going\r\n- Tapi riverfront, market, mandir and school\r\n- 9 vehicles: car, SUV, rickshaw, bike, truck, bus and more\r\n- Your own number plate: white, black or gold\r\n- Story with 10 chapters\r\n- Taxi, courier, school van, ambulance and bus jobs\r\n- Races, police chase and parking\r\n- English and Gujarati\r\n- No ads, plays without internet",
-   "downloads": 0,
+   "downloads": 3,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -50,7 +50,7 @@
    "developer": "JK",
    "category": "Games",
    "summary": "Drive in the real streets of Surat",
-   "description": "A 3D car game on the real map of Utran, Amroli and Mota Varachha.\n\nUtran station with trains, Tapi riverfront, 9 vehicles, your own number plate, a 10 chapter story, taxi, bus and ambulance jobs, races, police chase and parking.\n\nEnglish and Gujarati. No ads. Plays without internet.",
+   "description": "A 3D car game on the real map of Utran, Amroli and Mota Varachha.\n\nUtran station with trains, a Sitilink city bus depot, Tapi riverfront, 10 vehicles, your own number plate and a 10 chapter story.\n\nTake passengers to the train and drive home the ones who arrive. Taxi, city bus, school van and ambulance jobs, races, police chase and parking.\n\nEnglish and Gujarati. No ads. Plays without internet.",
    "icon": "store/com.jk.cargame/icon.png",
    "screenshots": [
     "store/com.jk.cargame/screenshots/1.jpg",
@@ -58,7 +58,8 @@
     "store/com.jk.cargame/screenshots/3.jpg",
     "store/com.jk.cargame/screenshots/4.jpg",
     "store/com.jk.cargame/screenshots/5.jpg",
-    "store/com.jk.cargame/screenshots/6.jpg"
+    "store/com.jk.cargame/screenshots/6.jpg",
+    "store/com.jk.cargame/screenshots/7.jpg"
    ]
   }
  ],
