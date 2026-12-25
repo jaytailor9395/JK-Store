@@ -2,7 +2,7 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "name": "JK Car Game",
+   "label": "JK Car Game",
    "versionCode": 4,
    "versionName": "1.0.3",
    "minSdk": 24,
@@ -17,12 +17,12 @@
    ],
    "size": 114237939,
    "sha256": "e7f0c576b9d8665cfd83b24361a0e8573a8de6d5957a45186e6d970f76723c05",
-   "label": "JK Car Game",
+   "name": "JK Car Game",
    "assetId": 940912865,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.3/JK-Car-Game.apk",
    "updated": "2026-12-25T14:01:10Z",
    "whatsNew": "The game now checks that it came from JK Store.\r\nA copy installed from outside plays for 7 days. Then open JK Store and tap Verify: your coins and vehicles stay.\r\nA green JK Verified tick shows when the game is real.\r\nAfter one check the game plays without internet as before.",
-   "downloads": 18,
+   "downloads": 22,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -117,15 +117,15 @@
    "category": "Games",
    "summary": "Drive in the real streets of Surat",
    "description": "A 3D car game on the real map of Utran, Amroli and Mota Varachha.\n\nUtran station with trains, a Sitilink city bus depot, Tapi riverfront, 10 vehicles, your own number plate and a 10 chapter story.\n\nTake passengers to the train and drive home the ones who arrive. Taxi, city bus, school van and ambulance jobs, races, police chase and parking.\n\nEnglish and Gujarati. No ads. Plays without internet.",
-   "icon": "store/com.jk.cargame/icon.png",
+   "icon": "store/com.jk.cargame/icon.png?v=b42b2234",
    "screenshots": [
-    "store/com.jk.cargame/screenshots/1.jpg",
-    "store/com.jk.cargame/screenshots/2.jpg",
-    "store/com.jk.cargame/screenshots/3.jpg",
-    "store/com.jk.cargame/screenshots/4.jpg",
-    "store/com.jk.cargame/screenshots/5.jpg",
-    "store/com.jk.cargame/screenshots/6.jpg",
-    "store/com.jk.cargame/screenshots/7.jpg"
+    "store/com.jk.cargame/screenshots/1.jpg?v=199329dc",
+    "store/com.jk.cargame/screenshots/2.jpg?v=a967b811",
+    "store/com.jk.cargame/screenshots/3.jpg?v=fbb53a2d",
+    "store/com.jk.cargame/screenshots/4.jpg?v=628898c3",
+    "store/com.jk.cargame/screenshots/5.jpg?v=26c14913",
+    "store/com.jk.cargame/screenshots/6.jpg?v=2616c4d9",
+    "store/com.jk.cargame/screenshots/7.jpg?v=7f9546d1"
    ],
    "deltaKey": "020adff64137-e7f0c576b9d8",
    "deltas": [
@@ -162,7 +162,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.0/JK-Store.apk",
    "updated": "2026-12-25T11:28:30Z",
    "whatsNew": "JK Store ni paheli release.\r\n- JK ni badhi apps ane games ek jagya e\r\n- Download roko ane tyanthi j aagal vadharo\r\n- Tahevar par app jate saje\r\n- Streak, scratch card ane JK Catch game\r\n- Hinglish, English, Hindi ane Gujarati",
-   "downloads": 5,
+   "downloads": 6,
    "history": [
     {
      "package": "com.jk.store",
@@ -194,15 +194,15 @@
    "category": "Tools",
    "summary": "JK ki saari apps ek jagah",
    "description": "JK ki saari apps aur games ek jagah se install aur update karo.\n\nDownload roko aur wahin se aage badhao, raat ko lagao, ya sirf badla hua hissa laao. Har file install se pehle jaanchi jaati hai.\n\nTahevar par app khud sajti hai. Roz ki streak, scratch card, JK Catch khel aur JK Rewind bhi hai.\n\nHinglish, English, Hindi aur Gujarati. Koi ad nahi, login nahi.",
-   "icon": "store/com.jk.store/icon.png",
+   "icon": "store/com.jk.store/icon.png?v=a8b10747",
    "screenshots": [
-    "store/com.jk.store/screenshots/1.jpg",
-    "store/com.jk.store/screenshots/2.jpg",
-    "store/com.jk.store/screenshots/3.jpg",
-    "store/com.jk.store/screenshots/4.jpg",
-    "store/com.jk.store/screenshots/5.jpg",
-    "store/com.jk.store/screenshots/6.jpg",
-    "store/com.jk.store/screenshots/7.jpg"
+    "store/com.jk.store/screenshots/1.jpg?v=392fbb09",
+    "store/com.jk.store/screenshots/2.jpg?v=52baa65f",
+    "store/com.jk.store/screenshots/3.jpg?v=dff6ba44",
+    "store/com.jk.store/screenshots/4.jpg?v=f215a49a",
+    "store/com.jk.store/screenshots/5.jpg?v=d0bcde10",
+    "store/com.jk.store/screenshots/6.jpg?v=8179ccf5",
+    "store/com.jk.store/screenshots/7.jpg?v=cfd159d6"
    ]
   }
  ],
