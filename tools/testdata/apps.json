@@ -183,7 +183,7 @@
     "versionCode": 2,
     "updated": "2026-12-24T00:00:00Z",
     "whatsNew": "Beta me naya khel",
-    "apk": "tools/testdata/pad.bin",
+    "apk": "tools/testdata/big.bin",
     "size": 80000,
     "sha256": "28df575b5e2478d2aa91130a88010a6372e5694673bed29eb87c8daf26bfae92",
     "minSdk": 24,

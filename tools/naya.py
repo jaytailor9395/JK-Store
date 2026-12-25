@@ -208,7 +208,11 @@ if "chhota update" not in diary():
 # --- purana version, aur version chhodna
 adb("install", "tools/testdata/b2.apk")
 app("Namoona B")
-find_tap("Ye version lagao")
+find_tap("Version history")
+time.sleep(3)
+tap_text("Version 1.0")
+time.sleep(1.5)
+tap_text("Ye version lagao") or bad.append("Ye version lagao nahi mila")
 time.sleep(1.5)
 shot("32-purana")
 tap_text("DATA MITAO AUR LAGAO") or tap_text("Data mitao aur lagao") or bad.append("purane version ka sawal nahi aaya")

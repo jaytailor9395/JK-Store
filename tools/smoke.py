@@ -193,7 +193,7 @@ if "Navi app aave chhe" not in sh("dumpsys notification --noredact"):
 sh("cmd statusbar expand-notifications")
 time.sleep(2)
 shot("15-notification")
-if not tap_text("Namoona B ka naya version"):
+if not (tap_text("Namoona B ka naya version") or tap_text("Namoona B download ho gayi")):  # Wi-Fi par file aa chuki ho to doosri khabar
     sh("cmd statusbar collapse")
     bad.append("notification dabi nahi")
     start()
