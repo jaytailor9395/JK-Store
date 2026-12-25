@@ -79,23 +79,26 @@ final class GuardReport {
 
         r.part("Mudde (Detected Issues)", all, true, Guard.SEC, Guard.HEALTH);
         r.part("Phone ke mudde (app ki kamzori nahi)", all, true, Guard.DEVICE);
-        r.text("Pichhle scan se farak", 15, 0xFF1D1917, true, 0, 6);
+        r.head("Pichhle scan se farak");
         List<String> d = diff(past);
         r.text(d.isEmpty() ? (past.size() < 2 ? "Ye pehla scan hai" : "Kuch nahi badla") : android.text.TextUtils.join("\n", d), 10.5f, 0xFF1D1917, false, 0, 12);
-        r.text("Lagaye gaye fix", 15, 0xFF1D1917, true, 0, 6);
+        r.head("Lagaye gaye fix");
         StringBuilder f = new StringBuilder();
         for (Vitals.Event e : Vitals.events(c)) if (e.kind.equals(Vitals.FIX)) f.append(when(e.time)).append("  ").append(e.text).append('\n');
         r.text(f.length() == 0 ? "Koi nahi" : f.toString().trim(), 10.5f, 0xFF1D1917, false, 0, 12);
         r.part("Saari jaanch", all, false, Guard.SEC, Guard.DEVICE, Guard.HEALTH);
-        r.text("Score ke niyam", 15, 0xFF1D1917, true, 0, 6);
+        r.head("Score ke niyam");
         for (String[] x : Guard.RULES) { r.text(x[0], 11, 0xFF1D1917, true, 0, 1); r.text(x[1], 10, 0xFF6B625D, false, 0, 6); }
         r.doc.finishPage(r.page);
         try (FileOutputStream o = new FileOutputStream(file(c))) { r.doc.writeTo(o); } finally { r.doc.close(); }
         return file(c);
     }
 
+    /** Heading kabhi page ke ant me akeli na rahe. */
+    private void head(String s) { if (y > H - 140) next(); text(s, 15, 0xFF1D1917, true, 0, 6); }
+
     private void part(String title, List<Guard.Row> all, boolean issues, int... areas) {
-        text(title, 15, 0xFF1D1917, true, 0, 6);
+        head(title);
         int shown = 0;
         String group = "";
         for (Guard.Row r : all) {
@@ -103,7 +106,7 @@ final class GuardReport {
             for (int a : areas) in |= r.area == a;
             if (!in || issues && !r.issue()) continue;
             shown++;
-            if (!issues && !group.equals(r.group)) text(group = r.group, 12, 0xFFC8321A, true, 0, 3);
+            if (!issues && !group.equals(r.group)) { if (y > H - 130) next(); text(group = r.group, 12, 0xFFC8321A, true, 0, 3); }
             if (y > H - 90) next();
             fill.setColor(tone(r.status));
             k.drawCircle(M + 4, y + 7, 3.5f, fill);

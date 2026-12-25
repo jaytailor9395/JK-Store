@@ -383,8 +383,8 @@ final class Guard {
 
         zone = STORE;
         add("free", HIGH, "Khali jagah", c -> { long n = c.getFilesDir().getUsableSpace(); String s = Shelf.size(n) + " bachi"; return n > 1L << 30 ? ok(s) : n > 200L << 20 ? warn(s) : bad(s); }).open("Storage kholo", page(Settings.ACTION_INTERNAL_STORAGE_SETTINGS));
-        add("use", LOW, "App ki jagah", c -> { long n = bytes(new File(c.getApplicationInfo().dataDir)) + new File(c.getApplicationInfo().sourceDir).length(); return n < 300L << 20 ? ok(Shelf.size(n)) : warn(Shelf.size(n)); });
         add("cachesize", LOW, "Cache", c -> { long n = bytes(c.getCacheDir()); return n < 100L << 20 ? ok(Shelf.size(n)) : n < 400L << 20 ? warn(Shelf.size(n)) : bad(Shelf.size(n)); }).fix("Faltu cache saaf karo", c -> { Images.clear(c); Installer.sweep(c); });
+        add("use", LOW, "App ki jagah", c -> { long n = bytes(new File(c.getApplicationInfo().dataDir)) + new File(c.getApplicationInfo().sourceDir).length(); return n < 300L << 20 ? ok(Shelf.size(n)) : warn(Shelf.size(n)); });
         add("db", INFO, "Database", c -> c.databaseList().length == 0 ? na("Database nahi; settings XML me, list JSON me") : skip("Naya database mila, jaanch nahi likhi"));
         add("settings", HIGH, "Settings ki files", c -> {
             int n = 0;
@@ -647,11 +647,16 @@ final class Guard {
 
     private static File file(Context c, String n) { return new File(c.getFilesDir(), n); }
 
+    private static int place(String id) { for (int i = 0; i < ALL.size(); i++) if (ALL.get(i).id.equals(id)) return i; return ALL.size(); }
+
     static synchronized Map<String, Row> latest(Context c) {
         Map<String, Row> m = new LinkedHashMap<>();
         try {
             JSONArray a = new JSONArray(read(file(c, "guard-now.json")));
-            for (int i = 0; i < a.length(); i++) { Row r = Row.from(a.getJSONObject(i)); m.put(r.id, r); }
+            List<Row> l = new ArrayList<>();
+            for (int i = 0; i < a.length(); i++) l.add(Row.from(a.getJSONObject(i)));
+            java.util.Collections.sort(l, (x, y) -> place(x.id) - place(y.id)); // hamesha wahi kram, chahe jaanch kabhi bhi hui ho
+            for (Row r : l) m.put(r.id, r);
         } catch (IOException | JSONException e) {
             // abhi koi scan nahi hua
         }

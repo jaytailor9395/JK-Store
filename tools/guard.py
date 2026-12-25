@@ -79,6 +79,8 @@ for r in m.values():
     if not r["p"]:
         bad.append(f"bina saboot: {r['id']}")
 # jinka sach hume pata hai
+if int(re.findall(r"\d+", m.get("start", {}).get("p", "0"))[0]) > 8000:
+    bad.append("khulne ka samay jhootha: " + m["start"]["p"])
 is_(m, "sign", "NOT TESTED")  # test build asli key se nahi
 is_(m, "adb", "FAIL")
 is_(m, "emulator", "WARN")
@@ -88,7 +90,7 @@ is_(m, "list", "FAIL")
 is_(m, "xss", "NOT APPLICABLE")
 is_(m, "battery", "NOT TESTED")
 is_(m, "mitm", "PASS", "NOT TESTED")
-for i in ("clear", "path", "input", "exported", "files", "prefs", "backup", "tls", "api", "rw", "settings", "resources", "nav", "features", "init", "crash", "online", "logcat", "start"):
+for i in ("clear", "path", "input", "exported", "files", "prefs", "backup", "tls", "api", "rw", "settings", "resources", "nav", "features", "init", "crash", "online", "logcat"):
     is_(m, i, "PASS")
 if SDK < 30:
     is_(m, "anr", "NOT TESTED")
@@ -123,6 +125,12 @@ if SDK >= 28:
     sh("locksettings set-pin 1234")
     home()
     part("Security aur App Health")
+    for _ in range(12):  # saare mudde ki list
+        t = re.findall(r'text="(Saare \d+ dekho)"', xml())
+        if t and tap_text(t[0], above=int(size()[1] - 70 * dp)):
+            break
+        swipe(.5, .7, .5, .4)
+    time.sleep(2)
     find_tap("App lock on karo")
     time.sleep(1.5)
     tap_text("THEEK HAI") or tap_text("Theek hai")
@@ -162,6 +170,9 @@ if not open("shots/report.pdf", "rb").read(5) == b"%PDF-":
     bad.append("PDF nahi bani")
 
 # --- bina internet: jhootha PASS nahi
+sh("input keyevent 4")
+sh("input keyevent 3")
+time.sleep(1.5)
 sh("svc wifi disable; svc data disable")
 time.sleep(4)
 if "bytes from" not in sh("ping -c1 -W2 github.com"):
