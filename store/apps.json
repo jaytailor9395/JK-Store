@@ -2,9 +2,9 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "label": "JK Car Game",
-   "versionCode": 4,
-   "versionName": "1.0.3",
+   "name": "JK Car Game",
+   "versionCode": 5,
+   "versionName": "1.0.4",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -15,15 +15,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 114237939,
-   "sha256": "e7f0c576b9d8665cfd83b24361a0e8573a8de6d5957a45186e6d970f76723c05",
-   "name": "JK Car Game",
-   "assetId": 940912865,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.3/JK-Car-Game.apk",
-   "updated": "2026-12-25T14:01:10Z",
-   "whatsNew": "The game now checks that it came from JK Store.\r\nA copy installed from outside plays for 7 days. Then open JK Store and tap Verify: your coins and vehicles stay.\r\nA green JK Verified tick shows when the game is real.\r\nAfter one check the game plays without internet as before.",
+   "size": 114673185,
+   "sha256": "ba7840ca8f75b08cfe8cccb414f4411311078f489e91d17b46bee42dc2b30da9",
+   "label": "JK Car Game",
+   "assetId": 941649752,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.4/JK-Car-Game.apk",
+   "updated": "2026-12-25T16:45:41Z",
+   "whatsNew": "- Get out and walk, run, jump and talk\r\n- Drive the train with signals and speed limit\r\n- Ticket window, ticket checking, coolie work\r\n- Mauni International School run\r\n- Own shop and cart, garage, tailor, petrol pump, bus depot\r\n- Cycle and scooter, food, home, bank, day and night\r\n- Cricket, kites, mandir, pigeons\r\n- All places on the map with the way",
    "downloads": 30,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "- Get out and walk, run, jump and talk\r\n- Drive the train with signals and speed limit\r\n- Ticket window, ticket checking, coolie work\r\n- Mauni International School run\r\n- Own shop and cart, garage, tailor, petrol pump, bus depot\r\n- Cycle and scooter, food, home, bank, day and night\r\n- Cricket, kites, mandir, pigeons\r\n- All places on the map with the way",
+     "updated": "2026-12-25T16:45:41Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.4/JK-Car-Game.apk",
+     "assetId": 941649752,
+     "versionCode": 5,
+     "versionName": "1.0.4",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 114673185,
+     "sha256": "ba7840ca8f75b08cfe8cccb414f4411311078f489e91d17b46bee42dc2b30da9"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -128,19 +150,11 @@
     "store/com.jk.cargame/screenshots/6.jpg?v=2e1fe77d",
     "store/com.jk.cargame/screenshots/7.jpg?v=6c4311fb"
    ],
-   "deltaKey": "020adff64137-e7f0c576b9d8",
-   "deltas": [
-    {
-     "from": 3,
-     "fromSha": "020adff64137786666db96ee439128b29f6ab4ea8f54726e73b5979ab70d8fa8",
-     "size": 199249,
-     "url": "store/com.jk.cargame/delta/020adff64137-e7f0c576b9d8.jkp"
-    }
-   ]
+   "deltaKey": "e7f0c576b9d8-ba7840ca8f75"
   },
   {
    "package": "com.jk.store",
-   "name": "JK Store",
+   "label": "JK Store",
    "versionCode": 2,
    "versionName": "1.0.1",
    "minSdk": 24,
@@ -160,7 +174,7 @@
    ],
    "size": 442054,
    "sha256": "1aff1534669bcb1ff9db36a4f08890e8ed87891c507e51c8a71c66d11d83d4b4",
-   "label": "JK Store",
+   "name": "JK Store",
    "assetId": 941643533,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.1/JK-Store.apk",
    "updated": "2026-12-25T16:43:21Z",
