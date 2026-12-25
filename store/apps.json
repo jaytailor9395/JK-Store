@@ -176,6 +176,60 @@
    "deltaKey": "ba7840ca8f75-65a484387ca5"
   },
   {
+   "package": "com.jk.ludo",
+   "name": "JK Ludo",
+   "versionCode": 1,
+   "versionName": "1.0.0",
+   "minSdk": 24,
+   "abis": [],
+   "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.VIBRATE"
+   ],
+   "size": 968494,
+   "sha256": "1bf73d7a30f7fd351a76b996dce113a5a39e35c490e29249a168c8a2b8c53d1c",
+   "label": "JK Ludo",
+   "assetId": 942024627,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.0/JK-Ludo.apk",
+   "updated": "2026-12-25T18:09:09Z",
+   "whatsNew": "First release of JK Ludo.\r\n- Original Ludo rules, and a Custom mode with 8 rules to turn on or off\r\n- Computer at Easy, Hard and Master level\r\n- 2 to 4 on one phone: choose a player, a computer or an empty seat for each colour\r\n- Rooms: send a 6 digit code and play on your own phones\r\n- Every game saves by itself, with backup and restore\r\n- 22 festival themes, own music and sounds\r\n- English and Gujarati",
+   "downloads": 0,
+   "history": [
+    {
+     "package": "com.jk.ludo",
+     "label": "JK Ludo",
+     "whatsNew": "First release of JK Ludo.\r\n- Original Ludo rules, and a Custom mode with 8 rules to turn on or off\r\n- Computer at Easy, Hard and Master level\r\n- 2 to 4 on one phone: choose a player, a computer or an empty seat for each colour\r\n- Rooms: send a 6 digit code and play on your own phones\r\n- Every game saves by itself, with backup and restore\r\n- 22 festival themes, own music and sounds\r\n- English and Gujarati",
+     "updated": "2026-12-25T18:09:09Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.0/JK-Ludo.apk",
+     "assetId": 942024627,
+     "versionCode": 1,
+     "versionName": "1.0.0",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 968494,
+     "sha256": "1bf73d7a30f7fd351a76b996dce113a5a39e35c490e29249a168c8a2b8c53d1c"
+    }
+   ],
+   "developer": "JK",
+   "category": "Games",
+   "summary": "Classic Ludo with friends or a smart computer",
+   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat. You can change it in the middle of a game.\n\nCreate a room, send the 6 digit code and play with friends on their own phones.\n\nCustom mode has 8 rules you can turn on, like must capture, no entry home without a capture, and blocks.\n\nEvery game saves by itself after each move, so you can come back to it later.\n\n22 festival themes through the year, own music and sounds.\n\nEnglish and Gujarati. No ads, no login. Only rooms need internet.",
+   "icon": "store/com.jk.ludo/icon.png?v=f29ebdbf",
+   "screenshots": [
+    "store/com.jk.ludo/screenshots/1.jpg?v=e2ff7a52",
+    "store/com.jk.ludo/screenshots/2.jpg?v=8b95e4ea",
+    "store/com.jk.ludo/screenshots/3.jpg?v=18c2f230",
+    "store/com.jk.ludo/screenshots/4.jpg?v=5dbfc00f",
+    "store/com.jk.ludo/screenshots/5.jpg?v=a00f1ad6",
+    "store/com.jk.ludo/screenshots/6.jpg?v=cbede986",
+    "store/com.jk.ludo/screenshots/7.jpg?v=ae995e5c"
+   ]
+  },
+  {
    "package": "com.jk.store",
    "label": "JK Store",
    "versionCode": 2,
@@ -202,7 +256,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.1/JK-Store.apk",
    "updated": "2026-12-25T16:43:21Z",
    "whatsNew": "- Junu version lagavya pachi pan Update button dekhay\r\n- Download upar notification ma: ketlu thayu, Roko ane Hatao\r\n- App ni bahar jao to pan download chalu rahe\r\n- Wi-Fi malta j navu version jate download\r\n- Internet vagar dost ne app moklo\r\n- Version history nu alag page",
-   "downloads": 18,
+   "downloads": 20,
    "history": [
     {
      "package": "com.jk.store",
