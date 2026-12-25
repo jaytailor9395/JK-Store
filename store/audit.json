@@ -1,14 +1,14 @@
 {
- "time": "2026-12-25T13:29:51Z",
- "commit": "cf0705f",
- "files": 174,
+ "time": "2026-12-25T13:55:48Z",
+ "commit": "c274526",
+ "files": 181,
  "checks": [
   {
    "id": "secret",
    "name": "Hardcoded secret aur key",
    "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "174 files dekhi, koi secret nahi",
+   "evidence": "181 files dekhi, koi secret nahi",
    "fix": ""
   },
   {
@@ -160,7 +160,7 @@
    "name": "Bahar se khulne wale hisse",
    "status": "PASS",
    "severity": "HIGH",
-   "evidence": "Sirf app ka icon aur jkstore:// link",
+   "evidence": "Sirf app ka icon, jkstore:// link aur APK file ki jaanch",
    "fix": ""
   },
   {
