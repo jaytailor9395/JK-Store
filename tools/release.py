@@ -13,7 +13,9 @@ if "again" in sys.argv:
     adb("wait-for-device")
     adb("uninstall", PKG)
 tool = sorted(glob.glob(os.environ["ANDROID_HOME"] + "/build-tools/3*/apksigner"))[-1]
-subprocess.run([tool, "sign", "--ks", os.path.expanduser("~/.android/debug.keystore"), "--ks-pass", "pass:android", "--out", "/tmp/r.apk", "app/build/outputs/apk/release/app-release-unsigned.apk"], check=True)
+if not os.path.exists("/tmp/t.p12"):  # sirf is test ki phenkne wali key
+    subprocess.run("keytool -genkeypair -keystore /tmp/t.p12 -storetype PKCS12 -storepass android -alias t -keyalg RSA -keysize 2048 -validity 30 -dname CN=test", shell=True, check=True)
+subprocess.run([tool, "sign", "--ks", "/tmp/t.p12", "--ks-pass", "pass:android", "--out", "/tmp/r.apk", "app/build/outputs/apk/release/app-release-unsigned.apk"], check=True)
 print(adb("install", "-r", "/tmp/r.apk").stdout.decode())
 adb("logcat", "-G", "16M")
 adb("logcat", "-c")
