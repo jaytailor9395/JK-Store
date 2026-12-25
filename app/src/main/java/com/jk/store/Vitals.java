@@ -59,8 +59,8 @@ final class Vitals {
                         long now = SystemClock.elapsedRealtime();
                         if (!measured) {
                             measured = true;
-                            long cold = now - android.os.Process.getStartElapsedRealtime();
-                            if (cold < 60000 && a instanceof MainActivity) push("start", cold, 10); // job se jaagi app ki ginti nahi
+                            long born = android.os.Process.getStartElapsedRealtime();
+                            if (t - born < 5000 && a instanceof MainActivity) push("start", now - born, 10); // job se pehle hi jaagi app ki ginti nahi
                         } else push("screen", now - t, 30);
                         return true;
                     }

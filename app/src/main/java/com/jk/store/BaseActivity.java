@@ -195,6 +195,7 @@ abstract class BaseActivity extends Activity {
     }
 
     @Override protected void onCreate(android.os.Bundle b) {
+        Diary.start(this); // sabse pehle: nabz isi page se ginti shuru kare
         Clock.start(this);
         if (Catalog.apps.isEmpty()) Catalog.loadSaved(this);
         fest = Fest.now(this);
@@ -204,7 +205,6 @@ abstract class BaseActivity extends Activity {
         if (wall != null) { look = 0; getTheme().applyStyle(R.style.AccentWall, true); }
         if (look > 0) getTheme().applyStyle(STYLES[look], true);
         super.onCreate(b);
-        Diary.start(this);
         if (b == null) Diary.note("SCREEN", getClass().getSimpleName().replace("Activity", "") + where());
     }
 

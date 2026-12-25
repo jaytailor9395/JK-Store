@@ -4178,5 +4178,10 @@
 "The network scan connects to the test site badssl.com, only to see that fake certificates are blocked. Results stay on your phone unless you share the report.",
 "नेटवर्क स्कैन में ऐप badssl.com नाम की जाँच साइट से जुड़ता है, सिर्फ़ यह देखने के लिए कि नकली सर्टिफ़िकेट रुक रहा है। नतीजा फ़ोन में ही रहता है, जब तक आप रिपोर्ट शेयर न करें।",
 "નેટવર્ક સ્કેનમાં એપ badssl.com નામની તપાસ સાઇટ સાથે જોડાય છે, ફક્ત એ જોવા કે નકલી સર્ટિફિકેટ અટકે છે. પરિણામ ફોનમાં જ રહે છે, જ્યાં સુધી તમે રિપોર્ટ શેર ન કરો."
+],
+"Saare %d dekho": [
+"See all %d",
+"सभी %d देखें",
+"બધા %d જુઓ"
 ]
 }

@@ -88,7 +88,7 @@ is_(m, "list", "FAIL")
 is_(m, "xss", "NOT APPLICABLE")
 is_(m, "battery", "NOT TESTED")
 is_(m, "mitm", "PASS", "NOT TESTED")
-for i in ("clear", "path", "input", "exported", "files", "prefs", "backup", "tls", "api", "rw", "settings", "resources", "nav", "features", "init", "crash", "online", "logcat"):
+for i in ("clear", "path", "input", "exported", "files", "prefs", "backup", "tls", "api", "rw", "settings", "resources", "nav", "features", "init", "crash", "online", "logcat", "start"):
     is_(m, i, "PASS")
 if SDK < 30:
     is_(m, "anr", "NOT TESTED")

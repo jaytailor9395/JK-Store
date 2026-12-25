@@ -296,7 +296,11 @@ public final class GuardActivity extends PageActivity {
         java.util.Collections.sort(l, (a, b) -> weight(a) - weight(b));
         heading(device ? "Phone ke mudde (app ki kamzori nahi)" : "Mudde");
         if (l.isEmpty()) body.addView(text("Abhi koi mudda nahi", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 0, 20, 4));
-        for (Guard.Row r : l) one(r);
+        for (Guard.Row r : l.subList(0, Math.min(3, l.size()))) one(r);
+        if (l.size() <= 3) return;
+        TextView all = button(Lang.f("Saare %d dekho", l.size()), false);
+        all.setOnClickListener(v -> open(device ? "Phone ke mudde (app ki kamzori nahi)" : "Mudde", ids(l), v));
+        body.addView(all, lp(MATCH, WRAP, 0, 20, 2, 20, 0));
     }
 
     private void rows() {

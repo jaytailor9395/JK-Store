@@ -127,7 +127,7 @@ def wait_for(pkg, v, tag):
 
 def find_tap(text):
     """Dikhe nahi to neeche scroll karke dhoondho. Sheeshe ke peeche (header, nav bar) wala nahi dabta."""
-    for _ in range(16):
+    for _ in range(24):
         w, h = size()
         if tap_text(text, above=int(h - 60 * dp)):
             return True
@@ -268,6 +268,7 @@ def fresh():
     adb("logcat", "-c")
     adb("logcat", "-b", "crash", "-c")
     sh(f"run-as {PKG} mkdir -p shared_prefs")
+    sh(f"run-as {PKG} chmod 771 shared_prefs")  # Android khud itna hi khula rakhta hai
     terms = re.search(r"TERMS_VERSION = (\d+)", open("app/src/main/java/com/jk/store/Welcome.java").read()).group(1)
     adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=(
         f'<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n<int name="terms" value="{terms}" />\n<boolean name="tour" value="true" />\n<boolean name="asked" value="true" />\n</map>\n').encode())
