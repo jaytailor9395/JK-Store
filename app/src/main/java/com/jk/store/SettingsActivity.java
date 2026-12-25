@@ -119,7 +119,7 @@ public final class SettingsActivity extends PageActivity {
 
     private void updates() {
         group("Auto update");
-        toggle("Auto update", "Sirf Wi-Fi par. Android 12 se naye phone me.", "auto", true, null);
+        toggle("Auto update", "Wi-Fi milte hi download. Android 12 se khud lag bhi jaata hai.", "auto", true, null);
         choice("Auto update ka samay", "auto_night", 0, null, "Kabhi bhi", "Raat 12 se 6");
         choice("Naya version kab dekhe", "every", 0, () -> UpdateJob.schedule(getApplicationContext()), "Har 1 ghante", "Har 6 ghante", "Din me ek baar");
         toggle("Beta tester club", "Naye version sabse pehle, taiyar hone se pehle hi", "beta", false, () -> { Catalog.again(this); render(); });

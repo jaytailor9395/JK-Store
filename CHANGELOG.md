@@ -3,6 +3,9 @@ JK Store 1.0.1
 - Bina internet bhejo: naya page, teen kadam. App phone me na ho to wahin se install
 - Dost se aayi app: file JK Store me kholo, asli hone ki jaanch hogi, phir install. Internet nahi chahiye. Badli hui file nahi lagti
 - Bahar se lagi app: "JK Store se verify karo", data nahi mitta, dobara download nahi
+- Purana version lagane ke baad ab Update button dikhta hai (pehle naya version chhup jaata tha)
+- Download upar notification me: kitna hua, speed, Roko aur Hatao. App se bahar jaane par bhi chalta rehta hai
+- Auto update: Wi-Fi milte hi naya version apne aap download, screen chalu ho tab bhi
 
 JK Store 1.0.0
 - Security aur App Health: 11 scan, do alag score, live naap, crash aur atakne ka record, history, PDF report, safe auto-fix

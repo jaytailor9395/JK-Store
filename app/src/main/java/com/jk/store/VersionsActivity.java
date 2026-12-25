@@ -87,10 +87,10 @@ public final class VersionsActivity extends PageActivity {
     private void older(App a, App old) {
         boolean newer = a.installed(this) > old.versionCode;
         new AlertDialog.Builder(this).setTitle(Lang.f("Version %s lagao", old.versionName))
-                .setMessage(Lang.t(newer ? "Android iske liye pehle abhi wala version hatwata hai. App ke andar ka saara data (login, files, progress) mit jayega. Uske baad purana version apne aap lagega." : "Is version ke baad app update nahi maangegi, jab tak agla naya version na aaye."))
+                .setMessage(Lang.t(newer ? "Android iske liye pehle abhi wala version hatwata hai. App ke andar ka saara data (login, files, progress) mit jayega. Uske baad purana version apne aap lagega." : "Naya version apne aap nahi lagega. Jab chaho, Update button se wapas naya lagao."))
                 .setNegativeButton(Lang.t("Cancel"), null)
                 .setPositiveButton(Lang.t(newer ? "Data mitao aur lagao" : "Lagao"), (d, w) -> gate(() -> {
-                    prefs().edit().putLong("skip_" + a.pkg, a.versionCode).apply();
+                    prefs().edit().putLong("old_" + a.pkg, a.versionCode).remove("skip_" + a.pkg).apply();
                     Diary.note("UPDATE", a.pkg + " purana version " + old.versionName);
                     if (!newer) { Installer.start(this, old); return; }
                     // Pehle purani file poori aur jaanchi hui phone me; tabhi abhi wali app hatao
@@ -99,8 +99,8 @@ public final class VersionsActivity extends PageActivity {
                     new Thread(() -> {
                         boolean ok = Installer.runHold(c, old);
                         Catalog.UI.post(() -> {
-                            if (!ok) { Installer.toast(c, Lang.f("%s: download nahi ho paya. Internet check karke dobara try karo.", a.name)); prefs().edit().remove("skip_" + a.pkg).apply(); return; }
-                            if (isDestroyed()) return;
+                            if (!ok) { Installer.toast(c, Lang.f("%s: download nahi ho paya. Internet check karke dobara try karo.", a.name)); prefs().edit().remove("old_" + a.pkg).apply(); return; }
+                            if (isDestroyed()) { Notify.kept(c, a, old); return; }
                             back = old;
                             Installer.uninstall(this, a);
                         });

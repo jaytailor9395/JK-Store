@@ -119,7 +119,7 @@ abstract class BaseActivity extends Activity {
         Installer.listen(onState);
         guard();
     }
-    @Override protected void onStop() { super.onStop(); if (--visible == 0) leftAt = android.os.SystemClock.elapsedRealtime(); Installer.unlisten(onState); }
+    @Override protected void onStop() { super.onStop(); if (--visible == 0) { leftAt = android.os.SystemClock.elapsedRealtime(); UpdateJob.whenWifi(this, Catalog.apps, 60000); } Installer.unlisten(onState); }
 
     @Override protected void onResume() {
         super.onResume();
@@ -127,6 +127,7 @@ abstract class BaseActivity extends Activity {
         App a = waiting;
         waiting = null;
         if (a != null && Compat.canInstall(this)) Installer.start(this, a);
+        InstallReceiver.resume(this);
         render();
         if (this instanceof TestActivity) { if (testBar != null) { ((ViewGroup) testBar.getParent()).removeView(testBar); testBar = null; } } else testBar();
     }
@@ -197,6 +198,7 @@ abstract class BaseActivity extends Activity {
     @Override protected void onCreate(android.os.Bundle b) {
         Diary.start(this); // sabse pehle: nabz isi page se ginti shuru kare
         Clock.start(this);
+        UpdateJob.tidy(this);
         if (Catalog.apps.isEmpty()) Catalog.loadSaved(this);
         fest = Fest.now(this);
         look = fest >= 0 ? Scenery.LOOK[fest] : Math.max(0, Math.min(BRANDS.length - 1, prefs().getInt("color", 0)));

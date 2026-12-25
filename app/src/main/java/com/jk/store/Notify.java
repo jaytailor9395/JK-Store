@@ -27,6 +27,16 @@ final class Notify {
         show(c, "notify_done", a.pkg, Lang.f("%s download ho gayi", a.name), Lang.t("Install karne ke liye dabao. Data nahi lagega."), "");
     }
 
+    /** Purana version aa gaya, par page band ho chuka tha. */
+    static void kept(Context c, App a, App old) {
+        show(c, "notify_done", a.pkg, Lang.f("%s download ho gayi", a.name + " " + old.versionName), Lang.t("Version history kholo aur 'Ye version lagao' dabao. Data nahi lagega."), "");
+    }
+
+    /** App band hai to Android ka install popup khul nahi sakta: dabane par khulega. */
+    static void confirm(Context c, String pkg, String name, Intent ask) {
+        post(c, "notify_done", pkg, Lang.f("%s download ho gayi", name), Lang.t("Install karne ke liye dabao. Data nahi lagega."), "", ask);
+    }
+
     static void plain(Context c, String id, String title, String text, Intent i) { post(c, "notify_done", id, title, text, "", i); }
 
     static void cast(Context c, Cast x) {

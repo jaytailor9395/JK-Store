@@ -7,6 +7,18 @@ import android.content.pm.PackageInstaller;
 
 /** Android batata hai ki install ka kya hua. */
 public final class InstallReceiver extends BroadcastReceiver {
+    private static Intent waiting; // app band thi, popup abhi baaki
+    private static String forPkg;
+
+    /** Store wapas khulte hi ruka hua install popup. */
+    static void resume(android.app.Activity a) {
+        Intent i = waiting;
+        waiting = null;
+        if (i == null || Installer.state(forPkg) != Installer.INSTALLING) return;
+        Notify.clear(a, forPkg);
+        a.startActivity(i);
+    }
+
     @Override public void onReceive(Context c, Intent i) {
         Lang.load(c);
         String pkg = i.getStringExtra("pkg"), name = i.getStringExtra("name");
@@ -22,9 +34,17 @@ public final class InstallReceiver extends BroadcastReceiver {
                     // session pehle hi khatm
                 }
                 Installer.set(pkg, Installer.IDLE);
+                UpdateJob.askFirst(c, pkg, i.getLongExtra("code", -1), true);
+                Notify.confirm(c, pkg, name, new Intent(c, DetailActivity.class).putExtra("pkg", pkg));
                 return;
             }
             Intent ask = i.getParcelableExtra(Intent.EXTRA_INTENT);
+            if (ask != null && !BaseActivity.visible()) {
+                waiting = ask;
+                forPkg = pkg;
+                Notify.confirm(c, pkg, name, new Intent(ask));
+                return;
+            }
             if (ask != null) {
                 c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 return;
@@ -46,8 +66,10 @@ public final class InstallReceiver extends BroadcastReceiver {
         if (st == PackageInstaller.STATUS_SUCCESS && from != null && !from.isEmpty() && !from.equals(i.getStringExtra("to"))) { // My apps me "1.0 se 2.0" dikhane ke liye
             UpdateJob.prefs(app).edit().putString("was_" + pkg, from + "\n" + i.getStringExtra("to") + "\n" + System.currentTimeMillis()).apply();
         }
+        if (pkg.equals(forPkg)) waiting = null;
         if (quiet) {
-            if (st == PackageInstaller.STATUS_SUCCESS) Notify.updated(app, pkg, name);
+            if (st == PackageInstaller.STATUS_SUCCESS) { Installer.drop(app, pkg, i.getLongExtra("code", -1)); Notify.updated(app, pkg, name); }
+            else UpdateJob.askFirst(app, pkg, i.getLongExtra("code", -1), false);
             return;
         }
         if (st == PackageInstaller.STATUS_SUCCESS) Notify.clear(app, pkg);
