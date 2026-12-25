@@ -2,9 +2,9 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "label": "JK Car Game",
-   "versionCode": 3,
-   "versionName": "1.0.2",
+   "name": "JK Car Game",
+   "versionCode": 4,
+   "versionName": "1.0.3",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -15,15 +15,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 114229600,
-   "sha256": "020adff64137786666db96ee439128b29f6ab4ea8f54726e73b5979ab70d8fa8",
-   "name": "JK Car Game",
-   "assetId": 940144311,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.2/JK-Car-Game.apk",
-   "updated": "2026-12-25T11:03:29Z",
-   "whatsNew": "New icon with JK and the red car.\r\nSmooth update button: it changes into a ring and then a tick.\r\nThe message sound now plays only once.\r\nThe game is silent when it is in the background.\r\nBoards in the city are in English when the game is in English.",
-   "downloads": 14,
+   "size": 114237939,
+   "sha256": "e7f0c576b9d8665cfd83b24361a0e8573a8de6d5957a45186e6d970f76723c05",
+   "label": "JK Car Game",
+   "assetId": 940912865,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.3/JK-Car-Game.apk",
+   "updated": "2026-12-25T14:01:10Z",
+   "whatsNew": "The game now checks that it came from JK Store.\r\nA copy installed from outside plays for 7 days. Then open JK Store and tap Verify: your coins and vehicles stay.\r\nA green JK Verified tick shows when the game is real.\r\nAfter one check the game plays without internet as before.",
+   "downloads": 18,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "The game now checks that it came from JK Store.\r\nA copy installed from outside plays for 7 days. Then open JK Store and tap Verify: your coins and vehicles stay.\r\nA green JK Verified tick shows when the game is real.\r\nAfter one check the game plays without internet as before.",
+     "updated": "2026-12-25T14:01:10Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.3/JK-Car-Game.apk",
+     "assetId": 940912865,
+     "versionCode": 4,
+     "versionName": "1.0.3",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 114237939,
+     "sha256": "e7f0c576b9d8665cfd83b24361a0e8573a8de6d5957a45186e6d970f76723c05"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -105,13 +127,13 @@
     "store/com.jk.cargame/screenshots/6.jpg",
     "store/com.jk.cargame/screenshots/7.jpg"
    ],
-   "deltaKey": "300be0340004-020adff64137",
+   "deltaKey": "020adff64137-e7f0c576b9d8",
    "deltas": [
     {
-     "from": 2,
-     "fromSha": "300be0340004af97ab54bcc6b99f035da567ea19a3b480065e50fe85b2381a6f",
-     "size": 1859488,
-     "url": "store/com.jk.cargame/delta/300be0340004-020adff64137.jkp"
+     "from": 3,
+     "fromSha": "020adff64137786666db96ee439128b29f6ab4ea8f54726e73b5979ab70d8fa8",
+     "size": 199249,
+     "url": "store/com.jk.cargame/delta/020adff64137-e7f0c576b9d8.jkp"
     }
    ]
   },
@@ -140,7 +162,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.0/JK-Store.apk",
    "updated": "2026-12-25T11:28:30Z",
    "whatsNew": "JK Store ni paheli release.\r\n- JK ni badhi apps ane games ek jagya e\r\n- Download roko ane tyanthi j aagal vadharo\r\n- Tahevar par app jate saje\r\n- Streak, scratch card ane JK Catch game\r\n- Hinglish, English, Hindi ane Gujarati",
-   "downloads": 0,
+   "downloads": 5,
    "history": [
     {
      "package": "com.jk.store",
