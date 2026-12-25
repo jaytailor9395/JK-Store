@@ -140,13 +140,15 @@
   },
   {
    "package": "com.jk.store",
-   "label": "JK Store",
-   "versionCode": 1,
-   "versionName": "1.0.0",
+   "name": "JK Store",
+   "versionCode": 2,
+   "versionName": "1.0.1",
    "minSdk": 24,
    "abis": [],
    "permissions": [
     "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
     "android.permission.INTERNET",
     "android.permission.PACKAGE_USAGE_STATS",
     "android.permission.POST_NOTIFICATIONS",
@@ -156,15 +158,42 @@
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
    ],
-   "size": 425670,
-   "sha256": "1e4e4403b8eaa3f55b9975c0aec20d8603f2f832751ba39d51700f81c07502d6",
-   "name": "JK Store",
-   "assetId": 940258255,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.0/JK-Store.apk",
-   "updated": "2026-12-25T11:28:30Z",
-   "whatsNew": "JK Store ni paheli release.\r\n- JK ni badhi apps ane games ek jagya e\r\n- Download roko ane tyanthi j aagal vadharo\r\n- Tahevar par app jate saje\r\n- Streak, scratch card ane JK Catch game\r\n- Hinglish, English, Hindi ane Gujarati",
+   "size": 442054,
+   "sha256": "1aff1534669bcb1ff9db36a4f08890e8ed87891c507e51c8a71c66d11d83d4b4",
+   "label": "JK Store",
+   "assetId": 941643533,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.1/JK-Store.apk",
+   "updated": "2026-12-25T16:43:21Z",
+   "whatsNew": "- Junu version lagavya pachi pan Update button dekhay\r\n- Download upar notification ma: ketlu thayu, Roko ane Hatao\r\n- App ni bahar jao to pan download chalu rahe\r\n- Wi-Fi malta j navu version jate download\r\n- Internet vagar dost ne app moklo\r\n- Version history nu alag page",
    "downloads": 11,
    "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "- Junu version lagavya pachi pan Update button dekhay\r\n- Download upar notification ma: ketlu thayu, Roko ane Hatao\r\n- App ni bahar jao to pan download chalu rahe\r\n- Wi-Fi malta j navu version jate download\r\n- Internet vagar dost ne app moklo\r\n- Version history nu alag page",
+     "updated": "2026-12-25T16:43:21Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.1/JK-Store.apk",
+     "assetId": 941643533,
+     "versionCode": 2,
+     "versionName": "1.0.1",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 442054,
+     "sha256": "1aff1534669bcb1ff9db36a4f08890e8ed87891c507e51c8a71c66d11d83d4b4"
+    },
     {
      "package": "com.jk.store",
      "label": "JK Store",
@@ -204,7 +233,8 @@
     "store/com.jk.store/screenshots/5.jpg?v=d0bcde10",
     "store/com.jk.store/screenshots/6.jpg?v=8179ccf5",
     "store/com.jk.store/screenshots/7.jpg?v=cfd159d6"
-   ]
+   ],
+   "deltaKey": "1e4e4403b8ea-1aff1534669b"
   }
  ],
  "banners": [],
