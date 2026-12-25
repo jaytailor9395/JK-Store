@@ -1,6 +1,6 @@
 {
- "time": "2026-12-25T06:30:09Z",
- "commit": "412f2b2",
+ "time": "2026-12-25T06:38:47Z",
+ "commit": "5d03e9d",
  "files": 168,
  "checks": [
   {
@@ -22,9 +22,9 @@
   {
    "id": "keyhistory",
    "name": "Signing key git history me",
-   "status": "NOT TESTED",
+   "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "Sirf aakhri commit mila, history nahi",
+   "evidence": "Poori history dekhi, saaf",
    "fix": ""
   },
   {
@@ -46,10 +46,10 @@
   {
    "id": "web",
    "name": "WebView aur XSS",
-   "status": "FAIL",
+   "status": "PASS",
    "severity": "HIGH",
-   "evidence": "Guard.java:137",
-   "fix": "JavaScript band rakho, sirf apni site kholo"
+   "evidence": "Koi WebView nahi, isliye JavaScript chal hi nahi sakta",
+   "fix": ""
   },
   {
    "id": "deser",
@@ -72,7 +72,7 @@
    "name": "Bina HTTPS wala link",
    "status": "FAIL",
    "severity": "MEDIUM",
-   "evidence": "Guard.java:140; Guard.java:203",
+   "evidence": "Guard.java:203",
    "fix": "https:// karo"
   },
   {
