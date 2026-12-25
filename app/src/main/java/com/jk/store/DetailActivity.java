@@ -135,7 +135,11 @@ public final class DetailActivity extends BaseActivity {
             u.setOnClickListener(v -> Kids.ask(this, () -> Installer.uninstall(this, a)));
             acts.addView(u, lp(0, dp(48), 1, 0, 0, 12, 0));
         }
-        acts.addView(actionButton(a, true), new LinearLayout.LayoutParams(0, dp(48), 1));
+        if (Origin.needs(this, a)) { // neeche verify wala button hai; do button ek saath na ghoomein
+            TextView open = button("Open", false);
+            open.setOnClickListener(v -> { buzz(v); Installer.open(this, a); });
+            acts.addView(open, new LinearLayout.LayoutParams(0, dp(48), 1));
+        } else acts.addView(actionButton(a, true), new LinearLayout.LayoutParams(0, dp(48), 1));
         body.addView(acts, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
         TextView live = progressLine(a);
         live.setGravity(Gravity.CENTER);

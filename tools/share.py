@@ -11,11 +11,13 @@ def source(pkg):
 
 def content(name):
     """Downloads ki file ka content:// pata, jaisa Files app deta hai."""
-    sh(f"cmd media_session volume --get >/dev/null; am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/{name}")
+    sh(f"am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/{name}")
+    sh("content call --method scan_volume --uri content://media --arg external_primary")
     for _ in range(8):
-        m = re.search(r"_id=(\d+)", sh(f"content query --uri content://media/external/file --projection _id --where \"_display_name=\\'{name}\\'\""))
-        if m:
-            return "content://media/external/file/" + m.group(1)
+        for l in sh("content query --uri content://media/external/file --projection _id:_data").splitlines():
+            m = re.search(r"_id=(\d+), _data=.*/" + re.escape(name) + "$", l.strip())
+            if m:
+                return "content://media/external/file/" + m.group(1)
         time.sleep(2)
     bad.append(name + " media me nahi mili")
     return ""
@@ -62,10 +64,10 @@ time.sleep(2)
 shot("s5-kadam")
 want("Pehle JK Store bhejo", "pehla kadam")
 tap_text("App bhejo")
-time.sleep(4)
+time.sleep(8)
 shot("s6-chooser")
 sh("input keyevent 4")
-time.sleep(2)
+time.sleep(4)
 want("✓", "kadam poora ka nishan")
 shot("s7-kadam-poora")
 app("Namoona A")
@@ -102,7 +104,9 @@ give("/tmp/adhoori.apk", "adhoori.apk")
 shot("s13-adhoori")
 want("File nahi khuli", "adhoori file")
 home()
-part("Dost se aayi app lagao")
+part("Madad")
+find_tap("Dost se aayi app lagao")
+time.sleep(2)
 shot("s14-khaali")
 want("File chuno", "file chunne ka page")
 sh("cmd connectivity airplane-mode disable")
