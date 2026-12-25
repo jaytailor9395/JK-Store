@@ -2,7 +2,7 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "name": "JK Car Game",
+   "label": "JK Car Game",
    "versionCode": 3,
    "versionName": "1.0.2",
    "minSdk": 24,
@@ -17,12 +17,12 @@
    ],
    "size": 114229600,
    "sha256": "020adff64137786666db96ee439128b29f6ab4ea8f54726e73b5979ab70d8fa8",
-   "label": "JK Car Game",
+   "name": "JK Car Game",
    "assetId": 940144311,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.2/JK-Car-Game.apk",
    "updated": "2026-12-25T11:03:29Z",
    "whatsNew": "New icon with JK and the red car.\r\nSmooth update button: it changes into a ring and then a tick.\r\nThe message sound now plays only once.\r\nThe game is silent when it is in the background.\r\nBoards in the city are in English when the game is in English.",
-   "downloads": 8,
+   "downloads": 14,
    "history": [
     {
      "package": "com.jk.cargame",
