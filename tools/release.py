@@ -74,6 +74,9 @@ find_tap("Quick Security Scan")
 time.sleep(20)
 shot("07-scan")
 x = xml()
+for _ in range(6):
+    swipe(.5, .75, .5, .35)
+    x += xml()
 if "sign:FAIL" not in x:
     bad.append("test key se bani APK ko nakli nahi pehchana")
 print("SCAN:", re.findall(r'content-desc="(\w+:[A-Z ]+)"', x))
