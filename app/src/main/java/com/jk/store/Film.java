@@ -280,6 +280,8 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
             seek = ShotsActivity.left;
             ShotsActivity.left = -1;
             if (ready) player.seekTo(seek);
+            line.setProgress(seek);
+            clock.setText(time(seek));
         }
         settle();
     }
