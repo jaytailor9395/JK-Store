@@ -189,6 +189,30 @@
     "minSdk": 24,
     "abis": []
    }
+  },
+  {
+   "package": "com.jk.probe",
+   "name": "Probe",
+   "versionCode": 1,
+   "versionName": "1.0.3",
+   "minSdk": 24,
+   "abis": [
+    "x86_64"
+   ],
+   "size": 27519968,
+   "sha256": "491ce74c62a1bb7dc02a100280d562774a2a423b00ad670444693a7529442cb6",
+   "apk": "tools/tmp/probe.apk",
+   "icon": "tools/testdata/icon-c.png",
+   "updated": "2026-12-24T00:00:00Z",
+   "whatsNew": "Naya design aur tez speed",
+   "developer": "JK Test",
+   "category": "Tools",
+   "summary": "Sirf test ke liye",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [],
+   "downloads": 512,
+   "rating": 4.1,
+   "ratings": 7
   }
  ],
  "banners": [
