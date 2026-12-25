@@ -1,14 +1,14 @@
 {
- "time": "2026-12-25T06:23:01Z",
- "commit": "fd92212",
- "files": 159,
+ "time": "2026-12-25T06:30:09Z",
+ "commit": "412f2b2",
+ "files": 168,
  "checks": [
   {
    "id": "secret",
    "name": "Hardcoded secret aur key",
    "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "159 files dekhi, koi secret nahi",
+   "evidence": "168 files dekhi, koi secret nahi",
    "fix": ""
   },
   {
@@ -22,9 +22,9 @@
   {
    "id": "keyhistory",
    "name": "Signing key git history me",
-   "status": "PASS",
+   "status": "NOT TESTED",
    "severity": "CRITICAL",
-   "evidence": "Poori history dekhi, saaf",
+   "evidence": "Sirf aakhri commit mila, history nahi",
    "fix": ""
   },
   {
@@ -46,10 +46,10 @@
   {
    "id": "web",
    "name": "WebView aur XSS",
-   "status": "PASS",
+   "status": "FAIL",
    "severity": "HIGH",
-   "evidence": "Koi WebView nahi, isliye JavaScript chal hi nahi sakta",
-   "fix": ""
+   "evidence": "Guard.java:137",
+   "fix": "JavaScript band rakho, sirf apni site kholo"
   },
   {
    "id": "deser",
@@ -70,10 +70,10 @@
   {
    "id": "http",
    "name": "Bina HTTPS wala link",
-   "status": "PASS",
+   "status": "FAIL",
    "severity": "MEDIUM",
-   "evidence": "Code me koi http:// link nahi",
-   "fix": ""
+   "evidence": "Guard.java:140; Guard.java:203",
+   "fix": "https:// karo"
   },
   {
    "id": "crypto",
@@ -182,25 +182,25 @@
   {
    "id": "deps",
    "name": "Dependency ki jaani hui kamzoriyan",
-   "status": "NOT TESTED",
+   "status": "PASS",
    "severity": "HIGH",
-   "evidence": "OSV database tak nahi pahunche: URLError",
+   "evidence": "App me 0 library. Build tool AGP 8.7.3: OSV database me kuch nahi",
    "fix": ""
   },
   {
    "id": "outdated",
    "name": "Purane package",
-   "status": "NOT TESTED",
+   "status": "WARN",
    "severity": "LOW",
-   "evidence": "Google ki list tak nahi pahunche: URLError",
-   "fix": ""
+   "evidence": "AGP 8.7.3, sabse naya 9.5.3",
+   "fix": "Build tool update karke poora test chalao. App ke andar iska koi code nahi jaata"
   },
   {
    "id": "actions",
    "name": "GitHub Actions tay version par",
    "status": "PASS",
    "severity": "MEDIUM",
-   "evidence": "8 action apne poore SHA par bandhe",
+   "evidence": "9 action apne poore SHA par bandhe",
    "fix": ""
   },
   {
