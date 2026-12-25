@@ -253,9 +253,9 @@
   },
   {
    "package": "com.jk.store",
-   "label": "JK Store",
-   "versionCode": 2,
-   "versionName": "1.0.1",
+   "name": "JK Store",
+   "versionCode": 3,
+   "versionName": "1.0.2",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -271,15 +271,42 @@
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
    ],
-   "size": 442054,
-   "sha256": "1aff1534669bcb1ff9db36a4f08890e8ed87891c507e51c8a71c66d11d83d4b4",
-   "name": "JK Store",
-   "assetId": 941643533,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.1/JK-Store.apk",
-   "updated": "2026-12-25T16:43:21Z",
-   "whatsNew": "- Junu version lagavya pachi pan Update button dekhay\r\n- Download upar notification ma: ketlu thayu, Roko ane Hatao\r\n- App ni bahar jao to pan download chalu rahe\r\n- Wi-Fi malta j navu version jate download\r\n- Internet vagar dost ne app moklo\r\n- Version history nu alag page",
+   "size": 450246,
+   "sha256": "638243936ffa0fffce1a628f6eda8d015df6db928fbcdc2cd30d1ba305eeb1fa",
+   "label": "JK Store",
+   "assetId": 942132678,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.2/JK-Store.apk",
+   "updated": "2026-12-25T18:34:40Z",
+   "whatsNew": "- Trailer have app na page par j chale\r\n- Wi-Fi par jate chalu, awaaz vagar\r\n- Awaaz, aagal-pachhal ane full screen button\r\n- Settings ma trailer jate chalu ke bandh",
    "downloads": 20,
    "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "- Trailer have app na page par j chale\r\n- Wi-Fi par jate chalu, awaaz vagar\r\n- Awaaz, aagal-pachhal ane full screen button\r\n- Settings ma trailer jate chalu ke bandh",
+     "updated": "2026-12-25T18:34:40Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.2/JK-Store.apk",
+     "assetId": 942132678,
+     "versionCode": 3,
+     "versionName": "1.0.2",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 450246,
+     "sha256": "638243936ffa0fffce1a628f6eda8d015df6db928fbcdc2cd30d1ba305eeb1fa"
+    },
     {
      "package": "com.jk.store",
      "label": "JK Store",
@@ -347,7 +374,7 @@
     "store/com.jk.store/screenshots/6.jpg?v=8179ccf5",
     "store/com.jk.store/screenshots/7.jpg?v=cfd159d6"
    ],
-   "deltaKey": "1e4e4403b8ea-1aff1534669b"
+   "deltaKey": "1aff1534669b-638243936ffa"
   }
  ],
  "banners": [],
