@@ -2,9 +2,9 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "label": "JK Car Game",
-   "versionCode": 5,
-   "versionName": "1.0.4",
+   "name": "JK Car Game",
+   "versionCode": 6,
+   "versionName": "1.0.5",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -15,15 +15,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 114673185,
-   "sha256": "ba7840ca8f75b08cfe8cccb414f4411311078f489e91d17b46bee42dc2b30da9",
-   "name": "JK Car Game",
-   "assetId": 941649752,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.4/JK-Car-Game.apk",
-   "updated": "2026-12-25T16:45:41Z",
-   "whatsNew": "- Get out and walk, run, jump and talk\r\n- Drive the train with signals and speed limit\r\n- Ticket window, ticket checking, coolie work\r\n- Mauni International School run\r\n- Own shop and cart, garage, tailor, petrol pump, bus depot\r\n- Cycle and scooter, food, home, bank, day and night\r\n- Cricket, kites, mandir, pigeons\r\n- All places on the map with the way",
+   "size": 114861960,
+   "sha256": "65a484387ca53880f334ff10dc90535300d7ae48c981b5e039a5c8706633a841",
+   "label": "JK Car Game",
+   "assetId": 941863192,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.5/JK-Car-Game.apk",
+   "updated": "2026-12-25T17:33:14Z",
+   "whatsNew": "- Your own phone, a friend and long talks\r\n- Boat on the Tapi and fishing\r\n- Go inside your house, shop and garage\r\n- BRTS and shops in Amroli and Mota Varachha\r\n- Garba, fireworks, kites, Holi\r\n- Monsoon water, traffic police, licence and helmet\r\n- Stitch and sell your own clothes\r\n- People get on and off the train\r\n- JK Store timer on India time from the server",
    "downloads": 38,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "- Your own phone, a friend and long talks\r\n- Boat on the Tapi and fishing\r\n- Go inside your house, shop and garage\r\n- BRTS and shops in Amroli and Mota Varachha\r\n- Garba, fireworks, kites, Holi\r\n- Monsoon water, traffic police, licence and helmet\r\n- Stitch and sell your own clothes\r\n- People get on and off the train\r\n- JK Store timer on India time from the server",
+     "updated": "2026-12-25T17:33:14Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.5/JK-Car-Game.apk",
+     "assetId": 941863192,
+     "versionCode": 6,
+     "versionName": "1.0.5",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 114861960,
+     "sha256": "65a484387ca53880f334ff10dc90535300d7ae48c981b5e039a5c8706633a841"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -151,7 +173,7 @@
     "store/com.jk.cargame/screenshots/7.jpg?v=3c062587",
     "store/com.jk.cargame/screenshots/8.jpg?v=017d6628"
    ],
-   "deltaKey": "e7f0c576b9d8-ba7840ca8f75"
+   "deltaKey": "ba7840ca8f75-65a484387ca5"
   },
   {
    "package": "com.jk.store",
@@ -180,7 +202,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.1/JK-Store.apk",
    "updated": "2026-12-25T16:43:21Z",
    "whatsNew": "- Junu version lagavya pachi pan Update button dekhay\r\n- Download upar notification ma: ketlu thayu, Roko ane Hatao\r\n- App ni bahar jao to pan download chalu rahe\r\n- Wi-Fi malta j navu version jate download\r\n- Internet vagar dost ne app moklo\r\n- Version history nu alag page",
-   "downloads": 15,
+   "downloads": 16,
    "history": [
     {
      "package": "com.jk.store",
