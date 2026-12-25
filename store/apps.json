@@ -2,9 +2,9 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "label": "JK Car Game",
-   "versionCode": 2,
-   "versionName": "1.0.1",
+   "name": "JK Car Game",
+   "versionCode": 3,
+   "versionName": "1.0.2",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -15,15 +15,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 111037696,
-   "sha256": "300be0340004af97ab54bcc6b99f035da567ea19a3b480065e50fe85b2381a6f",
-   "name": "JK Car Game",
-   "assetId": 939869508,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.1/JK-Car-Game.apk",
-   "updated": "2026-12-25T09:59:26Z",
-   "whatsNew": "- Train passengers: drop one at the train, take the next one home\r\n- New Sitilink city bus\r\n- City bus depot beside Utran station\r\n- City bus job with stops, passengers and comfort",
+   "size": 114229600,
+   "sha256": "020adff64137786666db96ee439128b29f6ab4ea8f54726e73b5979ab70d8fa8",
+   "label": "JK Car Game",
+   "assetId": 940144311,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.2/JK-Car-Game.apk",
+   "updated": "2026-12-25T11:03:29Z",
+   "whatsNew": "New icon with JK and the red car.\r\nSmooth update button: it changes into a ring and then a tick.\r\nThe message sound now plays only once.\r\nThe game is silent when it is in the background.\r\nBoards in the city are in English when the game is in English.",
    "downloads": 8,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "New icon with JK and the red car.\r\nSmooth update button: it changes into a ring and then a tick.\r\nThe message sound now plays only once.\r\nThe game is silent when it is in the background.\r\nBoards in the city are in English when the game is in English.",
+     "updated": "2026-12-25T11:03:29Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.2/JK-Car-Game.apk",
+     "assetId": 940144311,
+     "versionCode": 3,
+     "versionName": "1.0.2",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 114229600,
+     "sha256": "020adff64137786666db96ee439128b29f6ab4ea8f54726e73b5979ab70d8fa8"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -83,7 +105,15 @@
     "store/com.jk.cargame/screenshots/6.jpg",
     "store/com.jk.cargame/screenshots/7.jpg"
    ],
-   "deltaKey": "7a64ae1d5aa8-300be0340004"
+   "deltaKey": "300be0340004-020adff64137",
+   "deltas": [
+    {
+     "from": 2,
+     "fromSha": "300be0340004af97ab54bcc6b99f035da567ea19a3b480065e50fe85b2381a6f",
+     "size": 1859488,
+     "url": "store/com.jk.cargame/delta/300be0340004-020adff64137.jkp"
+    }
+   ]
   }
  ],
  "banners": [],
