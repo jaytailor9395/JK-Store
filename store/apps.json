@@ -22,7 +22,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.3/JK-Car-Game.apk",
    "updated": "2026-12-25T14:01:10Z",
    "whatsNew": "The game now checks that it came from JK Store.\r\nA copy installed from outside plays for 7 days. Then open JK Store and tap Verify: your coins and vehicles stay.\r\nA green JK Verified tick shows when the game is real.\r\nAfter one check the game plays without internet as before.",
-   "downloads": 22,
+   "downloads": 30,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -118,6 +118,7 @@
    "summary": "Drive in the real streets of Surat",
    "description": "A 3D car game on the real map of Utran, Amroli and Mota Varachha.\n\nUtran station with trains, a Sitilink city bus depot, Tapi riverfront, 10 vehicles, your own number plate and a 10 chapter story.\n\nTake passengers to the train and drive home the ones who arrive. Taxi, city bus, school van and ambulance jobs, races, police chase and parking.\n\nEnglish and Gujarati. No ads. Plays without internet.",
    "icon": "store/com.jk.cargame/icon.png?v=b42b2234",
+   "video": "store/com.jk.cargame/trailer.mp4",
    "screenshots": [
     "store/com.jk.cargame/screenshots/1.jpg?v=199329dc",
     "store/com.jk.cargame/screenshots/2.jpg?v=a967b811",
@@ -162,7 +163,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.0/JK-Store.apk",
    "updated": "2026-12-25T11:28:30Z",
    "whatsNew": "JK Store ni paheli release.\r\n- JK ni badhi apps ane games ek jagya e\r\n- Download roko ane tyanthi j aagal vadharo\r\n- Tahevar par app jate saje\r\n- Streak, scratch card ane JK Catch game\r\n- Hinglish, English, Hindi ane Gujarati",
-   "downloads": 6,
+   "downloads": 11,
    "history": [
     {
      "package": "com.jk.store",
