@@ -39,13 +39,19 @@ tap_text("Allow")
 time.sleep(5)
 shot("02-home")
 x = xml()
-if "JK Car Game" not in x:
-    bad.append("asli app home par nahi")
 for t in ("Namoona", "Test ke liye"):
     if t in x:
         bad.append("namoona cheez dikhi: " + t)
 swipe(.5, .7, .5, .35)
 shot("03-home")
+x += xml()
+for _ in range(4):  # upar tahevar ka banner aur JK Store khud, car game thoda neeche
+    if "JK Car Game" in x:
+        break
+    swipe(.5, .7, .5, .4)
+    x += xml()
+else:
+    bad.append("asli app home par nahi")
 tap_text("Category")
 time.sleep(2)
 shot("04-category")
@@ -108,6 +114,27 @@ if m:
         tap_text("Install")
         time.sleep(2)
         shot("12-download")
+        sh("input keyevent 3")  # app se bahar: download chalta rahe, upar dikhe, aur ho jaane par install poochhe
+        time.sleep(1)
+        sh("cmd statusbar expand-notifications")
+        time.sleep(2)
+        shot("12b-notification")
+        if "JK Car Game download ho rahi hai" not in sh("dumpsys notification --noredact").split("mArchive")[0] and "JK Car Game download ho gayi" not in sh("dumpsys notification --noredact"):
+            bad.append("chalte download ki notification nahi")
+        sh("cmd statusbar collapse")
+        for i in range(60):
+            if "JK Car Game download ho gayi" in sh("dumpsys notification --noredact"):
+                break
+            time.sleep(3)
+        else:
+            bad.append("app se bahar download poora nahi hua")
+        sh("cmd statusbar expand-notifications")
+        time.sleep(2)
+        shot("12c-ho-gayi")
+        sh("cmd statusbar collapse")
+        time.sleep(1)
+        start()
+        shot("12d-wapas")
         for i in range(60):
             time.sleep(3)
             if has(GAME) >= 1:
@@ -119,6 +146,59 @@ if m:
         print("GAME:", has(GAME))
         if not has(GAME):
             bad.append("asli game install nahi hui")
+        # purana 1.0.0 lagao: Update dikhta rahe, aur Wi-Fi par naya khud aa jaaye
+        find_tap("Version history")
+        time.sleep(3)
+        shot("14-versions")
+        find_tap("Version 1.0.0")
+        time.sleep(1.5)
+        find_tap("Ye version lagao")
+        time.sleep(1.5)
+        tap_text("DATA MITAO AUR LAGAO") or tap_text("Data mitao aur lagao") or bad.append("purane version ka sawal nahi")
+        for i in range(60):
+            time.sleep(3)
+            if has(GAME) == 0 or tap_text("OK", dialog=True):
+                break
+        for i in range(20):
+            time.sleep(3)
+            if has(GAME) == 1:
+                break
+            tap_text("Install", dialog=True)
+        print("PURANA:", has(GAME))
+        if has(GAME) != 1:
+            bad.append("1.0.0 nahi laga")
+        time.sleep(3)
+        shot("15-versions")
+        sh("input keyevent 4")
+        time.sleep(3)
+        shot("16-purane-ke-baad")
+        want("Update", "1.0.0 ke baad")
+        sh("input keyevent 3")
+        time.sleep(3)
+        print("WIFI:", sh(f"cmd jobscheduler run -f {PKG} 3").strip())
+        for i in range(60):
+            time.sleep(3)
+            if "JK Car Game download ho gayi" in sh("dumpsys notification --noredact").split("mArchive")[0]:
+                break
+        else:
+            bad.append("Wi-Fi par naya version nahi aaya")
+        if has(GAME) != 1:
+            bad.append("khud chuna 1.0.0 apne aap badal gaya")
+        sh("cmd statusbar expand-notifications")
+        time.sleep(2)
+        shot("17-wifi")
+        sh("cmd statusbar collapse")
+        start()
+        tap_text("Update")
+        for i in range(30):
+            time.sleep(3)
+            if has(GAME) > 1:
+                break
+            tap_text("Update", dialog=True) or tap_text("Install", dialog=True)
+        print("WAPAS NAYA:", has(GAME))
+        shot("18-wapas-naya")
+        if has(GAME) < 2:
+            bad.append("Update se naya nahi laga")
     else:
         print("Is emulator par game nahi chalti:", "Not supported" in x)
 else:

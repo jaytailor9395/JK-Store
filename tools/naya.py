@@ -238,17 +238,15 @@ if 'name="skip_com.jk.sample.b" value="2"' not in pref("jk"):
 find_tap("Naya version wapas dikhao")
 time.sleep(1)
 # Wi-Fi ka kaam: purana khud chuna hai, to naya sirf download ho, lage nahi
-sh("input keyevent 3")
-time.sleep(4)
-if "/3" not in sh(f"dumpsys jobscheduler | grep '{PKG}' | grep -o 'JOB #[^ ]*'"):
-    bad.append("Wi-Fi wala kaam nahi laga")
-print("WIFI:", sh(f"cmd jobscheduler run -f {PKG} 3").strip())
-for _ in range(20):
+# (roz wali jaanch app khulte hi chalti hai aur Wi-Fi wala kaam laga deti hai)
+for _ in range(30):
     time.sleep(2)
-    if "Namoona B download ho gayi" in sh("dumpsys notification --noredact"):
+    if 'name="got_com.jk.sample.b" value="2"' in pref("jk") and "com.jk.sample.b-2" in sh(f"run-as {PKG} ls cache/dl"):
         break
 else:
     bad.append("Wi-Fi par naya version download nahi hua")
+if "Namoona B download ho gayi" not in sh("dumpsys notification --noredact"):
+    bad.append("Wi-Fi download ki khabar nahi")
 if has("com.jk.sample.b") != 1:
     bad.append("khud chuna purana version apne aap badal gaya")
 app("Namoona B")

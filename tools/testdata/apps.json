@@ -166,7 +166,7 @@
    "abis": [],
    "size": 2100000,
    "sha256": "351cdadc1789a735d4c6268cc293e6c8a39182f1ec7e796587803a63bf0b7b4c",
-   "apk": "tools/testdata/a1.apk",
+   "apk": "tools/testdata/big.bin",
    "icon": "tools/testdata/icon-e.png",
    "updated": "2026-12-23T00:00:00Z",
    "whatsNew": "Test",
