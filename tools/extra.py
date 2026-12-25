@@ -1,7 +1,7 @@
 
 def probe(tag):
     sh("am force-stop com.jk.probe; logcat -c; monkey -p com.jk.probe -c android.intent.category.LAUNCHER 1")
-    time.sleep(25)
+    time.sleep(40)
     x = sh("logcat -d")
     print(tag, [l.split(": ", 1)[-1] for l in x.splitlines() if "PROBE" in l or "JKCheck days" in l or "SCRIPT ERROR" in l or "USER ERROR" in l], flush=True)
     shot(tag)
