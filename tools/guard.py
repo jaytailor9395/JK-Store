@@ -138,7 +138,6 @@ if SDK >= 28:
     if 'name="lock" value="true"' not in pref("jk"):
         bad.append("App lock fix nahi laga")
     is_(now(), "lock", "PASS")
-    part("Security aur App Health") if not shows("Security aur App Health") else None
     home_ok = pref("vitals")
     if "undo_lock" not in home_ok:
         bad.append("wapas lene ka raasta nahi bacha")
