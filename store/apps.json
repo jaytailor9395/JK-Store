@@ -2,7 +2,7 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "name": "JK Car Game",
+   "label": "JK Car Game",
    "versionCode": 2,
    "versionName": "1.0.1",
    "minSdk": 24,
@@ -17,12 +17,12 @@
    ],
    "size": 111037696,
    "sha256": "300be0340004af97ab54bcc6b99f035da567ea19a3b480065e50fe85b2381a6f",
-   "label": "JK Car Game",
+   "name": "JK Car Game",
    "assetId": 939869508,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.1/JK-Car-Game.apk",
    "updated": "2026-12-25T09:59:26Z",
    "whatsNew": "- Train passengers: drop one at the train, take the next one home\r\n- New Sitilink city bus\r\n- City bus depot beside Utran station\r\n- City bus job with stops, passengers and comfort",
-   "downloads": 3,
+   "downloads": 8,
    "history": [
     {
      "package": "com.jk.cargame",
