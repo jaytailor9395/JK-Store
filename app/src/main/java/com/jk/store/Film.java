@@ -27,7 +27,7 @@ import android.widget.TextView;
  * App ke page me hi chalta trailer. Wi-Fi par khud (bina awaaz), warna dabane par.
  * Screen se bahar gaya to rukta hai, wapas aaya to wahin se. Bada dekhna ho to poori screen.
  */
-final class Film extends FrameLayout implements TextureView.SurfaceTextureListener, ViewTreeObserver.OnScrollChangedListener, AudioManager.OnAudioFocusChangeListener {
+final class Film extends FrameLayout implements TextureView.SurfaceTextureListener, ViewTreeObserver.OnScrollChangedListener {
     private static final int PLAY = 0, PAUSE = 1, MUTE = 2, LOUD = 3, FULL = 4, AGAIN = 5;
     private static String keptUrl = "";   // screen ghoomne par wahin se
     private static int keptAt;
@@ -42,9 +42,11 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
     private final Sign big, mid, voice;
     private final SeekBar line;
     private final Runnable hide = () -> controls(false), beat = this::beat;
+    /** Call aaya ya doosra gaana chala to ruko. Alag cheez isliye ki Android ise naam se pehchaanta hai, aur View ka naam badalta rehta hai. */
+    private final AudioManager.OnAudioFocusChangeListener ear = c -> { if (c < 0 && this.held) this.stop(); };
     private MediaPlayer player;
     private Surface surface;
-    private boolean want, ready, loud, ended, front, dragging, opening;
+    private boolean want, ready, loud, ended, front, dragging, opening, held;
     private int seek;
 
     Film(BaseActivity a, App app) {
@@ -207,6 +209,7 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
             else if (!on && player.isPlaying()) { seek = player.getCurrentPosition(); player.pause(); }
         }
         setKeepScreenOn(on);
+        focus(on && loud);
         boolean cover = !ready || ended || !want && seek == 0 && !player.isPlaying();
         poster.setVisibility(cover ? VISIBLE : GONE);
         shade.setVisibility(cover ? VISIBLE : GONE);
@@ -229,7 +232,7 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
         if (!ready) return;
         if (!dragging) seek = player.getCurrentPosition();
         if (tools.getVisibility() == VISIBLE && !dragging) { line.setProgress(seek); clock.setText(time(seek)); }
-        postDelayed(beat, 400);
+        postDelayed(beat, 700);
     }
 
     private static String time(int ms) { return String.format(java.util.Locale.US, "%d:%02d", ms / 60000, ms / 1000 % 60); }
@@ -239,20 +242,23 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
         if (on && idle.getVisibility() == VISIBLE) return;
         if (on) { line.setProgress(seek); clock.setText(time(seek)); }
         tools.setVisibility(on ? VISIBLE : GONE);
-        if (on && want) postDelayed(hide, 3000);
+        if (on && want) postDelayed(hide, 4000);
     }
 
-    /** Bina awaaz chale to doosri app ka gaana nahi rukta. */
     private void sound(boolean on) {
-        AudioManager m = (AudioManager) a.getSystemService(Context.AUDIO_SERVICE);
-        if (on) m.requestAudioFocus(this, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT);
-        else if (loud) m.abandonAudioFocus(this);
         loud = on;
         if (player != null && ready) player.setVolume(on ? 1 : 0, on ? 1 : 0);
         voice.set(on ? LOUD : MUTE);
+        focus(on && ready && player.isPlaying());
     }
 
-    @Override public void onAudioFocusChange(int c) { if (c < 0 && loud) stop(); } // call aaya ya doosra gaana chala
+    /** Doosri app ka gaana sirf tab ruke jab trailer awaaz ke saath sach me chal raha ho; rukte hi use wapas do. */
+    private void focus(boolean on) {
+        if (on == held) return;
+        held = on;
+        AudioManager m = (AudioManager) a.getSystemService(Context.AUDIO_SERVICE);
+        if (on) m.requestAudioFocus(ear, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT); else m.abandonAudioFocus(ear);
+    }
 
     private void full() {
         if (ready) seek = player.getCurrentPosition();
@@ -280,7 +286,7 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
 
     void close(boolean keep) {
         if (keep) { keptUrl = app.video; keptAt = ready ? player.getCurrentPosition() : seek; }
-        if (loud) ((AudioManager) a.getSystemService(Context.AUDIO_SERVICE)).abandonAudioFocus(this);
+        focus(false);
         want = opening = false;
         free();
     }

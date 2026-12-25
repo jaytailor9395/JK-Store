@@ -39,16 +39,23 @@ done("home")
 app("Namoona A")
 shot("10-page")
 # trailer page par hi: Wi-Fi par khud, scroll karne par ruke, wapas wahin se, poori screen bhi
-def film():
-    """Trailer par ek dabav: button dikhte hain, aur kahan tak chala wo second me."""
+def film(play=True):
+    """Dabao, phir beech ka Roko: ruke hue me button tikte hain, wahan samay padho. Wapas chalu bhi karo."""
     m = re.search(r'content-desc="Trailer [^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())
     if not m:
         bad.append("trailer page par nahi")
         return -1
     a, b, c, d = map(int, m.groups())
-    sh(f"input tap {(a + c) // 2} {int(b + (d - b) * .22)}")
-    time.sleep(.3)
-    t = re.search(r'text="(\d+):(\d\d)"', xml())
+    mid = f"input tap {(a + c) // 2} {(b + d) // 2}"
+    sh(f"input tap {(a + c) // 2} {int(b + (d - b) * .22)}; sleep .4; " + mid)
+    time.sleep(1)
+    x = xml()
+    if "Trailer ruka hai" not in x or 'content-desc="Chalao"' not in x:
+        bad.append("trailer ka Roko nahi chala")
+    t = re.search(r'text="(\d+):(\d\d)"', x)
+    shot("11b-trailer-button")
+    if play:
+        sh(mid)
     return int(t.group(1)) * 60 + int(t.group(2)) if t else -1
 
 
@@ -60,14 +67,13 @@ else:
     bad.append("Wi-Fi par trailer khud nahi chala")
 shot("11-trailer")
 one = film()
-shot("11b-trailer-button")
 swipe(.5, .8, .5, .2)
 swipe(.5, .8, .5, .2)
 time.sleep(20)
 for _ in range(3):
     swipe(.5, .3, .5, .85)
 time.sleep(4)
-two = film()
+two = film(play=False)
 print("TRAILER:", one, two)
 if one < 0 or two < 0:
     bad.append(f"trailer ke button nahi: {one} {two}")
@@ -81,15 +87,19 @@ if find_desc("Poori screen"):
     sh("input keyevent 4")
     time.sleep(3)
     shot("11d-wapas")
-    if "Trailer chal raha hai" not in xml():
-        bad.append("poori screen se aakar trailer nahi chala")
+    if "Trailer ruka hai" not in xml():
+        bad.append("poori screen se aakar trailer page par nahi")
 setp("boolean", "film", "false")
 app("Namoona A")
 time.sleep(4)
 want("Trailer dekho", "setting band ho to trailer khud na chale")
 tap_text("Trailer dekho")
 time.sleep(5)
-if "Trailer chal raha hai" not in xml():
+for _ in range(5):
+    if "Trailer chal raha hai" in xml():
+        break
+    time.sleep(2)
+else:
     bad.append("dabane par trailer nahi chala")
 shot("11e-dabakar")
 setp("boolean", "film", None)
