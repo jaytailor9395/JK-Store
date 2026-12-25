@@ -136,32 +136,32 @@ final class Catalog {
     /** App ka page kholne wala link: site ho to website ka, warna seedha JK Store ka. */
     static String link(App a) { return site.isEmpty() ? "jkstore://app?id=" + a.pkg : site + (site.contains("?") ? "&" : "?") + "a=" + a.pkg; }
 
-    static HttpURLConnection open(String url) throws IOException {
-        if (!url.startsWith("https://")) throw new IOException("https only");
-        HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
-        h.setConnectTimeout(15000);
-        h.setReadTimeout(30000);
-        if (Vitals.answer(h) != 200) {
-            int code = h.getResponseCode();
-            h.disconnect();
-            throw new IOException("HTTP " + code);
-        }
-        Clock.heard(h.getDate());
-        return h;
-    }
+    static HttpURLConnection open(String url) throws IOException { return open(url, 0); }
 
-    /** from se aage ka hissa; server na maane to poora aata hai (jawab ka code 200). */
+    /** Server pal bhar ke liye byast ho (503, 429…) ya jawab na aaye to 2 baar aur: 0.8 aur 2.4 second baad. */
     static HttpURLConnection open(String url, long from) throws IOException {
         if (!url.startsWith("https://")) throw new IOException("https only");
-        HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
-        h.setConnectTimeout(15000);
-        h.setReadTimeout(30000);
-        h.setRequestProperty("Accept-Encoding", "identity"); // beech se lene ke liye asli byte chahiye
-        if (from > 0) h.setRequestProperty("Range", "bytes=" + from + "-");
-        int code = Vitals.answer(h);
-        if (code != 200 && code != 206) { h.disconnect(); throw new IOException("HTTP " + code); }
-        Clock.heard(h.getDate());
-        return h;
+        for (int go = 1; ; go++) {
+            HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+            h.setConnectTimeout(15000);
+            h.setReadTimeout(30000);
+            h.setRequestProperty("Accept-Encoding", "identity"); // beech se lene ke liye asli byte chahiye
+            if (from > 0) h.setRequestProperty("Range", "bytes=" + from + "-");
+            IOException wrong;
+            boolean again;
+            try {
+                int code = Vitals.answer(h);
+                if (code == 200 || code == 206) { Clock.heard(h.getDate()); return h; }
+                wrong = new IOException("HTTP " + code);
+                again = code == 429 || code >= 500;
+            } catch (IOException e) {
+                wrong = e;
+                again = !(e instanceof javax.net.ssl.SSLException) && !(e instanceof java.net.UnknownHostException);
+            }
+            h.disconnect();
+            if (!again || go == 3) throw wrong;
+            android.os.SystemClock.sleep(go == 1 ? 800 : 2400);
+        }
     }
 
     static byte[] get(String url) throws IOException {

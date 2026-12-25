@@ -165,10 +165,17 @@ def shows(text):
 
 
 def part(name, tab="Settings"):
-    """Settings ka ek vibhag kholo."""
-    tap_text(tab)
-    time.sleep(1.2)
-    find_tap(name)
+    """Settings ka ek vibhag kholo. Dheere emulator me tab ka dabna kho jaaye to ek baar aur."""
+    for go in range(2):
+        tap_text(tab)
+        time.sleep(1.2 + go * 2)
+        n = len(bad)
+        if find_tap(name):
+            break
+        if go == 0:
+            del bad[n:]
+            sh(f"am force-stop {PKG}")
+            start()
     time.sleep(2)
 
 

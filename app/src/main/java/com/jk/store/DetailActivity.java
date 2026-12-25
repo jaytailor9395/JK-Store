@@ -83,8 +83,18 @@ public final class DetailActivity extends BaseActivity {
                     prefs().edit().putLong("skip_" + a.pkg, a.versionCode).apply();
                     Diary.note("UPDATE", a.pkg + " purana version " + old.versionName);
                     if (!newer) { Installer.start(this, old); return; }
-                    back = old;
-                    Installer.uninstall(this, a);
+                    // Pehle purani file poori aur jaanchi hui phone me; tabhi abhi wali app hatao
+                    Installer.toast(getApplicationContext(), Lang.t("Pehle purana version la raha hoon…"));
+                    android.content.Context c = getApplicationContext();
+                    new Thread(() -> {
+                        boolean ok = Installer.runHold(c, old);
+                        Catalog.UI.post(() -> {
+                            if (!ok) { Installer.toast(c, Lang.f("%s: download nahi ho paya. Internet check karke dobara try karo.", a.name)); prefs().edit().remove("skip_" + a.pkg).apply(); return; }
+                            if (isDestroyed()) return;
+                            back = old;
+                            Installer.uninstall(this, a);
+                        });
+                    }, "older").start();
                 })).show();
     }
 
