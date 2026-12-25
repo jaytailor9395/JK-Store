@@ -118,7 +118,7 @@ final class Catalog {
         Reviews.key = r == null ? "" : r.optString("apiKey");
         JSONObject k = o.optJSONObject("contact");
         email = k == null ? "" : k.optString("email").trim();
-        whatsapp = k == null ? "" : k.optString("whatsapp").replaceAll("[^0-9]", "");
+        whatsapp = k == null ? "" : indian(k.optString("whatsapp").replaceAll("[^0-9]", ""));
         String dev = k == null ? "" : k.optString("developer").trim();
         devName = dev.isEmpty() ? "JK" : dev;
         devAbout = k == null ? "" : k.optString("about").trim();
@@ -127,11 +127,19 @@ final class Catalog {
         Map<String, String> l = new HashMap<>();
         for (String p : InfoActivity.PLACES) {
             String id = p.toLowerCase(java.util.Locale.ROOT), u = k == null || k.optJSONObject("links") == null ? "" : k.optJSONObject("links").optString(id);
+            String digits = u.replaceAll("[^0-9]", "");
             if (u.startsWith("https://")) l.put(id, u);
+            else if (digits.length() >= 10 && u.matches("[0-9+ -]+")) { // sirf number likha ho to bhi chale
+                if (id.equals("whatsapp")) l.put(id, "https://wa.me/" + indian(digits));
+                if (id.equals("telegram")) l.put(id, "https://t.me/+" + indian(digits));
+            }
         }
         links = l;
         return out;
     }
+
+    /** 10 ank ka number: aage 91. */
+    private static String indian(String n) { return n.length() == 10 ? "91" + n : n; }
 
     /** App ka page kholne wala link: site ho to website ka, warna seedha JK Store ka. */
     static String link(App a) { return site.isEmpty() ? "jkstore://app?id=" + a.pkg : site + (site.contains("?") ? "&" : "?") + "a=" + a.pkg; }
