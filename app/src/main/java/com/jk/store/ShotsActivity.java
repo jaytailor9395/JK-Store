@@ -18,6 +18,7 @@ public final class ShotsActivity extends BaseActivity {
     private TextView count;
     private VideoView video;
     private int seek;
+    static int left = -1;   // trailer kahan tak dekha: app ka page wahin se aage chalaye
 
     @Override LinearLayout sheet() { return null; }
     @Override void render() {}
@@ -37,7 +38,7 @@ public final class ShotsActivity extends BaseActivity {
         count = text("", 16, R.color.on_brand, true);
         bar.addView(count, lp(0, WRAP, 1, 14, 0, 0, 0));
         if (film != null) {
-            seek = b == null ? 0 : b.getInt("seek");
+            seek = b == null ? getIntent().getIntExtra("seek", 0) : b.getInt("seek");
             count.setText(Lang.t("Trailer aa raha hai…"));
             video = new VideoView(this);
             f.addView(video, new FrameLayout.LayoutParams(MATCH, MATCH, Gravity.CENTER));
@@ -83,7 +84,7 @@ public final class ShotsActivity extends BaseActivity {
 
     @Override protected void onPause() {
         super.onPause();
-        if (video != null) { seek = video.getCurrentPosition(); video.pause(); }
+        if (video != null) { seek = left = video.getCurrentPosition(); video.pause(); }
     }
 
     @Override protected void onSaveInstanceState(Bundle b) {

@@ -38,13 +38,62 @@ done("home")
 # --- app ka page
 app("Namoona A")
 shot("10-page")
-tap_text("Trailer dekho") or bad.append("trailer nahi")
-time.sleep(5)
+# trailer page par hi: Wi-Fi par khud, scroll karne par ruke, wapas wahin se, poori screen bhi
+def film():
+    """Trailer par ek dabav: button dikhte hain, aur kahan tak chala wo second me."""
+    m = re.search(r'content-desc="Trailer [^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())
+    if not m:
+        bad.append("trailer page par nahi")
+        return -1
+    a, b, c, d = map(int, m.groups())
+    sh(f"input tap {(a + c) // 2} {int(b + (d - b) * .22)}")
+    time.sleep(.3)
+    t = re.search(r'text="(\d+):(\d\d)"', xml())
+    return int(t.group(1)) * 60 + int(t.group(2)) if t else -1
+
+
+for _ in range(8):
+    if "Trailer chal raha hai" in xml():
+        break
+    time.sleep(1)
+else:
+    bad.append("Wi-Fi par trailer khud nahi chala")
 shot("11-trailer")
-if "nahi chala" in xml():
-    bad.append("trailer nahi chala")
-sh("input keyevent 4")
-time.sleep(1.5)
+one = film()
+shot("11b-trailer-button")
+swipe(.5, .8, .5, .2)
+swipe(.5, .8, .5, .2)
+time.sleep(20)
+for _ in range(3):
+    swipe(.5, .3, .5, .85)
+time.sleep(4)
+two = film()
+print("TRAILER:", one, two)
+if one < 0 or two < 0:
+    bad.append(f"trailer ke button nahi: {one} {two}")
+elif not one < two < one + 25:
+    bad.append(f"scroll par trailer ruka nahi ya aage nahi badha: {one} {two}")
+if find_desc("Poori screen"):
+    time.sleep(5)
+    shot("11c-poori-screen")
+    if "nahi chala" in xml():
+        bad.append("trailer nahi chala")
+    sh("input keyevent 4")
+    time.sleep(3)
+    shot("11d-wapas")
+    if "Trailer chal raha hai" not in xml():
+        bad.append("poori screen se aakar trailer nahi chala")
+setp("boolean", "film", "false")
+app("Namoona A")
+time.sleep(4)
+want("Trailer dekho", "setting band ho to trailer khud na chale")
+tap_text("Trailer dekho")
+time.sleep(5)
+if "Trailer chal raha hai" not in xml():
+    bad.append("dabane par trailer nahi chala")
+shot("11e-dabakar")
+setp("boolean", "film", None)
+app("Namoona A")
 if find_desc("Screenshot 1"):
     time.sleep(2.5)
     want("1 / 2", "bada screenshot")

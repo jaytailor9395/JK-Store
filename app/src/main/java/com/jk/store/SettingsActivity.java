@@ -27,7 +27,7 @@ public final class SettingsActivity extends PageActivity {
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
             "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast",
-            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix"};
+            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film"};
     private static final String[][] PRIVACY = {
         Welcome.TERMS[1], Welcome.TERMS[2],
         {"Permissions", "Installed apps dekhne ki permission sirf Install, Update ya Open button dikhane ke liye hai. Notification ki permission kabhi bhi band kar sakte ho."},
@@ -176,6 +176,7 @@ public final class SettingsActivity extends PageActivity {
         toggle("Mausam", "Mahine ke hisaab se baarish, kohra aur dhoop", "weather", true, this::home);
         toggle("Sheeshe jaisa header", "Peeche ki list dhundhli dikhegi. Android 12 se.", "glass", true, this::home);
         toggle("Jhukane par 3D banner", "Phone hilao, banner ghoomega", "tilt", true, this::home);
+        toggle("Trailer khud chale", "Wi-Fi par, bina awaaz. Mobile data par dabane se hi.", "film", true, null);
         toggle("App ke rang ka page", "Icon ke rang se page rangeen", "tone", true, null);
         toggle("Awaazein", "Install, update aur badge par. Silent me chup.", "sound", true, () -> { if (p().getBoolean("sound", true)) Sound.play(this, Sound.DONE); });
         toggle("Tumhare liye", "Home par tumhari pasand ki apps", "suggest", true, this::home);

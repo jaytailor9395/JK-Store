@@ -240,7 +240,7 @@ final class Tests {
         see("sound", g, "Awaaz", "Abhi do awaaz sunayi di? Phone silent na ho");
         g = "App page ke naye hisse";
         see("zoom", g, "Screenshot bada karna", "Screenshot dabao, do ungli se bada karo, khiska kar agla");
-        see("trailer", g, "Trailer", "Trailer wali app me Trailer dekho dabao, video chale");
+        see("trailer", g, "Trailer", "Trailer wali app kholo: page par hi chale, scroll karne par ruke, dabane par awaaz aur poori screen mile");
         see("peek", g, "Pehle aur baad me", "Lakeer khiskao, dono photo dikhein");
         see("perms", g, "Permission ki list", "Saaf bhasha me likha ho");
         see("compare", g, "Do app ki tulna", "Doosri app chuno, dono aamne-saamne aayein");

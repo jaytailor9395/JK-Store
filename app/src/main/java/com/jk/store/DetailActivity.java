@@ -21,6 +21,7 @@ public final class DetailActivity extends BaseActivity {
     private boolean allPerms, removable, outside;
     private int tone;       // app ke icon ka rang
     private View page0;
+    private Film film;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -51,7 +52,9 @@ public final class DetailActivity extends BaseActivity {
 
     @Override LinearLayout sheet() { return body; }
 
-    @Override protected void onDestroy() { super.onDestroy(); Images.loud = false; }
+    @Override protected void onResume() { super.onResume(); if (film != null) film.front(true); }
+    @Override protected void onPause() { super.onPause(); if (film != null) film.front(false); }
+    @Override protected void onDestroy() { super.onDestroy(); if (film != null) film.close(isChangingConfigurations()); Images.loud = false; }
 
     /** Page upar se app ke icon ke rang me halka rangeen. */
     private void paint(App a) {
@@ -225,6 +228,12 @@ public final class DetailActivity extends BaseActivity {
     }
 
     private void trailer(App a) {
+        if (!a.video.contains("youtu")) { // page dobara bane to bhi trailer beech me na toote
+            if (film == null) { film = new Film(this, a); film.front(top == this); }
+            if (film.getParent() != null) ((ViewGroup) film.getParent()).removeView(film);
+            body.addView(film, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
+            return;
+        }
         android.widget.FrameLayout f = new android.widget.FrameLayout(this);
         int t = getColor(INK[Shelf.tone(a.category)]);
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[] {t, ActionButton.blend(t, 0xFF000000, .55f)});
@@ -243,9 +252,11 @@ public final class DetailActivity extends BaseActivity {
         f.addView(r, MATCH, MATCH);
         f.setOnClickListener(v -> {
             buzz(v);
-            if (a.video.contains("youtu")) { try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(a.video))); } catch (android.content.ActivityNotFoundException e) { Installer.toast(getApplicationContext(), Lang.t("Iske liye koi app nahi mili.")); } return; }
-            Runnable play = () -> go(new android.content.Intent(this, ShotsActivity.class).putExtra("video", a.video).putExtra("name", a.name), v, null, 18, 0xFF000000, 0);
-            if (savingData() || Images.saving(this)) askData(play); else play.run();
+            try {
+                startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(a.video)));
+            } catch (android.content.ActivityNotFoundException e) {
+                Installer.toast(getApplicationContext(), Lang.t("Iske liye koi app nahi mili."));
+            }
         });
         body.addView(f, lp(MATCH, dp(120), 0, 20, 20, 20, 0));
     }

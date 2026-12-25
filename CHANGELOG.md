@@ -1,3 +1,8 @@
+JK Store 1.0.2
+- Trailer ab app ke page par hi chalta hai: Wi-Fi par khud, bina awaaz. Awaaz, aage-peeche aur poori screen ka button
+- Scroll karne par trailer rukta hai, wapas aane par wahin se
+- Settings me naya: Trailer khud chale
+
 JK Store 1.0.1
 - Version history: app ke page par ab ek chhoti patti. Poori list apne alag page par, har version dabane par khulta hai
 - Bina internet bhejo: naya page, teen kadam. App phone me na ho to wahin se install
