@@ -2,9 +2,9 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "name": "JK Car Game",
-   "versionCode": 2,
-   "versionName": "1.0.1",
+   "label": "JK Car Game",
+   "versionCode": 3,
+   "versionName": "1.0.2",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -15,15 +15,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 111037696,
-   "sha256": "300be0340004af97ab54bcc6b99f035da567ea19a3b480065e50fe85b2381a6f",
-   "label": "JK Car Game",
-   "assetId": 939869508,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.1/JK-Car-Game.apk",
-   "updated": "2026-12-25T09:59:26Z",
-   "whatsNew": "- Train passengers: drop one at the train, take the next one home\r\n- New Sitilink city bus\r\n- City bus depot beside Utran station\r\n- City bus job with stops, passengers and comfort",
-   "downloads": 3,
+   "size": 114229600,
+   "sha256": "020adff64137786666db96ee439128b29f6ab4ea8f54726e73b5979ab70d8fa8",
+   "name": "JK Car Game",
+   "assetId": 940144311,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.2/JK-Car-Game.apk",
+   "updated": "2026-12-25T11:03:29Z",
+   "whatsNew": "New icon with JK and the red car.\r\nSmooth update button: it changes into a ring and then a tick.\r\nThe message sound now plays only once.\r\nThe game is silent when it is in the background.\r\nBoards in the city are in English when the game is in English.",
+   "downloads": 14,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "New icon with JK and the red car.\r\nSmooth update button: it changes into a ring and then a tick.\r\nThe message sound now plays only once.\r\nThe game is silent when it is in the background.\r\nBoards in the city are in English when the game is in English.",
+     "updated": "2026-12-25T11:03:29Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.2/JK-Car-Game.apk",
+     "assetId": 940144311,
+     "versionCode": 3,
+     "versionName": "1.0.2",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 114229600,
+     "sha256": "020adff64137786666db96ee439128b29f6ab4ea8f54726e73b5979ab70d8fa8"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -83,7 +105,83 @@
     "store/com.jk.cargame/screenshots/6.jpg",
     "store/com.jk.cargame/screenshots/7.jpg"
    ],
-   "deltaKey": "7a64ae1d5aa8-300be0340004"
+   "deltaKey": "300be0340004-020adff64137",
+   "deltas": [
+    {
+     "from": 2,
+     "fromSha": "300be0340004af97ab54bcc6b99f035da567ea19a3b480065e50fe85b2381a6f",
+     "size": 1859488,
+     "url": "store/com.jk.cargame/delta/300be0340004-020adff64137.jkp"
+    }
+   ]
+  },
+  {
+   "package": "com.jk.store",
+   "label": "JK Store",
+   "versionCode": 1,
+   "versionName": "1.0.0",
+   "minSdk": 24,
+   "abis": [],
+   "permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.INTERNET",
+    "android.permission.PACKAGE_USAGE_STATS",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.QUERY_ALL_PACKAGES",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.REQUEST_DELETE_PACKAGES",
+    "android.permission.REQUEST_INSTALL_PACKAGES",
+    "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+   ],
+   "size": 425670,
+   "sha256": "1e4e4403b8eaa3f55b9975c0aec20d8603f2f832751ba39d51700f81c07502d6",
+   "name": "JK Store",
+   "assetId": 940258255,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.0/JK-Store.apk",
+   "updated": "2026-12-25T11:28:30Z",
+   "whatsNew": "JK Store ni paheli release.\r\n- JK ni badhi apps ane games ek jagya e\r\n- Download roko ane tyanthi j aagal vadharo\r\n- Tahevar par app jate saje\r\n- Streak, scratch card ane JK Catch game\r\n- Hinglish, English, Hindi ane Gujarati",
+   "downloads": 0,
+   "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "JK Store ni paheli release.\r\n- JK ni badhi apps ane games ek jagya e\r\n- Download roko ane tyanthi j aagal vadharo\r\n- Tahevar par app jate saje\r\n- Streak, scratch card ane JK Catch game\r\n- Hinglish, English, Hindi ane Gujarati",
+     "updated": "2026-12-25T11:28:30Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.0/JK-Store.apk",
+     "assetId": 940258255,
+     "versionCode": 1,
+     "versionName": "1.0.0",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 425670,
+     "sha256": "1e4e4403b8eaa3f55b9975c0aec20d8603f2f832751ba39d51700f81c07502d6"
+    }
+   ],
+   "developer": "JK",
+   "category": "Tools",
+   "summary": "JK ki saari apps ek jagah",
+   "description": "JK ki saari apps aur games ek jagah se install aur update karo.\n\nDownload roko aur wahin se aage badhao, raat ko lagao, ya sirf badla hua hissa laao. Har file install se pehle jaanchi jaati hai.\n\nTahevar par app khud sajti hai. Roz ki streak, scratch card, JK Catch khel aur JK Rewind bhi hai.\n\nHinglish, English, Hindi aur Gujarati. Koi ad nahi, login nahi.",
+   "icon": "store/com.jk.store/icon.png",
+   "screenshots": [
+    "store/com.jk.store/screenshots/1.jpg",
+    "store/com.jk.store/screenshots/2.jpg",
+    "store/com.jk.store/screenshots/3.jpg",
+    "store/com.jk.store/screenshots/4.jpg",
+    "store/com.jk.store/screenshots/5.jpg",
+    "store/com.jk.store/screenshots/6.jpg",
+    "store/com.jk.store/screenshots/7.jpg"
+   ]
   }
  ],
  "banners": [],

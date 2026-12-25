@@ -470,7 +470,7 @@ final class Guard {
         add("render", LOW, "Screen sahi dikhna", c -> {
             int f = 0, p = 0;
             for (Tests.Test t : Tests.ALL) if (t.check == null) { int s = Tests.state(c, t.id); if (s == Tests.FAIL) f++; if (s == Tests.PASS) p++; }
-            return p + f == 0 ? skip("Ye aankh se hi dikhta hai. Settings > App test me dekho") : f == 0 ? ok("App test me " + p + " pass") : bad("App test me " + f + " fail");
+            return p + f == 0 ? skip("Ye aankh se hi dikhta hai, app khud nahi naap sakti") : f == 0 ? ok("App test me " + p + " pass") : bad("App test me " + f + " fail");
         });
         add("reviews", LOW, "Firebase", c -> Reviews.on() ? skip("Juda hai, par bina review likhe jaanch nahi ho sakti") : na("Abhi juda nahi"));
     }

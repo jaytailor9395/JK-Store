@@ -11,7 +11,7 @@ import org.json.JSONObject;
 /** Kaunsa tahevar chal raha hai: 5 din pehle se 5 din baad tak. Tareekhein 2031 tak app me, sudhaar store/festivals.json se. */
 final class Fest {
     /** Settings > Festival ka testing hissa. Sabko dene se pehle false karo. */
-    static final boolean TESTING = true;
+    static final boolean TESTING = BuildConfig.DEBUG; // sabko dene wali APK me testing ke hisse nahi dikhte
     static final int AROUND = 5;
 
     static final String[] ID = {"newyear", "uttarayan", "republic", "eid", "shivratri", "holi", "independence", "rakhi", "janmashtami", "ganesh", "navratri", "dussehra", "diwali", "christmas"};
