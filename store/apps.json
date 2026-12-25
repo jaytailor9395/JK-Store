@@ -229,7 +229,7 @@
   },
   {
    "package": "com.jk.ludo",
-   "name": "JK Ludo",
+   "label": "JK Ludo",
    "versionCode": 1,
    "versionName": "1.0.0",
    "minSdk": 24,
@@ -240,7 +240,7 @@
    ],
    "size": 1541996,
    "sha256": "72c045fc01a72f5eff6c8d4fcff246729f1602258c0a8eb14cbf069ec54f653b",
-   "label": "JK Ludo",
+   "name": "JK Ludo",
    "assetId": 942261462,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.0/JK-Ludo.apk",
    "updated": "2026-12-25T19:03:35Z",
