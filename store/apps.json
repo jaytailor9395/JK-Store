@@ -2,7 +2,7 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "name": "JK Car Game",
+   "label": "JK Car Game",
    "versionCode": 6,
    "versionName": "1.0.5",
    "minSdk": 24,
@@ -17,12 +17,12 @@
    ],
    "size": 114861960,
    "sha256": "65a484387ca53880f334ff10dc90535300d7ae48c981b5e039a5c8706633a841",
-   "label": "JK Car Game",
+   "name": "JK Car Game",
    "assetId": 941863192,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.5/JK-Car-Game.apk",
    "updated": "2026-12-25T17:33:14Z",
    "whatsNew": "- Your own phone, a friend and long talks\r\n- Boat on the Tapi and fishing\r\n- Go inside your house, shop and garage\r\n- BRTS and shops in Amroli and Mota Varachha\r\n- Garba, fireworks, kites, Holi\r\n- Monsoon water, traffic police, licence and helmet\r\n- Stitch and sell your own clothes\r\n- People get on and off the train\r\n- JK Store timer on India time from the server",
-   "downloads": 38,
+   "downloads": 47,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -202,7 +202,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.1/JK-Store.apk",
    "updated": "2026-12-25T16:43:21Z",
    "whatsNew": "- Junu version lagavya pachi pan Update button dekhay\r\n- Download upar notification ma: ketlu thayu, Roko ane Hatao\r\n- App ni bahar jao to pan download chalu rahe\r\n- Wi-Fi malta j navu version jate download\r\n- Internet vagar dost ne app moklo\r\n- Version history nu alag page",
-   "downloads": 16,
+   "downloads": 18,
    "history": [
     {
      "package": "com.jk.store",
