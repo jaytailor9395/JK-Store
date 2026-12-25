@@ -1,6 +1,6 @@
 {
- "time": "2026-12-25T06:38:47Z",
- "commit": "5d03e9d",
+ "time": "2026-12-25T06:47:14Z",
+ "commit": "f25d86d",
  "files": 168,
  "checks": [
   {
@@ -70,10 +70,10 @@
   {
    "id": "http",
    "name": "Bina HTTPS wala link",
-   "status": "FAIL",
+   "status": "PASS",
    "severity": "MEDIUM",
-   "evidence": "Guard.java:203",
-   "fix": "https:// karo"
+   "evidence": "Code me koi http:// link nahi",
+   "fix": ""
   },
   {
    "id": "crypto",
@@ -88,7 +88,7 @@
    "name": "Suraksha me kamzor random",
    "status": "PASS",
    "severity": "MEDIUM",
-   "evidence": "Theek",
+   "evidence": "PIN aur download me kamzor random nahi",
    "fix": ""
   },
   {
