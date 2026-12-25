@@ -2,9 +2,9 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "label": "JK Car Game",
-   "versionCode": 1,
-   "versionName": "1.0.0",
+   "name": "JK Car Game",
+   "versionCode": 2,
+   "versionName": "1.0.1",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -15,15 +15,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 110820041,
-   "sha256": "7a64ae1d5aa8fa46848c0b5172647ff67637238365652bca8a56aaae222a1a79",
-   "name": "JK Car Game",
-   "assetId": 939739978,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.0/JK-Car-Game.apk",
-   "updated": "2026-12-25T09:29:53Z",
-   "whatsNew": "First release of JK Car Game.\r\n\r\n- Real map of Utran, Amroli and Mota Varachha\r\n- Utran railway station with trains coming and going\r\n- Tapi riverfront, market, mandir and school\r\n- 9 vehicles: car, SUV, rickshaw, bike, truck, bus and more\r\n- Your own number plate: white, black or gold\r\n- Story with 10 chapters\r\n- Taxi, courier, school van, ambulance and bus jobs\r\n- Races, police chase and parking\r\n- English and Gujarati\r\n- No ads, plays without internet",
+   "size": 111037696,
+   "sha256": "300be0340004af97ab54bcc6b99f035da567ea19a3b480065e50fe85b2381a6f",
+   "label": "JK Car Game",
+   "assetId": 939869508,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.1/JK-Car-Game.apk",
+   "updated": "2026-12-25T09:59:26Z",
+   "whatsNew": "- Train passengers: drop one at the train, take the next one home\r\n- New Sitilink city bus\r\n- City bus depot beside Utran station\r\n- City bus job with stops, passengers and comfort",
    "downloads": 3,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "- Train passengers: drop one at the train, take the next one home\r\n- New Sitilink city bus\r\n- City bus depot beside Utran station\r\n- City bus job with stops, passengers and comfort",
+     "updated": "2026-12-25T09:59:26Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.1/JK-Car-Game.apk",
+     "assetId": 939869508,
+     "versionCode": 2,
+     "versionName": "1.0.1",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 111037696,
+     "sha256": "300be0340004af97ab54bcc6b99f035da567ea19a3b480065e50fe85b2381a6f"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -60,7 +82,8 @@
     "store/com.jk.cargame/screenshots/5.jpg",
     "store/com.jk.cargame/screenshots/6.jpg",
     "store/com.jk.cargame/screenshots/7.jpg"
-   ]
+   ],
+   "deltaKey": "7a64ae1d5aa8-300be0340004"
   }
  ],
  "banners": [],
