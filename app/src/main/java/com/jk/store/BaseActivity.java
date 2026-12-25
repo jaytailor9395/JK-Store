@@ -112,6 +112,12 @@ abstract class BaseActivity extends Activity {
     private static int visible;
     static boolean visible() { return visible > 0; }
 
+    static BaseActivity top; // jo page abhi saamne hai; hatte hi khaali
+
+    @Override protected void onPause() { super.onPause(); if (top == this) top = null; }
+
+    private void afterShown(Runnable r) { getWindow().getDecorView().postDelayed(() -> { if (top == this) r.run(); }, 500); }
+
     @Override protected void onStart() {
         super.onStart();
         if (visible == 0 && leftAt > 0 && android.os.SystemClock.elapsedRealtime() - leftAt > 60000) open = false; // 1 minute bahar rahe
@@ -127,7 +133,8 @@ abstract class BaseActivity extends Activity {
         App a = waiting;
         waiting = null;
         if (a != null && Compat.canInstall(this)) Installer.start(this, a);
-        InstallReceiver.resume(this);
+        top = this;
+        afterShown(() -> InstallReceiver.resume(this, 3));
         render();
         if (this instanceof TestActivity) { if (testBar != null) { ((ViewGroup) testBar.getParent()).removeView(testBar); testBar = null; } } else testBar();
     }

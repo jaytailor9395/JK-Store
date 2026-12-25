@@ -282,6 +282,7 @@ def fresh():
     sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
     sh("settings put secure install_non_market_apps 1")
+    sh("svc wifi enable; cmd wifi connect-network AndroidWifi open")  # kabhi emulator 3G par reh jaata hai
     for _ in range(20):  # emulator ka internet der se aata hai
         if "bytes from" in sh("ping -c1 -W2 github.com") or "bytes from" in sh("ping -c1 -W2 10.0.2.2"):
             break

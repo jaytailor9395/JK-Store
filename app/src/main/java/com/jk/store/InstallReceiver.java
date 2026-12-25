@@ -10,13 +10,15 @@ public final class InstallReceiver extends BroadcastReceiver {
     private static Intent waiting; // app band thi, popup abhi baaki
     private static String forPkg;
 
-    /** Store wapas khulte hi ruka hua install popup. */
-    static void resume(android.app.Activity a) {
-        Intent i = waiting;
-        waiting = null;
-        if (i == null || Installer.state(forPkg) != Installer.INSTALLING) return;
-        Notify.clear(a, forPkg);
-        a.startActivity(i);
+    /** Install popup kholo. Android kabhi app badalte waqt use chupchaap rok deta hai, isliye dekh kar 4 baar tak koshish. */
+    static void resume(BaseActivity a, int left) {
+        if (waiting == null) return;
+        if (Installer.state(forPkg) != Installer.INSTALLING) { waiting = null; return; }
+        a.startActivity(new Intent(waiting));
+        a.getWindow().getDecorView().postDelayed(() -> {
+            if (a != BaseActivity.top) { if (BaseActivity.visible() || android.os.Build.VERSION.SDK_INT < 29) waiting = null; return; } // popup upar aa gaya; app band hui to agli baar
+            if (left > 0) resume(a, left - 1); else waiting = null;
+        }, 2000);
     }
 
     @Override public void onReceive(Context c, Intent i) {
@@ -43,6 +45,12 @@ public final class InstallReceiver extends BroadcastReceiver {
                 waiting = ask;
                 forPkg = pkg;
                 Notify.confirm(c, pkg, name, new Intent(ask));
+                return;
+            }
+            if (ask != null && BaseActivity.top != null) {
+                waiting = ask;
+                forPkg = pkg;
+                resume(BaseActivity.top, 3);
                 return;
             }
             if (ask != null) {

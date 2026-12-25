@@ -20,6 +20,7 @@ print(adb("install", "-r", "/tmp/r.apk").stdout.decode())
 adb("logcat", "-G", "16M")
 adb("logcat", "-c")
 adb("logcat", "-b", "crash", "-c")
+sh("svc wifi enable; cmd wifi connect-network AndroidWifi open")
 time.sleep(20)
 start()
 for i in range(4):
