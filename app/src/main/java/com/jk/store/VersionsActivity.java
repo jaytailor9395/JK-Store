@@ -10,6 +10,7 @@ import android.widget.TextView;
 /** Ek app ke saare version. Har version ek chhoti patti; dabao to kya badla wo khulta hai. */
 public final class VersionsActivity extends PageActivity {
     private App back;       // purana version jo uninstall ke baad lagega
+    private long shown = -2; // abhi jis version par "Phone me yahi hai" likha hai
     private int open;       // khuli hui patti, -1 = koi nahi
 
     @Override String title() { return "Version history"; }
@@ -33,7 +34,7 @@ public final class VersionsActivity extends PageActivity {
         t.addView(text(Lang.f("%d version", a.history.size()), 14, R.color.muted, false));
         top.addView(t, lp(0, WRAP, 1, 14, 0, 0, 0));
         body.addView(top, lp(MATCH, WRAP, 0, 20, 8, 20, 16));
-        long have = a.installed(this);
+        long have = shown = a.installed(this);
         int n = a.history.size();
         for (int i = 0; i < n; i++) body.addView(line(a, i, n, have), lp(MATCH, WRAP, 0, 12, 0, 20, 0));
     }
@@ -119,4 +120,11 @@ public final class VersionsActivity extends PageActivity {
     }
 
     @Override protected void onResume() { super.onResume(); comeBack(10); }
+
+    /** Version lagte hi "Phone me yahi hai" sahi patti par aaye. */
+    @Override void stateChanged() {
+        App a = Catalog.find(getIntent().getStringExtra("pkg"));
+        if (a == null || Installer.state(a.pkg) != Installer.IDLE || a.installed(this) == shown) return;
+        body.postDelayed(() -> { if (!isDestroyed() && cover == null) render(); }, 500);
+    }
 }

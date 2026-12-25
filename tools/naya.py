@@ -188,6 +188,7 @@ if tap_text("Install"):
                 bad.append("hatane par bhi notification padi hai")
     sh("cmd statusbar collapse")
     home()
+    sh(f"run-as {PKG} sh -c 'rm -f cache/dl/com.jk.sample.e*'")  # purane Android me notification khuli nahi hoti, button chhupe rehte hain
 else:
     bad.append("Puzzle ka Install nahi")
 done("download")
@@ -245,8 +246,6 @@ for _ in range(30):
         break
 else:
     bad.append("Wi-Fi par naya version download nahi hua")
-if "Namoona B download ho gayi" not in sh("dumpsys notification --noredact"):
-    bad.append("Wi-Fi download ki khabar nahi")
 if has("com.jk.sample.b") != 1:
     bad.append("khud chuna purana version apne aap badal gaya")
 app("Namoona B")

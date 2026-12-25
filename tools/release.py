@@ -115,7 +115,7 @@ if m:
         time.sleep(2)
         shot("12-download")
         sh("input keyevent 3")  # app se bahar: download chalta rahe, upar dikhe, aur ho jaane par install poochhe
-        time.sleep(1)
+        time.sleep(4)
         sh("cmd statusbar expand-notifications")
         time.sleep(2)
         shot("12b-notification")
@@ -171,8 +171,15 @@ if m:
         shot("15-versions")
         sh("input keyevent 4")
         time.sleep(3)
+        for _ in range(3):
+            swipe(.5, .3, .5, .85)
         shot("16-purane-ke-baad")
         want("Update", "1.0.0 ke baad")
+        sh("svc wifi enable; cmd wifi connect-network AndroidWifi open; svc data disable")  # emulator 3G par hota hai; ye kaam sirf Wi-Fi par chalta hai
+        for i in range(20):
+            time.sleep(3)
+            if "bytes from" in sh("ping -c1 -W2 github.com"):
+                break
         sh("input keyevent 3")
         time.sleep(3)
         print("WIFI:", sh(f"cmd jobscheduler run -f {PKG} 3").strip())
@@ -189,6 +196,7 @@ if m:
         shot("17-wifi")
         sh("cmd statusbar collapse")
         start()
+        shot("17b-update")
         tap_text("Update")
         for i in range(30):
             time.sleep(3)
