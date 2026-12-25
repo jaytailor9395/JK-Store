@@ -38,13 +38,13 @@ public final class GameActivity extends BaseActivity {
         bar.addView(back, dp(48), dp(48));
         score = text("0", 28, R.color.ink, true);
         bar.addView(score, lp(0, WRAP, 1, 10, 0, 0, 0));
-        life = text("♥♥♥", 22, R.color.accent, true);
+        life = text("♥♥♥♥♥", 22, R.color.accent, true);
         bar.addView(life);
         f.addView(bar, new FrameLayout.LayoutParams(MATCH, WRAP));
         start = button("Khelo", true);
         start.setTextSize(20);
         start.setOnClickListener(v -> { buzz(v); start.setVisibility(View.GONE); field.begin(); });
-        f.addView(start, new FrameLayout.LayoutParams(dp(200), dp(60), Gravity.CENTER));
+        f.addView(start, new FrameLayout.LayoutParams(dp(290), dp(60), Gravity.CENTER));
         setMorph(f, b);
         edgeToEdge(f, () -> { bar.setPadding(edge[0] + dp(8), edge[1] + dp(8), edge[2] + dp(20), 0); field.floor = edge[3]; });
     }
@@ -53,7 +53,7 @@ public final class GameActivity extends BaseActivity {
 
     void show(int s, int l) {
         score.setText(String.valueOf(s));
-        life.setText("♥♥♥".substring(0, l));
+        life.setText("♥♥♥♥♥".substring(0, l));
         life.setContentDescription(l + " life");
     }
 
@@ -82,7 +82,7 @@ public final class GameActivity extends BaseActivity {
         private final int[] tones = new int[INK.length];
         private float x = -1, want;
         private long last, next;
-        private int score, life = 3;
+        private int score, life = 5;
         private float pop;
         int floor;
         boolean live;
@@ -97,7 +97,7 @@ public final class GameActivity extends BaseActivity {
         }
 
         void begin() {
-            if (life <= 0 || !live) { score = 0; life = 3; all.clear(); }
+            if (life <= 0 || !live) { score = 0; life = 5; all.clear(); }
             live = true;
             last = next = 0;
             a.show(score, life);
@@ -135,7 +135,7 @@ public final class GameActivity extends BaseActivity {
         }
 
         private void step(long now, float dt, float w, float h, float base, float s) {
-            float fast = 1 + score / 40f;
+            float fast = .7f + score / 40f;
             if (now > next) {
                 next = now + (long) (900 / Math.min(2.6f, fast));
                 Drop q = new Drop();

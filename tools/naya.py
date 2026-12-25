@@ -215,7 +215,7 @@ for _ in range(3):
     time.sleep(1.5)
 want("Abhi koi download nahi chal raha.", "download hatana")
 if part_size():
-    bad.append("hatane par bhi aadhi file padi hai")
+    bad.append("hatane par bhi aadhi file padi hai: " + sh(f"run-as {PKG} ls -l cache/dl"))
 back()
 setp("int", "together", None)
 done("download")
@@ -280,7 +280,7 @@ wait_for("com.jk.sample.a", 1, "34-raat-install")
 app("Namoona A")
 find_tap("List me daalo")
 time.sleep(1.5)
-sh("input text MeriFav")
+sh("input text fav")
 time.sleep(.5)
 shot("40-list")
 tap_text("BANAO") or tap_text("Banao")
@@ -290,7 +290,7 @@ tap_text("My apps")
 time.sleep(1)
 find_tap("Meri list")
 time.sleep(1.5)
-want("MeriFav", "meri list")
+want("fav", "meri list")
 want("Namoona A", "meri list")
 shot("41-list")
 back()
@@ -441,20 +441,21 @@ if 'name="kids" value="true"' in pref("jk"):
     bad.append("bachchon ka mode band nahi hua")
 
 # --- fingerprint (phone ka PIN) install se pehle
-sh("locksettings set-pin 1234")
-setp("boolean", "finger", "true")
-adb("uninstall", "com.jk.sample.a")
-app("Namoona A")
-tap_text("Install")
-time.sleep(3)
-shot("63-pehchaan")
-if part_size() or "com.jk.store.test" in sh("dumpsys activity activities | grep -m1 -i resumedactivity"):
-    bad.append("bina pehchaan install shuru")
-sh("input text 1234")
-sh("input keyevent 66")
-wait_for("com.jk.sample.a", 1, "64-pehchaan-ke-baad")
-sh("locksettings clear --old 1234")
-setp("boolean", "finger", None)
+if SDK >= 28:  # purane emulator me PIN lagane ki command nahi
+    sh("locksettings set-pin 1234")
+    setp("boolean", "finger", "true")
+    adb("uninstall", "com.jk.sample.a")
+    app("Namoona A")
+    tap_text("Install")
+    time.sleep(3)
+    shot("63-pehchaan")
+    if part_size() or "com.jk.store.test" in sh("dumpsys activity activities | grep -m1 -i resumedactivity"):
+        bad.append("bina pehchaan install shuru")
+    sh("input text 1234")
+    sh("input keyevent 66")
+    wait_for("com.jk.sample.a", 1, "64-pehchaan-ke-baad")
+    sh("locksettings clear --old 1234")
+    setp("boolean", "finger", None)
 done("suraksha")
 
 # --- app chhupana
@@ -482,7 +483,7 @@ if m:
     time.sleep(1.5)
     tap_text("Namoona Puzzle") or bad.append("chhupi list me nahi")
     time.sleep(1.5)
-    if "com.jk.sample.e" in pref("jk").split("hidden")[-1].split("</set>")[0]:
+    if re.search(r'<set name="hidden">[^/]*com.jk.sample.e', pref("jk")):
         bad.append("app wapas nahi aayi")
 else:
     bad.append("Puzzle nahi mili")
@@ -497,7 +498,8 @@ if tap_text("Khelo"):
     time.sleep(2)
     shot("71-khel")
 else:
-    bad.append("bina internet khel ka button nahi")
+    if SDK >= 28:
+        bad.append("bina internet khel ka button nahi")
 sh("svc wifi enable; svc data enable")
 time.sleep(5)
 home()

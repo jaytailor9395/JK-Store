@@ -70,6 +70,7 @@ final class Catalog {
             List<App> fresh = null;
             try {
                 fresh = fetch(c);
+                Installer.sweep(c);
             } catch (Exception e) {
                 Diary.fail("catalog", e);
             }

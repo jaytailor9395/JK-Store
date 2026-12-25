@@ -146,6 +146,12 @@ final class Installer {
 
     private static File file(Context c, App a) { return new File(new File(c.getCacheDir(), "dl"), a.pkg + "-" + a.versionCode + ".part"); }
 
+    /** Hafte bhar se padi aadhi files hatao. */
+    static void sweep(Context c) {
+        File[] all = new File(c.getCacheDir(), "dl").listFiles();
+        if (all != null) for (File f : all) if (System.currentTimeMillis() - f.lastModified() > 7 * 86400000L) f.delete();
+    }
+
     /** Poori file pehle se phone me hai (raat ko aa chuki)? */
     static boolean ready(Context c, App a) { return a.size > 0 && file(c, a).length() == a.size; }
 

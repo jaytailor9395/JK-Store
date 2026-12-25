@@ -103,7 +103,7 @@ public final class CompareActivity extends PageActivity {
         n.setMaxLines(2);
         n.setMinLines(2);
         c.addView(n, lp(MATCH, WRAP, 0, 4, 10, 4, 8));
-        c.addView(actionButton(a, false));
+        c.addView(actionButton(a, false), lp(MATCH, WRAP, 0, 8, 0, 8, 0));
         ic.setOnClickListener(v -> openDetail(a, ic, ic));
         top.addView(c, new LinearLayout.LayoutParams(0, WRAP, 1));
     }
