@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """50 naye feature ka test: download rokna, chhota update, purana version, khel, bachchon ka mode, look."""
-import re, sys, time
+import os, re, sys, time
 from phone import *
 
 SDK = int(sh("getprop ro.build.version.sdk"))
@@ -146,6 +146,50 @@ if "com.jk.sample.d" in sh(f"run-as {PKG} ls cache/dl"):  # baaki ki aadhi files
     bad.append("hatane par bhi aadhi file padi hai: " + sh(f"run-as {PKG} ls -l cache/dl"))
 back()
 setp("int", "together", None)
+# --- badi file: upar notification me chalta download; app se bahar jaane par bhi chale
+app("Namoona Puzzle")
+if tap_text("Install"):
+    time.sleep(3)
+    n = sh("dumpsys notification --noredact").split("mArchive")[0]
+    if "Namoona Puzzle download ho rahi hai" not in n:
+        bad.append("chalte download ki notification nahi")
+    sh("input keyevent 3")
+    time.sleep(1)
+    one = part_size()
+    time.sleep(15)
+    two = part_size()
+    print("BAHAR:", one, two)
+    if two <= one:
+        bad.append(f"app se bahar jaate hi download ruka: {one} {two}")
+    if "Loads" not in sh(f"dumpsys activity services {PKG}"):
+        bad.append("peeche ki service nahi")
+    sh("cmd statusbar expand-notifications")
+    time.sleep(2)
+    shot("23b-notification")
+    if tap_text("Roko") or tap_text("ROKO"):
+        time.sleep(2)
+        one = part_size()
+        time.sleep(3)
+        print("NOTIFICATION SE ROKO:", one, part_size())
+        if part_size() != one:
+            bad.append("notification ka Roko nahi chala")
+        shot("23c-ruka")
+        if "Loads" in sh(f"dumpsys activity services {PKG} | grep ServiceRecord"):
+            bad.append("rukne par bhi service chal rahi hai")
+        if tap_text("Aage badhao") or tap_text("AAGE BADHAO"):
+            time.sleep(3)
+            if part_size() <= one:
+                bad.append("notification ka Aage badhao nahi chala")
+        if tap_text("Hatao") or tap_text("HATAO"):
+            time.sleep(3)
+            if "com.jk.sample.e" in sh(f"run-as {PKG} ls cache/dl"):
+                bad.append("notification ka Hatao nahi chala")
+            if "Namoona Puzzle" in sh("dumpsys notification --noredact").split("mArchive")[0]:
+                bad.append("hatane par bhi notification padi hai")
+    sh("cmd statusbar collapse")
+    home()
+else:
+    bad.append("Puzzle ka Install nahi")
 done("download")
 
 # --- chhota update
@@ -181,13 +225,40 @@ if has("com.jk.sample.b") != 1:
     bad.append("purana version nahi laga")
 app("Namoona B")
 shot("33-purana-laga")
-want("Open", "purane version ke baad")
-find_tap("Naya version wapas dikhao")
-time.sleep(1.5)
+want("Update", "purane version ke baad bhi naya milna chahiye")
+want("Uninstall", "purane version ke baad")
 find_tap("Ye version mat dikhao")
-time.sleep(1)
+time.sleep(1.5)
 if 'name="skip_com.jk.sample.b" value="2"' not in pref("jk"):
     bad.append("version chhodna yaad nahi raha")
+find_tap("Naya version wapas dikhao")
+time.sleep(1)
+# Wi-Fi ka kaam: purana khud chuna hai, to naya sirf download ho, lage nahi
+sh("input keyevent 3")
+time.sleep(4)
+if "/3" not in sh(f"dumpsys jobscheduler | grep '{PKG}' | grep -o 'JOB #[^ ]*'"):
+    bad.append("Wi-Fi wala kaam nahi laga")
+print("WIFI:", sh(f"cmd jobscheduler run -f {PKG} 3").strip())
+for _ in range(20):
+    time.sleep(2)
+    if "Namoona B download ho gayi" in sh("dumpsys notification --noredact"):
+        break
+else:
+    bad.append("Wi-Fi par naya version download nahi hua")
+if has("com.jk.sample.b") != 1:
+    bad.append("khud chuna purana version apne aap badal gaya")
+app("Namoona B")
+shot("33b-update")
+tap_text("Update") or bad.append("Update button nahi")
+wait_for("com.jk.sample.b", 2, "33c-wapas-naya")
+# purani JK Store ka nishan: us phone me bhi Update wapas aaye
+adb("uninstall", "com.jk.sample.b")
+adb("install", "tools/testdata/b1.apk") if os.path.exists("tools/testdata/b1.apk") else None
+if has("com.jk.sample.b") == 1:
+    setp("long", "skip_com.jk.sample.b", 2)
+    setp("boolean", "old_fixed", None)
+    app("Namoona B")
+    want("Update", "purani JK Store se aaye phone me")
 done("version")
 
 # --- raat ka download

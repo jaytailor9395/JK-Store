@@ -46,7 +46,8 @@ Naya version aate hi store khud dekhta hai ki purane se kitna badla. Kam badla h
 
 ## Notifications aur auto update
 - App band ho tab bhi lagbhag har ghante list check hoti hai. Naya version ya nayi app mile to notification aati hai. Battery saver me der ho sakti hai.
-- Auto update Android 12+ par, Wi-Fi par, screen band hone par, aur sirf un apps ka jo JK Store se install hui hain. Baaki me notification dabakar Update karna hota hai.
+- Naya version Wi-Fi milte hi apne aap download hota hai. Android 12+ par screen band hone par khud lag bhi jaata hai (sirf un apps ka jo JK Store se install hui hain). Baaki me notification dabakar install karna hota hai.
+- Jis app ka purana version khud lagaya ho, wo apne aap naya nahi hoti. Update button dikhta rehta hai.
 
 ## Banner
 `store/banners.json` me list likho. Khali ho to sabse nayi app khud banner ban jaati hai.

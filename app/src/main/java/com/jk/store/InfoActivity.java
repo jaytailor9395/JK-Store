@@ -25,7 +25,7 @@ public final class InfoActivity extends PageActivity {
         {"App kaise install karun?", "App ke saamne Install dabao. Download poora hote hi Android poochega, wahan Install dabao. Button Open ban jaye to app taiyar hai."},
         {"\"Allow\" kyun maangta hai?", "Android har store se pehli baar ye permission maangta hai. JK Store ke liye ek baar Allow karo, phir dobara nahi poochega."},
         {"Update kaise milega?", "Naya version aate hi notification aur ghanti par nishan aata hai. My apps me Update ya Update all dabao."},
-        {"Auto update kab chalta hai?", "Android 12 ya naye phone me, Wi-Fi par, jab screen band ho. Sirf un apps ka jo JK Store se install hui hain."},
+        {"Auto update kab chalta hai?", "Wi-Fi milte hi naya version download hota hai, upar notification me dikhta hai. Android 12 ya naye phone me screen band hone par khud lag jaata hai. Baaki me notification dabakar install karo."},
         {"Download ruk jaye to?", "Internet check karo aur Install dobara dabao. Phir bhi na ho to Settings me Cache saaf karo."},
         {"\"Alag key\" wali galti kya hai?", "Phone me us app ki purani copy kisi aur jagah ki hai. Use uninstall karke JK Store se install karo. Uninstall se us app ka data hat jaata hai."},
         {"Notification nahi aa rahi?", "Settings me Notifications on karo aur Shaant samay dekho. Battery saver me khabar der se aa sakti hai."},
@@ -33,7 +33,7 @@ public final class InfoActivity extends PageActivity {
     };
     /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
     private static final String[][] CHANGES = {
-        {"1.0.1", "Version history ab apne alag page par"},
+        {"1.0.1", "Version history ab apne alag page par", "Purana version lagane ke baad bhi Update button", "Download upar notification me, app band hone par bhi chalta hai", "Wi-Fi milte hi naya version apne aap download"},
         {"1.0.0", "Apps install, update aur uninstall", "Search, categories aur bada banner", "Download ka naya morph animation", "Notifications aur auto update",
             "Hinglish, English, Hindi aur Gujarati", "Chhe rang, dark theme aur app lock", "Profile, Help aur Community", "Category page aur vibhag wali Settings", "My apps me version ka safar aur chuni hui update", "Poore app ka log",
             "Khinchti search patti, Aaj ki app aur Top 10", "Bol kar search, sujhaav aur galat spelling par bhi sahi app", "QR se share, save ki hui apps aur version history", "Widget, badge, backup aur tiranga icon",

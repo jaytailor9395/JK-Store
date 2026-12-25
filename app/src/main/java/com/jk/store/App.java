@@ -151,6 +151,9 @@ final class App {
     /** "Ye version mat dikhao": sirf isi version ke liye; agla aate hi phir dikhega. */
     boolean skipped(Context c) { return UpdateJob.prefs(c).getLong("skip_" + pkg, -1) == versionCode; }
 
+    /** Khud purana version lagaya: Update button dikhega, par apne aap naya nahi lagega. */
+    boolean keptOld(Context c) { return UpdateJob.prefs(c).getLong("old_" + pkg, -1) == versionCode; }
+
     /** Phone wali file se naya version banane ka chhota rasta, ho to. */
     Delta delta(Context c) {
         long v = installed(c);

@@ -1,5 +1,8 @@
 JK Store 1.0.1
 - Version history: app ke page par ab ek chhoti patti. Poori list apne alag page par, har version dabane par khulta hai
+- Purana version lagane ke baad ab Update button dikhta hai (pehle naya version chhup jaata tha)
+- Download upar notification me: kitna hua, speed, Roko aur Hatao. App se bahar jaane par bhi chalta rehta hai
+- Auto update: Wi-Fi milte hi naya version apne aap download, screen chalu ho tab bhi
 
 JK Store 1.0.0
 - Security aur App Health: 11 scan, do alag score, live naap, crash aur atakne ka record, history, PDF report, safe auto-fix

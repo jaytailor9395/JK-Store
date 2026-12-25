@@ -4213,5 +4213,55 @@
 "Version history now has its own page",
 "वर्शन हिस्ट्री अब अपने अलग पेज पर",
 "વર્ઝન હિસ્ટ્રી હવે પોતાના અલગ પેજ પર"
+],
+"%s ka download ruka hai": [
+"%s download is paused",
+"%s का डाउनलोड रुका है",
+"%s નું ડાઉનલોડ રોકાયું છે"
+],
+"%s download ho rahi hai": [
+"Downloading %s",
+"%s डाउनलोड हो रहा है",
+"%s ડાઉનલોડ થઈ રહી છે"
+],
+"aur %d line me": [
+"%d more in queue",
+"और %d कतार में",
+"બીજી %d લાઇનમાં"
+],
+"Naya version apne aap nahi lagega. Jab chaho, Update button se wapas naya lagao.": [
+"The newer version won't install by itself. Use the Update button whenever you want it back.",
+"नया वर्शन अपने आप नहीं लगेगा। जब चाहें, अपडेट बटन से वापस नया लगाएँ।",
+"નવું વર્ઝન આપમેળે નહીં લાગે. જ્યારે ઇચ્છો ત્યારે અપડેટ બટનથી ફરી નવું લગાવો."
+],
+"Version history kholo aur 'Ye version lagao' dabao. Data nahi lagega.": [
+"Open Version history and tap 'Install this version'. No data needed.",
+"वर्शन हिस्ट्री खोलें और 'यह वर्शन लगाएँ' दबाएँ। डेटा नहीं लगेगा।",
+"વર્ઝન હિસ્ટ્રી ખોલો અને 'આ વર્ઝન લગાવો' દબાવો. ડેટા નહીં વપરાય."
+],
+"Wi-Fi milte hi download. Android 12 se khud lag bhi jaata hai.": [
+"Downloads as soon as there's Wi-Fi. Installs by itself on Android 12 and newer.",
+"वाई-फ़ाई मिलते ही डाउनलोड। Android 12 से खुद लग भी जाता है।",
+"વાઇ-ફાઇ મળતાં જ ડાઉનલોડ. Android 12 થી આપમેળે લાગી પણ જાય છે."
+],
+"Wi-Fi milte hi naya version download hota hai, upar notification me dikhta hai. Android 12 ya naye phone me screen band hone par khud lag jaata hai. Baaki me notification dabakar install karo.": [
+"New versions download as soon as there's Wi-Fi, shown in a notification. On Android 12 or newer they install by themselves when the screen is off. On older phones, tap the notification to install.",
+"वाई-फ़ाई मिलते ही नया वर्शन डाउनलोड होता है, ऊपर नोटिफ़िकेशन में दिखता है। Android 12 या नए फ़ोन में स्क्रीन बंद होने पर खुद लग जाता है। बाकी में नोटिफ़िकेशन दबाकर इंस्टॉल करें।",
+"વાઇ-ફાઇ મળતાં જ નવું વર્ઝન ડાઉનલોડ થાય છે, ઉપર નોટિફિકેશનમાં દેખાય છે. Android 12 કે નવા ફોનમાં સ્ક્રીન બંધ થતાં આપમેળે લાગી જાય છે. બાકીમાં નોટિફિકેશન દબાવીને ઇન્સ્ટોલ કરો."
+],
+"Purana version lagane ke baad bhi Update button": [
+"Update button stays after installing an older version",
+"पुराना वर्शन लगाने के बाद भी अपडेट बटन",
+"જૂનું વર્ઝન લગાવ્યા પછી પણ અપડેટ બટન"
+],
+"Download upar notification me, app band hone par bhi chalta hai": [
+"Downloads show in a notification and continue outside the app",
+"डाउनलोड ऊपर नोटिफ़िकेशन में, ऐप से बाहर भी चलता है",
+"ડાઉનલોડ ઉપર નોટિફિકેશનમાં, એપની બહાર પણ ચાલે છે"
+],
+"Wi-Fi milte hi naya version apne aap download": [
+"New versions download as soon as there's Wi-Fi",
+"वाई-फ़ाई मिलते ही नया वर्शन अपने आप डाउनलोड",
+"વાઇ-ફાઇ મળતાં જ નવું વર્ઝન આપમેળે ડાઉનલોડ"
 ]
 }

@@ -80,6 +80,7 @@ final class Installer {
         Diary.note("DOWNLOAD", a.pkg + " " + a.versionName + (s == PAUSED ? " aage badha" : " shuru, " + a.sizeText()));
         tick();
         pump(c);
+        Loads.begin(c);
     }
 
     /** Jagah ho to line ka agla. */
@@ -141,10 +142,13 @@ final class Installer {
         Job j = new Job(a, quiet, hold);
         synchronized (JOBS) { JOBS.put(a.pkg, j); }
         Diary.note("DOWNLOAD", a.pkg + " " + a.versionName + " shuru, " + a.sizeText());
+        Loads.begin(context);
         work(context.getApplicationContext(), j);
     }
 
     private static File file(Context c, App a) { return new File(new File(c.getCacheDir(), "dl"), a.pkg + "-" + a.versionCode + ".part"); }
+
+    static void drop(Context c, String pkg, long code) { new File(new File(c.getCacheDir(), "dl"), pkg + "-" + code + ".part").delete(); }
 
     /** Hafte bhar se padi aadhi files hatao. */
     static void sweep(Context c) {
@@ -173,9 +177,11 @@ final class Installer {
             PackageInfo info = c.getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
             if (info == null || !a.pkg.equals(info.packageName)) throw new Wrong("package mismatch");
             install(c, a, f, j.quiet);
+            keep = j.quiet; // Android mana kare to file dobara na laani pade; lagte hi hat jaati hai
         } catch (Exception e) {
             Diary.fail("install", e);
-            keep = !(e instanceof Wrong) && !put && f.length() > 0; // internet gaya: jitna aaya utna bacha rahe
+            keep = !(e instanceof Wrong) && (!put || j.quiet) && f.length() > 0; // internet gaya: jitna aaya utna bacha rahe
+            if (put && j.quiet) UpdateJob.askFirst(c, a.pkg, a.versionCode, false);
             if (!j.quiet && !j.hold) toast(c, keep ? Lang.f("%s: internet ruk gaya. Aage badhao dabaoge to wahin se chalega.", a.name)
                     : Lang.f("%s: download nahi ho paya. Internet check karke dobara try karo.", a.name));
             set(a.pkg, keep && !j.quiet && !j.hold ? PAUSED : IDLE);
@@ -285,7 +291,7 @@ final class Installer {
                 for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
                 s.fsync(out);
             }
-            Intent i = new Intent(c, InstallReceiver.class).putExtra("pkg", a.pkg).putExtra("name", a.name).putExtra("quiet", quiet).putExtra("size", a.size)
+            Intent i = new Intent(c, InstallReceiver.class).putExtra("pkg", a.pkg).putExtra("name", a.name).putExtra("quiet", quiet).putExtra("size", a.size).putExtra("code", a.versionCode)
                     .putExtra("from", a.installed(c) < 0 ? "" : a.installedName(c)).putExtra("to", a.versionName);
             s.commit(PendingIntent.getBroadcast(c, id, i,
                     PendingIntent.FLAG_UPDATE_CURRENT | Compat.MUTABLE).getIntentSender());
