@@ -32,6 +32,8 @@ def give(path, name):
 
 fresh()
 start()
+time.sleep(8)
+popup()
 # 1. bahar se lagi app
 adb("install", "tools/testdata/c2.apk")
 app("Namoona C")
@@ -41,7 +43,7 @@ print("PEHLE:", source("com.jk.sample.c"))
 find_tap("JK Store se verify karo")
 for i in range(12):
     time.sleep(2)
-    if i == 1:
+    if i == 0:
         shot("s2-verify")
     if source("com.jk.sample.c") == PKG:
         break
