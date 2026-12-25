@@ -174,7 +174,7 @@ sh("input keyevent 3")
 time.sleep(1.5)
 sh("svc wifi disable; svc data disable")
 time.sleep(4)
-if "bytes from" not in sh("ping -c1 -W2 github.com"):
+if SDK >= 28 and "bytes from" not in sh("ping -c1 -W2 github.com"):  # purana emulator svc se poora offline nahi hota
     home()
     part("Security aur App Health")
     scan("Network Security Scan", 120)
