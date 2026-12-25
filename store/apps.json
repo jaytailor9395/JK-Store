@@ -2,9 +2,9 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "label": "JK Car Game",
-   "versionCode": 7,
-   "versionName": "1.0.6",
+   "name": "JK Car Game",
+   "versionCode": 8,
+   "versionName": "1.0.7",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -15,15 +15,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 115243755,
-   "sha256": "47bae7b731a48e65c693f55af47db384f2336dc234b8c1690388fcef3e9a1c88",
-   "name": "JK Car Game",
-   "assetId": 942102661,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.6/JK-Car-Game.apk",
-   "updated": "2026-12-25T18:27:32Z",
-   "whatsNew": "What is new in 1.0.6\r\n\r\n- Tractor, JCB and fire engine\r\n- JK Mall with lift and escalator, cinema, hospital, bank and gym\r\n- Diamond polishing, saree market, farm and fire brigade work\r\n- Food delivery with star rating\r\n- Buy old vehicles, repair and sell them\r\n- Puncture: change the tyre yourself\r\n- Dog or cat that walks with you\r\n- Wedding procession with band and dance\r\n- Gilli danda, marbles and kabaddi\r\n- Play with a friend on the same Wi-Fi or hotspot, and a Top 10 list\r\n- 10 new story chapters",
-   "downloads": 49,
+   "size": 115239659,
+   "sha256": "04a7f4ed31ea0b284cd850093046ff754ece591a04bb729863070e221fdfb1f7",
+   "label": "JK Car Game",
+   "assetId": 942200570,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.7/JK-Car-Game.apk",
+   "updated": "2026-12-25T18:50:26Z",
+   "whatsNew": "What is new in 1.0.7\r\n\r\n- The game opens only when it is installed from JK Store\r\n- The 5 minute time is gone\r\n- Every new version must be updated before playing\r\n- Coins, vehicles and story stay as they are",
+   "downloads": 54,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "What is new in 1.0.7\r\n\r\n- The game opens only when it is installed from JK Store\r\n- The 5 minute time is gone\r\n- Every new version must be updated before playing\r\n- Coins, vehicles and story stay as they are",
+     "updated": "2026-12-25T18:50:26Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.7/JK-Car-Game.apk",
+     "assetId": 942200570,
+     "versionCode": 8,
+     "versionName": "1.0.7",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 115239659,
+     "sha256": "04a7f4ed31ea0b284cd850093046ff754ece591a04bb729863070e221fdfb1f7"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -195,7 +217,15 @@
     "store/com.jk.cargame/screenshots/7.jpg?v=1069c120",
     "store/com.jk.cargame/screenshots/8.jpg?v=b35bfa84"
    ],
-   "deltaKey": "65a484387ca5-47bae7b731a4"
+   "deltaKey": "47bae7b731a4-04a7f4ed31ea",
+   "deltas": [
+    {
+     "from": 7,
+     "fromSha": "47bae7b731a48e65c693f55af47db384f2336dc234b8c1690388fcef3e9a1c88",
+     "size": 257401,
+     "url": "store/com.jk.cargame/delta/47bae7b731a4-04a7f4ed31ea.jkp"
+    }
+   ]
   },
   {
    "package": "com.jk.ludo",
@@ -215,7 +245,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.0/JK-Ludo.apk",
    "updated": "2026-12-25T18:09:09Z",
    "whatsNew": "First release of JK Ludo.\r\n- Original Ludo rules, and a Custom mode with 8 rules to turn on or off\r\n- Computer at Easy, Hard and Master level\r\n- 2 to 4 on one phone: choose a player, a computer or an empty seat for each colour\r\n- Rooms: send a 6 digit code and play on your own phones\r\n- Every game saves by itself, with backup and restore\r\n- 22 festival themes, own music and sounds\r\n- English and Gujarati",
-   "downloads": 2,
+   "downloads": 3,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -253,7 +283,7 @@
   },
   {
    "package": "com.jk.store",
-   "name": "JK Store",
+   "label": "JK Store",
    "versionCode": 3,
    "versionName": "1.0.2",
    "minSdk": 24,
@@ -273,12 +303,12 @@
    ],
    "size": 450246,
    "sha256": "638243936ffa0fffce1a628f6eda8d015df6db928fbcdc2cd30d1ba305eeb1fa",
-   "label": "JK Store",
+   "name": "JK Store",
    "assetId": 942132678,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.2/JK-Store.apk",
    "updated": "2026-12-25T18:34:40Z",
    "whatsNew": "- Trailer have app na page par j chale\r\n- Wi-Fi par jate chalu, awaaz vagar\r\n- Awaaz, aagal-pachhal ane full screen button\r\n- Settings ma trailer jate chalu ke bandh",
-   "downloads": 20,
+   "downloads": 26,
    "history": [
     {
      "package": "com.jk.store",
