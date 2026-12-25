@@ -2,9 +2,9 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "label": "JK Car Game",
-   "versionCode": 6,
-   "versionName": "1.0.5",
+   "name": "JK Car Game",
+   "versionCode": 7,
+   "versionName": "1.0.6",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -15,15 +15,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 114861960,
-   "sha256": "65a484387ca53880f334ff10dc90535300d7ae48c981b5e039a5c8706633a841",
-   "name": "JK Car Game",
-   "assetId": 941863192,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.5/JK-Car-Game.apk",
-   "updated": "2026-12-25T17:33:14Z",
-   "whatsNew": "- Your own phone, a friend and long talks\r\n- Boat on the Tapi and fishing\r\n- Go inside your house, shop and garage\r\n- BRTS and shops in Amroli and Mota Varachha\r\n- Garba, fireworks, kites, Holi\r\n- Monsoon water, traffic police, licence and helmet\r\n- Stitch and sell your own clothes\r\n- People get on and off the train\r\n- JK Store timer on India time from the server",
+   "size": 115243755,
+   "sha256": "47bae7b731a48e65c693f55af47db384f2336dc234b8c1690388fcef3e9a1c88",
+   "label": "JK Car Game",
+   "assetId": 942102661,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.6/JK-Car-Game.apk",
+   "updated": "2026-12-25T18:27:32Z",
+   "whatsNew": "What is new in 1.0.6\r\n\r\n- Tractor, JCB and fire engine\r\n- JK Mall with lift and escalator, cinema, hospital, bank and gym\r\n- Diamond polishing, saree market, farm and fire brigade work\r\n- Food delivery with star rating\r\n- Buy old vehicles, repair and sell them\r\n- Puncture: change the tyre yourself\r\n- Dog or cat that walks with you\r\n- Wedding procession with band and dance\r\n- Gilli danda, marbles and kabaddi\r\n- Play with a friend on the same Wi-Fi or hotspot, and a Top 10 list\r\n- 10 new story chapters",
    "downloads": 49,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "What is new in 1.0.6\r\n\r\n- Tractor, JCB and fire engine\r\n- JK Mall with lift and escalator, cinema, hospital, bank and gym\r\n- Diamond polishing, saree market, farm and fire brigade work\r\n- Food delivery with star rating\r\n- Buy old vehicles, repair and sell them\r\n- Puncture: change the tyre yourself\r\n- Dog or cat that walks with you\r\n- Wedding procession with band and dance\r\n- Gilli danda, marbles and kabaddi\r\n- Play with a friend on the same Wi-Fi or hotspot, and a Top 10 list\r\n- 10 new story chapters",
+     "updated": "2026-12-25T18:27:32Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.6/JK-Car-Game.apk",
+     "assetId": 942102661,
+     "versionCode": 7,
+     "versionName": "1.0.6",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 115243755,
+     "sha256": "47bae7b731a48e65c693f55af47db384f2336dc234b8c1690388fcef3e9a1c88"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -173,7 +195,7 @@
     "store/com.jk.cargame/screenshots/7.jpg?v=1069c120",
     "store/com.jk.cargame/screenshots/8.jpg?v=b35bfa84"
    ],
-   "deltaKey": "ba7840ca8f75-65a484387ca5"
+   "deltaKey": "65a484387ca5-47bae7b731a4"
   },
   {
    "package": "com.jk.ludo",
@@ -193,7 +215,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.0/JK-Ludo.apk",
    "updated": "2026-12-25T18:09:09Z",
    "whatsNew": "First release of JK Ludo.\r\n- Original Ludo rules, and a Custom mode with 8 rules to turn on or off\r\n- Computer at Easy, Hard and Master level\r\n- 2 to 4 on one phone: choose a player, a computer or an empty seat for each colour\r\n- Rooms: send a 6 digit code and play on your own phones\r\n- Every game saves by itself, with backup and restore\r\n- 22 festival themes, own music and sounds\r\n- English and Gujarati",
-   "downloads": 1,
+   "downloads": 2,
    "history": [
     {
      "package": "com.jk.ludo",
