@@ -22,7 +22,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.7/JK-Car-Game.apk",
    "updated": "2026-12-25T18:50:26Z",
    "whatsNew": "What is new in 1.0.7\r\n\r\n- The game opens only when it is installed from JK Store\r\n- The 5 minute time is gone\r\n- Every new version must be updated before playing\r\n- Coins, vehicles and story stay as they are",
-   "downloads": 54,
+   "downloads": 60,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -229,7 +229,7 @@
   },
   {
    "package": "com.jk.ludo",
-   "label": "JK Ludo",
+   "name": "JK Ludo",
    "versionCode": 1,
    "versionName": "1.0.0",
    "minSdk": 24,
@@ -238,22 +238,22 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 968494,
-   "sha256": "1bf73d7a30f7fd351a76b996dce113a5a39e35c490e29249a168c8a2b8c53d1c",
-   "name": "JK Ludo",
-   "assetId": 942024627,
+   "size": 1541996,
+   "sha256": "72c045fc01a72f5eff6c8d4fcff246729f1602258c0a8eb14cbf069ec54f653b",
+   "label": "JK Ludo",
+   "assetId": 942261462,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.0/JK-Ludo.apk",
-   "updated": "2026-12-25T18:09:09Z",
+   "updated": "2026-12-25T19:03:35Z",
    "whatsNew": "First release of JK Ludo.\r\n- Original Ludo rules, and a Custom mode with 8 rules to turn on or off\r\n- Computer at Easy, Hard and Master level\r\n- 2 to 4 on one phone: choose a player, a computer or an empty seat for each colour\r\n- Rooms: send a 6 digit code and play on your own phones\r\n- Every game saves by itself, with backup and restore\r\n- 22 festival themes, own music and sounds\r\n- English and Gujarati",
-   "downloads": 4,
+   "downloads": 0,
    "history": [
     {
      "package": "com.jk.ludo",
      "label": "JK Ludo",
      "whatsNew": "First release of JK Ludo.\r\n- Original Ludo rules, and a Custom mode with 8 rules to turn on or off\r\n- Computer at Easy, Hard and Master level\r\n- 2 to 4 on one phone: choose a player, a computer or an empty seat for each colour\r\n- Rooms: send a 6 digit code and play on your own phones\r\n- Every game saves by itself, with backup and restore\r\n- 22 festival themes, own music and sounds\r\n- English and Gujarati",
-     "updated": "2026-12-25T18:09:09Z",
+     "updated": "2026-12-25T19:03:35Z",
      "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.0/JK-Ludo.apk",
-     "assetId": 942024627,
+     "assetId": 942261462,
      "versionCode": 1,
      "versionName": "1.0.0",
      "minSdk": 24,
@@ -262,8 +262,8 @@
       "android.permission.INTERNET",
       "android.permission.VIBRATE"
      ],
-     "size": 968494,
-     "sha256": "1bf73d7a30f7fd351a76b996dce113a5a39e35c490e29249a168c8a2b8c53d1c"
+     "size": 1541996,
+     "sha256": "72c045fc01a72f5eff6c8d4fcff246729f1602258c0a8eb14cbf069ec54f653b"
     }
    ],
    "developer": "JK",
@@ -308,7 +308,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.2/JK-Store.apk",
    "updated": "2026-12-25T18:34:40Z",
    "whatsNew": "- Trailer have app na page par j chale\r\n- Wi-Fi par jate chalu, awaaz vagar\r\n- Awaaz, aagal-pachhal ane full screen button\r\n- Settings ma trailer jate chalu ke bandh",
-   "downloads": 28,
+   "downloads": 32,
    "history": [
     {
      "package": "com.jk.store",
