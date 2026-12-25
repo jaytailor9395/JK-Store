@@ -64,6 +64,15 @@ def save_icon(apk, badging, pkg):
                 f.write(z.read(pick))
 
 
+def fresh(path):
+    """Photo ke link me uska fingerprint: photo badle to link badle, tab har phone nayi photo khud laata hai."""
+    f = os.path.join(ROOT, path)
+    if not path.startswith("store/") or not os.path.isfile(f):
+        return path  # bahar ka link ya pehle se ?v= wala
+    with open(f, "rb") as x:
+        return f"{path}?v={hashlib.sha256(x.read()).hexdigest()[:8]}"
+
+
 def details(pkg):
     """Hand-written info aur photos."""
     d = os.path.join(STORE, pkg)
@@ -75,16 +84,16 @@ def details(pkg):
         out = {k: raw[k] for k in ("name", "developer", "category", "summary", "description", "video", "kids") if raw.get(k)}
     for n in ("icon.png", "auto-icon.png", "auto-icon.webp"):
         if os.path.exists(os.path.join(d, n)):
-            out["icon"] = f"store/{pkg}/{n}"
+            out["icon"] = fresh(f"store/{pkg}/{n}")
             break
     for n in ("before", "after"):  # "pehle aur baad me" ki do photo
         hit = [p for e in ("png", "jpg", "jpeg", "webp") for p in glob.glob(os.path.join(d, f"{n}.{e}"))]
         if hit:
-            out[n] = os.path.relpath(hit[0], ROOT).replace(os.sep, "/")
+            out[n] = fresh(os.path.relpath(hit[0], ROOT).replace(os.sep, "/"))
     if "video" not in out and os.path.exists(os.path.join(d, "trailer.mp4")):
         out["video"] = f"store/{pkg}/trailer.mp4"
     shots = sorted(s for e in ("png", "jpg", "jpeg", "webp") for s in glob.glob(os.path.join(d, "screenshots", "*." + e)))
-    out["screenshots"] = [os.path.relpath(s, ROOT).replace(os.sep, "/") for s in shots]
+    out["screenshots"] = [fresh(os.path.relpath(s, ROOT).replace(os.sep, "/")) for s in shots]
     return out
 
 
@@ -266,7 +275,7 @@ if __name__ == "__main__":
     contact["site"] = contact.get("site") or site()
     casts, fests = news("broadcast.json", CAST, was.get("broadcast", []), failed), news("festivals.json", FEST, was.get("festivals", []), failed)
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"apps": apps, "banners": load("banners.json", []), "reviews": conf, "contact": contact,
+        json.dump({"apps": apps, "banners": [{**b, "image": fresh(b["image"])} if isinstance(b, dict) and b.get("image") else b for b in load("banners.json", [])], "reviews": conf, "contact": contact,
                    "festivals": fests, "broadcast": casts}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"{len(apps)} apps store me hain")
