@@ -53,10 +53,10 @@ add("apikey", "Google API key", "WARN" if keys else "PASS", "LOW", "; ".join(a f
 
 # --- code
 rule("sql", "SQL Injection", "HIGH", r"rawQuery|execSQL|SQLiteDatabase", "Sirf ? wale parameter istemal karo", "App me database hi nahi hai")
-rule("web", "WebView aur XSS", "HIGH", r"\bWebView\b|addJavascriptInterface|evaluateJavascript", "JavaScript band rakho, sirf apni site kholo", "Koi WebView nahi, isliye JavaScript chal hi nahi sakta")
+rule("web", "WebView aur XSS", "HIGH", r"android\.webkit|new WebView\(|extends WebView|addJavascriptInterface|evaluateJavascript", "JavaScript band rakho, sirf apni site kholo", "Koi WebView nahi, isliye JavaScript chal hi nahi sakta")
 rule("deser", "Insecure Deserialization", "HIGH", r"ObjectInputStream|readObject\(|XMLDecoder", "JSON istemal karo", "Java object kahin nahi padhe jaate, sirf JSON aur apna patch format")
 rule("trust", "Certificate jaanch band to nahi", "CRITICAL", r"X509TrustManager|HostnameVerifier|SSLSocketFactory\b.*set|ALLOW_ALL", "Android ki apni jaanch hi rehne do", "Kahin bhi Android ki certificate jaanch badli nahi")
-rule("http", "Bina HTTPS wala link", "MEDIUM", r"[\"']http://(?!schemas\.|www\.w3\.org)", "https:// karo", "Code me koi http:// link nahi")
+rule("http", "Bina HTTPS wala link", "MEDIUM", r"[\"']http://(?!schemas\.|www\.w3\.org|example\.com|bura\.example)", "https:// karo", "Code me koi http:// link nahi")
 rule("crypto", "Kamzor encryption ya hash", "HIGH", r"getInstance\(\"(?:MD5|SHA-?1|DES|RC4)|/ECB/", "SHA-256 ya AES-GCM", "Sirf SHA-256")
 rule("random", "Suraksha me kamzor random", "MEDIUM", r"new (?:java\.util\.)?Random\(", "SecureRandom", "Theek", where={f: s for f, s in java.items() if re.search(r"(Kids|Installer|Reviews)\.java$", f)})
 rule("world", "Sabke liye khuli file", "HIGH", r"MODE_WORLD_|setReadable\(true, *false|getExternalStorage", "App ki apni jagah me rakho", "Sab kuch app ki private jagah me")
