@@ -14,9 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: android7, api: 24, target: default, profile: Nexus 5 }
-          - { name: android15, api: 35, target: google_apis, profile: pixel_6 }
-          - { name: tablet, api: 34, target: google_apis, profile: pixel_tablet }
+          - { name: android7, api: 24, target: default, profile: Nexus 5, test: smoke }
+          - { name: android15, api: 35, target: google_apis, profile: pixel_6, test: smoke }
+          - { name: tablet, api: 34, target: google_apis, profile: pixel_tablet, test: smoke }
+          - { name: android7-naya, api: 24, target: default, profile: Nexus 5, test: naya }
+          - { name: android15-naya, api: 35, target: google_apis, profile: pixel_6, test: naya }
+          - { name: tablet-naya, api: 34, target: google_apis, profile: pixel_tablet, test: naya }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -39,7 +42,7 @@ jobs:
           arch: x86_64
           profile: ${{ matrix.profile }}
           disable-animations: false
-          script: python3 tools/smoke.py || { [ -f shots/retry ] && rm shots/retry && python3 tools/smoke.py again; }
+          script: python3 tools/${{ matrix.test }}.py || { [ -f shots/retry ] && rm shots/retry && python3 tools/${{ matrix.test }}.py again; }
       - name: Shots aur bina-sign APK ko alag branch me rakho
         if: always()
         run: |

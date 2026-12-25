@@ -23,6 +23,7 @@ final class NavBar extends LinearLayout {
     private float left, right; // tab ki ginti me
     private int now = -1, badgeAt = -1, badgeCount;
     private ValueAnimator mover;
+    private final Live[] art;
 
     NavBar(BaseActivity a, String[] names, int[] icons, boolean low, IntConsumer pick) {
         super(a);
@@ -35,16 +36,18 @@ final class NavBar extends LinearLayout {
         num.setTypeface(BaseActivity.BOLD);
         num.setTextSize(10 * d);
         num.setTextAlign(Paint.Align.CENTER);
-        setBackgroundColor(a.col(R.color.bg));
         tabs = new TextView[names.length];
+        art = new Live[names.length];
+        boolean easy = a.prefs().getBoolean("easy", false);
         for (int i = 0; i < names.length; i++) {
             int n = i;
             TextView t = a.oneLine(a.text(names[i], 12, R.color.muted, true));
-            t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 12); // bada font hone par bhi nav na toote
+            t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, easy ? 14 : 12); // bada font hone par bhi nav na toote
             t.setGravity(Gravity.CENTER_HORIZONTAL);
             t.setPadding(0, top + a.dp(4), 0, 0);
             t.setCompoundDrawablePadding(a.dp(low ? 3 : 6));
-            t.setCompoundDrawablesWithIntrinsicBounds(0, icons[i], 0, 0);
+            art[i] = new Live(a.getDrawable(icons[i]).mutate(), i);
+            t.setCompoundDrawablesWithIntrinsicBounds(null, art[i], null, null);
             t.setOnClickListener(v -> { a.buzz(v); pick.accept(n); });
             addView(tabs[i] = t, new LayoutParams(0, a.dp(low ? 50 : 64), 1));
         }
@@ -72,6 +75,7 @@ final class NavBar extends LinearLayout {
         }
         if (mover != null) mover.cancel();
         if (first || !Compat.animationsOn()) { left = right = i; invalidate(); return; }
+        art[i].play();
         float l0 = left, r0 = right;
         boolean ahead = i > from;
         mover = ValueAnimator.ofFloat(0, 1).setDuration(380);
@@ -83,6 +87,42 @@ final class NavBar extends LinearLayout {
             invalidate();
         });
         mover.start();
+    }
+
+    /** Chunte hi har icon apni harkat karta hai: ghar uchhalta, category palat-ti, search jhoomta, My apps dabta, Settings ghoomta. */
+    private static final class Live extends android.graphics.drawable.Drawable {
+        private final android.graphics.drawable.Drawable in;
+        private final int kind;
+        private float t = 1;
+
+        Live(android.graphics.drawable.Drawable in, int kind) { this.in = in; this.kind = kind; }
+
+        void play() {
+            ValueAnimator v = ValueAnimator.ofFloat(0, 1).setDuration(520);
+            v.addUpdateListener(q -> { t = q.getAnimatedFraction(); invalidateSelf(); });
+            v.start();
+        }
+
+        @Override public void draw(Canvas c) {
+            android.graphics.Rect b = getBounds();
+            float x = b.exactCenterX(), y = b.exactCenterY(), s = (float) Math.sin(Math.PI * t), w = (float) (Math.sin(Math.PI * 4 * t) * (1 - t));
+            c.save();
+            if (kind == 0) { c.translate(0, -b.height() * .22f * s); c.scale(1 - .08f * s, 1 + .1f * s, x, b.bottom); }
+            else if (kind == 1) c.rotate(90 * t, x, y);
+            else if (kind == 2) { c.rotate(26 * w, x, y); c.scale(1 + .16f * s, 1 + .16f * s, x, y); }
+            else if (kind == 3) c.scale(1 + .2f * w, 1 - .2f * w, x, b.bottom);
+            else c.rotate(180 * t, x, y);
+            in.setBounds(b);
+            in.draw(c);
+            c.restore();
+        }
+
+        @Override public int getIntrinsicWidth() { return in.getIntrinsicWidth(); }
+        @Override public int getIntrinsicHeight() { return in.getIntrinsicHeight(); }
+        @Override public void setAlpha(int a) { in.setAlpha(a); }
+        @Override public void setColorFilter(android.graphics.ColorFilter f) { in.setColorFilter(f); }
+        @Override public void setTintList(ColorStateList l) { in.setTintList(l); invalidateSelf(); }
+        @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
     }
 
     @Override protected void dispatchDraw(Canvas c) {

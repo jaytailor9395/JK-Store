@@ -24,7 +24,26 @@ import org.json.JSONObject;
 final class Catalog {
     interface Done { void done(boolean online); }
 
-    static List<App> apps = new ArrayList<>();
+    static List<App> apps = new ArrayList<>(); // jo dikhani hain
+    private static volatile List<App> all = new ArrayList<>(); // server ki poori list
+
+    static List<App> all() { return all; }
+
+    /** Chhupi hui apps, bachchon ka mode aur beta club ke hisaab se. */
+    private static List<App> sift(Context c, List<App> raw) {
+        android.content.SharedPreferences p = UpdateJob.prefs(c);
+        java.util.Set<String> hide = p.getStringSet("hidden", java.util.Collections.emptySet());
+        boolean kids = Kids.on(c), beta = p.getBoolean("beta", false);
+        List<App> out = new ArrayList<>();
+        for (App a : raw) {
+            App b = beta && a.beta != null && a.beta.versionCode > a.versionCode && a.beta.supported() ? a.beta : a;
+            if (!hide.contains(a.pkg) && !(a.apk.isEmpty() && b == a) && (!kids || Kids.fits(a))) out.add(b);
+        }
+        return out;
+    }
+
+    /** Pasand badli: wahi list naye hisaab se. */
+    static void again(Context c) { apps = sift(c, all); }
     static volatile List<Banner.Item> banners = new ArrayList<>();
     // store/contact.json se
     static volatile String email = "", whatsapp = "", devName = "JK", devAbout = "", site = "";
@@ -39,7 +58,7 @@ final class Catalog {
 
     static void loadSaved(Context c) {
         try (InputStream in = new FileInputStream(file(c))) {
-            apps = parse(read(in));
+            apps = sift(c, all = parse(read(in)));
         } catch (Exception ignored) {
             // Pehli baar khula hai: saved list abhi nahi hai.
         }
@@ -70,7 +89,8 @@ final class Catalog {
     /** Network se nayi list; background thread par hi chalao. */
     static synchronized List<App> fetch(Context c) throws Exception {
         byte[] b = get(BuildConfig.BASE_URL + BuildConfig.LIST);
-        List<App> list = parse(b);
+        List<App> raw = parse(b), list = sift(c, raw);
+        all = raw;
         Diary.note("LIST", list.size() + " apps aayi");
         try (FileOutputStream out = new FileOutputStream(file(c))) { out.write(b); }
         return list;
@@ -121,6 +141,20 @@ final class Catalog {
             h.disconnect();
             throw new IOException("HTTP " + code);
         }
+        Clock.heard(h.getDate());
+        return h;
+    }
+
+    /** from se aage ka hissa; server na maane to poora aata hai (jawab ka code 200). */
+    static HttpURLConnection open(String url, long from) throws IOException {
+        if (!url.startsWith("https://")) throw new IOException("https only");
+        HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+        h.setConnectTimeout(15000);
+        h.setReadTimeout(30000);
+        h.setRequestProperty("Accept-Encoding", "identity"); // beech se lene ke liye asli byte chahiye
+        if (from > 0) h.setRequestProperty("Range", "bytes=" + from + "-");
+        int code = h.getResponseCode();
+        if (code != 200 && code != 206) { h.disconnect(); throw new IOException("HTTP " + code); }
         Clock.heard(h.getDate());
         return h;
     }

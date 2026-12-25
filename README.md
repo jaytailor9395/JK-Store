@@ -42,11 +42,14 @@ Install dabate hi button gola banta hai, ring bharti hai, girta hua teer tick ba
 | **Category** | Har category ka apna icon aur rang, top app, 5 tarah se chhantna, khiska kar agli category |
 | **Search** | Bol kar, sujhaav, pichli search, galat spelling par bhi sahi app |
 | **App page** | JK Verified jaanch, version history, aisi hi aur apps, save, QR se share |
+| **App page, aur bhi** | Screenshot zoom, trailer, pehle aur baad me, permission saaf bhasha me, do app ki tulna |
+| **Download** | Roko, aage badhao, line, speed, raat ka download, chhota update |
+| **Khel aur hisaab** | Streak, points, scratch card, JK Catch, mahine ki report, JK Rewind |
 | **My apps** | Ek, chuni hui ya sab update; kitni jagah; update history; backup aur restore |
 | **Khabar** | Naye version aur nayi app ki notification, ghanti me poori list, shaant samay |
 | **Auto update** | Wi-Fi par, Android 12 ya naye phone me, raat ka samay chun sakte ho |
-| **Apni pasand** | 4 bhasha, 6 rang, light aur dark theme, 3 icon, widget, badge, kam animation |
-| **Suraksha** | Har file ki SHA-256 jaanch, app lock, screenshot band karne ka option |
+| **Apni pasand** | 4 bhasha, 6 rang, wallpaper ka rang, 6 font, light, dark aur kaala theme, 3 icon, widget, badge, kam animation |
+| **Suraksha** | Har file ki SHA-256 jaanch, app lock, install se pehle fingerprint, bachchon ka mode, chhupi apps, screenshot band karne ka option |
 | **Madad** | Help, Problem batao, App log, Community, About, Kya naya hai, Privacy policy |
 | **Har screen** | Edge to edge, phone aur tablet, seedha aur aada |
 

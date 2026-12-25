@@ -18,7 +18,10 @@ public final class DetailActivity extends BaseActivity {
     private Reviews.Page page;
     private LinearLayout bar;
     private Lively.Heart heart;
-    private boolean allVersions, removable;
+    private boolean allVersions, allPerms, removable;
+    private int tone;       // app ke icon ka rang
+    private View page0;
+    private App back;       // purana version jo uninstall ke baad lagega
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -36,6 +39,7 @@ public final class DetailActivity extends BaseActivity {
         body.setPadding(0, dp(8), 0, dp(32));
         sc.addView(body);
         root.addView(sc, new LinearLayout.LayoutParams(MATCH, 0, 1));
+        page0 = root;
         setMorph(root, b);
         sc.setClipToPadding(false);
         edgeToEdge(root, () -> {
@@ -47,6 +51,57 @@ public final class DetailActivity extends BaseActivity {
     }
 
     @Override LinearLayout sheet() { return body; }
+
+    @Override protected void onDestroy() { super.onDestroy(); Images.loud = false; }
+
+    /** Page upar se app ke icon ke rang me halka rangeen. */
+    private void paint(App a) {
+        if (tone != 0 || !prefs().getBoolean("tone", true)) return;
+        Images.tone(this, a.icon, t -> {
+            if (isDestroyed()) return;
+            tone = t;
+            int bg = col(R.color.bg);
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[] {ActionButton.blend(bg, t, .34f), ActionButton.blend(bg, t, .12f), bg}) {
+                @Override protected void onBoundsChange(android.graphics.Rect r) { super.onBoundsChange(new android.graphics.Rect(r.left, r.top, r.right, Math.min(r.bottom, r.top + dp(420)))); }
+                @Override public void draw(android.graphics.Canvas c) {
+                    c.save();
+                    c.clipRect(0, 0, page0.getWidth(), dp(420));
+                    super.draw(c);
+                    c.restore();
+                }
+            };
+            page0.setBackground(g);
+            if (Compat.animationsOn()) android.animation.ObjectAnimator.ofInt(g, "alpha", 0, 255).setDuration(420).start();
+        });
+    }
+
+    /** Purana version: Android naya hataye bina nahi lagne deta. */
+    private void older(App a, App old) {
+        boolean newer = a.installed(this) > old.versionCode;
+        new AlertDialog.Builder(this).setTitle(Lang.f("Version %s lagao", old.versionName))
+                .setMessage(Lang.t(newer ? "Android iske liye pehle abhi wala version hatwata hai. App ke andar ka saara data (login, files, progress) mit jayega. Uske baad purana version apne aap lagega." : "Is version ke baad app update nahi maangegi, jab tak agla naya version na aaye."))
+                .setNegativeButton(Lang.t("Cancel"), null)
+                .setPositiveButton(Lang.t(newer ? "Data mitao aur lagao" : "Lagao"), (d, w) -> gate(() -> {
+                    prefs().edit().putLong("skip_" + a.pkg, a.versionCode).apply();
+                    Diary.note("UPDATE", a.pkg + " purana version " + old.versionName);
+                    if (!newer) { Installer.start(this, old); return; }
+                    back = old;
+                    Installer.uninstall(this, a);
+                })).show();
+    }
+
+    private void comeBack(int tries) {
+        if (back == null || isDestroyed()) return;
+        if (back.installed(this) < 0) {
+            App b = back;
+            back = null;
+            if (Compat.canInstall(this)) Installer.start(this, b); else startActivity(Compat.allowInstallScreen(this));
+        } else if (tries > 0) body.postDelayed(() -> comeBack(tries - 1), 600);
+        else back = null; // uninstall mana kar diya
+    }
+
+    @Override protected void onResume() { super.onResume(); comeBack(10); }
 
     /** Install, update ya uninstall ke baad Uninstall button sahi rahe; tick aur khushi pehle dikh jaaye. */
     @Override void stateChanged() {
@@ -69,6 +124,7 @@ public final class DetailActivity extends BaseActivity {
         Notify.clear(this, a.pkg);
         body.removeAllViews();
         tools(a);
+        paint(a);
 
         LinearLayout top = row();
         View ic = icon(a, 80);
@@ -78,6 +134,12 @@ public final class DetailActivity extends BaseActivity {
         m.addView(text(a.name, 22, R.color.ink, true));
         String by = a.developer.isEmpty() ? a.category : a.developer + "  ·  " + Lang.t(a.category);
         if (!by.isEmpty()) m.addView(text(by, 14, R.color.accent, true), lp(WRAP, WRAP, 0, 0, 2, 0, 0));
+        if (a.trial) {
+            TextView t = text("Beta version", 12, R.color.on_accent, true);
+            t.setBackground(box(R.color.accent, 8));
+            t.setPadding(dp(8), dp(2), dp(8), dp(3));
+            m.addView(t, lp(WRAP, WRAP, 0, 0, 5, 0, 0));
+        }
         LinearLayout ok = row();
         ok.setGravity(Gravity.CENTER_VERTICAL);
         ok.setMinimumHeight(dp(36));
@@ -101,11 +163,27 @@ public final class DetailActivity extends BaseActivity {
             TextView u = text("Uninstall", 14, R.color.accent, true);
             u.setGravity(Gravity.CENTER);
             u.setBackground(box(R.color.surface, 10));
-            u.setOnClickListener(v -> Installer.uninstall(this, a));
+            u.setOnClickListener(v -> Kids.ask(this, () -> Installer.uninstall(this, a)));
             acts.addView(u, lp(0, dp(48), 1, 0, 0, 12, 0));
         }
         acts.addView(actionButton(a, true), new LinearLayout.LayoutParams(0, dp(48), 1));
         body.addView(acts, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
+        TextView live = progressLine(a);
+        live.setGravity(Gravity.CENTER);
+        live.setPadding(0, dp(8), 0, 0);
+        live.setOnClickListener(v -> downloads(null));
+        body.addView(live, lp(MATCH, WRAP, 0, 20, 0, 20, 0));
+        if (a.hasUpdate(this)) {
+            TextView size = text(change(a), 13, R.color.muted, true);
+            size.setGravity(Gravity.CENTER);
+            body.addView(size, lp(MATCH, WRAP, 0, 20, 10, 20, 0));
+        }
+        if (!a.video.isEmpty()) trailer(a);
+        if (Images.saving(this) && !a.shots.isEmpty()) {
+            TextView see = button("Data saver on hai. Photo dikhao", false);
+            see.setOnClickListener(v -> { Images.loud = true; render(); });
+            body.addView(see, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
+        }
 
         if (!a.shots.isEmpty()) {
             HorizontalScrollView hs = new HorizontalScrollView(this);
@@ -120,14 +198,22 @@ public final class DetailActivity extends BaseActivity {
                 v.setContentDescription("Screenshot " + (i + 1));
                 round(v, 12);
                 Images.into(v, a.shots.get(i), dp(480), null);
+                int at = i;
+                v.setOnClickListener(x -> go(new android.content.Intent(this, ShotsActivity.class).putExtra("shots", a.shots.toArray(new String[0])).putExtra("at", at), v, null, 12, 0xFF000000, 0));
                 r.addView(v, lp(ViewGroup.LayoutParams.WRAP_CONTENT, dp(260), 0, 0, 0, 12, 0));
             }
             hs.addView(r);
             body.addView(hs, lp(MATCH, WRAP, 0, 0, 24, 0, 0));
         }
+        if (!a.before.isEmpty() && !a.after.isEmpty()) {
+            body.addView(text("Pehle aur baad me", 18, R.color.ink, true), lp(MATCH, WRAP, 0, 20, 24, 20, 10));
+            body.addView(new Peek(this, a.before, a.after), lp(MATCH, dp(300), 0, 20, 0, 20, 0));
+        }
         section("About this app", a.description.isEmpty() ? a.summary : a.description);
         section("What's new", a.whatsNew);
         versions(a);
+        perms(a);
+        options(a);
         section("Last updated", a.updated.length() >= 10 ? a.updated.substring(0, 10) : a.updated);
         if (Reviews.on()) {
             LinearLayout box = column();
@@ -155,6 +241,96 @@ public final class DetailActivity extends BaseActivity {
         bar.addView(s, dp(48), dp(48));
     }
 
+    private void trailer(App a) {
+        android.widget.FrameLayout f = new android.widget.FrameLayout(this);
+        int t = getColor(INK[Shelf.tone(a.category)]);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[] {t, ActionButton.blend(t, 0xFF000000, .55f)});
+        f.setBackground(g);
+        round(f, 18);
+        LinearLayout r = row();
+        r.setGravity(Gravity.CENTER);
+        TextView p = text("▶", 22, R.color.ink, true);
+        p.setTextColor(t);
+        p.setGravity(Gravity.CENTER);
+        p.setBackground(circle(0xFFFFFFFF));
+        r.addView(p, dp(52), dp(52));
+        TextView w = text("Trailer dekho", 18, R.color.on_brand, true);
+        w.setTextColor(0xFFFFFFFF);
+        r.addView(w, lp(WRAP, WRAP, 0, 14, 0, 0, 0));
+        f.addView(r, MATCH, MATCH);
+        f.setOnClickListener(v -> {
+            buzz(v);
+            if (a.video.contains("youtu")) { try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(a.video))); } catch (android.content.ActivityNotFoundException e) { Installer.toast(getApplicationContext(), Lang.t("Iske liye koi app nahi mili.")); } return; }
+            Runnable play = () -> go(new android.content.Intent(this, ShotsActivity.class).putExtra("video", a.video).putExtra("name", a.name), v, null, 18, 0xFF000000, 0);
+            if (savingData() || Images.saving(this)) askData(play); else play.run();
+        });
+        body.addView(f, lp(MATCH, dp(120), 0, 20, 20, 20, 0));
+    }
+
+    /** Kya maangti hai, saaf shabdon me. */
+    private void perms(App a) {
+        int[] rest = new int[1];
+        java.util.List<Perms.Line> l = Perms.of(this, a, rest);
+        if (l == null) return;
+        body.addView(text("Ye app kya maangti hai", 18, R.color.ink, true), lp(MATCH, WRAP, 0, 20, 24, 20, 8));
+        if (l.isEmpty()) { body.addView(text("Koi khaas permission nahi.", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 0, 20, 0)); return; }
+        int n = allPerms ? l.size() : Math.min(4, l.size());
+        for (Perms.Line x : l.subList(0, n)) {
+            LinearLayout r = row(), m = column();
+            r.setGravity(Gravity.TOP);
+            View dot = new View(this);
+            dot.setBackground(circle(col(x.care ? R.color.accent : R.color.line)));
+            r.addView(dot, lp(dp(10), dp(10), 0, 2, 6, 12, 0));
+            m.addView(text(x.name, 15, R.color.ink, true));
+            m.addView(text(x.why, 13, R.color.muted, false));
+            r.addView(m, new LinearLayout.LayoutParams(0, WRAP, 1));
+            body.addView(r, lp(MATCH, WRAP, 0, 20, 0, 20, 10));
+        }
+        if (n < l.size()) {
+            TextView more = button("Saari dekho", false);
+            more.setOnClickListener(v -> { buzz(v); allPerms = true; render(); });
+            body.addView(more, lp(MATCH, WRAP, 0, 20, 2, 20, 0));
+        } else if (rest[0] > 0) body.addView(text(Lang.f("Aur %d chhoti takneeki permission", rest[0]), 13, R.color.muted, false), lp(MATCH, WRAP, 0, 44, 0, 20, 0));
+    }
+
+    /** Sirf isi app ki pasand. */
+    private void options(App a) {
+        if (a.pkg.equals(getPackageName())) return;
+        body.addView(text("Is app ke liye", 18, R.color.ink, true), lp(MATCH, WRAP, 0, 20, 24, 20, 8));
+        long have = a.installed(this);
+        if (have >= 0) {
+            android.widget.Switch s = new android.widget.Switch(this);
+            s.setChecked(!prefs().getBoolean("noauto_" + a.pkg, false));
+            tint(s);
+            s.setOnCheckedChangeListener((v, on) -> { prefs().edit().putBoolean("noauto_" + a.pkg, !on).apply(); Diary.note("SETTING", a.pkg + " auto update = " + on); });
+            opt("Auto update", "Band karoge to sirf ye app khud update nahi hogi", s, null);
+        }
+        if (have >= 0 && have < a.versionCode) {
+            boolean skip = a.skipped(this);
+            opt(skip ? "Naya version wapas dikhao" : "Ye version mat dikhao", skip ? Lang.f("Version %s chhoda hua hai", a.versionName) : "Agla version aane par phir batayenge", arrow(), v -> {
+                if (skip) prefs().edit().remove("skip_" + a.pkg).apply(); else prefs().edit().putLong("skip_" + a.pkg, a.versionCode).apply();
+                Notify.clear(this, a.pkg);
+                render();
+            });
+        }
+        if (have < a.versionCode && !a.skipped(this) && a.supported() && Installer.state(a.pkg) == Installer.IDLE) {
+            boolean on = UpdateJob.night(this).contains(a.pkg), here = Installer.ready(this, a);
+            if (!here) opt(on ? "Raat ka download hatao" : "Raat ko download karo", on ? "Aaj raat 1 baje ke baad aayegi" : "Raat 1 baje ke baad aa jayegi, subah bas install", arrow(), v -> {
+                UpdateJob.flipNight(getApplicationContext(), a.pkg);
+                render();
+            });
+        }
+        opt("Doosri app se tulna karo", "Size, permission aur rating aamne-saamne", arrow(), v -> go(new android.content.Intent(this, CompareActivity.class).putExtra("pkg", a.pkg), v, null, 18, col(R.color.surface), 0));
+        opt("List me daalo", "Apni list banao", arrow(), v -> Lists.pick(this, a));
+    }
+
+    private TextView arrow() { return text("›", 24, R.color.muted, false); }
+
+    private void opt(String title, String sub, View right, View.OnClickListener tap) {
+        setting(title, sub, right, tap);
+        ((LinearLayout.LayoutParams) body.getChildAt(body.getChildCount() - 1).getLayoutParams()).setMargins(dp(20), 0, dp(20), dp(8));
+    }
+
     /** Purane version ka safar. */
     private void versions(App a) {
         if (a.history.size() < 2) return;
@@ -169,6 +345,14 @@ public final class DetailActivity extends BaseActivity {
             t.addView(text(h[1].length() >= 10 ? h[1].substring(0, 10) : h[1], 13, R.color.muted, false));
             m.addView(t);
             if (!h[2].isEmpty()) m.addView(text(h[2], 14, R.color.muted, false));
+            App old = i < a.older.size() ? a.older.get(i) : null;
+            if (old != null && old.versionCode < a.versionCode && old.versionCode != a.installed(this) && old.supported()) {
+                TextView use = text("Ye version lagao", 14, R.color.accent, true);
+                use.setGravity(Gravity.CENTER_VERTICAL);
+                use.setMinHeight(dp(40));
+                use.setOnClickListener(v -> { buzz(v); older(a, old); });
+                m.addView(use);
+            }
             r.addView(m, lp(0, WRAP, 1, 10, 0, 0, i == n - 1 ? 0 : 16));
             body.addView(r, lp(MATCH, WRAP, 0, 16, 0, 20, 0));
         }

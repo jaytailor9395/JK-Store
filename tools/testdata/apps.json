@@ -17,10 +17,25 @@
    "category": "Tools",
    "summary": "Sirf test ke liye",
    "description": "Ye namoona app sirf emulator test ke liye hai.",
-   "screenshots": [],
+   "screenshots": [
+    "tools/testdata/shot1.png",
+    "tools/testdata/shot2.png"
+   ],
    "downloads": 1240,
    "rating": 4.5,
-   "ratings": 12
+   "ratings": 12,
+   "video": "tools/testdata/trailer.mp4",
+   "before": "tools/testdata/before.png",
+   "after": "tools/testdata/after.png",
+   "kids": true,
+   "permissions": [
+    "android.permission.CAMERA",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.INTERNET",
+    "android.permission.VIBRATE",
+    "android.permission.WAKE_LOCK",
+    "com.x.CUSTOM"
+   ]
   },
   {
    "package": "com.jk.sample.b",
@@ -42,7 +57,31 @@
    "screenshots": [],
    "downloads": 37,
    "rating": 0,
-   "ratings": 0
+   "ratings": 0,
+   "history": [
+    {
+     "versionName": "2.0",
+     "versionCode": 2,
+     "updated": "2026-12-24T00:00:00Z",
+     "whatsNew": "Naya version",
+     "apk": "tools/testdata/b2.apk",
+     "size": 8596,
+     "sha256": "ec21950432271b45c702ac20b2b3d0d1a08004a5f6254e64b77349b6a2f22da7",
+     "minSdk": 24,
+     "abis": []
+    },
+    {
+     "versionName": "1.0",
+     "versionCode": 1,
+     "updated": "2026-11-01T00:00:00Z",
+     "whatsNew": "Pehla version",
+     "apk": "tools/testdata/b1.apk",
+     "size": 8596,
+     "sha256": "bc2d427cf7dd772d4e6154779492931a7459e827a23aaab5ae5b654a977d4e37",
+     "minSdk": 24,
+     "abis": []
+    }
+   ]
   },
   {
    "package": "com.jk.sample.c",
@@ -86,6 +125,14 @@
      "updated": "2026-11-15T00:00:00Z",
      "whatsNew": "Pehla version"
     }
+   ],
+   "deltas": [
+    {
+     "from": 1,
+     "fromSha": "bbe579ae6610aab94a6e2b62e7397685c143d96ce06a8c25f73b127c725dae60",
+     "size": 3838,
+     "url": "tools/testdata/c.jkp"
+    }
    ]
   },
   {
@@ -95,9 +142,9 @@
    "versionName": "1.0",
    "minSdk": 24,
    "abis": [],
-   "size": 5300000,
-   "sha256": "351cdadc1789a735d4c6268cc293e6c8a39182f1ec7e796587803a63bf0b7b4c",
-   "apk": "tools/testdata/a1.apk",
+   "size": 80000,
+   "sha256": "28df575b5e2478d2aa91130a88010a6372e5694673bed29eb87c8daf26bfae92",
+   "apk": "tools/testdata/pad.bin",
    "icon": "tools/testdata/icon-d.png",
    "updated": "2026-12-20T00:00:00Z",
    "whatsNew": "Test",
@@ -130,7 +177,18 @@
    "screenshots": [],
    "downloads": 305,
    "rating": 3.9,
-   "ratings": 5
+   "ratings": 5,
+   "beta": {
+    "versionName": "2.0-beta",
+    "versionCode": 2,
+    "updated": "2026-12-24T00:00:00Z",
+    "whatsNew": "Beta me naya khel",
+    "apk": "tools/testdata/pad.bin",
+    "size": 80000,
+    "sha256": "28df575b5e2478d2aa91130a88010a6372e5694673bed29eb87c8daf26bfae92",
+    "minSdk": 24,
+    "abis": []
+   }
   }
  ],
  "banners": [

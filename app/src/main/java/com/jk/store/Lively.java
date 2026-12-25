@@ -384,6 +384,11 @@ final class Lively {
             d = getResources().getDisplayMetrics().density;
             for (long v : part) sum += v;
         }
+        void set(long[] v) {
+            sum = 0;
+            for (int i = 0; i < part.length; i++) sum += part[i] = v[i];
+            invalidate();
+        }
         @Override protected void onDraw(Canvas c) {
             long now = SystemClock.uptimeMillis();
             if (born == 0) born = now;

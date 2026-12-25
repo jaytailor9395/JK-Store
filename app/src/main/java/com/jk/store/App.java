@@ -15,9 +15,18 @@ final class App {
     long versionCode, size, downloads, ratings;
     double rating;
     int minSdk;
+    String video, before, after;       // trailer aur "pehle aur baad me" ki do photo
+    boolean kids, trial;               // trial = beta tester club ka version
+    App beta;                          // isi app ka aane wala version, ho to
+    final List<String> perms = new ArrayList<>();
+    final List<Delta> deltas = new ArrayList<>();
     final List<String> shots = new ArrayList<>();
     final List<String> abis = new ArrayList<>();
     final List<String[]> history = new ArrayList<>(); // version, tareekh, kya badla; naya upar
+    final List<App> older = new ArrayList<>();        // history ke barabar; jiski file ab nahi hai wo null
+
+    /** Purane version se naye tak sirf badla hua hissa. */
+    static final class Delta { long from, size; String fromSha, url; }
 
     static App from(JSONObject o, String base) throws JSONException {
         App a = new App();
@@ -47,8 +56,56 @@ final class App {
         for (int i = 0; h != null && i < h.length(); i++) {
             JSONObject x = h.getJSONObject(i);
             a.history.add(new String[] {x.optString("versionName"), x.optString("updated"), x.optString("whatsNew")});
+            a.older.add(x.optString("apk").isEmpty() || x.optString("sha256").isEmpty() ? null : a.at(x, base));
+        }
+        a.video = abs(o.optString("video"), base);
+        a.before = abs(o.optString("before"), base);
+        a.after = abs(o.optString("after"), base);
+        a.kids = o.optBoolean("kids");
+        JSONArray m = o.optJSONArray("permissions");
+        for (int i = 0; m != null && i < m.length(); i++) a.perms.add(m.getString(i));
+        JSONArray d = o.optJSONArray("deltas");
+        for (int i = 0; d != null && i < d.length(); i++) {
+            JSONObject x = d.getJSONObject(i);
+            Delta y = new Delta();
+            y.from = x.getLong("from");
+            y.fromSha = x.getString("fromSha");
+            y.size = x.optLong("size");
+            y.url = abs(x.getString("url"), base);
+            a.deltas.add(y);
+        }
+        JSONObject b = o.optJSONObject("beta");
+        if (b != null) {
+            a.beta = a.at(b, base);
+            a.beta.trial = true;
+            a.beta.whatsNew = b.optString("whatsNew");
+            a.beta.updated = b.optString("updated");
+            a.beta.beta = null;
         }
         return a;
+    }
+
+    /** Yahi app, kisi aur version me. */
+    private App at(JSONObject x, String base) throws JSONException {
+        App o = new App();
+        o.pkg = pkg; o.name = name; o.developer = developer; o.category = category; o.summary = summary; o.description = description;
+        o.whatsNew = x.optString("whatsNew"); o.updated = x.optString("updated"); o.icon = icon; o.video = video; o.before = before; o.after = after;
+        o.downloads = downloads; o.rating = rating; o.ratings = ratings; o.kids = kids;
+        o.versionName = x.optString("versionName");
+        o.versionCode = x.getLong("versionCode");
+        o.minSdk = x.optInt("minSdk", minSdk);
+        o.size = x.optLong("size");
+        o.sha256 = x.getString("sha256");
+        o.apk = abs(x.getString("apk"), base);
+        o.shots.addAll(shots);
+        JSONArray n = x.optJSONArray("abis");
+        for (int i = 0; n != null && i < n.length(); i++) o.abis.add(n.getString(i));
+        JSONArray m = x.optJSONArray("permissions");
+        if (m == null) o.perms.addAll(perms);
+        for (int i = 0; m != null && i < m.length(); i++) o.perms.add(m.getString(i));
+        o.history.addAll(history);
+        o.older.addAll(older);
+        return o;
     }
 
     private static String abs(String u, String base) {
@@ -84,7 +141,17 @@ final class App {
 
     boolean hasUpdate(Context c) {
         long v = installed(c);
-        return v >= 0 && v < versionCode;
+        return v >= 0 && v < versionCode && !skipped(c);
+    }
+
+    /** "Ye version mat dikhao": sirf isi version ke liye; agla aate hi phir dikhega. */
+    boolean skipped(Context c) { return UpdateJob.prefs(c).getLong("skip_" + pkg, -1) == versionCode; }
+
+    /** Phone wali file se naya version banane ka chhota rasta, ho to. */
+    Delta delta(Context c) {
+        long v = installed(c);
+        for (Delta d : deltas) if (d.from == v && d.size < size) return d;
+        return null;
     }
 
     boolean supported() {

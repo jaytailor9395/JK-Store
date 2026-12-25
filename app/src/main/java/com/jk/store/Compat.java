@@ -136,6 +136,13 @@ final class Compat {
         }
     }
 
+    /** Wallpaper ke rang (Android 12+): accent, naram, uske upar ka text, brand. */
+    static int[] wallpaper(Context c, boolean night) {
+        if (Build.VERSION.SDK_INT < 31) return null;
+        return night ? new int[] {c.getColor(android.R.color.system_accent1_200), c.getColor(android.R.color.system_accent1_800), c.getColor(android.R.color.system_accent1_900), c.getColor(android.R.color.system_accent1_600)}
+                : new int[] {c.getColor(android.R.color.system_accent1_600), c.getColor(android.R.color.system_accent1_100), 0xFFFFFFFF, c.getColor(android.R.color.system_accent1_600)};
+    }
+
     static boolean canPin(Context c) {
         return Build.VERSION.SDK_INT >= 26 && c.getSystemService(android.appwidget.AppWidgetManager.class) != null
                 && c.getSystemService(android.appwidget.AppWidgetManager.class).isRequestPinAppWidgetSupported();

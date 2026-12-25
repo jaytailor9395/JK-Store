@@ -6,6 +6,8 @@ Extra jaankari (optional): store/<package>/info.json, icon.png, screenshots/*.pn
 """
 import datetime, glob, hashlib, json, os, re, subprocess, sys, tempfile, urllib.request, zipfile
 
+import delta
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(ROOT, "store")
 OUT = os.path.join(STORE, "apps.json")
@@ -38,6 +40,7 @@ def inspect(apk):
         "versionName": one(r"versionName='([^']*)'", t),
         "minSdk": int(one(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", t, "1")),
         "abis": re.findall(r"'([^']+)'", one(r"^native-code:(.*)$", t)) + re.findall(r"'([^']+)'", one(r"^alt-native-code:(.*)$", t)),
+        "permissions": sorted(set(re.findall(r"^uses-permission(?:-sdk-23)?: name='([^']+)'", t, re.M))),
         "size": os.path.getsize(apk),
         "sha256": digest,
     }, t
@@ -69,11 +72,17 @@ def details(pkg):
     if os.path.exists(info):
         with open(info, encoding="utf-8") as f:
             raw = json.load(f)
-        out = {k: raw[k] for k in ("name", "developer", "category", "summary", "description") if raw.get(k)}
+        out = {k: raw[k] for k in ("name", "developer", "category", "summary", "description", "video", "kids") if raw.get(k)}
     for n in ("icon.png", "auto-icon.png", "auto-icon.webp"):
         if os.path.exists(os.path.join(d, n)):
             out["icon"] = f"store/{pkg}/{n}"
             break
+    for n in ("before", "after"):  # "pehle aur baad me" ki do photo
+        hit = [p for e in ("png", "jpg", "jpeg", "webp") for p in glob.glob(os.path.join(d, f"{n}.{e}"))]
+        if hit:
+            out[n] = os.path.relpath(hit[0], ROOT).replace(os.sep, "/")
+    if "video" not in out and os.path.exists(os.path.join(d, "trailer.mp4")):
+        out["video"] = f"store/{pkg}/trailer.mp4"
     shots = sorted(s for e in ("png", "jpg", "jpeg", "webp") for s in glob.glob(os.path.join(d, "screenshots", "*." + e)))
     out["screenshots"] = [os.path.relpath(s, ROOT).replace(os.sep, "/") for s in shots]
     return out
@@ -82,20 +91,60 @@ def details(pkg):
 def releases():
     r = subprocess.run(["gh", "api", "--paginate", "--slurp", f"repos/{os.environ['GITHUB_REPOSITORY']}/releases?per_page=100"],
                        check=True, capture_output=True, text=True).stdout
-    return [x for page in json.loads(r) for x in page if not x["draft"] and not x["prerelease"]]
+    return [x for page in json.loads(r) for x in page if not x["draft"]]
+
+
+FACTS = ("versionCode", "versionName", "minSdk", "abis", "permissions", "size", "sha256")
+SMALL = 15 << 20  # itna bada patch repo me nahi rakhte
+
+
+def small(app, fetch, was, failed):
+    """Pichhle version se naye tak ka chhota patch, agar aadhe se kaafi kam ho."""
+    d = os.path.join(STORE, app["package"], "delta")
+    prev = next((h for h in app["history"] if h["versionCode"] < app["versionCode"] and h["abis"] == app["abis"]), None)
+    keep = None
+    if prev:
+        key = f"{prev['sha256'][:12]}-{app['sha256'][:12]}"
+        keep = os.path.join(d, key + ".jkp")
+        app["deltaKey"] = key
+        if was.get("deltaKey") != key and app["size"] < 200 << 20:
+            try:
+                with tempfile.TemporaryDirectory() as tmp:
+                    a, b = os.path.join(tmp, "a.apk"), os.path.join(tmp, "b.apk")
+                    fetch({"id": prev.get("assetId")}, a)
+                    fetch({"id": app.get("assetId")}, b)
+                    p = delta.make(a, b)
+                    with open(b, "rb") as f:
+                        ok = delta.apply(a, p) == f.read()
+                if ok and len(p) < min(SMALL, app["size"] * .6):
+                    os.makedirs(d, exist_ok=True)
+                    with open(keep, "wb") as f:
+                        f.write(p)
+            except (OSError, subprocess.CalledProcessError, ValueError, zipfile.BadZipFile) as e:
+                print(f"::warning::{app['package']} ka chhota update nahi bana, poori file chalegi: {e}")
+        if os.path.exists(keep):
+            app["deltas"] = [{"from": prev["versionCode"], "fromSha": prev["sha256"], "size": os.path.getsize(keep),
+                              "url": os.path.relpath(keep, ROOT).replace(os.sep, "/")}]
+    for f in glob.glob(os.path.join(d, "*.jkp")):  # purane patch ab kisi kaam ke nahi
+        if f != keep:
+            os.remove(f)
 
 
 def build(rels, fetch, old):
-    known = {a.get("assetId"): a for a in old}
-    best, failed, total, past = {}, [], {}, {}
+    known = {}
+    for a in old:
+        for x in (a, a.get("beta") or {}, *a.get("history", [])):
+            if x.get("assetId") and "permissions" in x:
+                known[x["assetId"]] = {k: x[k] for k in ("package", "label", *FACTS)}
+    best, beta, failed, total, past = {}, {}, [], {}, {}
+    rank = lambda x: (x["versionCode"], len(x["abis"]) or 99, x["updated"])
     for rel in rels:
         for asset in rel["assets"]:
             if not asset["name"].lower().endswith(".apk"):
                 continue
             a = known.get(asset["id"])
             if a:
-                a = {k: v for k, v in a.items() if k not in ("name", "history", "developer", "category", "summary", "description", "icon")}
-                a["name"] = a["label"]
+                a = {**a, "name": a["label"]}
             else:
                 with tempfile.TemporaryDirectory() as tmp:
                     p = os.path.join(tmp, "a.apk")
@@ -110,12 +159,24 @@ def build(rels, fetch, old):
             a.update(assetId=asset["id"], apk=asset["browser_download_url"],
                      updated=asset["updated_at"], whatsNew=(rel.get("body") or "").strip())
             total[a["package"]] = total.get(a["package"], 0) + asset.get("download_count", 0)
-            past.setdefault(a["package"], {})[a["versionCode"]] = {"versionName": a["versionName"], "updated": a["updated"], "whatsNew": a["whatsNew"]}
-            rank = lambda x: (x["versionCode"], len(x["abis"]) or 99, x["updated"])
+            if rel.get("prerelease"):  # beta tester club
+                if a["package"] not in beta or rank(a) > rank(beta[a["package"]]):
+                    beta[a["package"]] = a
+                continue
+            mine = past.setdefault(a["package"], {})
+            if a["versionCode"] not in mine or rank(a) > rank(mine[a["versionCode"]]):
+                mine[a["versionCode"]] = a
             cur = best.get(a["package"])
             if cur is None or rank(a) > rank(cur):
                 best[a["package"]] = a
-    apps = [{**a, "downloads": total[p], "history": [past[p][v] for v in sorted(past[p], reverse=True)[:20]], **details(p)} for p, a in best.items()]
+    line = lambda a: {k: a[k] for k in ("package", "label", "whatsNew", "updated", "apk", "assetId", *FACTS)}
+    apps = []
+    for p, a in best.items():
+        x = {**a, "downloads": total[p], "history": [line(past[p][v]) for v in sorted(past[p], reverse=True)[:20]], **details(p)}
+        if p in beta and beta[p]["versionCode"] > a["versionCode"]:
+            x["beta"] = line(beta[p])
+        small(x, fetch, next((o for o in old if o["package"] == p), {}), failed)
+        apps.append(x)
     return sorted(apps, key=lambda a: a["name"].lower()), failed
 
 

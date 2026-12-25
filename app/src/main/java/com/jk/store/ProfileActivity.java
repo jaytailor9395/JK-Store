@@ -78,6 +78,11 @@ public final class ProfileActivity extends PageActivity {
 
     /** Mile hue badge rang me, baaki ka raasta patti me. */
     private void badges() {
+        for (String[] x : new String[][] {{"Inaam", Lang.f("%d points  ·  %d din lagataar", Ledger.points(this), Ledger.streak(this))}, {"Meri report", "Mahine ka hisaab aur JK Rewind"}}) {
+            boolean prize = x[0].equals("Inaam");
+            setting(x[0], x[1], text("›", 24, R.color.muted, false), v -> go(new android.content.Intent(this, prize ? PrizeActivity.class : ReportActivity.class), v, null, 18, col(R.color.surface), 0));
+            ((LinearLayout.LayoutParams) body.getChildAt(body.getChildCount() - 1).getLayoutParams()).setMargins(dp(20), dp(prize ? 18 : 0), dp(20), dp(8));
+        }
         heading("Badge");
         int[] now = Shelf.progress(this);
         for (int i = 0; i < now.length; i++) {

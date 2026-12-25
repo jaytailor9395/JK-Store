@@ -1,4 +1,12 @@
 JK Store 1.0
+- Look: kaala (AMOLED) theme, wallpaper ka rang, 6 font, sheeshe jaisa header aur nav bar, 3D banner, app ke rang ka page, aasman aur mausam, awaazein, neeche ke icon ki harkat
+- App page: screenshot poori screen me zoom, trailer, pehle aur baad me, permission saaf bhasha me, do app ki tulna, size ka farak
+- Download: roko aur wahin se aage badhao, line aur kram, speed aur bacha samay, raat ka download, chhota update (sirf badla hissa)
+- Update: ek app ka auto update band, version chhodna, purana version wapas, beta tester club
+- Bina internet dost ko app bhejna, tumhare liye sujhaav, na chali apps, meri list, Hindi aur Gujarati me bol kar search
+- Khel: roz ki streak, points aur level, scratch card, JK Catch, mahine ki report, JK Rewind
+- Install se pehle fingerprint, bachchon ka mode, chhupi apps, aasan mode, data saver
+- Jaldi aayega: review, sawal-jawab, app maango, chat, follow, leaderboard, dost ka inaam, turant notification, login
 - App test: A se Z tak jaanch, pass / fail nishan aur report
 - Tahevar: saal bhar 14 design, 5 din pehle se 5 din baad tak apne aap, server ke India time se, 2031 tak
 - JK Channel broadcast: notification, suchna card, popup, chalti patti, countdown. Reaction aur poll jaldi

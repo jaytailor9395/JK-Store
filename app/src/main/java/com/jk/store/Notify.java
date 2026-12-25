@@ -22,6 +22,13 @@ final class Notify {
         show(c, "notify_done", pkg, Lang.f("%s update ho gayi", name), Lang.t("Naya version lag gaya. Dekhne ke liye dabao."), "");
     }
 
+    /** Raat ko download ho chuki, ab ek tap. */
+    static void ready(Context c, App a) {
+        show(c, "notify_done", a.pkg, Lang.f("%s download ho gayi", a.name), Lang.t("Install karne ke liye dabao. Data nahi lagega."), "");
+    }
+
+    static void plain(Context c, String id, String title, String text, Intent i) { post(c, "notify_done", id, title, text, "", i); }
+
     static void cast(Context c, Cast x) {
         String title = x.title.isEmpty() ? "JK Channel" : x.title;
         post(c, "notify_cast", "cast", title, x.text, "", new Intent(c, ChannelActivity.class));

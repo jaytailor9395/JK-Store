@@ -28,7 +28,17 @@ import java.util.function.Function;
 /** Dono screens ke common views aur Install button ka logic. */
 abstract class BaseActivity extends Activity {
     static final int MATCH = ViewGroup.LayoutParams.MATCH_PARENT, WRAP = ViewGroup.LayoutParams.WRAP_CONTENT;
-    static final Typeface BOLD = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+    static final String[] FONTS = {"sans-serif", "sans-serif-condensed", "serif", "casual", "monospace", "cursive"};
+    static Typeface BOLD = Typeface.create("sans-serif-medium", Typeface.NORMAL), PLAIN = Typeface.DEFAULT;
+    private static int face;
+
+    /** Settings me chuna hua font, poori app me. */
+    private static void font(int n) {
+        if (n == face) return;
+        face = n = Math.max(0, Math.min(FONTS.length - 1, n));
+        PLAIN = n == 0 ? Typeface.DEFAULT : Typeface.create(FONTS[n], Typeface.NORMAL);
+        BOLD = n == 0 ? Typeface.create("sans-serif-medium", Typeface.NORMAL) : Typeface.create(FONTS[n], Typeface.BOLD);
+    }
 
     private final List<Runnable> buttons = new ArrayList<>();
     private final Runnable onState = () -> {
@@ -154,10 +164,23 @@ abstract class BaseActivity extends Activity {
     private static final int[] BRAND8 = {R.color.brand, R.color.brand_1, R.color.brand_2, R.color.brand_3, R.color.brand_4, R.color.brand_5, R.color.brand_6, R.color.brand_7};
     private static final int[] STYLES = {0, R.style.Accent1, R.style.Accent2, R.style.Accent3, R.style.Accent4, R.style.Accent5, R.style.Accent6, R.style.Accent7};
     private int look;
+    private int[] wall; // wallpaper ke rang
+    private boolean amoled;
     int fest = -1; // chalta tahevar, -1 = aam din
 
     /** Rang, Settings me chune hue "App ka rang" ke hisaab se. */
     int col(int id) {
+        if (wall != null) {
+            if (id == R.color.accent) return wall[0];
+            if (id == R.color.accent_soft) return wall[1];
+            if (id == R.color.on_accent) return wall[2];
+            if (id == R.color.brand) return wall[3];
+        }
+        if (amoled) {
+            if (id == R.color.bg) return 0xFF000000;
+            if (id == R.color.surface) return 0xFF14110F;
+            if (id == R.color.line) return 0xFF2A2522;
+        }
         if (id == R.color.accent) id = ACCENTS[look];
         else if (id == R.color.accent_soft) id = SOFTS[look];
         else if (id == R.color.on_accent) id = ONS[look];
@@ -176,6 +199,9 @@ abstract class BaseActivity extends Activity {
         if (Catalog.apps.isEmpty()) Catalog.loadSaved(this);
         fest = Fest.now(this);
         look = fest >= 0 ? Scenery.LOOK[fest] : Math.max(0, Math.min(BRANDS.length - 1, prefs().getInt("color", 0)));
+        amoled = prefs().getInt("theme", 0) == 3;
+        if (fest < 0 && prefs().getInt("color", 0) == 6) wall = Compat.wallpaper(this, (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES);
+        if (wall != null) { look = 0; getTheme().applyStyle(R.style.AccentWall, true); }
         if (look > 0) getTheme().applyStyle(STYLES[look], true);
         super.onCreate(b);
         Diary.start(this);
@@ -244,9 +270,32 @@ abstract class BaseActivity extends Activity {
 
     @Override protected void onActivityResult(int request, int result, android.content.Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == 79) {
+            asking = false;
+            Runnable r = then;
+            then = null;
+            if (result == RESULT_OK && r != null) r.run();
+            return;
+        }
         if (request != 77) return;
         asking = false;
         if (result == RESULT_OK) unlocked();
+    }
+
+    private Runnable then;
+
+    /** Fingerprint ya phone ka PIN; sahi hone par hi aage. */
+    void askPhone(Runnable ok) {
+        Intent i = getSystemService(android.app.KeyguardManager.class).createConfirmDeviceCredentialIntent("JK Store", Lang.t("Aage badhne ke liye pehchaan do"));
+        if (i == null) { ok.run(); return; }
+        then = ok;
+        asking = true;
+        startActivityForResult(i, 79);
+    }
+
+    /** Install se pehle: bachchon ka PIN, phir (on ho to) fingerprint. */
+    void gate(Runnable ok) {
+        Kids.ask(this, () -> { if (prefs().getBoolean("finger", false)) askPhone(ok); else ok.run(); });
     }
 
     static final int[] FACES = {0xFFC8321A, 0xFF1F6F5C, 0xFF2F5DA8, 0xFF8A4B14, 0xFF7A2E6B, 0xFF3D4A57};
@@ -260,11 +309,14 @@ abstract class BaseActivity extends Activity {
         SharedPreferences p = c.getSharedPreferences("jk", MODE_PRIVATE);
         Lang.load(c);
         Compat.calm = p.getBoolean("calm", false);
+        font(p.getInt("font", 0));
+        boolean easy = p.getBoolean("easy", false);
         int t = p.getInt("theme", 0), z = Math.max(0, Math.min(SettingsActivity.SIZES.length - 1, p.getInt("size", 1)));
+        if (easy) z = SettingsActivity.SIZES.length - 1;
         if (t == 0 && z == 1) return;
         Configuration n = new Configuration();
         n.fontScale = z == 1 ? 0 : c.getResources().getConfiguration().fontScale * SettingsActivity.SIZES[z];
-        if (t > 0) n.uiMode = t == 2 ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO;
+        if (t > 0) n.uiMode = t >= 2 ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO;
         applyOverrideConfiguration(n);
     }
 
@@ -442,6 +494,8 @@ abstract class BaseActivity extends Activity {
             });
             option(c, R.drawable.ic_share, "Share", () -> share(a));
             option(c, R.drawable.ic_heart, keep ? "Save se hatao" : "Save karo", () -> save(a));
+            option(c, R.drawable.ic_list, "List me daalo", () -> Lists.pick(this, a));
+            if (!Kids.on(this)) option(c, R.drawable.ic_hide, "Ye app chhupao", () -> hide(a));
             c.panel.addView(new View(this), MATCH, dp(8));
         });
     }
@@ -457,6 +511,27 @@ abstract class BaseActivity extends Activity {
         t.setBackground(box(R.color.bg, 0));
         t.setOnClickListener(v -> { buzz(v); c.close(); go.run(); });
         c.panel.addView(t, MATCH, WRAP);
+    }
+
+    /** "12 MB → 14 MB (+2 MB)", aur chhota update ho to asli download. */
+    String change(App a) {
+        long was = Shelf.bytes(this, a.pkg), by = a.size - was;
+        App.Delta d = a.delta(this);
+        if (d != null) return Lang.f("Sirf %s download", Shelf.size(d.size));
+        if (was == 0 || a.size == 0) return a.sizeText();
+        return Shelf.size(was) + " → " + a.sizeText() + (Math.abs(by) < 1024 ? "" : " (" + (by > 0 ? "+" : "−") + Shelf.size(Math.abs(by)) + ")");
+    }
+
+    /** Store me kahin na dikhe; Settings > Suraksha se wapas. */
+    void hide(App a) {
+        new android.app.AlertDialog.Builder(this).setTitle(a.name).setMessage(Lang.t("Ye app store me nahi dikhegi aur iske update bhi nahi aayenge. Settings > Suraksha > Chhupi hui apps se wapas la sakte ho."))
+                .setNegativeButton(Lang.t("Cancel"), null).setPositiveButton(Lang.t("Chhupao"), (d, w) -> {
+                    java.util.Set<String> s = new java.util.HashSet<>(prefs().getStringSet("hidden", java.util.Collections.emptySet()));
+                    s.add(a.pkg);
+                    prefs().edit().putStringSet("hidden", s).apply();
+                    Catalog.again(this);
+                    render();
+                }).show();
     }
 
     void save(App a) {
@@ -490,10 +565,23 @@ abstract class BaseActivity extends Activity {
                 buzz(v);
                 c.close();
                 Diary.note("SHARE", a.pkg);
+                Ledger.points(this, 5);
                 startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
                         .putExtra(Intent.EXTRA_TEXT, Lang.f("%s, JK Store par:", a.name) + " " + link), Lang.t("Share karo")));
             });
             c.panel.addView(go, lp(MATCH, WRAP, 0, 24, 0, 24, 0));
+            if (a.installed(this) < 0 || a.pkg.equals(getPackageName())) return;
+            TextView file = button("Bina internet bhejo", false); // Quick Share, Bluetooth: phone wali file hi
+            file.setOnClickListener(v -> {
+                buzz(v);
+                c.close();
+                Diary.note("SHARE", a.pkg + " file");
+                android.net.Uri u = ApkProvider.app(this, a);
+                Intent i = new Intent(Intent.ACTION_SEND).setType(ApkProvider.TYPE).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                i.setClipData(android.content.ClipData.newRawUri(a.name, u));
+                startActivity(Intent.createChooser(i, Lang.t("Quick Share ya Bluetooth chuno")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+            });
+            c.panel.addView(file, lp(MATCH, WRAP, 0, 24, 10, 24, 0));
         });
     }
 
@@ -603,7 +691,48 @@ abstract class BaseActivity extends Activity {
                 .setNegativeButton(Lang.t("Cancel"), null).setPositiveButton(Lang.t("Download karo"), (d, w) -> go.run()).show();
     }
 
-    void tapInstall(App a) {
+    /** Chalte download ka menu: roko, aage badhao, hatao. */
+    void loadMenu(App a, View from) {
+        if (cover != null) return;
+        boolean held = Installer.state(a.pkg) == Installer.PAUSED;
+        Cover.menu(this, from, c -> {
+            c.panel.addView(oneLine(text(a.name, 16, R.color.ink, true)), lp(MATCH, WRAP, 0, 22, 18, 16, 8));
+            option(c, R.drawable.ic_update, held ? "Aage badhao" : "Roko", () -> { if (held) Installer.start(this, a); else Installer.pause(a); });
+            option(c, R.drawable.ic_close, "Download hatao", () -> Installer.cancel(this, a));
+            if (!(this instanceof DownloadsActivity)) option(c, R.drawable.ic_log, "Saare download", () -> downloads(null));
+            c.panel.addView(new View(this), MATCH, dp(8));
+        });
+    }
+
+    void downloads(View from) { go(new Intent(this, DownloadsActivity.class), from, null, 18, col(R.color.surface), 0); }
+
+    /** "3.1 MB / 8 MB · 1.2 MB/s · 4 second baaki", khud badalta hua; download na ho to gayab. */
+    TextView progressLine(App a) {
+        TextView t = text("", 13, R.color.muted, false);
+        Runnable r = () -> {
+            int s = Installer.state(a.pkg);
+            Installer.Job j = Installer.job(a.pkg);
+            t.setVisibility(s == Installer.IDLE || s == Installer.INSTALLING || j == null ? View.GONE : View.VISIBLE);
+            if (j == null) return;
+            String size = Shelf.size(j.done) + " / " + Shelf.size(j.total);
+            if (s == Installer.PAUSED) t.setText(size + "  ·  " + Lang.t("Ruka hua"));
+            else if (s == Installer.WAITING) t.setText(size + "  ·  " + Lang.t("Line me hai"));
+            else {
+                long left = j.speed <= 0 ? -1 : Math.max(0, j.total - j.done) / j.speed;
+                t.setText(j.speed <= 0 ? size : size + "  ·  " + Shelf.size(j.speed) + "/s  ·  " + (left < 60 ? Lang.f("%d second baaki", left + 1) : Lang.f("%d minute baaki", left / 60 + 1)));
+            }
+        };
+        r.run();
+        live(r);
+        return t;
+    }
+
+    /** Download ki haalat badalne par chalega. */
+    void live(Runnable r) { buttons.add(r); }
+
+    void tapInstall(App a) { gate(() -> tapInstall2(a)); }
+
+    private void tapInstall2(App a) {
         if (savingData()) askData(() -> beginInstall(a)); else beginInstall(a);
     }
 
@@ -621,7 +750,7 @@ abstract class BaseActivity extends Activity {
         t.setText(Lang.t(s));
         t.setTextSize(sp);
         t.setTextColor(col(color));
-        if (bold) t.setTypeface(BOLD);
+        t.setTypeface(bold ? BOLD : PLAIN);
         return t;
     }
 

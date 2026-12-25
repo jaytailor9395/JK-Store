@@ -94,7 +94,9 @@ final class Banner extends HorizontalScrollView {
         } else if (app != null) {
             FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(a.dp(104), a.dp(104), Gravity.END | Gravity.CENTER_VERTICAL);
             p.rightMargin = a.dp(20);
-            f.addView(a.icon(app, 104), p);
+            View ic = a.icon(app, 104);
+            ic.setTag("deep"); // phone jhukane par card se upar uthta hai
+            f.addView(ic, p);
         }
         LinearLayout t = a.column();
         t.setGravity(photo ? Gravity.BOTTOM : Gravity.CENTER_VERTICAL);
@@ -109,6 +111,13 @@ final class Banner extends HorizontalScrollView {
         if (!b.text.isEmpty()) t.addView(text, a.lp(BaseActivity.WRAP, BaseActivity.WRAP, 0, 0, 4, 0, 0));
         f.addView(t, new ViewGroup.LayoutParams(BaseActivity.MATCH, BaseActivity.MATCH));
         return f;
+    }
+
+    View[] cards() {
+        LinearLayout r = (LinearLayout) getChildAt(0);
+        View[] v = new View[r.getChildCount()];
+        for (int i = 0; i < v.length; i++) v[i] = r.getChildAt(i);
+        return v;
     }
 
     private void go(int p, int ms) {

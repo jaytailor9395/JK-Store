@@ -1892,7 +1892,7 @@
 "Kaala": [
 "Black",
 "काला",
-"કાળો"
+"કાળું"
 ],
 "Tiranga": [
 "Tricolour",
@@ -2463,5 +2463,1445 @@
 "JK Channel, notice cards and countdown",
 "JK चैनल, सूचना कार्ड और काउंटडाउन",
 "JK ચેનલ, સૂચના કાર્ડ અને કાઉન્ટડાઉન"
+],
+"Aage badhao · %d%%": [
+"Resume · %d%%",
+"आगे बढ़ाएँ · %d%%",
+"આગળ વધારો · %d%%"
+],
+"Roko · %d%%": [
+"Pause · %d%%",
+"रोकें · %d%%",
+"રોકો · %d%%"
+],
+"Line me hai": [
+"In queue",
+"कतार में है",
+"લાઇનમાં છે"
+],
+"Aage badhne ke liye pehchaan do": [
+"Confirm it's you to continue",
+"आगे बढ़ने के लिए पहचान दें",
+"આગળ વધવા ઓળખ આપો"
+],
+"List me daalo": [
+"Add to list",
+"सूची में डालें",
+"યાદીમાં ઉમેરો"
+],
+"Ye app chhupao": [
+"Hide this app",
+"यह ऐप छुपाएँ",
+"આ એપ છુપાવો"
+],
+"Sirf %s download": [
+"Only %s to download",
+"सिर्फ़ %s डाउनलोड",
+"ફક્ત %s ડાઉનલોડ"
+],
+"Ye app store me nahi dikhegi aur iske update bhi nahi aayenge. Settings > Suraksha > Chhupi hui apps se wapas la sakte ho.": [
+"This app won't show in the store and won't get updates. Bring it back from Settings > Security > Hidden apps.",
+"यह ऐप स्टोर में नहीं दिखेगा और इसके अपडेट भी नहीं आएँगे। सेटिंग > सुरक्षा > छुपे हुए ऐप से वापस ला सकते हैं।",
+"આ એપ સ્ટોરમાં નહીં દેખાય અને તેના અપડેટ પણ નહીં આવે. સેટિંગ > સુરક્ષા > છુપાવેલી એપમાંથી પાછી લાવી શકો."
+],
+"Chhupao": [
+"Hide",
+"छुपाएँ",
+"છુપાવો"
+],
+"Bina internet bhejo": [
+"Send without internet",
+"बिना इंटरनेट भेजें",
+"ઇન્ટરનેટ વગર મોકલો"
+],
+"Quick Share ya Bluetooth chuno": [
+"Choose Quick Share or Bluetooth",
+"Quick Share या Bluetooth चुनें",
+"Quick Share કે Bluetooth પસંદ કરો"
+],
+"Aage badhao": [
+"Resume",
+"आगे बढ़ाएँ",
+"આગળ વધારો"
+],
+"Roko": [
+"Pause",
+"रोकें",
+"રોકો"
+],
+"Download hatao": [
+"Remove download",
+"डाउनलोड हटाएँ",
+"ડાઉનલોડ હટાવો"
+],
+"Saare download": [
+"All downloads",
+"सारे डाउनलोड",
+"બધા ડાઉનલોડ"
+],
+"Ruka hua": [
+"Paused",
+"रुका हुआ",
+"રોકેલું"
+],
+"%d second baaki": [
+"%d sec left",
+"%d सेकंड बाकी",
+"%d સેકન્ડ બાકી"
+],
+"%d minute baaki": [
+"%d min left",
+"%d मिनट बाकी",
+"%d મિનિટ બાકી"
+],
+"Tulna": [
+"Compare",
+"तुलना",
+"સરખામણી"
+],
+"Doosri app chuno": [
+"Pick another app",
+"दूसरा ऐप चुनें",
+"બીજી એપ પસંદ કરો"
+],
+"Isi tarah ki apps": [
+"Similar apps",
+"इसी तरह के ऐप",
+"આવી જ એપ"
+],
+"Dhyan dene wali permission": [
+"Sensitive permissions",
+"ध्यान देने वाली अनुमति",
+"ધ્યાન આપવા જેવી પરવાનગી"
+],
+"Is phone par": [
+"On this phone",
+"इस फ़ोन पर",
+"આ ફોન પર"
+],
+"Chalegi": [
+"Works",
+"चलेगा",
+"ચાલશે"
+],
+"Nahi chalegi": [
+"Won't work",
+"नहीं चलेगा",
+"નહીં ચાલે"
+],
+"Doosri app badlo": [
+"Change the other app",
+"दूसरा ऐप बदलें",
+"બીજી એપ બદલો"
+],
+"Version %s lagao": [
+"Install version %s",
+"वर्शन %s लगाएँ",
+"વર્ઝન %s લગાવો"
+],
+"Android iske liye pehle abhi wala version hatwata hai. App ke andar ka saara data (login, files, progress) mit jayega. Uske baad purana version apne aap lagega.": [
+"Android makes you remove the current version first. All data inside the app (login, files, progress) will be erased. The older version then installs by itself.",
+"इसके लिए Android पहले मौजूदा वर्शन हटवाता है। ऐप के अंदर का सारा डेटा (लॉगिन, फ़ाइलें, प्रगति) मिट जाएगा। उसके बाद पुराना वर्शन अपने आप लगेगा।",
+"આ માટે Android પહેલા હાલનું વર્ઝન કઢાવે છે. એપની અંદરનો બધો ડેટા (લોગિન, ફાઇલો, પ્રગતિ) ભૂંસાઈ જશે. પછી જૂનું વર્ઝન જાતે લાગશે."
+],
+"Is version ke baad app update nahi maangegi, jab tak agla naya version na aaye.": [
+"After this the app won't ask to update until the next new version.",
+"इसके बाद ऐप अपडेट नहीं माँगेगा, जब तक अगला नया वर्शन न आए।",
+"આ પછી એપ અપડેટ નહીં માગે, જ્યાં સુધી આગળનું નવું વર્ઝન ન આવે."
+],
+"Data mitao aur lagao": [
+"Erase data and install",
+"डेटा मिटाएँ और लगाएँ",
+"ડેટા ભૂંસો અને લગાવો"
+],
+"Lagao": [
+"Install",
+"लगाएँ",
+"લગાવો"
+],
+"Beta version": [
+"Beta version",
+"बीटा वर्शन",
+"બીટા વર્ઝન"
+],
+"Data saver on hai. Photo dikhao": [
+"Data saver is on. Show photos",
+"डेटा सेवर चालू है। फ़ोटो दिखाएँ",
+"ડેટા સેવર ચાલુ છે. ફોટા બતાવો"
+],
+"Pehle aur baad me": [
+"Before and after",
+"पहले और बाद में",
+"પહેલા અને પછી"
+],
+"Trailer dekho": [
+"Watch trailer",
+"ट्रेलर देखें",
+"ટ્રેલર જુઓ"
+],
+"Ye app kya maangti hai": [
+"What this app asks for",
+"यह ऐप क्या माँगता है",
+"આ એપ શું માગે છે"
+],
+"Koi khaas permission nahi.": [
+"No special permissions.",
+"कोई ख़ास अनुमति नहीं।",
+"કોઈ ખાસ પરવાનગી નથી."
+],
+"Saari dekho": [
+"See all",
+"सभी देखें",
+"બધી જુઓ"
+],
+"Aur %d chhoti takneeki permission": [
+"%d more minor technical permissions",
+"और %d छोटी तकनीकी अनुमति",
+"બીજી %d નાની ટેકનિકલ પરવાનગી"
+],
+"Is app ke liye": [
+"For this app",
+"इस ऐप के लिए",
+"આ એપ માટે"
+],
+"Band karoge to sirf ye app khud update nahi hogi": [
+"Turn off to stop only this app from updating itself",
+"बंद करने पर सिर्फ़ यह ऐप ख़ुद अपडेट नहीं होगा",
+"બંધ કરશો તો ફક્ત આ એપ જાતે અપડેટ નહીં થાય"
+],
+"Naya version wapas dikhao": [
+"Show the new version again",
+"नया वर्शन फिर दिखाएँ",
+"નવું વર્ઝન ફરી બતાવો"
+],
+"Ye version mat dikhao": [
+"Skip this version",
+"यह वर्शन न दिखाएँ",
+"આ વર્ઝન ન બતાવો"
+],
+"Version %s chhoda hua hai": [
+"Version %s is skipped",
+"वर्शन %s छोड़ा हुआ है",
+"વર્ઝન %s છોડેલું છે"
+],
+"Agla version aane par phir batayenge": [
+"We'll tell you when the next one comes",
+"अगला वर्शन आने पर फिर बताएँगे",
+"આગળનું વર્ઝન આવશે ત્યારે કહીશું"
+],
+"Raat ka download hatao": [
+"Cancel night download",
+"रात का डाउनलोड हटाएँ",
+"રાતનું ડાઉનલોડ હટાવો"
+],
+"Raat ko download karo": [
+"Download at night",
+"रात को डाउनलोड करें",
+"રાત્રે ડાઉનલોડ કરો"
+],
+"Aaj raat 1 baje ke baad aayegi": [
+"Comes after 1 am tonight",
+"आज रात 1 बजे के बाद आएगा",
+"આજે રાત્રે 1 વાગ્યા પછી આવશે"
+],
+"Raat 1 baje ke baad aa jayegi, subah bas install": [
+"Arrives after 1 am, just install in the morning",
+"रात 1 बजे के बाद आ जाएगा, सुबह बस इंस्टॉल",
+"રાત્રે 1 પછી આવી જશે, સવારે ફક્ત ઇન્સ્ટોલ"
+],
+"Doosri app se tulna karo": [
+"Compare with another app",
+"दूसरे ऐप से तुलना करें",
+"બીજી એપ સાથે સરખાવો"
+],
+"Size, permission aur rating aamne-saamne": [
+"Size, permissions and rating side by side",
+"साइज़, अनुमति और रेटिंग आमने-सामने",
+"સાઇઝ, પરવાનગી અને રેટિંગ સામસામે"
+],
+"Apni list banao": [
+"Make your own list",
+"अपनी सूची बनाएँ",
+"તમારી યાદી બનાવો"
+],
+"Ye version lagao": [
+"Install this version",
+"यह वर्शन लगाएँ",
+"આ વર્ઝન લગાવો"
+],
+"Abhi koi download nahi chal raha.": [
+"No downloads right now.",
+"अभी कोई डाउनलोड नहीं चल रहा।",
+"હમણાં કોઈ ડાઉનલોડ ચાલતું નથી."
+],
+"Aaj raat 1 baje ke baad": [
+"After 1 am tonight",
+"आज रात 1 बजे के बाद",
+"આજે રાત્રે 1 વાગ્યા પછી"
+],
+"Upar karo": [
+"Move up",
+"ऊपर करें",
+"ઉપર કરો"
+],
+"Neeche karo": [
+"Move down",
+"नीचे करें",
+"નીચે કરો"
+],
+"Khelo": [
+"Play",
+"खेलें",
+"રમો"
+],
+"Naya record!": [
+"New record!",
+"नया रिकॉर्ड!",
+"નવો રેકોર્ડ!"
+],
+"Phir se": [
+"Again",
+"फिर से",
+"ફરીથી"
+],
+"Mahine ki report taiyar hai": [
+"Your monthly report is ready",
+"महीने की रिपोर्ट तैयार है",
+"મહિનાનો રિપોર્ટ તૈયાર છે"
+],
+"Pichle mahine kya install hua aur kitna data laga, dekho.": [
+"See what you installed last month and how much data it used.",
+"पिछले महीने क्या इंस्टॉल हुआ और कितना डेटा लगा, देखें।",
+"ગયા મહિને શું ઇન્સ્ટોલ થયું અને કેટલો ડેટા વપરાયો, જુઓ."
+],
+"%d app 30 din se nahi khuli": [
+"%d app not opened for 30 days",
+"%d ऐप 30 दिन से नहीं खुला",
+"%d એપ 30 દિવસથી ખૂલી નથી"
+],
+"%d apps 30 din se nahi khuli": [
+"%d apps not opened for 30 days",
+"%d ऐप 30 दिन से नहीं खुले",
+"%d એપ 30 દિવસથી ખૂલી નથી"
+],
+"Zaroorat na ho to hata kar jagah bacha lo.": [
+"Remove them to free up space if you don't need them.",
+"ज़रूरत न हो तो हटाकर जगह बचाएँ।",
+"જરૂર ન હોય તો કાઢીને જગ્યા બચાવો."
+],
+"Points": [
+"Points",
+"पॉइंट",
+"પોઇન્ટ"
+],
+"%s: internet ruk gaya. Aage badhao dabaoge to wahin se chalega.": [
+"%s: the internet dropped. Tap Resume to continue from there.",
+"%s: इंटरनेट रुक गया। आगे बढ़ाएँ दबाने पर वहीं से चलेगा।",
+"%s: ઇન્ટરનેટ અટકી ગયું. આગળ વધારો દબાવશો તો ત્યાંથી જ ચાલશે."
+],
+"%d second baad try karo": [
+"Try again in %d seconds",
+"%d सेकंड बाद कोशिश करें",
+"%d સેકન્ડ પછી પ્રયત્ન કરો"
+],
+"PIN daalo": [
+"Enter PIN",
+"PIN डालें",
+"PIN નાખો"
+],
+"Bachchon ka mode on hai": [
+"Kids mode is on",
+"बच्चों का मोड चालू है",
+"બાળકોનો મોડ ચાલુ છે"
+],
+"Khol do": [
+"Unlock",
+"खोलें",
+"ખોલો"
+],
+"PIN galat hai": [
+"Wrong PIN",
+"PIN ग़लत है",
+"PIN ખોટો છે"
+],
+"Naya PIN banao": [
+"Create a PIN",
+"नया PIN बनाएँ",
+"નવો PIN બનાવો"
+],
+"4 ank ka PIN. Bhool jao to phone ke lock se hatega.": [
+"A 4-digit PIN. If you forget it, your phone lock can remove it.",
+"4 अंक का PIN। भूल जाएँ तो फ़ोन के लॉक से हटेगा।",
+"4 આંકડાનો PIN. ભૂલી જાઓ તો ફોનના લોકથી હટશે."
+],
+"Chalu karo": [
+"Turn on",
+"चालू करें",
+"ચાલુ કરો"
+],
+"PIN bhool gaye?": [
+"Forgot PIN?",
+"PIN भूल गए?",
+"PIN ભૂલી ગયા?"
+],
+"4 ank likho": [
+"Enter 4 digits",
+"4 अंक लिखें",
+"4 આંકડા લખો"
+],
+"Naya dost": [
+"New friend",
+"नया दोस्त",
+"નવો મિત્ર"
+],
+"Saathi": [
+"Companion",
+"साथी",
+"સાથી"
+],
+"Star": [
+"Star",
+"स्टार",
+"સ્ટાર"
+],
+"Hero": [
+"Hero",
+"हीरो",
+"હીરો"
+],
+"Champion": [
+"Champion",
+"चैंपियन",
+"ચેમ્પિયન"
+],
+"JK Legend": [
+"JK Legend",
+"JK लेजेंड",
+"JK લેજન્ડ"
+],
+"Kis list me?": [
+"Which list?",
+"किस सूची में?",
+"કઈ યાદીમાં?"
+],
+"Nayi list": [
+"New list",
+"नई सूची",
+"નવી યાદી"
+],
+"Jaise: Meri fav": [
+"For example: My favourites",
+"जैसे: मेरे पसंदीदा",
+"જેમ કે: મારી મનપસંદ"
+],
+"Banao": [
+"Create",
+"बनाएँ",
+"બનાવો"
+],
+"Is naam ki list pehle se hai": [
+"A list with this name already exists",
+"इस नाम की सूची पहले से है",
+"આ નામની યાદી પહેલેથી છે"
+],
+"%s list me aa gayi": [
+"%s added to the list",
+"%s सूची में आ गया",
+"%s યાદીમાં આવી ગઈ"
+],
+"Apps ko apne hisaab se jodo. Kisi app ko dabaye rakho aur List me daalo chuno.": [
+"Group apps your way. Press and hold an app, then choose Add to list.",
+"ऐप को अपने हिसाब से जोड़ें। किसी ऐप को दबाए रखें और सूची में डालें चुनें।",
+"એપને તમારી રીતે ગોઠવો. કોઈ એપ દબાવી રાખો અને યાદીમાં ઉમેરો પસંદ કરો."
+],
+"List hatao": [
+"Delete list",
+"सूची हटाएँ",
+"યાદી હટાવો"
+],
+"List hat jayegi, apps nahi hatengi.": [
+"The list goes away, the apps stay.",
+"सूची हट जाएगी, ऐप नहीं हटेंगे।",
+"યાદી હટશે, એપ નહીં હટે."
+],
+"Abhi khali hai": [
+"Empty for now",
+"अभी ख़ाली है",
+"હમણાં ખાલી છે"
+],
+"Nayi list banao": [
+"Create a new list",
+"नई सूची बनाएँ",
+"નવી યાદી બનાવો"
+],
+"Meri list": [
+"My lists",
+"मेरी सूची",
+"મારી યાદી"
+],
+"%d download baaki": [
+"%d download pending",
+"%d डाउनलोड बाकी",
+"%d ડાઉનલોડ બાકી"
+],
+"%d download baaki hain": [
+"%d downloads pending",
+"%d डाउनलोड बाकी हैं",
+"%d ડાઉનલોડ બાકી છે"
+],
+"Tumhare liye": [
+"For you",
+"आपके लिए",
+"તમારા માટે"
+],
+"Meri report": [
+"My report",
+"मेरी रिपोर्ट",
+"મારો રિપોર્ટ"
+],
+"Inaam": [
+"Rewards",
+"इनाम",
+"ઇનામ"
+],
+"Roko, aage badhao, kram badlo": [
+"Pause, resume, reorder",
+"रोकें, आगे बढ़ाएँ, क्रम बदलें",
+"રોકો, આગળ વધારો, ક્રમ બદલો"
+],
+"Apps ko apne hisaab se jodo": [
+"Group apps your way",
+"ऐप को अपने हिसाब से जोड़ें",
+"એપને તમારી રીતે ગોઠવો"
+],
+"Mahine ka hisaab aur JK Rewind": [
+"Monthly summary and JK Rewind",
+"महीने का हिसाब और JK Rewind",
+"મહિનાનો હિસાબ અને JK Rewind"
+],
+"Streak, points, scratch card aur khel": [
+"Streak, points, scratch card and game",
+"स्ट्रीक, पॉइंट, स्क्रैच कार्ड और खेल",
+"સ્ટ્રીક, પોઇન્ટ, સ્ક્રેચ કાર્ડ અને રમત"
+],
+"%s download ho gayi": [
+"%s is downloaded",
+"%s डाउनलोड हो गया",
+"%s ડાઉનલોડ થઈ ગઈ"
+],
+"Install karne ke liye dabao. Data nahi lagega.": [
+"Tap to install. No data needed.",
+"इंस्टॉल करने के लिए दबाएँ। डेटा नहीं लगेगा।",
+"ઇન્સ્ટોલ કરવા દબાવો. ડેટા નહીં વપરાય."
+],
+"Baad me": [
+"After",
+"बाद में",
+"પછી"
+],
+"Pehle": [
+"Before",
+"पहले",
+"પહેલા"
+],
+"Camera": [
+"Camera",
+"कैमरा",
+"કેમેરા"
+],
+"Photo ya video lene, ya QR scan karne ke liye": [
+"To take photos or videos, or scan QR codes",
+"फ़ोटो या वीडियो लेने, या QR स्कैन करने के लिए",
+"ફોટા કે વીડિયો લેવા, કે QR સ્કેન કરવા"
+],
+"Mic": [
+"Microphone",
+"माइक",
+"માઇક"
+],
+"Awaaz sunne ya record karne ke liye": [
+"To hear or record sound",
+"आवाज़ सुनने या रिकॉर्ड करने के लिए",
+"અવાજ સાંભળવા કે રેકોર્ડ કરવા"
+],
+"Location, app band hone par bhi": [
+"Location, even when closed",
+"लोकेशन, ऐप बंद होने पर भी",
+"લોકેશન, એપ બંધ હોય ત્યારે પણ"
+],
+"Tum kahan ho, ye har waqt dekh sakti hai": [
+"Can see where you are at all times",
+"आप कहाँ हैं, यह हर वक़्त देख सकता है",
+"તમે ક્યાં છો તે હંમેશાં જોઈ શકે"
+],
+"Location": [
+"Location",
+"लोकेशन",
+"લોકેશન"
+],
+"Tum kahan ho, ye jaanne ke liye": [
+"To know where you are",
+"आप कहाँ हैं, यह जानने के लिए",
+"તમે ક્યાં છો તે જાણવા"
+],
+"Contacts": [
+"Contacts",
+"संपर्क",
+"કોન્ટેક્ટ"
+],
+"Phone me save naam aur number dekhne ke liye": [
+"To see names and numbers saved on the phone",
+"फ़ोन में सेव नाम और नंबर देखने के लिए",
+"ફોનમાં સેવ નામ અને નંબર જોવા"
+],
+"Message padhne ya bhejne ke liye": [
+"To read or send messages",
+"संदेश पढ़ने या भेजने के लिए",
+"મેસેજ વાંચવા કે મોકલવા"
+],
+"Call history": [
+"Call history",
+"कॉल हिस्ट्री",
+"કોલ હિસ્ટ્રી"
+],
+"Kisko kab call kiya, ye dekhne ke liye": [
+"To see who you called and when",
+"किसे कब कॉल किया, यह देखने के लिए",
+"કોને ક્યારે કોલ કર્યો તે જોવા"
+],
+"Call karna": [
+"Making calls",
+"कॉल करना",
+"કોલ કરવો"
+],
+"App ke andar se seedhe call lagane ke liye": [
+"To call directly from the app",
+"ऐप के अंदर से सीधे कॉल लगाने के लिए",
+"એપમાંથી સીધો કોલ કરવા"
+],
+"Phone ki jaankari": [
+"Phone info",
+"फ़ोन की जानकारी",
+"ફોનની માહિતી"
+],
+"Call chal raha hai ya nahi, ye jaanne ke liye": [
+"To know if a call is going on",
+"कॉल चल रहा है या नहीं, यह जानने के लिए",
+"કોલ ચાલે છે કે નહીં તે જાણવા"
+],
+"Calendar": [
+"Calendar",
+"कैलेंडर",
+"કેલેન્ડર"
+],
+"Calendar ke kaam dekhne ya jodne ke liye": [
+"To see or add calendar events",
+"कैलेंडर के काम देखने या जोड़ने के लिए",
+"કેલેન્ડરના કામ જોવા કે ઉમેરવા"
+],
+"Saari files": [
+"All files",
+"सारी फ़ाइलें",
+"બધી ફાઇલો"
+],
+"Phone ki har file dekh aur badal sakti hai": [
+"Can see and change every file on the phone",
+"फ़ोन की हर फ़ाइल देख और बदल सकता है",
+"ફોનની દરેક ફાઇલ જોઈ અને બદલી શકે"
+],
+"Photo aur files": [
+"Photos and files",
+"फ़ोटो और फ़ाइलें",
+"ફોટા અને ફાઇલો"
+],
+"Phone ki photo, video aur files ke liye": [
+"For photos, videos and files on the phone",
+"फ़ोन की फ़ोटो, वीडियो और फ़ाइलों के लिए",
+"ફોનના ફોટા, વીડિયો અને ફાઇલો માટે"
+],
+"Photo, video aur gaane": [
+"Photos, videos and music",
+"फ़ोटो, वीडियो और गाने",
+"ફોટા, વીડિયો અને ગીતો"
+],
+"Phone ki media files kholne ke liye": [
+"To open media on the phone",
+"फ़ोन की मीडिया फ़ाइलें खोलने के लिए",
+"ફોનની મીડિયા ફાઇલો ખોલવા"
+],
+"Sehat ke sensor": [
+"Health sensors",
+"सेहत के सेंसर",
+"આરોગ્યના સેન્સર"
+],
+"Dhadkan jaisi jaankari ke liye": [
+"For readings like heart rate",
+"धड़कन जैसी जानकारी के लिए",
+"ધબકારા જેવી માહિતી માટે"
+],
+"Chalna aur daudna": [
+"Walking and running",
+"चलना और दौड़ना",
+"ચાલવું અને દોડવું"
+],
+"Kadam ginne ke liye": [
+"To count steps",
+"क़दम गिनने के लिए",
+"પગલાં ગણવા"
+],
+"Doosri apps ke upar": [
+"Over other apps",
+"दूसरे ऐप के ऊपर",
+"બીજી એપની ઉપર"
+],
+"Baaki apps ke upar apni khidki dikha sakti hai": [
+"Can show its window over other apps",
+"बाकी ऐप के ऊपर अपनी विंडो दिखा सकता है",
+"બીજી એપ ઉપર પોતાની વિન્ડો બતાવી શકે"
+],
+"App install karna": [
+"Installing apps",
+"ऐप इंस्टॉल करना",
+"એપ ઇન્સ્ટોલ કરવી"
+],
+"Doosri app install karwa sakti hai, tumse pooch kar": [
+"Can install other apps after asking you",
+"आपसे पूछकर दूसरे ऐप इंस्टॉल करवा सकता है",
+"તમને પૂછીને બીજી એપ ઇન્સ્ટોલ કરાવી શકે"
+],
+"App ka istemal": [
+"App usage",
+"ऐप का इस्तेमाल",
+"એપનો વપરાશ"
+],
+"Kaunsi app kitni chali. Phone ki Settings me khud on karna padta hai": [
+"How long each app is used. You must turn it on yourself in phone Settings",
+"कौन सा ऐप कितना चला। फ़ोन की सेटिंग में ख़ुद चालू करना पड़ता है",
+"કઈ એપ કેટલી ચાલી. ફોનના સેટિંગમાં જાતે ચાલુ કરવું પડે"
+],
+"Phone ki apps ki list": [
+"List of apps",
+"फ़ोन के ऐप की सूची",
+"ફોનની એપની યાદી"
+],
+"Kaunsi apps lagi hain, ye dekhne ke liye": [
+"To see which apps are installed",
+"कौन से ऐप लगे हैं, यह देखने के लिए",
+"કઈ એપ લાગેલી છે તે જોવા"
+],
+"Bluetooth": [
+"Bluetooth",
+"ब्लूटूथ",
+"બ્લૂટૂથ"
+],
+"Paas ke device se judne ke liye": [
+"To connect to nearby devices",
+"पास के डिवाइस से जुड़ने के लिए",
+"નજીકના ડિવાઇસ સાથે જોડાવા"
+],
+"Khabar dikhane ke liye": [
+"To show you news",
+"ख़बर दिखाने के लिए",
+"સમાચાર બતાવવા"
+],
+"Fingerprint": [
+"Fingerprint",
+"फ़िंगरप्रिंट",
+"ફિંગરપ્રિન્ટ"
+],
+"Ungli se kholne ke liye. Fingerprint app ko nahi milta": [
+"To unlock with a finger. The app never gets the fingerprint",
+"उँगली से खोलने के लिए। फ़िंगरप्रिंट ऐप को नहीं मिलता",
+"આંગળીથી ખોલવા. ફિંગરપ્રિન્ટ એપને મળતી નથી"
+],
+"Online kaam karne ke liye": [
+"To work online",
+"ऑनलाइन काम करने के लिए",
+"ઓનલાઇન કામ કરવા"
+],
+"Internet hai ya nahi": [
+"Connection status",
+"इंटरनेट है या नहीं",
+"ઇન્ટરનેટ છે કે નહીં"
+],
+"Wi-Fi ya mobile data pehchaanne ke liye": [
+"To tell Wi-Fi from mobile data",
+"Wi-Fi या मोबाइल डेटा पहचानने के लिए",
+"Wi-Fi કે મોબાઇલ ડેટા ઓળખવા"
+],
+"Vibration": [
+"Vibration",
+"वाइब्रेशन",
+"વાઇબ્રેશન"
+],
+"Phone hilane ke liye": [
+"To vibrate the phone",
+"फ़ोन हिलाने के लिए",
+"ફોન ધ્રુજાવવા"
+],
+"Phone on hote hi": [
+"At phone start",
+"फ़ोन चालू होते ही",
+"ફોન ચાલુ થતાં જ"
+],
+"Restart ke baad apna kaam phir shuru karne ke liye": [
+"To start its work again after a restart",
+"रीस्टार्ट के बाद अपना काम फिर शुरू करने के लिए",
+"રીસ્ટાર્ટ પછી કામ ફરી શરૂ કરવા"
+],
+"Screen ya phone jagaye rakhna": [
+"Keep awake",
+"स्क्रीन या फ़ोन जगाए रखना",
+"સ્ક્રીન કે ફોન જાગતો રાખવો"
+],
+"Kaam beech me na ruke isliye": [
+"So work doesn't stop midway",
+"काम बीच में न रुके इसलिए",
+"કામ વચ્ચે ન અટકે તે માટે"
+],
+"Peeche chalna": [
+"Run in background",
+"पीछे चलना",
+"પાછળ ચાલવું"
+],
+"Jaise gaana ya download chalta rahe": [
+"So music or a download keeps going",
+"जैसे गाना या डाउनलोड चलता रहे",
+"જેમ કે ગીત કે ડાઉનલોડ ચાલુ રહે"
+],
+"Alarm": [
+"Alarm",
+"अलार्म",
+"અલાર્મ"
+],
+"Sahi samay par yaad dilane ke liye": [
+"To remind you on time",
+"सही समय पर याद दिलाने के लिए",
+"યોગ્ય સમયે યાદ અપાવવા"
+],
+"Phone sata kar kaam karne ke liye": [
+"To work by touching phones",
+"फ़ोन सटाकर काम करने के लिए",
+"ફોન અડાડીને કામ કરવા"
+],
+"In-app khareedari": [
+"In-app purchases",
+"इन-ऐप ख़रीदारी",
+"ઇન-એપ ખરીદી"
+],
+"App ke andar paise wale feature ho sakte hain": [
+"The app may have paid features",
+"ऐप के अंदर पैसे वाले फ़ीचर हो सकते हैं",
+"એપમાં પૈસાવાળા ફીચર હોઈ શકે"
+],
+"din ki streak": [
+"day streak",
+"दिन की स्ट्रीक",
+"દિવસની સ્ટ્રીક"
+],
+"din lagataar": [
+"days in a row",
+"दिन लगातार",
+"દિવસ સતત"
+],
+"Sabse lambi: %d din": [
+"Longest: %d days",
+"सबसे लंबी: %d दिन",
+"સૌથી લાંબી: %d દિવસ"
+],
+"Som": [
+"Mon",
+"सोम",
+"સોમ"
+],
+"Mangal": [
+"Tue",
+"मंगल",
+"મંગળ"
+],
+"Budh": [
+"Wed",
+"बुध",
+"બુધ"
+],
+"Guru": [
+"Thu",
+"गुरु",
+"ગુરુ"
+],
+"Shukra": [
+"Fri",
+"शुक्र",
+"શુક્ર"
+],
+"Shani": [
+"Sat",
+"शनि",
+"શનિ"
+],
+"Ravi": [
+"Sun",
+"रवि",
+"રવિ"
+],
+"%d points": [
+"%d points",
+"%d पॉइंट",
+"%d પોઇન્ટ"
+],
+"Sabse upar ka level mil gaya!": [
+"You reached the top level!",
+"सबसे ऊपर का लेवल मिल गया!",
+"સૌથી ઉપરનું લેવલ મળી ગયું!"
+],
+"%s banne me %d points baaki": [
+"To reach %s: %d points",
+"%s बनने में %d पॉइंट बाकी",
+"%s બનવામાં %d પોઇન્ટ બાકી"
+],
+"Roz aao +12 se 24, install +20, update +5, share +5. Points khelne ke liye hain, inka paisa nahi banta.": [
+"Daily visit +12 to 24, install +20, update +5, share +5. Points are just for fun and have no cash value.",
+"रोज़ आएँ +12 से 24, इंस्टॉल +20, अपडेट +5, शेयर +5। पॉइंट खेलने के लिए हैं, इनका पैसा नहीं बनता।",
+"રોજ આવો +12 થી 24, ઇન્સ્ટોલ +20, અપડેટ +5, શેર +5. પોઇન્ટ રમવા માટે છે, તેના પૈસા નથી મળતા."
+],
+"Aaj ka scratch card": [
+"Today's scratch card",
+"आज का स्क्रैच कार्ड",
+"આજનું સ્ક્રેચ કાર્ડ"
+],
+"+%d points": [
+"+%d points",
+"+%d पॉइंट",
+"+%d પોઇન્ટ"
+],
+"Ungli se ghiso": [
+"Scratch with your finger",
+"उँगली से घिसें",
+"આંગળીથી ઘસો"
+],
+"Kal naya card milega.": [
+"A new card comes tomorrow.",
+"कल नया कार्ड मिलेगा।",
+"કાલે નવું કાર્ડ મળશે."
+],
+"Khel": [
+"Game",
+"खेल",
+"રમત"
+],
+"Girti apps bag me pakdo. Best: %d": [
+"Catch the falling apps. Best: %d",
+"गिरते ऐप बैग में पकड़ें। सबसे अच्छा: %d",
+"પડતી એપ બેગમાં પકડો. શ્રેષ્ઠ: %d"
+],
+"%d points  ·  %d din lagataar": [
+"%d points  ·  %d days in a row",
+"%d पॉइंट  ·  %d दिन लगातार",
+"%d પોઇન્ટ  ·  %d દિવસ સતત"
+],
+"JK Rewind %s": [
+"JK Rewind %s",
+"JK Rewind %s",
+"JK Rewind %s"
+],
+"6 mahine": [
+"6 months",
+"6 महीने",
+"6 મહિના"
+],
+"Install aur update ki ginti": [
+"Installs and updates",
+"इंस्टॉल और अपडेट की गिनती",
+"ઇન્સ્ટોલ અને અપડેટની ગણતરી"
+],
+"ab tak": [
+"so far",
+"अब तक",
+"અત્યાર સુધી"
+],
+"Nayi apps": [
+"New apps",
+"नए ऐप",
+"નવી એપ"
+],
+"Aayi hui files": [
+"Files received",
+"आई हुई फ़ाइलें",
+"આવેલી ફાઇલો"
+],
+"Chhote update se bacha data": [
+"Data saved by small updates",
+"छोटे अपडेट से बचा डेटा",
+"નાના અપડેટથી બચેલો ડેટા"
+],
+"JK Store se sabse zyada kholi": [
+"Most opened from JK Store",
+"JK Store से सबसे ज़्यादा खोला",
+"JK Store થી સૌથી વધુ ખોલી"
+],
+"30 din se nahi khuli": [
+"Not opened for 30 days",
+"30 दिन से नहीं खुले",
+"30 દિવસથી ખૂલી નથી"
+],
+"Ye jaanne ke liye phone ki Settings me JK Store ko App usage ki permission do. Hisaab phone me hi rehta hai.": [
+"To know this, give JK Store the App usage permission in phone Settings. It all stays on your phone.",
+"यह जानने के लिए फ़ोन की सेटिंग में JK Store को ऐप इस्तेमाल की अनुमति दें। हिसाब फ़ोन में ही रहता है।",
+"આ જાણવા ફોનના સેટિંગમાં JK Store ને એપ વપરાશની પરવાનગી આપો. હિસાબ ફોનમાં જ રહે છે."
+],
+"Permission kholo": [
+"Open permission",
+"अनुमति खोलें",
+"પરવાનગી ખોલો"
+],
+"Sab apps kaam me aa rahi hain.": [
+"All your apps are in use.",
+"सभी ऐप काम में आ रहे हैं।",
+"બધી એપ વપરાય છે."
+],
+"Photo share karo": [
+"Share as photo",
+"फ़ोटो शेयर करें",
+"ફોટો શેર કરો"
+],
+"Is saal tumne kya kiya, dekho": [
+"See what you did this year",
+"इस साल आपने क्या किया, देखें",
+"આ વર્ષે તમે શું કર્યું, જુઓ"
+],
+"nayi apps install ki": [
+"new apps installed",
+"नए ऐप इंस्टॉल किए",
+"નવી એપ ઇન્સ્ટોલ કરી"
+],
+"aur %d baar update kiya": [
+"and %d updates",
+"और %d बार अपडेट किया",
+"અને %d વાર અપડેટ કર્યું"
+],
+"Abhi koi nahi": [
+"None yet",
+"अभी कोई नहीं",
+"હમણાં કોઈ નહીં"
+],
+"din ki sabse lambi streak": [
+"days, your longest streak",
+"दिन की सबसे लंबी स्ट्रीक",
+"દિવસની સૌથી લાંબી સ્ટ્રીક"
+],
+"%s data bachaya": [
+"%s of data saved",
+"%s डेटा बचाया",
+"%s ડેટા બચાવ્યો"
+],
+"Mera JK Store %s": [
+"My JK Store %s",
+"मेरा JK Store %s",
+"મારું JK Store %s"
+],
+"Din ki streak": [
+"Day streak",
+"दिन की स्ट्रीक",
+"દિવસની સ્ટ્રીક"
+],
+"Level": [
+"Level",
+"लेवल",
+"લેવલ"
+],
+"Pasandida: %s": [
+"Favourite: %s",
+"पसंदीदा: %s",
+"મનપસંદ: %s"
+],
+"Jaldi aayega": [
+"Coming soon",
+"जल्दी आएगा",
+"જલદી આવશે"
+],
+"Review, chat, leaderboard aur login": [
+"Reviews, chat, leaderboard and sign-in",
+"रिव्यू, चैट, लीडरबोर्ड और लॉगिन",
+"રિવ્યુ, ચેટ, લીડરબોર્ડ અને લોગિન"
+],
+"Beta tester club": [
+"Beta tester club",
+"बीटा टेस्टर क्लब",
+"બીટા ટેસ્ટર ક્લબ"
+],
+"Naye version sabse pehle, taiyar hone se pehle hi": [
+"New versions first, before they are finished",
+"नए वर्शन सबसे पहले, तैयार होने से पहले ही",
+"નવાં વર્ઝન સૌથી પહેલાં, તૈયાર થાય તે પહેલાં જ"
+],
+"Ek saath kitne download": [
+"Downloads at once",
+"एक साथ कितने डाउनलोड",
+"એકસાથે કેટલા ડાઉનલોડ"
+],
+"Data saver": [
+"Data saver",
+"डेटा सेवर",
+"ડેટા સેવર"
+],
+"Mobile data par photo aur trailer apne aap nahi aayenge": [
+"Photos and trailers won't load by themselves on mobile data",
+"मोबाइल डेटा पर फ़ोटो और ट्रेलर अपने आप नहीं आएँगे",
+"મોબાઇલ ડેટા પર ફોટા અને ટ્રેલર જાતે નહીં આવે"
+],
+"Na chali apps ki yaad": [
+"Unused app reminder",
+"न चले ऐप की याद",
+"ન વપરાયેલી એપની યાદ"
+],
+"30 din se band apps, hafte me ek baar": [
+"Apps not opened for 30 days, once a week",
+"30 दिन से बंद ऐप, हफ़्ते में एक बार",
+"30 દિવસથી બંધ એપ, અઠવાડિયે એક વાર"
+],
+"Font": [
+"Font",
+"फ़ॉन्ट",
+"ફોન્ટ"
+],
+"Patla": [
+"Narrow",
+"पतला",
+"પાતળો"
+],
+"Kitab jaisa": [
+"Bookish",
+"किताब जैसा",
+"પુસ્તક જેવો"
+],
+"Khel jaisa": [
+"Playful",
+"खेल जैसा",
+"રમતિયાળ"
+],
+"Computer jaisa": [
+"Computer",
+"कंप्यूटर जैसा",
+"કમ્પ્યુટર જેવો"
+],
+"Haath ka likha": [
+"Handwritten",
+"हाथ का लिखा",
+"હાથે લખેલો"
+],
+"Bol kar search ki bhasha": [
+"Voice search language",
+"बोलकर खोजने की भाषा",
+"બોલીને શોધવાની ભાષા"
+],
+"Aasan mode": [
+"Easy mode",
+"आसान मोड",
+"સરળ મોડ"
+],
+"Bade akshar aur bade button, buzurgon ke liye": [
+"Large text and buttons, for elders",
+"बड़े अक्षर और बड़े बटन, बुज़ुर्गों के लिए",
+"મોટા અક્ષર અને મોટા બટન, વડીલો માટે"
+],
+"Mahaul": [
+"Mood",
+"माहौल",
+"માહોલ"
+],
+"Aasman": [
+"Sky",
+"आसमान",
+"આકાશ"
+],
+"Home par subah, dopahar, shaam aur raat": [
+"Morning, noon, evening and night on Home",
+"होम पर सुबह, दोपहर, शाम और रात",
+"હોમ પર સવાર, બપોર, સાંજ અને રાત"
+],
+"Mausam": [
+"Season",
+"मौसम",
+"મોસમ"
+],
+"Mahine ke hisaab se baarish, kohra aur dhoop": [
+"Rain, fog and sun by the month",
+"महीने के हिसाब से बारिश, कोहरा और धूप",
+"મહિના પ્રમાણે વરસાદ, ધુમ્મસ અને તડકો"
+],
+"Sheeshe jaisa header": [
+"Glass header",
+"शीशे जैसा हेडर",
+"કાચ જેવું હેડર"
+],
+"Peeche ki list dhundhli dikhegi. Android 12 se.": [
+"The list behind looks blurred. From Android 12.",
+"पीछे की सूची धुंधली दिखेगी। Android 12 से।",
+"પાછળની યાદી ઝાંખી દેખાશે. Android 12 થી."
+],
+"Jhukane par 3D banner": [
+"3D banner on tilt",
+"झुकाने पर 3D बैनर",
+"નમાવતાં 3D બેનર"
+],
+"Phone hilao, banner ghoomega": [
+"Tilt the phone and the banner turns",
+"फ़ोन हिलाएँ, बैनर घूमेगा",
+"ફોન હલાવો, બેનર ફરશે"
+],
+"App ke rang ka page": [
+"Page in the app's colour",
+"ऐप के रंग का पेज",
+"એપના રંગનું પેજ"
+],
+"Icon ke rang se page rangeen": [
+"The page takes the icon's colour",
+"आइकन के रंग से पेज रंगीन",
+"આઇકનના રંગથી પેજ રંગીન"
+],
+"Awaazein": [
+"Sounds",
+"आवाज़ें",
+"અવાજ"
+],
+"Install, update aur badge par. Silent me chup.": [
+"On install, update and badge. Quiet in silent mode.",
+"इंस्टॉल, अपडेट और बैज पर। साइलेंट में चुप।",
+"ઇન્સ્ટોલ, અપડેટ અને બેજ પર. સાયલન્ટમાં ચૂપ."
+],
+"Home par tumhari pasand ki apps": [
+"Apps you may like on Home",
+"होम पर आपकी पसंद के ऐप",
+"હોમ પર તમારી પસંદની એપ"
+],
+"Wallpaper": [
+"Wallpaper",
+"वॉलपेपर",
+"વોલપેપર"
+],
+"Install se pehle fingerprint": [
+"Fingerprint before install",
+"इंस्टॉल से पहले फ़िंगरप्रिंट",
+"ઇન્સ્ટોલ પહેલાં ફિંગરપ્રિન્ટ"
+],
+"Fingerprint ya phone ka PIN dekar hi install": [
+"Installs only after a fingerprint or phone PIN",
+"फ़िंगरप्रिंट या फ़ोन का PIN देकर ही इंस्टॉल",
+"ફિંગરપ્રિન્ટ કે ફોનનો PIN આપીને જ ઇન્સ્ટોલ"
+],
+"Bachche aur chhupi apps": [
+"Kids and hidden apps",
+"बच्चे और छुपे ऐप",
+"બાળકો અને છુપાવેલી એપ"
+],
+"Bachchon ka mode": [
+"Kids mode",
+"बच्चों का मोड",
+"બાળકોનો મોડ"
+],
+"Sirf bachchon wali apps. Install aur Settings par PIN. Sirf JK Store ke andar.": [
+"Only kids' apps. PIN for installs and Settings. Works inside JK Store only.",
+"सिर्फ़ बच्चों वाले ऐप। इंस्टॉल और सेटिंग पर PIN। सिर्फ़ JK Store के अंदर।",
+"ફક્ત બાળકોની એપ. ઇન્સ્ટોલ અને સેટિંગ પર PIN. ફક્ત JK Store ની અંદર."
+],
+"Chhupi hui apps": [
+"Hidden apps",
+"छुपे हुए ऐप",
+"છુપાવેલી એપ"
+],
+"Koi app chhupi nahi": [
+"No hidden apps",
+"कोई ऐप छुपा नहीं",
+"કોઈ એપ છુપાવેલી નથી"
+],
+"%d chhupi hui": [
+"%d hidden",
+"%d छुपे हुए",
+"%d છુપાવેલી"
+],
+"Kisi app ko dabaye rakho aur Ye app chhupao chuno.": [
+"Press and hold an app, then choose Hide this app.",
+"किसी ऐप को दबाए रखें और यह ऐप छुपाएँ चुनें।",
+"કોઈ એપ દબાવી રાખો અને આ એપ છુપાવો પસંદ કરો."
+],
+"Dabao to wapas dikhegi": [
+"Tap to show it again",
+"दबाएँ तो वापस दिखेगा",
+"દબાવો તો પાછી દેખાશે"
+],
+"App wapas store me aa gayi": [
+"The app is back in the store",
+"ऐप वापस स्टोर में आ गया",
+"એપ પાછી સ્ટોરમાં આવી ગઈ"
+],
+"Trailer aa raha hai…": [
+"Loading trailer…",
+"ट्रेलर आ रहा है…",
+"ટ્રેલર આવી રહ્યું છે…"
+],
+"Trailer nahi chala. Internet check karo.": [
+"The trailer didn't play. Check your internet.",
+"ट्रेलर नहीं चला। इंटरनेट जाँचें।",
+"ટ્રેલર ચાલ્યું નહીં. ઇન્ટરનેટ તપાસો."
+],
+"Screenshot %d": [
+"Screenshot %d",
+"स्क्रीनशॉट %d",
+"સ્ક્રીનશોટ %d"
+],
+"Raat ho gayi": [
+"It's late",
+"रात हो गई",
+"રાત થઈ ગઈ"
+],
+"Suprabhat": [
+"Good morning",
+"सुप्रभात",
+"સુપ્રભાત"
+],
+"Namaste": [
+"Hello",
+"नमस्ते",
+"નમસ્તે"
+],
+"Shubh sandhya": [
+"Good evening",
+"शुभ संध्या",
+"શુભ સંધ્યા"
+],
+"Shubh ratri": [
+"Good night",
+"शुभ रात्रि",
+"શુભ રાત્રિ"
+],
+"%d din lagataar  ·  Inaam dekho": [
+"%d days in a row  ·  See rewards",
+"%d दिन लगातार  ·  इनाम देखें",
+"%d દિવસ સતત  ·  ઇનામ જુઓ"
+],
+"Aaj ka scratch card aur inaam dekho": [
+"See today's scratch card and rewards",
+"आज का स्क्रैच कार्ड और इनाम देखें",
+"આજનું સ્ક્રેચ કાર્ડ અને ઇનામ જુઓ"
+],
+"Apps ko star do aur apni baat likho": [
+"Give stars and write what you think",
+"ऐप को स्टार दें और अपनी बात लिखें",
+"એપને સ્ટાર આપો અને તમારી વાત લખો"
+],
+"App se sawal-jawab": [
+"Questions and answers",
+"ऐप से सवाल-जवाब",
+"એપ વિશે સવાલ-જવાબ"
+],
+"App ke page par poocho, JK jawab dega": [
+"Ask on the app page, JK answers",
+"ऐप के पेज पर पूछें, JK जवाब देगा",
+"એપના પેજ પર પૂછો, JK જવાબ આપશે"
+],
+"App maango aur vote karo": [
+"Request an app and vote",
+"ऐप माँगें और वोट करें",
+"એપ માગો અને વોટ કરો"
+],
+"Jo app chahiye uska naam do, sabse zyada vote wali pehle": [
+"Name the app you want, most votes come first",
+"जो ऐप चाहिए उसका नाम दें, सबसे ज़्यादा वोट वाला पहले",
+"જોઈતી એપનું નામ આપો, સૌથી વધુ વોટવાળી પહેલાં"
+],
+"JK se seedhi chat": [
+"Chat with JK",
+"JK से सीधी चैट",
+"JK સાથે સીધી ચેટ"
+],
+"App ke andar hi baat": [
+"Talk right inside the app",
+"ऐप के अंदर ही बात",
+"એપની અંદર જ વાત"
+],
+"Developer ko follow karo": [
+"Follow a developer",
+"डेवलपर को फ़ॉलो करें",
+"ડેવલપરને ફોલો કરો"
+],
+"Uski nayi app aate hi khabar": [
+"Know when they release a new app",
+"उनका नया ऐप आते ही ख़बर",
+"તેમની નવી એપ આવતાં જ ખબર"
+],
+"Leaderboard": [
+"Leaderboard",
+"लीडरबोर्ड",
+"લીડરબોર્ડ"
+],
+"Dekho sabse aage kaun hai": [
+"See who is ahead",
+"देखें सबसे आगे कौन है",
+"જુઓ સૌથી આગળ કોણ છે"
+],
+"Dost ko laane ka inaam": [
+"Reward for bringing a friend",
+"दोस्त को लाने का इनाम",
+"મિત્રને લાવવાનું ઇનામ"
+],
+"Dost JK Store lagaye to dono ko points": [
+"Points for both when a friend joins",
+"दोस्त JK Store लगाए तो दोनों को पॉइंट",
+"મિત્ર JK Store લગાવે તો બંનેને પોઇન્ટ"
+],
+"Turant notification": [
+"Instant notifications",
+"तुरंत सूचना",
+"તરત સૂચના"
+],
+"Naya version aate hi, usi second": [
+"The second a new version arrives",
+"नया वर्शन आते ही, उसी सेकंड",
+"નવું વર્ઝન આવતાં જ, એ જ સેકન્ડે"
+],
+"Login aur sync": [
+"Sign-in and sync",
+"लॉगिन और सिंक",
+"લોગિન અને સિંક"
+],
+"Naye phone par list, points aur saved apps wapas": [
+"Lists, points and saved apps back on a new phone",
+"नए फ़ोन पर सूची, पॉइंट और सेव ऐप वापस",
+"નવા ફોન પર યાદી, પોઇન્ટ અને સેવ એપ પાછાં"
+],
+"Ye 9 cheezein server judte hi khulengi. Abhi inme se koi chalu nahi hai.": [
+"These 9 things open once a server is connected. None of them works yet.",
+"ये 9 चीज़ें सर्वर जुड़ते ही खुलेंगी। अभी इनमें से कोई चालू नहीं है।",
+"આ 9 વસ્તુ સર્વર જોડાતાં જ ખૂલશે. હમણાં એમાંથી કોઈ ચાલુ નથી."
+],
+"Kaala theme, wallpaper ka rang, apna font aur sheeshe jaisa header": [
+"Black theme, wallpaper colour, your own font and a glass header",
+"काली थीम, वॉलपेपर का रंग, अपना फ़ॉन्ट और शीशे जैसा हेडर",
+"કાળી થીમ, વોલપેપરનો રંગ, તમારો ફોન્ટ અને કાચ જેવું હેડર"
+],
+"Download roko, aage badhao aur raat ko lagao": [
+"Pause, resume and schedule downloads for the night",
+"डाउनलोड रोकें, आगे बढ़ाएँ और रात को लगाएँ",
+"ડાઉનલોડ રોકો, આગળ વધારો અને રાત્રે ગોઠવો"
+],
+"Streak, scratch card, khel aur saal ka JK Rewind": [
+"Streak, scratch card, a game and the yearly JK Rewind",
+"स्ट्रीक, स्क्रैच कार्ड, खेल और साल का JK Rewind",
+"સ્ટ્રીક, સ્ક્રેચ કાર્ડ, રમત અને વર્ષનું JK Rewind"
+],
+"Bachchon ka mode, aasan mode aur chhupi apps": [
+"Kids mode, easy mode and hidden apps",
+"बच्चों का मोड, आसान मोड और छुपे ऐप",
+"બાળકોનો મોડ, સરળ મોડ અને છુપાવેલી એપ"
+],
+"App ka istemal aur points": [
+"App usage and points",
+"ऐप का इस्तेमाल और पॉइंट",
+"એપનો વપરાશ અને પોઇન્ટ"
+],
+"App usage ki permission tumhare on karne par hi milti hai. Usse sirf JK Store ki apps ka chalna dekha jaata hai. Points, list aur report sab phone me hi rehte hain.": [
+"The App usage permission works only if you turn it on. It is used only to see how JK Store apps are used. Points, lists and reports all stay on your phone.",
+"ऐप इस्तेमाल की अनुमति आपके चालू करने पर ही मिलती है। उससे सिर्फ़ JK Store के ऐप का चलना देखा जाता है। पॉइंट, सूची और रिपोर्ट सब फ़ोन में ही रहते हैं।",
+"એપ વપરાશની પરવાનગી તમે ચાલુ કરો તો જ મળે છે. તેનાથી ફક્ત JK Store ની એપનો વપરાશ જોવાય છે. પોઇન્ટ, યાદી અને રિપોર્ટ બધું ફોનમાં જ રહે છે."
 ]
 }

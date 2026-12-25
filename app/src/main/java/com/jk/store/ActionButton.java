@@ -38,7 +38,7 @@ final class ActionButton extends View {
     private final int accent, soft, onAccent, muted, surface;
     private String label = "";
     private boolean solid, dead;
-    private int percent;
+    private int percent, held; // held: 0 chal raha, 1 ruka, 2 line me
     private long last;
 
     ActionButton(BaseActivity a, App app, boolean wide) {
@@ -63,6 +63,7 @@ final class ActionButton extends View {
         text.setTextAlign(Paint.Align.CENTER);
         setFocusable(true);
         setOnClickListener(v -> tap());
+        setOnLongClickListener(v -> { if (k.mode != LOAD) return false; a.loadMenu(app, this); return true; });
         refresh();
         if (k.mode == WAIT) k.round = 0;
     }
@@ -70,7 +71,7 @@ final class ActionButton extends View {
     private void tap() {
         if (dead || k.mode == PUT || k.mode == DONE) return;
         a.buzz(this);
-        if (k.mode == LOAD) Installer.cancel(app);
+        if (k.mode == LOAD) { if (held == 0) Installer.pause(app); else if (held == 1) Installer.start(a, app); else Installer.cancel(a, app); }
         else if (solid) a.tapInstall(app);
         else Installer.open(a, app);
     }
@@ -81,6 +82,11 @@ final class ActionButton extends View {
         long have = app.installed(a);
         String was = label;
         dead = false;
+        held = s == Installer.PAUSED ? 1 : s == Installer.WAITING ? 2 : 0;
+        if (held > 0) {
+            Installer.Job j = Installer.job(app.pkg);
+            s = j == null ? 0 : j.percent();
+        }
         if (s == Installer.INSTALLING) {
             k.mode = PUT;
         } else if (s >= 0) {
@@ -88,7 +94,7 @@ final class ActionButton extends View {
             k.mode = LOAD;
             percent = s;
         } else {
-            boolean ready = have >= app.versionCode;
+            boolean ready = have >= app.versionCode || have >= 0 && app.skipped(a);
             if (k.mode == PUT && ready && Compat.animationsOn()) {
                 k.mode = DONE;
                 k.doneAt = SystemClock.uptimeMillis();
@@ -102,7 +108,7 @@ final class ActionButton extends View {
         }
         if (label.isEmpty()) label = Lang.t("Install");
         setEnabled(!dead);
-        setContentDescription(k.mode == LOAD ? Lang.f("Cancel · %d%%", percent) : k.mode == PUT ? Lang.t("Installing…") : null);
+        setContentDescription(k.mode == LOAD ? held == 1 ? Lang.f("Aage badhao · %d%%", percent) : held == 2 ? Lang.t("Line me hai") : Lang.f("Roko · %d%%", percent) : k.mode == PUT ? Lang.t("Installing…") : null);
         if (!label.equals(was)) requestLayout();
         last = 0;
         invalidate();
@@ -152,7 +158,7 @@ final class ActionButton extends View {
         }
         if (k.mode == WAIT && k.round == 0) k.tick = 0;
         paint(c, now / 1000f % 3600);
-        if (k.mode != WAIT || k.round > 0) postInvalidateOnAnimation(); else last = 0;
+        if (k.mode != WAIT && (held == 0 || k.round < 1 || k.fill != full) || k.mode == WAIT && k.round > 0) postInvalidateOnAnimation(); else last = 0;
     }
 
     private void paint(Canvas c, float t) {
@@ -191,6 +197,24 @@ final class ActionButton extends View {
             c.drawArc(cx - r, cy - r, cx + r, cy + r, -90 + k.spin * (t * 330 % 360), Math.max(1, sweep), false, line);
         }
 
+        if (held > 0 && k.tick == 0 && k.spin < .1f) { // ruka hua: tikon; line me: teen bindu
+            float v = h / 40;
+            fill.setColor(accent);
+            fill.setAlpha((int) (255 * in));
+            if (held == 2) for (int i = -1; i <= 1; i++) c.drawCircle(cx + i * 5.5f * v, cy, 1.9f * v, fill);
+            else {
+                mark.rewind();
+                mark.moveTo(cx - 3.6f * v, cy - 6 * v);
+                mark.lineTo(cx + 6.4f * v, cy);
+                mark.lineTo(cx - 3.6f * v, cy + 6 * v);
+                mark.close();
+                c.drawPath(mark, fill);
+            }
+            fill.setAlpha(255);
+            if (wide) side(c, cx, cy, w, h, in);
+            return;
+        }
+
         // Teer (3 bindu) hi tick ban jaata hai.
         float fall = t * 1.5f % 1, g = k.tick, u = h / 40;
         float drop = (1 - g) * (1 - k.spin) * mix(-5, 5, fall) * u, dim = mix((float) Math.sin(Math.PI * fall), 1, Math.max(g, k.spin));
@@ -210,10 +234,13 @@ final class ActionButton extends View {
         c.restore();
 
         if (wide) { // bade button me gole ke dono taraf likha hua
-            text.setColor(accent);
-            text.setAlpha((int) (255 * in * (1 - g)));
-            float y = cy - (text.ascent() + text.descent()) / 2, away = h / 2 + (w / 2 - h / 2) / 2;
-            if (k.spin < .5f) c.drawText(Math.round(k.fill * 100) + "%", cx + away, y, text);
+            if (k.spin < .5f) side(c, cx, cy, w, h, in * (1 - g));
         }
+    }
+
+    private void side(Canvas c, float cx, float cy, float w, float h, float show) {
+        text.setColor(accent);
+        text.setAlpha((int) (255 * show));
+        c.drawText(Math.round(k.fill * 100) + "%", cx + h / 2 + (w / 2 - h / 2) / 2, cy - (text.ascent() + text.descent()) / 2, text);
     }
 }

@@ -155,6 +155,38 @@ final class Tests {
         auto("log", g, "App log banna", c -> { java.util.concurrent.CountDownLatch w = new java.util.concurrent.CountDownLatch(1); File[] o = new File[1]; Diary.generate(c, (x, n) -> { o[0] = x; w.countDown(); }); w.await(15, java.util.concurrent.TimeUnit.SECONDS); File f = o[0]; need(f != null && f.length() > 100, "Khaali hai"); return Shelf.size(f.length()); });
         auto("icon", g, "Store ka icon aur shortcut", c -> { need(Compat.face(c) >= 0 && c.getPackageManager().getLaunchIntentForPackage(c.getPackageName()) != null, "Icon band hai"); return new String[] {"Laal", "Kaala", "Tiranga"}[Compat.face(c)]; });
 
+        auto("resume", g, "Download beech se aage chalana", c -> {
+            need1(c);
+            App a = Catalog.apps.get(0);
+            HttpURLConnection h = Catalog.open(a.apk, 100);
+            int code = h.getResponseCode();
+            h.disconnect();
+            need(code == 206, "Server beech se nahi deta: " + code);
+            return a.name + " theek";
+        });
+        auto("delta", g, "Chhota update jodna", c -> {
+            File old = new File(c.getCacheDir(), "t1"), out = new File(c.getCacheDir(), "t2");
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(old)) { o.write("JK Store purana".getBytes("UTF-8")); }
+            java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+            try (java.io.DataOutputStream p = new java.io.DataOutputStream(new java.util.zip.GZIPOutputStream(b))) {
+                p.writeInt(0x4A4B5031); p.writeByte(1); p.writeLong(0); p.writeLong(9); p.writeByte(2); p.writeLong(4); p.write("naya".getBytes("UTF-8")); p.writeByte(0);
+            }
+            Delta.apply(old, new java.io.ByteArrayInputStream(b.toByteArray()), out, 100);
+            String s;
+            try (java.io.InputStream in = new java.io.FileInputStream(out)) { s = new String(Catalog.read(in), "UTF-8"); }
+            old.delete();
+            out.delete();
+            need(s.equals("JK Store naya"), "Mila: " + s);
+            return s;
+        });
+        auto("hindi1", g, "Hindi aur Gujarati se app ka naam", c -> {
+            need(Shelf.distance(Translit.key(Translit.latin("क्रिकेट")), Translit.key("Cricket")) <= 1 && Shelf.distance(Translit.key(Translit.latin("ક્રિકેટ")), Translit.key("Cricket")) <= 1, "क्रिकेट = " + Translit.latin("क्रिकेट"));
+            return "क्रिकेट → cricket";
+        });
+        auto("wave", g, "Awaaz banna", c -> { int top = 0; for (short v : Sound.wave(Sound.BADGE)) top = Math.max(top, Math.abs(v)); need(top > 3000 && top <= 32000, "Awaaz khaali hai"); return "5 awaazein"; });
+        auto("ledger", g, "Points aur mahine ka hisaab", c -> { need(Ledger.level(c) >= 0 && Ledger.of(c, Ledger.month(0)) != null && Ledger.month(0).length() == 7, "Hisaab galat"); return Ledger.points(c) + " points, " + Ledger.month(0); });
+        auto("usage", g, "App usage ki permission", c -> { if (!Habit.allowed(c)) throw new Skip("Band hai. Meri report page se on kar sakte ho"); return "On hai"; });
+
         g = "Shuruaat";
         see("splash", g, "Splash animation", "Shubhkamna, tiranga aur bag se home tak lagataar chale");
         see("tour", g, "App ka tour", "Har kadam sahi jagah roshni dale");
@@ -192,6 +224,45 @@ final class Tests {
         see("jump", g, "Icon ke shortcut", "Phone par JK Store ka icon dabaye rakho: Search, My apps, Update all");
         see("lock", g, "App lock", "On karo, app band karke kholo, phone ka lock maange");
         see("shots", g, "Screenshot band karna", "Band karke screenshot lo, na aaye. Phir wapas on karo");
+        see("finger", g, "Install se pehle fingerprint", "On karo, phir koi app install karo, ungli maange");
+        see("kids", g, "Bachchon ka mode", "PIN banao. Sirf bachchon wali apps dikhein, Settings PIN maange. Phir band karo");
+        see("hidden", g, "Chhupi hui apps", "Kisi app ko dabaye rakho, chhupao, phir yahan se wapas lao");
+        see("easy", g, "Aasan mode", "Akshar aur button bade ho jaayein, Home saada");
+        g = "Naya look";
+        see("amoled", g, "Kaala theme", "Kaala chuno, peeche ekdam kaala ho");
+        see("wall", g, "Wallpaper ka rang", "Android 12 ya naye me W wala gola dabao, rang wallpaper jaisa ho");
+        see("font", g, "Font", "Koi aur font chuno, poori app badle");
+        see("mood", g, "Aasman aur mausam", "Home par abhi ke samay jaisa aasman dikhe");
+        see("glass", g, "Sheeshe jaisa header", "Android 12 se: scroll karo, peeche ki list dhundhli dikhe");
+        see("tilt", g, "3D banner", "Home par phone jhukao, banner ghoome");
+        see("tone", g, "App ke rang ka page", "App kholo, upar uske icon ka rang dikhe");
+        see("live", g, "Neeche ke icon ki harkat", "Home, Category, Search, sab dabao, har icon hile");
+        see("sound", g, "Awaaz", "Abhi do awaaz sunayi di? Phone silent na ho");
+        g = "App page ke naye hisse";
+        see("zoom", g, "Screenshot bada karna", "Screenshot dabao, do ungli se bada karo, khiska kar agla");
+        see("trailer", g, "Trailer", "Trailer wali app me Trailer dekho dabao, video chale");
+        see("peek", g, "Pehle aur baad me", "Lakeer khiskao, dono photo dikhein");
+        see("perms", g, "Permission ki list", "Saaf bhasha me likha ho");
+        see("compare", g, "Do app ki tulna", "Doosri app chuno, dono aamne-saamne aayein");
+        g = "Naya download";
+        see("pause", g, "Roko aur aage badhao", "Install dabao, gola dabakar roko, phir dabao, wahin se chale");
+        see("queue", g, "Line ka kram", "Teen badi apps ek saath lagao, teer se kram badlo");
+        see("night", g, "Raat ka download", "App page se lagao, subah taiyar mile");
+        see("skip", g, "Version chhodna", "Update wali app me Ye version mat dikhao, update gayab ho");
+        see("old", g, "Purana version", "Version history se purana lagao, pehle data mitne ki baat bataye");
+        see("offshare", g, "Bina internet bhejna", "Share se Bina internet bhejo, Quick Share khule");
+        see("saver", g, "Data saver", "Mobile data par on karo, nayi photo na aaye");
+        see("beta", g, "Beta tester club", "On karo, beta version wali app par Beta version likha aaye");
+        g = "Khel aur hisaab";
+        see("prize", g, "Streak aur points", "Aaj ka din tick ho, points dikhein");
+        see("scratch", g, "Scratch card", "Ungli se ghiso, points milein, kal tak dobara na aaye");
+        see("game", g, "JK Catch", "Bag chale, apps pakdo, bug se bacho");
+        see("report", g, "Meri report", "Is mahine ki ginti sahi ho");
+        see("rewind", g, "JK Rewind", "5 page chalein, aakhri photo share ho");
+        see("idle", g, "Na chali apps", "Permission dekar dekho, 30 din se band apps aayein");
+        see("lists", g, "Meri list", "List banao, app daalo, list hatao");
+        see("hindi", g, "Hindi ya Gujarati me bolna", "Settings > Dikhawat me bhasha chuno, phir mic se app ka naam bolo");
+        see("soon", g, "Jaldi aayega", "9 cheezein Coming soon likhi hon");
         g = "Aakhri nazar";
         see("turn", g, "Phone aada karna", "Kuch kate nahi, wahi screen rahe");
         see("offline", g, "Bina internet", "Internet band karke app kholo, pichli list dikhe");

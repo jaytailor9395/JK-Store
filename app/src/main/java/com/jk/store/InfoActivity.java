@@ -36,7 +36,8 @@ public final class InfoActivity extends PageActivity {
         {"1.0", "Apps install, update aur uninstall", "Search, categories aur bada banner", "Download ka naya morph animation", "Notifications aur auto update",
             "Hinglish, English, Hindi aur Gujarati", "Chhe rang, dark theme aur app lock", "Profile, Help aur Community", "Category page aur vibhag wali Settings", "My apps me version ka safar aur chuni hui update", "Poore app ka log",
             "Khinchti search patti, Aaj ki app aur Top 10", "Bol kar search, sujhaav aur galat spelling par bhi sahi app", "QR se share, save ki hui apps aur version history", "Widget, badge, backup aur tiranga icon",
-            "Tahevar par app khud sajti hai, 2031 tak", "JK Channel, suchna card aur countdown"},
+            "Tahevar par app khud sajti hai, 2031 tak", "JK Channel, suchna card aur countdown",
+            "Kaala theme, wallpaper ka rang, apna font aur sheeshe jaisa header", "Download roko, aage badhao aur raat ko lagao", "Streak, scratch card, khel aur saal ka JK Rewind", "Bachchon ka mode, aasan mode aur chhupi apps"},
     };
     private static final String[] TROUBLE = {"App nahi khulti", "Download ruk jaata hai", "Install nahi hota", "Kuch aur"};
     static final String[] PLACES = {"WhatsApp", "Telegram", "Discord", "Instagram", "Facebook", "Twitter"};

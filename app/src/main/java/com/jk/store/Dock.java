@@ -51,7 +51,7 @@ final class Dock extends View {
         b[1] = body.getTop();
         float q = Math.max(0, Math.min(1, body.getScrollY() / (58 * d)));
         k = q * q * (3 - 2 * q);
-        float l = b[0] + 20 * d, r = b[0] + body.getWidth() - 20 * d, top = b[1] + 4 * d + body.pulled(), low = top + 50 * d;
+        float l = b[0] + 20 * d, r = b[0] + body.getWidth() - 20 * d, top = b[1] + body.getPaddingTop() + 4 * d + body.pulled(), low = top + 50 * d;
         float x = s[0] - me[0], y = s[1] - me[1];
         layout(Math.round(mix(l, x, k)), Math.round(mix(top, y, q)), Math.round(mix(r, x + slot.getWidth(), k)), Math.round(mix(low, y + slot.getHeight(), q)));
         invalidate();

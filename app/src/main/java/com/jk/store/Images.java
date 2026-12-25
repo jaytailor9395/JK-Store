@@ -66,10 +66,52 @@ final class Images {
     private static File dir(Context c) { return new File(c.getCacheDir(), "img"); }
 
     /** Phone me rakhi photo; ek din purani ho to nayi laao, internet na ho to purani hi sahi. */
+    static boolean loud; // data saver me "Photo dikhao" dabaya
+
+    /** Data saver: mobile data par nayi photo nahi, jo phone me hai wahi. */
+    static boolean saving(Context c) {
+        return !loud && UpdateJob.prefs(c).getBoolean("saver", false) && c.getSystemService(android.net.ConnectivityManager.class).isActiveNetworkMetered();
+    }
+
+    /** Photo ka sabse khilta hua rang; UI thread par lautata hai. */
+    static void tone(Context c, String url, java.util.function.IntConsumer got) {
+        if (url.isEmpty()) return;
+        Context app = c.getApplicationContext();
+        BG.execute(() -> {
+            try {
+                Bitmap b = load(app, url, 48);
+                int t = pick(b);
+                if (t != 0) Catalog.UI.post(() -> got.accept(t));
+            } catch (IOException e) {
+                Diary.fail("tone", e);
+            }
+        });
+    }
+
+    private static int pick(Bitmap b) {
+        float[] sum = new float[12], h = new float[3];
+        long[][] rgb = new long[12][4];
+        for (int y = 0; y < b.getHeight(); y += 2) for (int x = 0; x < b.getWidth(); x += 2) {
+            int p = b.getPixel(x, y);
+            if (p >>> 24 < 200) continue;
+            android.graphics.Color.colorToHSV(p, h);
+            int k = (int) (h[0] / 30) % 12;
+            float w = h[1] * h[1] * h[2];
+            if (h[1] < .18f || h[2] < .18f) continue;
+            sum[k] += w;
+            rgb[k][0] += p >> 16 & 255; rgb[k][1] += p >> 8 & 255; rgb[k][2] += p & 255; rgb[k][3]++;
+        }
+        int best = 0;
+        for (int i = 1; i < 12; i++) if (sum[i] > sum[best]) best = i;
+        long n = rgb[best][3];
+        return n == 0 ? 0 : 0xFF000000 | (int) (rgb[best][0] / n) << 16 | (int) (rgb[best][1] / n) << 8 | (int) (rgb[best][2] / n);
+    }
+
     private static byte[] bytes(Context c, String url) throws IOException {
         File f = new File(dir(c), Integer.toHexString(url.hashCode()) + "-" + url.length());
         boolean have = f.exists();
-        if (!have || System.currentTimeMillis() - f.lastModified() > DAY) {
+        if (!have && saving(c)) throw new IOException("data saver");
+        if (!have || !saving(c) && System.currentTimeMillis() - f.lastModified() > DAY) {
             try {
                 byte[] b = Catalog.get(url);
                 f.getParentFile().mkdirs();

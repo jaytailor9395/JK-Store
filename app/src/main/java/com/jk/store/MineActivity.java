@@ -17,7 +17,7 @@ import java.util.Set;
 
 /** My apps ke do page: update history, aur app list ka backup. */
 public final class MineActivity extends PageActivity {
-    static final String HISTORY = "Update history", BACKUP = "Backup aur restore";
+    static final String HISTORY = "Update history", BACKUP = "Backup aur restore", LISTS = "Meri list";
     private static final int SAVE = 81, READ = 82;
     private ArrayList<String> found; // backup file se mili apps
     private final Set<String> picked = new HashSet<>();
@@ -44,7 +44,7 @@ public final class MineActivity extends PageActivity {
     @Override void render() {
         body.removeAllViews();
         clearButtons();
-        if (title().equals(BACKUP)) backup(); else history();
+        if (title().equals(LISTS)) Lists.show(this); else if (title().equals(BACKUP)) backup(); else history();
     }
 
     private void history() {
@@ -139,7 +139,7 @@ public final class MineActivity extends PageActivity {
             List<App> which = new ArrayList<>();
             for (App a : need) if (picked.contains(a.pkg)) which.add(a);
             if (!Compat.canInstall(this)) { tapInstall(which.get(0)); return; }
-            Runnable run = () -> { for (App a : which) Installer.start(this, a); };
+            Runnable run = () -> gate(() -> { for (App a : which) Installer.start(this, a); });
             if (savingData()) askData(run); else run.run();
         });
         body.addView(all, lp(MATCH, WRAP, 0, 20, 6, 20, 0));

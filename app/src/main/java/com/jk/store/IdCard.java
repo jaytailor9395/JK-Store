@@ -54,10 +54,8 @@ final class IdCard extends LinearLayout {
         TextView brand = white(a, "JK STORE", 13, true);
         brand.setLetterSpacing(.12f);
         top.addView(brand, a.lp(0, BaseActivity.WRAP, 1, 8, 0, 0, 0));
-        int[] now = Shelf.progress(a);
-        int won = 0;
-        for (int i = 0; i < now.length; i++) if (now[i] >= Shelf.GOAL[i]) won++;
-        top.addView(white(a, won == 0 ? Lang.t("Naya member") : Lang.t(Shelf.BADGES[last(now)]), 13, true));
+        Shelf.progress(a); // naya badge mila ho to yaad rahe
+        top.addView(white(a, Ledger.points(a) == 0 ? Lang.t("Naya member") : "★ " + Lang.t(Ledger.NAMES[Ledger.level(a)]), 13, true));
         addView(top);
 
         LinearLayout mid = a.row();
@@ -99,15 +97,10 @@ final class IdCard extends LinearLayout {
         LinearLayout low = a.row();
         stat(a, low, String.valueOf(have), "Installed apps");
         stat(a, low, String.valueOf(updates), "Updates baaki");
-        stat(a, low, won + "/" + now.length, "Badge");
+        stat(a, low, String.valueOf(Ledger.points(a)), "Points");
         addView(low);
     }
 
-    private static int last(int[] now) {
-        int k = 0;
-        for (int i = 0; i < now.length; i++) if (now[i] >= Shelf.GOAL[i]) k = i;
-        return k;
-    }
 
     private static TextView white(BaseActivity a, String s, int sp, boolean bold) { return a.text(s, sp, R.color.on_brand, bold); }
 

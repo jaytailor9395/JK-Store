@@ -20,18 +20,20 @@ import java.util.List;
 
 /** Settings ka ek vibhag: updates, notifications, dikhawat, suraksha, log, madad ya jaankari. */
 public final class SettingsActivity extends PageActivity {
-    static final String[] PARTS = {"Updates aur download", "Notifications", "Dikhawat", "Suraksha", "App log", "Madad", "Jaankari", "Festival", "App test"};
-    static final int[] ORDER = Fest.TESTING ? new int[] {8, 0, 1, 2, 7, 3, 4, 5, 6} : new int[] {0, 1, 2, 7, 3, 4, 5, 6}; // screen par kis kram me
-    static final int[] ICONS = {R.drawable.ic_update, R.drawable.ic_bell, R.drawable.ic_paint, R.drawable.ic_shield, R.drawable.ic_log, R.drawable.ic_help, R.drawable.ic_info, R.drawable.ic_fest, R.drawable.ic_test};
+    static final String[] PARTS = {"Updates aur download", "Notifications", "Dikhawat", "Suraksha", "App log", "Madad", "Jaankari", "Festival", "App test", "Jaldi aayega"};
+    static final int[] ORDER = Fest.TESTING ? new int[] {8, 0, 1, 2, 7, 3, 4, 5, 6, 9} : new int[] {0, 1, 2, 7, 3, 4, 5, 6, 9}; // screen par kis kram me
+    static final int[] ICONS = {R.drawable.ic_update, R.drawable.ic_bell, R.drawable.ic_paint, R.drawable.ic_shield, R.drawable.ic_log, R.drawable.ic_help, R.drawable.ic_info, R.drawable.ic_fest, R.drawable.ic_test, R.drawable.ic_soon};
     static final int[] HOURS = {1, 6, 24};
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
-            "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast"};
+            "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast",
+            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver"};
     private static final String[][] PRIVACY = {
         Welcome.TERMS[1], Welcome.TERMS[2],
         {"Permissions", "Installed apps dekhne ki permission sirf Install, Update ya Open button dikhane ke liye hai. Notification ki permission kabhi bhi band kar sakte ho."},
         {"Data hatana", "Phone ka data app uninstall karte hi hat jaata hai. Review app ke page se khud hata sakte ho, uninstall karne se pehle."},
         {"Voice search", "Mic dabane par awaaz tumhare phone ki voice service (jaise Google) samajhti hai. JK Store awaaz record ya save nahi karta."},
+        {"App ka istemal aur points", "App usage ki permission tumhare on karne par hi milti hai. Usse sirf JK Store ki apps ka chalna dekha jaata hai. Points, list aur report sab phone me hi rehte hain."},
         {"App log", "App log sirf phone me rehta hai aur tabhi kahin jaata hai jab tum use share karo. Isme tumhara naam ya review ka text nahi hota."},
     };
 
@@ -51,6 +53,7 @@ public final class SettingsActivity extends PageActivity {
             case 4: return "Poore app ka log banao aur share karo";
             case 7: { int f = Fest.now(a); return !Fest.on(a) ? "Tahevar ki design band hai" : f < 0 ? "Tahevar aate hi app sajegi" : Lang.f("Abhi: %s", Fest.NAME[f]); }
             case 8: return "A se Z tak sab kuch, pass ya fail";
+            case 9: return "Review, chat, leaderboard aur login";
             case 5: return "Sawal, problem, community aur share";
             default: return "About, kya naya hai, privacy aur terms";
         }
@@ -101,7 +104,7 @@ public final class SettingsActivity extends PageActivity {
             case 0: updates(); break;
             case 1: notifications(); break;
             case 2: look(); break;
-            case 3: group(null); lock(); break;
+            case 3: group(null); lock(); group = null; break;
             case 4: diary(); break;
             case 5: help(); break;
             case 7: festival(); break;
@@ -110,13 +113,19 @@ public final class SettingsActivity extends PageActivity {
         group = null;
     }
 
+    private void home() { MainActivity.relook(); }
+
     private void updates() {
         group("Auto update");
         toggle("Auto update", "Sirf Wi-Fi par. Android 12 se naye phone me.", "auto", true, null);
         choice("Auto update ka samay", "auto_night", 0, null, "Kabhi bhi", "Raat 12 se 6");
         choice("Naya version kab dekhe", "every", 0, () -> UpdateJob.schedule(getApplicationContext()), "Har 1 ghante", "Har 6 ghante", "Din me ek baar");
+        toggle("Beta tester club", "Naye version sabse pehle, taiyar hone se pehle hi", "beta", false, () -> { Catalog.again(this); render(); });
         setting("Abhi naya version dekho", "Dabao aur turant pata karo", arrow(), v -> checkNow());
         group("Download");
+        setting("Saare download", "Roko, aage badhao, kram badlo", arrow(), v -> downloads(v));
+        choice("Ek saath kitne download", "together", 1, null, "1", "2", "3");
+        toggle("Data saver", "Mobile data par photo aur trailer apne aap nahi aayenge", "saver", false, null);
         toggle("Download sirf Wi-Fi par", "Mobile data par pehle poochega", "wifi_only", false, null);
         setting("Cache saaf karo", Lang.f("%s jagah gheri hai", Images.size(this)), arrow(), v -> {
             Images.clear(this);
@@ -144,6 +153,7 @@ public final class SettingsActivity extends PageActivity {
         toggle("Naya version aane par", null, "notify_update", true, null);
         toggle("Update ho jaane par", null, "notify_done", true, null);
         toggle("JK Channel ka message", null, "notify_cast", true, null);
+        toggle("Na chali apps ki yaad", "30 din se band apps, hafte me ek baar", "remind", true, null);
         group("Aaram ka samay");
         toggle("Shaant samay", "Raat 10 se subah 7 tak notification nahi", "quiet", false, null);
     }
@@ -156,6 +166,17 @@ public final class SettingsActivity extends PageActivity {
         group("Padhna");
         choice("Bhasha", "lang", 0, this::relook, Lang.NAMES);
         choice("Akshar ka size", "size", 1, this::relook, "Chhota", "Normal", "Bada", "Bahut bada");
+        choice("Font", "font", 0, this::relook, "Normal", "Patla", "Kitab jaisa", "Khel jaisa", "Computer jaisa", "Haath ka likha");
+        choice("Bol kar search ki bhasha", "voice", 0, null, "English", "हिन्दी", "ગુજરાતી");
+        toggle("Aasan mode", "Bade akshar aur bade button, buzurgon ke liye", "easy", false, this::relook);
+        group("Mahaul");
+        toggle("Aasman", "Home par subah, dopahar, shaam aur raat", "mood", true, this::home);
+        toggle("Mausam", "Mahine ke hisaab se baarish, kohra aur dhoop", "weather", true, this::home);
+        toggle("Sheeshe jaisa header", "Peeche ki list dhundhli dikhegi. Android 12 se.", "glass", true, this::home);
+        toggle("Jhukane par 3D banner", "Phone hilao, banner ghoomega", "tilt", true, this::home);
+        toggle("App ke rang ka page", "Icon ke rang se page rangeen", "tone", true, null);
+        toggle("Awaazein", "Install, update aur badge par. Silent me chup.", "sound", true, () -> { if (p().getBoolean("sound", true)) Sound.play(this, Sound.DONE); });
+        toggle("Tumhare liye", "Home par tumhari pasand ki apps", "suggest", true, this::home);
         group("Motion");
         toggle("Animation kam karo", "Purane phone me app tez lagegi", "calm", false, this::relook);
         toggle("Halka vibration", "Button dabane par", "buzz", true, null);
@@ -367,8 +388,8 @@ public final class SettingsActivity extends PageActivity {
     private void themes() {
         LinearLayout r = a.row();
         int now = p().getInt("theme", 0);
-        String[] names = {"Phone jaisa", "Light", "Dark"};
-        for (int i = 0; i < 3; i++) {
+        String[] names = {"Phone jaisa", "Light", "Dark", "Kaala"};
+        for (int i = 0; i < 4; i++) {
             int n = i;
             TextView t = a.text(names[i], 14, n == now ? R.color.accent : R.color.muted, true);
             t.setGravity(Gravity.CENTER);
@@ -379,7 +400,7 @@ public final class SettingsActivity extends PageActivity {
                 p().edit().putInt("theme", n).apply();
                 relook();
             });
-            r.addView(t, a.lp(0, a.dp(48), 1, 4, 0, 4, 0));
+            r.addView(t, a.lp(0, a.dp(48), i == 0 ? 1.45f : 1, 3, 0, 3, 0));
         }
         a.add(r, a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 10, 12, 10, 12));
     }
@@ -491,7 +512,7 @@ public final class SettingsActivity extends PageActivity {
     }
 
     private void colors() {
-        String[] names = {"Laal", "Neela", "Hara", "Baingani", "Narangi", "Teal"};
+        String[] names = Compat.wallpaper(this, false) != null ? new String[] {"Laal", "Neela", "Hara", "Baingani", "Narangi", "Teal", "Wallpaper"} : new String[] {"Laal", "Neela", "Hara", "Baingani", "Narangi", "Teal"};
         int now = Math.min(names.length - 1, p().getInt("color", 0));
         LinearLayout c = a.column();
         LinearLayout r = a.row();
@@ -499,13 +520,14 @@ public final class SettingsActivity extends PageActivity {
             int n = i;
             FrameLayout hit = new FrameLayout(a);
             View dot = new View(a);
-            dot.setBackground(BaseActivity.circle(a.getColor(BaseActivity.BRANDS[i])));
+            dot.setBackground(BaseActivity.circle(i == 6 ? Compat.wallpaper(this, false)[3] : a.getColor(BaseActivity.BRANDS[i])));
             hit.addView(dot, new FrameLayout.LayoutParams(a.dp(30), a.dp(30), Gravity.CENTER));
             if (n == now) {
                 TextView tick = a.text("✓", 16, R.color.on_brand, true);
                 tick.setGravity(Gravity.CENTER);
                 hit.addView(tick, BaseActivity.MATCH, BaseActivity.MATCH);
             }
+            if (i == 6 && n != now) { TextView w = a.text("W", 13, R.color.on_brand, true); w.setGravity(Gravity.CENTER); hit.addView(w, BaseActivity.MATCH, BaseActivity.MATCH); }
             hit.setContentDescription(Lang.t(names[i]));
             hit.setSelected(n == now);
             hit.setOnClickListener(v -> {
@@ -534,6 +556,42 @@ public final class SettingsActivity extends PageActivity {
         });
         a.setting("App lock", "Fingerprint ya phone ke PIN se khulegi", s, null);
         toggle("Screenshot allow karo", "Band karoge to screenshot aur screen recording nahi hogi", "shots", true, a::unlocked);
+        toggle("Install se pehle fingerprint", "Fingerprint ya phone ka PIN dekar hi install", "finger", false, () -> {
+            if (!p().getBoolean("finger", false) || a.getSystemService(KeyguardManager.class).isDeviceSecure()) return;
+            p().edit().putBoolean("finger", false).apply();
+            say("Pehle phone me PIN, pattern ya fingerprint lagao.");
+            render();
+        });
+        group("Bachche aur chhupi apps");
+        Switch k = sw(Kids.on(this));
+        k.setOnClickListener(v -> {
+            boolean on = k.isChecked();
+            k.setChecked(!on);
+            if (on) Kids.make(this, this::relook); else Kids.ask(this, () -> { Kids.off(this); Catalog.again(this); relook(); });
+        });
+        a.setting("Bachchon ka mode", "Sirf bachchon wali apps. Install aur Settings par PIN. Sirf JK Store ke andar.", k, null);
+        ((View) k.getParent()).setOnClickListener(v -> k.performClick());
+        java.util.Set<String> hide = p().getStringSet("hidden", java.util.Collections.emptySet());
+        setting("Chhupi hui apps", hide.isEmpty() ? "Koi app chhupi nahi" : Lang.f("%d chhupi hui", hide.size()), arrow(), v -> {
+            if (hide.isEmpty()) say("Kisi app ko dabaye rakho aur Ye app chhupao chuno.");
+            else if (a.getSystemService(KeyguardManager.class).isDeviceSecure()) askPhone(this::hidden); else hidden();
+        });
+    }
+
+    private void hidden() {
+        java.util.Set<String> hide = new java.util.TreeSet<>(p().getStringSet("hidden", java.util.Collections.emptySet()));
+        String[] pkg = hide.toArray(new String[0]), names = new String[pkg.length];
+        for (int i = 0; i < pkg.length; i++) {
+            names[i] = pkg[i];
+            for (App x : Catalog.all()) if (x.pkg.equals(pkg[i])) names[i] = x.name;
+        }
+        new AlertDialog.Builder(this).setTitle(Lang.t("Dabao to wapas dikhegi")).setItems(names, (d, i) -> {
+            hide.remove(pkg[i]);
+            p().edit().putStringSet("hidden", new java.util.HashSet<>(hide)).apply();
+            Catalog.again(this);
+            say("App wapas store me aa gayi");
+            render();
+        }).setNegativeButton(Lang.t("Cancel"), null).show();
     }
 
     private void page(String name, String sub) { a.setting(name, sub, arrow(), v -> info(name, v)); }

@@ -174,7 +174,7 @@ final class Pull extends ScrollView {
                 lift = 8 * up;
                 postInvalidateOnAnimation();
             }
-            float cy = pull / 2 + hop;
+            float cy = getPaddingTop() + pull / 2 + hop;
             c.save();
             c.rotate((1 - k) * -50, cx, cy);
             float w = s / 2 * sx, h = s / 2 * sy, foot = cy + s / 2;

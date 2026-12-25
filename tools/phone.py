@@ -1,0 +1,210 @@
+"""Emulator ko chalane ke auzaar: dabao, dhoondho, photo lo."""
+import gzip, os, re, subprocess, sys, time
+
+PKG = "com.jk.store.test"
+bad = []
+popped = [0]
+os.makedirs("shots", exist_ok=True)
+
+
+def adb(*a, **k):
+    try:
+        return subprocess.run(["adb", *a], capture_output=True, timeout=90, **k)
+    except subprocess.TimeoutExpired:  # emulator kabhi jawab nahi deta; poora test na atke
+        print("ADB ATKA:", a, flush=True)
+        return subprocess.CompletedProcess(a, 1, b"", b"")
+
+
+def sh(cmd):
+    return adb("shell", cmd).stdout.decode(errors="replace")
+
+
+def shot(name):
+    with open(f"shots/{name}.png", "wb") as f:
+        f.write(adb("exec-out", "screencap", "-p").stdout)
+
+
+def alive():
+    """App crash hui to wahin ruko, wajah chhapo."""
+    log = adb("logcat", "-d", "-b", "crash").stdout.decode(errors="replace")
+    if "system_server" in log or "DeadSystemException" in log:  # emulator khud gira, hamari app nahi: ek baar aur
+        print("EMULATOR KA SYSTEM GIRA, dobara", flush=True)
+        open("shots/retry", "w").close()
+        sys.exit(3)
+    if "FATAL EXCEPTION" in log and PKG in log:
+        print("CRASH:", log[-5000:], flush=True)
+        with open("shots/crash.txt", "w") as f:
+            f.write(log)
+        sys.exit(1)
+
+
+def tap_text(text, dialog=False, above=None):
+    """dialog=True: sirf Android ke apne popup me dabao, hamari app me nahi."""
+    sh("uiautomator dump /sdcard/u.xml")
+    x = sh("cat /sdcard/u.xml")
+    if "responding" in x:  # emulator ka launcher kabhi atak jaata hai
+        print("ANR POPUP:", re.findall(r'text="([^"]*responding[^"]*)"', x))
+        if PKG in x.split("responding")[0][-300:] or "JK Store" in "".join(re.findall(r'text="([^"]*responding)', x)):
+            bad.append("hamari app atki")
+        sh("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS")
+        m = re.search(r'text="Wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        if m:
+            a, b, c, d = map(int, m.groups())
+            sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+        time.sleep(3)
+        sh("uiautomator dump /sdcard/u.xml")
+        x = sh("cat /sdcard/u.xml")
+    if dialog and f'package="{PKG}"' in x:
+        return False
+    spots = [tuple(map(int, m)) for m in re.findall(r'text="' + re.escape(text) + r'"[^>]*bounds="\[(-?\d+),(-?\d+)\]\[(\d+),(\d+)\]"', x)]
+    if not spots:
+        print("NAHI MILA:", text, flush=True)
+        alive()
+        return False
+    top = 0
+    if above:
+        nav = re.search(r'text="My apps"[^>]*bounds="\[\d+,(\d+)\]', x)
+        if nav and int(nav.group(1)) > size()[1] * .7:
+            above = min(above, int(nav.group(1)) - int(4 * dp))
+            head = re.search(r'content-desc="Profile"[^>]*bounds="\[\d+,\d+\]\[\d+,(\d+)\]', x)
+            top = int(head.group(1)) if head else 0
+    for a, b, c, d in spots:
+        y = (b + d) // 2
+        if c <= a or d <= b or above and (y > above or y < top):  # chhupa hua, pehle scroll karo
+            continue
+        print("DABAYA:", text, (a, b, c, d), flush=True)
+        sh(f"input tap {(a + c) // 2} {y}")
+        return True
+    print("NEECHE:", text, spots, flush=True)
+    return False
+
+
+def size():
+    """Abhi ki screen (ghumane ke baad bhi sahi)."""
+    m = re.search(r"cur=(\d+)x(\d+)", sh("dumpsys window displays"))
+    return int(m.group(1)), int(m.group(2))
+
+
+def start():
+    sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
+    time.sleep(6)
+    popup()
+
+
+def popup():
+    """Broadcast ka khaas popup: sirf ek baar aana chahiye."""
+    if "Badi khabar" in (sh("uiautomator dump /sdcard/u.xml") and sh("cat /sdcard/u.xml")):
+        popped[0] += 1
+        shot(f"80-popup-{popped[0]}")
+        tap_text("Theek hai")
+        time.sleep(1)
+
+
+def rotate(on):
+    """Screen ko aada/seedha karo (har Android par chalta hai)."""
+    sh(f"wm size {H}x{W}" if on else "wm size reset")
+    time.sleep(4)
+
+
+def has(pkg):
+    m = re.search(r"versionCode=(\d+)", sh(f"dumpsys package {pkg}"))
+    return int(m.group(1)) if m else 0
+
+
+def wait_for(pkg, v, tag):
+    """Android ka apna install popup dabao aur version aane tak ruko."""
+    for i in range(15):
+        time.sleep(2)
+        if i == 1:
+            shot(tag)
+        if has(pkg) >= v:
+            return
+        for t in ("Install", "INSTALL", "Update", "UPDATE", "NEXT"):
+            if tap_text(t, dialog=True):
+                break
+    bad.append(f"{pkg} version {v} nahi laga")
+
+
+def find_tap(text):
+    """Dikhe nahi to neeche scroll karke dhoondho. Sheeshe ke peeche (header, nav bar) wala nahi dabta."""
+    for _ in range(16):
+        w, h = size()
+        if tap_text(text, above=int(h - 60 * dp)):
+            return True
+        sh(f"input swipe {w // 2} {int(h * .7)} {w // 2} {int(h * .4)} 400")
+        time.sleep(1)
+    bad.append(f"'{text}' button nahi mila")
+    return False
+
+
+def tap_desc(desc):
+    sh("uiautomator dump /sdcard/u.xml")
+    m = re.search(r'content-desc="' + desc + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat /sdcard/u.xml"))
+    if not m:
+        bad.append(desc + " nahi mila")
+        alive()
+        return
+    a, b, c, d = map(int, m.groups())
+    sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+
+
+def shows(text):
+    sh("uiautomator dump /sdcard/u.xml")
+    return f'text="{text}"' in sh("cat /sdcard/u.xml")
+
+
+def part(name, tab="Settings"):
+    """Settings ka ek vibhag kholo."""
+    tap_text(tab)
+    time.sleep(1.2)
+    find_tap(name)
+    time.sleep(2)
+
+
+def back(desc="Back"):
+    tap_desc(desc)
+    time.sleep(1.5)
+
+
+def want(text, why):
+    if not shows(text):
+        bad.append(f"{why}: '{text}' nahi dikha")
+
+
+def swipe(x1, y1, x2, y2, ms=400):
+    w, h = size()
+    sh(f"input swipe {int(w * x1)} {int(h * y1)} {int(w * x2)} {int(h * y2)} {ms}")
+    time.sleep(1.3)
+
+
+def spot(text):
+    sh("uiautomator dump /sdcard/u.xml")
+    m = re.search(r'text="' + re.escape(text) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat /sdcard/u.xml"))
+    if not m:
+        bad.append(text + " nahi mila")
+        alive()
+        return None
+    a, b, c, d = map(int, m.groups())
+    return (a + c) // 2, (b + d) // 2
+
+
+def finish():
+    """Crash dekho, log rakho, nateeja batao."""
+    log = adb("logcat", "-d").stdout.decode(errors="replace")
+    with open("shots/log.txt", "w") as f:
+        f.write("\n".join(l for l in log.splitlines() if "JKStore" in l or "AndroidRuntime" in l or PKG in l))
+    if re.search(r"Process: " + re.escape(PKG), log):
+        bad.append("app crash hui")
+        i = log.index("Process: " + PKG)
+        print(log[max(0, i - 300):i + 4000])
+    with gzip.open("shots/full-log.gz", "wt") as f:  # emulator ka poora log, system gire to wajah yahin milegi
+        f.write(log)
+    if len(re.findall(r"Entered the Android system server", log)) or "*** FATAL EXCEPTION IN SYSTEM PROCESS" in log:
+        print("EMULATOR KA SYSTEM DOBARA CHALA")
+    print("GADBAD:" if bad else "SAB THEEK", bad)
+    sys.exit(bool(bad))
+
+
+sh("settings put global hide_error_dialogs 1")
+dp = int(re.findall(r"(\d+)", sh("wm density"))[-1]) / 160
+W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])

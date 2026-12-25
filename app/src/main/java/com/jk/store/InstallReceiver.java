@@ -38,6 +38,8 @@ public final class InstallReceiver extends BroadcastReceiver {
         String from = i.getStringExtra("from");
         if (st == PackageInstaller.STATUS_SUCCESS) {
             Shelf.installed(app, pkg, name, from, i.getStringExtra("to"));
+            Ledger.installed(app, from == null || from.isEmpty(), i.getLongExtra("size", 0));
+            if (BaseActivity.visible()) Sound.play(app, from == null || from.isEmpty() ? Sound.DONE : Sound.UPDATE);
             HomeWidget.refresh(app);
         }
         if (st == PackageInstaller.STATUS_SUCCESS && from != null && !from.isEmpty()) { // My apps me "1.0 se 2.0" dikhane ke liye
