@@ -2,7 +2,7 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "name": "JK Car Game",
+   "label": "JK Car Game",
    "versionCode": 5,
    "versionName": "1.0.4",
    "minSdk": 24,
@@ -17,12 +17,12 @@
    ],
    "size": 114673185,
    "sha256": "ba7840ca8f75b08cfe8cccb414f4411311078f489e91d17b46bee42dc2b30da9",
-   "label": "JK Car Game",
+   "name": "JK Car Game",
    "assetId": 941649752,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.4/JK-Car-Game.apk",
    "updated": "2026-12-25T16:45:41Z",
    "whatsNew": "- Get out and walk, run, jump and talk\r\n- Drive the train with signals and speed limit\r\n- Ticket window, ticket checking, coolie work\r\n- Mauni International School run\r\n- Own shop and cart, garage, tailor, petrol pump, bus depot\r\n- Cycle and scooter, food, home, bank, day and night\r\n- Cricket, kites, mandir, pigeons\r\n- All places on the map with the way",
-   "downloads": 30,
+   "downloads": 38,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -138,17 +138,18 @@
    "developer": "JK",
    "category": "Games",
    "summary": "Drive, walk and work in the real streets of Surat",
-   "description": "A 3D game on the real map of Utran, Amroli and Mota Varachha.\n\nGet out of the car and walk. Drive the train from the cab, sell tickets at Utran station, check tickets and carry bags on the platform.\n\nTake children to Mauni International School by van, rickshaw or cycle. Run your own shop and vegetable cart, work in the garage, at JAY TAILOR, the petrol pump and the city bus depot.\n\n12 vehicles with cycle and scooter, your own number plate, a 10 chapter story, races, police chase and parking. Food, home, day and night, cricket, kites and every place on the map.\n\nEnglish and Gujarati. No ads. Plays without internet.",
+   "description": "A 3D game on the real map of Utran, Amroli and Mota Varachha.\n\nGet out of the car and walk. Drive the train from the cab, sell tickets at Utran station, drive the BRTS and city bus, row a boat on the Tapi and catch fish.\n\nTake children to Mauni International School. Run your own shop and vegetable cart, stitch and sell your own clothes at JAY TAILOR, work in the garage, at the petrol pump and at the bus depot.\n\nYour own phone, your friend Bhavin, a house to enter, enlarge and decorate, talks with answers to choose, garba, fireworks, kites, cricket, monsoon rain and traffic police.\n\n12 vehicles, your own number plate, a 10 chapter story, races, police chase and parking. Food, day and night, and every place on the map.\n\nEnglish and Gujarati. No ads. Plays without internet.",
    "icon": "store/com.jk.cargame/icon.png?v=b42b2234",
    "video": "store/com.jk.cargame/trailer.mp4",
    "screenshots": [
-    "store/com.jk.cargame/screenshots/1.jpg?v=199329dc",
+    "store/com.jk.cargame/screenshots/1.jpg?v=4c974227",
     "store/com.jk.cargame/screenshots/2.jpg?v=de10ab62",
     "store/com.jk.cargame/screenshots/3.jpg?v=9712d490",
-    "store/com.jk.cargame/screenshots/4.jpg?v=cb8c788a",
-    "store/com.jk.cargame/screenshots/5.jpg?v=a362dad7",
-    "store/com.jk.cargame/screenshots/6.jpg?v=2e1fe77d",
-    "store/com.jk.cargame/screenshots/7.jpg?v=6c4311fb"
+    "store/com.jk.cargame/screenshots/4.jpg?v=e150b16a",
+    "store/com.jk.cargame/screenshots/5.jpg?v=771f33ce",
+    "store/com.jk.cargame/screenshots/6.jpg?v=e79f8d69",
+    "store/com.jk.cargame/screenshots/7.jpg?v=3c062587",
+    "store/com.jk.cargame/screenshots/8.jpg?v=017d6628"
    ],
    "deltaKey": "e7f0c576b9d8-ba7840ca8f75"
   },
@@ -179,7 +180,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.1/JK-Store.apk",
    "updated": "2026-12-25T16:43:21Z",
    "whatsNew": "- Junu version lagavya pachi pan Update button dekhay\r\n- Download upar notification ma: ketlu thayu, Roko ane Hatao\r\n- App ni bahar jao to pan download chalu rahe\r\n- Wi-Fi malta j navu version jate download\r\n- Internet vagar dost ne app moklo\r\n- Version history nu alag page",
-   "downloads": 11,
+   "downloads": 15,
    "history": [
     {
      "package": "com.jk.store",
