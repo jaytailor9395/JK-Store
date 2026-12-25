@@ -18,10 +18,9 @@ public final class DetailActivity extends BaseActivity {
     private Reviews.Page page;
     private LinearLayout bar;
     private Lively.Heart heart;
-    private boolean allVersions, allPerms, removable;
+    private boolean allPerms, removable;
     private int tone;       // app ke icon ka rang
     private View page0;
-    private App back;       // purana version jo uninstall ke baad lagega
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -72,43 +71,6 @@ public final class DetailActivity extends BaseActivity {
             if (Compat.animationsOn()) android.animation.ObjectAnimator.ofInt(g, "alpha", 0, 255).setDuration(420).start();
         });
     }
-
-    /** Purana version: Android naya hataye bina nahi lagne deta. */
-    private void older(App a, App old) {
-        boolean newer = a.installed(this) > old.versionCode;
-        new AlertDialog.Builder(this).setTitle(Lang.f("Version %s lagao", old.versionName))
-                .setMessage(Lang.t(newer ? "Android iske liye pehle abhi wala version hatwata hai. App ke andar ka saara data (login, files, progress) mit jayega. Uske baad purana version apne aap lagega." : "Is version ke baad app update nahi maangegi, jab tak agla naya version na aaye."))
-                .setNegativeButton(Lang.t("Cancel"), null)
-                .setPositiveButton(Lang.t(newer ? "Data mitao aur lagao" : "Lagao"), (d, w) -> gate(() -> {
-                    prefs().edit().putLong("skip_" + a.pkg, a.versionCode).apply();
-                    Diary.note("UPDATE", a.pkg + " purana version " + old.versionName);
-                    if (!newer) { Installer.start(this, old); return; }
-                    // Pehle purani file poori aur jaanchi hui phone me; tabhi abhi wali app hatao
-                    Installer.toast(getApplicationContext(), Lang.t("Pehle purana version la raha hoon…"));
-                    android.content.Context c = getApplicationContext();
-                    new Thread(() -> {
-                        boolean ok = Installer.runHold(c, old);
-                        Catalog.UI.post(() -> {
-                            if (!ok) { Installer.toast(c, Lang.f("%s: download nahi ho paya. Internet check karke dobara try karo.", a.name)); prefs().edit().remove("skip_" + a.pkg).apply(); return; }
-                            if (isDestroyed()) return;
-                            back = old;
-                            Installer.uninstall(this, a);
-                        });
-                    }, "older").start();
-                })).show();
-    }
-
-    private void comeBack(int tries) {
-        if (back == null || isDestroyed()) return;
-        if (back.installed(this) < 0) {
-            App b = back;
-            back = null;
-            if (Compat.canInstall(this)) Installer.start(this, b); else startActivity(Compat.allowInstallScreen(this));
-        } else if (tries > 0) body.postDelayed(() -> comeBack(tries - 1), 600);
-        else back = null; // uninstall mana kar diya
-    }
-
-    @Override protected void onResume() { super.onResume(); comeBack(10); }
 
     /** Install, update ya uninstall ke baad Uninstall button sahi rahe; tick aur khushi pehle dikh jaaye. */
     @Override void stateChanged() {
@@ -338,35 +300,15 @@ public final class DetailActivity extends BaseActivity {
         ((LinearLayout.LayoutParams) body.getChildAt(body.getChildCount() - 1).getLayoutParams()).setMargins(dp(20), 0, dp(20), dp(8));
     }
 
-    /** Purane version ka safar. */
+    /** Purane version: yahan sirf ek patti, poori list apne page par. App ka page lamba nahi hota. */
     private void versions(App a) {
         if (a.history.size() < 2) return;
-        body.addView(text("Version history", 18, R.color.ink, true), lp(MATCH, WRAP, 0, 20, 24, 20, 8));
-        int n = allVersions ? a.history.size() : Math.min(3, a.history.size());
-        for (int i = 0; i < n; i++) {
-            String[] h = a.history.get(i);
-            LinearLayout r = row(), m = column(), t = row();
-            r.setGravity(Gravity.TOP);
-            r.addView(new Lively.Rail(this, i == 0, i == n - 1), dp(28), MATCH);
-            t.addView(text(Lang.f("Version %s", h[0]), 16, R.color.ink, true), new LinearLayout.LayoutParams(0, WRAP, 1));
-            t.addView(text(h[1].length() >= 10 ? h[1].substring(0, 10) : h[1], 13, R.color.muted, false));
-            m.addView(t);
-            if (!h[2].isEmpty()) m.addView(text(h[2], 14, R.color.muted, false));
-            App old = i < a.older.size() ? a.older.get(i) : null;
-            if (old != null && old.versionCode < a.versionCode && old.versionCode != a.installed(this) && old.supported()) {
-                TextView use = text("Ye version lagao", 14, R.color.accent, true);
-                use.setGravity(Gravity.CENTER_VERTICAL);
-                use.setMinHeight(dp(40));
-                use.setOnClickListener(v -> { buzz(v); older(a, old); });
-                m.addView(use);
-            }
-            r.addView(m, lp(0, WRAP, 1, 10, 0, 0, i == n - 1 ? 0 : 16));
-            body.addView(r, lp(MATCH, WRAP, 0, 16, 0, 20, 0));
-        }
-        if (n == a.history.size()) return;
-        TextView more = button("Saare version dekho", false);
-        more.setOnClickListener(v -> { buzz(v); allVersions = true; render(); });
-        body.addView(more, lp(MATCH, WRAP, 0, 20, 14, 20, 0));
+        String[] h = a.history.get(0);
+        View[] card = new View[1];
+        opt("Version history", Lang.f("%d version", a.history.size()) + "  ·  " + Lang.f("Sabse naya %s", h[0]), arrow(),
+                v -> go(new android.content.Intent(this, VersionsActivity.class).putExtra("pkg", a.pkg), card[0], null, 18, col(R.color.surface), 0));
+        card[0] = body.getChildAt(body.getChildCount() - 1);
+        ((LinearLayout.LayoutParams) card[0].getLayoutParams()).setMargins(dp(20), dp(24), dp(20), 0);
     }
 
     /** Usi category ki baaki apps. */

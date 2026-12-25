@@ -2014,11 +2014,6 @@
 "विजेट, बैज, बैकअप और तिरंगा आइकन",
 "વિજેટ, બેજ, બેકઅપ અને તિરંગો આઇકન"
 ],
-"Saare version dekho": [
-"See all versions",
-"सारे वर्शन देखें",
-"બધાં વર્ઝન જુઓ"
-],
 "Version history": [
 "Version history",
 "वर्शन हिस्ट्री",
@@ -4188,5 +4183,30 @@
 "Getting the older version first…",
 "पहले पुराना वर्शन ला रहा हूँ…",
 "પહેલા જૂનું વર્ઝન લાવી રહ્યો છું…"
+],
+"%d version": [
+"%d versions",
+"%d वर्शन",
+"%d વર્ઝન"
+],
+"Sabse naya %s": [
+"Latest %s",
+"सबसे नया %s",
+"સૌથી નવું %s"
+],
+"Sabse naya": [
+"Latest",
+"सबसे नया",
+"સૌથી નવું"
+],
+"Phone me yahi hai": [
+"On this phone",
+"फ़ोन में यही है",
+"ફોનમાં આ જ છે"
+],
+"Is version ke baare me kuch likha nahi hai.": [
+"Nothing was written about this version.",
+"इस वर्शन के बारे में कुछ लिखा नहीं है।",
+"આ વર્ઝન વિશે કંઈ લખ્યું નથી."
 ]
 }

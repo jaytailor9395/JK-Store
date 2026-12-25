@@ -68,6 +68,7 @@
         </activity>
         <activity android:name=".JumpActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:taskAffinity="" />
         <activity android:name=".DownloadsActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
+        <activity android:name=".VersionsActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".CompareActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".PrizeActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".ReportActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
