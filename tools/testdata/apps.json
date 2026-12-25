@@ -200,7 +200,7 @@
     "x86_64"
    ],
    "size": 27519968,
-   "sha256": "491ce74c62a1bb7dc02a100280d562774a2a423b00ad670444693a7529442cb6",
+   "sha256": "7a000b2ffdfbde3ae79434e74f716720a682a1f2bbd14cf084ad380ac11da51a",
    "apk": "tools/tmp/probe.apk",
    "icon": "tools/testdata/icon-c.png",
    "updated": "2026-12-24T00:00:00Z",
