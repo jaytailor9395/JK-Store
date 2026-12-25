@@ -196,6 +196,7 @@ public final class SettingsActivity extends PageActivity {
         page(InfoActivity.COMMUNITY, "WhatsApp, Telegram, Discord aur baaki");
         rate();
         setting("JK Store share karo", "App ki file dost ko bhejo", arrow(), v -> share());
+        setting("Dost se aayi app lagao", "Bina internet aayi file jaanch kar install", arrow(), v -> go(new Intent(a, ReceiveActivity.class), v, null, 18, col(R.color.surface), 0));
     }
 
     private void about() {
@@ -614,7 +615,8 @@ public final class SettingsActivity extends PageActivity {
         Intent i = new Intent(Intent.ACTION_SEND).setType(ApkProvider.TYPE).putExtra(Intent.EXTRA_STREAM, u)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         i.setClipData(ClipData.newRawUri("JK Store", u));
-        a.startActivity(Intent.createChooser(i, Lang.t("JK Store share karo")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+        a.startActivity(Intent.createChooser(i, Lang.t("JK Store share karo")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, new android.content.ComponentName[] {new android.content.ComponentName(a, LinkActivity.class)}));
     }
 
     private void read(String title, String[][] parts) {

@@ -395,10 +395,13 @@ public final class MainActivity extends BaseActivity {
             App a = Catalog.find(to.substring(4));
             if (a == null && loading) return; // list aane do, phir
             jump = null;
-            if (a != null) openDetail(a, null, null); else Installer.toast(getApplicationContext(), Lang.t("Ye app abhi store me nahi hai."));
+            if (a != null) openDetail(a, null, null);
+            else if (App.safe(to.substring(4)) && Origin.present(this, to.substring(4))) startActivity(new Intent(this, ReceiveActivity.class).putExtra("pkg", to.substring(4))); // internet nahi, list khaali
+            else Installer.toast(getApplicationContext(), Lang.t("Ye app abhi store me nahi hai."));
             return;
         }
         jump = null;
+        if (to.equals("file")) { startActivity(new Intent(this, ReceiveActivity.class)); return; }
         if (to.equals("home")) pick(HOME);
         if (to.equals("cats")) pick(CATS);
         if (to.equals("search")) pick(SEARCH);

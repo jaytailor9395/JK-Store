@@ -79,7 +79,7 @@ add("debuggable", "Debuggable release", "FAIL" if app.get(NS + "debuggable") == 
 OK = {".MainActivity", ".IconRed", ".IconBlack", ".IconFlag", ".LinkActivity"}
 opened = [c.get(NS + "name") for t in ("activity", "activity-alias", "service", "receiver", "provider") for c in app.findall(t) if c.get(NS + "exported") == "true" and not c.get(NS + "permission")]
 extra = [c for c in opened if c not in OK]
-add("exported", "Bahar se khulne wale hisse", "FAIL" if extra else "PASS", "HIGH", "Bina zaroorat khule: " + ", ".join(extra) if extra else "Sirf app ka icon aur jkstore:// link")
+add("exported", "Bahar se khulne wale hisse", "FAIL" if extra else "PASS", "HIGH", "Bina zaroorat khule: " + ", ".join(extra) if extra else "Sirf app ka icon, jkstore:// link aur APK file ki jaanch")
 NEED = {"INTERNET": "store ki list", "ACCESS_NETWORK_STATE": "Wi-Fi ya data", "RECEIVE_BOOT_COMPLETED": "update jaanch restart ke baad", "POST_NOTIFICATIONS": "khabar", "FOREGROUND_SERVICE": "app se bahar bhi download chale", "FOREGROUND_SERVICE_DATA_SYNC": "download wali service ka prakar", "REQUEST_INSTALL_PACKAGES": "app install",
         "REQUEST_DELETE_PACKAGES": "app hatana", "UPDATE_PACKAGES_WITHOUT_USER_ACTION": "auto update", "QUERY_ALL_PACKAGES": "Install ya Update button", "PACKAGE_USAGE_STATS": "na chali apps (user on kare tabhi)"}
 perms = [p.get(NS + "name").split(".")[-1] for p in root.findall("uses-permission")]

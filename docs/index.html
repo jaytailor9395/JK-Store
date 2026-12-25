@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,11 +14,15 @@ main{width:100%;max-width:400px;text-align:center}
 img,svg.logo{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 20px}
 h1{font-size:28px;line-height:1.2;margin:0 0 6px}
 p{margin:0 0 24px;color:var(--muted)}
-a{display:block;padding:15px 20px;border-radius:16px;font-weight:600;text-decoration:none;margin-top:12px}
-.go{background:var(--red);color:#fff}
-.get{background:var(--soft);color:var(--ink)}
-a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-small{display:block;margin-top:28px;color:var(--muted)}
+.b{display:block;padding:15px 20px;border-radius:16px;font-weight:600;text-decoration:none;margin-top:12px;background:var(--soft);color:var(--ink)}
+.b.go{background:var(--red);color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+ol{text-align:left;margin:24px 0 0;padding:18px 20px 18px 40px;background:var(--soft);border-radius:20px}
+li{margin:6px 0;padding-left:4px}
+li::marker{color:var(--red);font-weight:700}
+nav{margin-top:28px;display:flex;gap:4px;justify-content:center}
+nav button{font:inherit;font-size:14px;border:0;background:none;color:var(--muted);padding:12px 14px;border-radius:12px}
+nav button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:600}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -27,31 +31,56 @@ small{display:block;margin-top:28px;color:var(--muted)}
 <svg class="logo" id="logo" viewBox="18 18 72 72" role="img" aria-label="JK Store"><path fill="#C8321A" d="M0 0h108v108H0z"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#fff" stroke-width="4" d="M44 43v-5a10 10 0 0 1 20 0v5"/><path fill="#fff" d="M34 42h40l3 31a4 4 0 0 1-4 4H35a4 4 0 0 1-4-4z"/><path stroke="#C8321A" stroke-width="4.5" d="M49 50v13a5 5 0 0 1-10 0M57 50v18M68 50 57 60M61 57l8 11"/></g></svg>
 <img id="icon" alt="" hidden>
 <h1 id="name">JK Store</h1>
-<p id="about">JK ki saari apps, ek jagah</p>
-<a class="go" id="open" hidden>JK Store me kholo</a>
-<a class="get" id="get" hidden>JK Store download karo</a>
-<small>Made in India</small>
+<p id="about"></p>
+<a class="b go" id="open" hidden></a>
+<a class="b" id="get" hidden></a>
+<ol id="steps" hidden><li></li><li></li><li></li></ol>
+<nav id="lang"><button data-l="en">English</button><button data-l="gu">ગુજરાતી</button><button data-l="hi">हिन्दी</button></nav>
 </main>
 <script>
+const W = {
+  en: ["All JK apps in one place", "Open in JK Store", "Download JK Store", ["Download JK Store.", "Open the file and tap Install.", "Come back here and tap “Open in JK Store”."], "Open the file and tap Install."],
+  gu: ["JK ની બધી એપ એક જગ્યાએ", "JK Store માં ખોલો", "JK Store ડાઉનલોડ કરો", ["JK Store ડાઉનલોડ કરો.", "ફાઇલ ખોલીને Install દબાવો.", "અહીં પાછા આવીને “JK Store માં ખોલો” દબાવો."], "ફાઇલ ખોલીને Install દબાવો."],
+  hi: ["JK की सारी ऐप एक जगह", "JK Store में खोलें", "JK Store डाउनलोड करें", ["JK Store डाउनलोड करें।", "फ़ाइल खोलकर Install दबाएं।", "यहाँ वापस आकर “JK Store में खोलें” दबाएं।"], "फ़ाइल खोलकर Install दबाएं।"]
+};
+const q = new URLSearchParams(location.search), id = q.get("a") || "", ok = /^[A-Za-z0-9_.]{1,200}$/.test(id), $ = x => document.getElementById(x);
+// dl=1: "Open in JK Store" se wapas aaya, yaani phone me JK Store nahi hai
+const need = q.get("dl") === "1";
+let lang = W[q.get("l")] ? q.get("l") : W[(navigator.language || "").slice(0, 2)] ? navigator.language.slice(0, 2) : "en", app;
+function words() {
+  const w = W[lang];
+  document.documentElement.lang = lang;
+  $("about").textContent = app && app.summary || w[0];
+  $("open").textContent = w[1];
+  $("get").textContent = w[2];
+  [...$("steps").children].forEach((l, i) => { l.textContent = w[3][i]; l.hidden = !ok && i === 2; });
+  $("open").className = need ? "b" : "b go";
+  $("get").className = need || !ok ? "b go" : "b";
+  for (const b of $("lang").children) b.setAttribute("aria-pressed", b.dataset.l === lang);
+  if (!ok) return;
+  const back = new URL(location.href);
+  back.searchParams.set("dl", "1");
+  back.searchParams.set("l", lang);
+  $("open").href = /Android/i.test(navigator.userAgent)
+    ? `intent://app?id=${id}#Intent;scheme=jkstore;package=com.jk.store;S.browser_fallback_url=${encodeURIComponent(back.href)};end` : `jkstore://app?id=${id}`;
+  $("open").hidden = false;
+}
+$("lang").onclick = e => { if (e.target.dataset.l) { lang = e.target.dataset.l; words(); } };
+words();
 (async () => {
-  const id = new URLSearchParams(location.search).get("a") || "", ok = /^[A-Za-z0-9_.]{1,200}$/.test(id);
   const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1];
-  const base = `https://raw.githubusercontent.com/${owner}/${repo}/main/`, $ = x => document.getElementById(x);
+  const base = `https://raw.githubusercontent.com/${owner}/${repo}/main/`;
   const https = u => /^https:\/\//.test(u || "") ? u : u ? base + u : "";
-  if (ok) {
-    $("open").href = /Android/i.test(navigator.userAgent)
-      ? `intent://app?id=${id}#Intent;scheme=jkstore;package=com.jk.store;end` : `jkstore://app?id=${id}`;
-    $("open").hidden = false;
-  }
   try {
-    const list = (await (await fetch(base + "store/apps.json")).json()).apps;
-    const app = ok && list.find(a => a.package === id), store = list.find(a => a.package === "com.jk.store");
+    const list = (await (await fetch(base + "store/apps.json")).json()).apps, store = list.find(a => a.package === "com.jk.store");
+    app = ok && list.find(a => a.package === id);
     if (app) {
       $("name").textContent = document.title = app.name;
-      $("about").textContent = app.summary || "JK Store par";
       if (app.icon) { $("icon").src = https(app.icon); $("icon").hidden = false; $("logo").style.display = "none"; }
     }
-    if (store) { $("get").href = https(store.apk); $("get").hidden = false; }
+    if (store) { $("get").href = https(store.apk); $("get").hidden = $("steps").hidden = false; }
+    if (need) $("open").parentNode.insertBefore($("get"), $("open")); // JK Store nahi hai: download pehle
+    words();
   } catch (e) { /* list na mile to bhi "kholo" chalta hai */ }
 })();
 </script>

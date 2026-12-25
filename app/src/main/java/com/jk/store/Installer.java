@@ -156,6 +156,22 @@ final class Installer {
         if (all != null) for (File f : all) if (System.currentTimeMillis() - f.lastModified() > 7 * 86400000L) f.delete();
     }
 
+    /** Jaanchi hui file ko download ki jagah rakh do: Install dabate hi wahi lagegi. */
+    static void keep(Context c, App a, File f) throws IOException {
+        File to = file(c, a);
+        to.getParentFile().mkdirs();
+        to.delete();
+        if (!f.renameTo(to)) throw new IOException("file nahi rakhi gayi");
+        LOCAL.add(to.getName());
+    }
+    static File kept(Context c, App a) { return file(c, a); }
+    private static final Set<String> LOCAL = ConcurrentHashMap.newKeySet(); // dost se aayi: install cancel ho to bhi bachi rahe
+
+    /** Lag gayi: haath me aayi file ab nahi chahiye. */
+    static void clean(Context c, String pkg) {
+        for (String n : LOCAL) if (n.startsWith(pkg + "-")) { LOCAL.remove(n); new File(new File(c.getCacheDir(), "dl"), n).delete(); }
+    }
+
     /** Poori file pehle se phone me hai (raat ko aa chuki)? */
     static boolean ready(Context c, App a) { return a.size > 0 && file(c, a).length() == a.size; }
 
@@ -186,7 +202,7 @@ final class Installer {
                     : Lang.f("%s: download nahi ho paya. Internet check karke dobara try karo.", a.name));
             set(a.pkg, keep && !j.quiet && !j.hold ? PAUSED : IDLE);
         } finally {
-            if (!keep) f.delete();
+            if (!keep && !LOCAL.contains(f.getName())) f.delete();
         }
     }
 
@@ -195,6 +211,13 @@ final class Installer {
 
     private static boolean fetch(Context c, Job j, File f) throws Exception {
         App a = j.app;
+        File here = ready(c, a) ? null : Origin.here(c, a);
+        if (here != null && hash(here).equalsIgnoreCase(a.sha256)) { // wahi file phone me lagi hai: dobara download kyun
+            try (InputStream in = new FileInputStream(here); OutputStream out = new FileOutputStream(f)) {
+                byte[] buf = new byte[262144];
+                for (int n; (n = in.read(buf)) > 0; ) { out.write(buf, 0, n); j.done += n; }
+            }
+        }
         App.Delta d = f.length() > 0 ? null : a.delta(c);
         if (d != null) try {
             File old = new File(c.getPackageManager().getApplicationInfo(a.pkg, 0).sourceDir);

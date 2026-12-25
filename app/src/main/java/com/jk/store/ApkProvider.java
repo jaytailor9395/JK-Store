@@ -56,12 +56,20 @@ public final class ApkProvider extends ContentProvider {
     private static boolean isLog(Uri u) { return Diary.FILE.equals(u.getLastPathSegment()); }
     private File file(Uri u) { return new Look(getContext()).at(u); }
 
+    /** Dost ko "com.jk.x.apk" nahi, app ka naam dikhe. */
+    private String named(Uri u) {
+        String s = u.getLastPathSegment();
+        if (u.getPathSegments().size() != 2 || s == null || !s.endsWith(".apk")) return s;
+        for (App a : Catalog.all()) if (s.equals(a.pkg + ".apk")) return a.name.replaceAll("[^\\p{L}\\p{M}\\p{N} ._-]", "").trim() + ".apk";
+        return s;
+    }
+
     @Override public boolean onCreate() { return true; }
     @Override public String getType(Uri u) { return isLog(u) ? "text/plain" : isCard(u) ? "image/png" : isPdf(u) ? "application/pdf" : TYPE; }
 
     @Override public Cursor query(Uri u, String[] cols, String s, String[] a, String o) {
         MatrixCursor c = new MatrixCursor(new String[] {OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE});
-        c.addRow(new Object[] {isLog(u) ? Diary.FILE : u.getLastPathSegment(), file(u).length()});
+        c.addRow(new Object[] {isLog(u) ? Diary.FILE : named(u), file(u).length()});
         return c;
     }
 

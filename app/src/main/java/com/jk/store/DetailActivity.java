@@ -18,7 +18,7 @@ public final class DetailActivity extends BaseActivity {
     private Reviews.Page page;
     private LinearLayout bar;
     private Lively.Heart heart;
-    private boolean allPerms, removable;
+    private boolean allPerms, removable, outside;
     private int tone;       // app ke icon ka rang
     private View page0;
 
@@ -45,7 +45,7 @@ public final class DetailActivity extends BaseActivity {
             // Tablet par text bahut lamba na ho: beech me 720dp tak.
             int spare = Math.max(0, (getResources().getDisplayMetrics().widthPixels - edge[0] - edge[2] - dp(720)) / 2);
             root.setPadding(edge[0] + spare, edge[1], edge[2] + spare, 0);
-            sc.setPadding(0, 0, 0, edge[3]); // content nav bar ke neeche se scroll hota hai
+            body.setPadding(0, dp(8), 0, dp(32) + edge[3]); // content nav bar ke neeche se scroll hota hai
         });
     }
 
@@ -77,7 +77,7 @@ public final class DetailActivity extends BaseActivity {
         App a = Catalog.find(getIntent().getStringExtra("pkg"));
         if (a == null || Installer.state(a.pkg) != Installer.IDLE) return;
         body.postDelayed(() -> {
-            if (!isDestroyed() && cover == null && removable != (a.installed(this) >= 0 && !a.pkg.equals(getPackageName()))) render();
+            if (!isDestroyed() && cover == null && (removable != (a.installed(this) >= 0 && !a.pkg.equals(getPackageName())) || outside != Origin.needs(this, a))) render();
         }, 1400);
     }
 
@@ -135,7 +135,11 @@ public final class DetailActivity extends BaseActivity {
             u.setOnClickListener(v -> Kids.ask(this, () -> Installer.uninstall(this, a)));
             acts.addView(u, lp(0, dp(48), 1, 0, 0, 12, 0));
         }
-        acts.addView(actionButton(a, true), new LinearLayout.LayoutParams(0, dp(48), 1));
+        if (Origin.needs(this, a)) { // neeche verify wala button hai; do button ek saath na ghoomein
+            TextView open = button("Open", false);
+            open.setOnClickListener(v -> { buzz(v); Installer.open(this, a); });
+            acts.addView(open, new LinearLayout.LayoutParams(0, dp(48), 1));
+        } else acts.addView(actionButton(a, true), new LinearLayout.LayoutParams(0, dp(48), 1));
         body.addView(acts, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
         TextView live = progressLine(a);
         live.setGravity(Gravity.CENTER);
@@ -146,6 +150,16 @@ public final class DetailActivity extends BaseActivity {
             TextView size = text(change(a), 13, R.color.muted, true);
             size.setGravity(Gravity.CENTER);
             body.addView(size, lp(MATCH, WRAP, 0, 20, 10, 20, 0));
+        }
+        outside = Origin.needs(this, a);
+        if (outside) { // bahar se lagi hai: ek tap me JK Store ki ho jaaye
+            LinearLayout c = column();
+            c.setBackground(box(R.color.surface, 20));
+            c.setPadding(dp(18), dp(16), dp(18), dp(16));
+            c.addView(text("Ye app JK Store se nahi lagi hai", 17, R.color.ink, true));
+            c.addView(text("Ek baar verify karo, tab app poori chalegi aur update bhi khud aayenge. App ka data nahi mitega.", 14, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 4, 0, 14));
+            c.addView(verifyButton(a), lp(MATCH, dp(48), 0, 0, 0, 0, 0));
+            body.addView(c, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
         }
         if (!a.video.isEmpty()) trailer(a);
         if (Images.saving(this) && !a.shots.isEmpty()) {

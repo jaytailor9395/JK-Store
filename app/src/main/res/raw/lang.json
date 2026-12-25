@@ -4263,5 +4263,205 @@
 "New versions download as soon as there's Wi-Fi",
 "वाई-फ़ाई मिलते ही नया वर्शन अपने आप डाउनलोड",
 "વાઇ-ફાઇ મળતાં જ નવું વર્ઝન આપમેળે ડાઉનલોડ"
+],
+"Dost se aayi app": [
+"App from a friend",
+"दोस्त से आई ऐप",
+"મિત્ર પાસેથી આવેલી એપ"
+],
+"Dost se aayi app lagao": [
+"Install an app from a friend",
+"दोस्त से आई ऐप लगाएं",
+"મિત્ર પાસેથી આવેલી એપ લગાવો"
+],
+"Bina internet aayi file jaanch kar install": [
+"Checks a file sent without internet, then installs it",
+"बिना इंटरनेट आई फ़ाइल जाँचकर इंस्टॉल",
+"ઇન્ટરનેટ વગર આવેલી ફાઇલ તપાસીને ઇન્સ્ટોલ"
+],
+"Jaanch raha hoon… %d%%": [
+"Checking… %d%%",
+"जाँच रहा हूँ… %d%%",
+"તપાસી રહ્યો છું… %d%%"
+],
+"File ka fingerprint milaya ja raha hai. Page band mat karo.": [
+"Matching the file's fingerprint. Keep this page open.",
+"फ़ाइल का फ़िंगरप्रिंट मिलाया जा रहा है। पेज बंद न करें।",
+"ફાઇલની ફિંગરપ્રિન્ટ મેળવાઈ રહી છે. પેજ બંધ ન કરો."
+],
+"Asli file hai, JK Store se jaanchi hui": [
+"Real file, checked by JK Store",
+"असली फ़ाइल है, JK Store ने जाँची है",
+"અસલી ફાઇલ છે, JK Store એ તપાસેલી"
+],
+"Phone me isse naya version %s pehle se hai.": [
+"This phone already has a newer version, %s.",
+"फ़ोन में इससे नया वर्शन %s पहले से है।",
+"ફોનમાં આનાથી નવું વર્ઝન %s પહેલેથી છે."
+],
+"Internet nahi lagega.": [
+"No internet needed.",
+"इंटरनेट नहीं लगेगा।",
+"ઇન્ટરનેટ નહીં લાગે."
+],
+"Ye asli file nahi hai": [
+"This is not the real file",
+"यह असली फ़ाइल नहीं है",
+"આ અસલી ફાઇલ નથી"
+],
+"Kisi ne ise badla hai, isliye install nahi hogi. Asli app JK Store se hi lo.": [
+"Someone changed it, so it will not be installed. Get the real app from JK Store.",
+"किसी ने इसे बदला है, इसलिए इंस्टॉल नहीं होगी। असली ऐप JK Store से ही लें।",
+"કોઈએ આને બદલી છે, એટલે ઇન્સ્ટોલ નહીં થાય. અસલી એપ JK Store માંથી જ લો."
+],
+"Abhi jaanch nahi ho payi": [
+"Could not check it yet",
+"अभी जाँच नहीं हो पाई",
+"હમણાં તપાસ ન થઈ શકી"
+],
+"Ye version tumhari list se naya hai. Internet on karke file dobara kholo.": [
+"This version is newer than your list. Turn on the internet and open the file again.",
+"यह वर्शन आपकी सूची से नया है। इंटरनेट चालू करके फ़ाइल फिर खोलें।",
+"આ વર્ઝન તમારી યાદી કરતાં નવું છે. ઇન્ટરનેટ ચાલુ કરીને ફાઇલ ફરી ખોલો."
+],
+"Ye JK Store ki app nahi hai": [
+"This is not a JK Store app",
+"यह JK Store की ऐप नहीं है",
+"આ JK Store ની એપ નથી"
+],
+"JK Store sirf apni apps install karta hai.": [
+"JK Store installs only its own apps.",
+"JK Store सिर्फ़ अपनी ऐप इंस्टॉल करता है।",
+"JK Store ફક્ત પોતાની એપ ઇન્સ્ટોલ કરે છે."
+],
+"File nahi khuli": [
+"The file did not open",
+"फ़ाइल नहीं खुली",
+"ફાઇલ ખૂલી નહીં"
+],
+"File adhoori aayi hai ya APK nahi hai. Dost se dobara mangwao.": [
+"The file is incomplete or not an APK. Ask your friend to send it again.",
+"फ़ाइल अधूरी आई है या APK नहीं है। दोस्त से दोबारा मंगवाएं।",
+"ફાઇલ અધૂરી આવી છે અથવા APK નથી. મિત્ર પાસેથી ફરી મંગાવો."
+],
+"Asli app dekho": [
+"See the real app",
+"असली ऐप देखें",
+"અસલી એપ જુઓ"
+],
+"Doosri file chuno": [
+"Choose another file",
+"दूसरी फ़ाइल चुनें",
+"બીજી ફાઇલ પસંદ કરો"
+],
+"Dost ne Quick Share ya Bluetooth se app bheji hai? JK Store use jaanch kar install karega.": [
+"Did a friend send you an app with Quick Share or Bluetooth? JK Store checks it, then installs it.",
+"दोस्त ने Quick Share या Bluetooth से ऐप भेजी है? JK Store उसे जाँचकर इंस्टॉल करेगा।",
+"મિત્રે Quick Share કે Bluetooth થી એપ મોકલી છે? JK Store તેને તપાસીને ઇન્સ્ટોલ કરશે."
+],
+"File chuno": [
+"Choose the file",
+"फ़ाइल चुनें",
+"ફાઇલ પસંદ કરો"
+],
+"File aksar Downloads ya Quick Share folder me hoti hai.": [
+"It is usually in Downloads or the Quick Share folder.",
+"फ़ाइल अक्सर Downloads या Quick Share फ़ोल्डर में होती है।",
+"ફાઇલ મોટેભાગે Downloads કે Quick Share ફોલ્ડરમાં હોય છે."
+],
+"JK Store ki file seedhi dost ke phone me jaati hai.": [
+"The JK Store file goes straight to your friend's phone.",
+"JK Store की फ़ाइल सीधे दोस्त के फ़ोन में जाती है।",
+"JK Store ની ફાઇલ સીધી મિત્રના ફોનમાં જાય છે."
+],
+"%s seedhi dost ke phone me jaati hai.": [
+"%s goes straight to your friend's phone.",
+"%s सीधे दोस्त के फ़ोन में जाती है।",
+"%s સીધી મિત્રના ફોનમાં જાય છે."
+],
+"Pehle JK Store bhejo": [
+"First send JK Store",
+"पहले JK Store भेजें",
+"પહેલાં JK Store મોકલો"
+],
+"Dost ke phone me JK Store pehle se hai to ye kadam chhodo.": [
+"Skip this if your friend already has JK Store.",
+"दोस्त के फ़ोन में JK Store पहले से है तो यह कदम छोड़ें।",
+"મિત્રના ફોનમાં JK Store પહેલેથી હોય તો આ પગલું છોડો."
+],
+"JK Store bhejo": [
+"Send JK Store",
+"JK Store भेजें",
+"JK Store મોકલો"
+],
+"%s bhejo": [
+"Send %s",
+"%s भेजें",
+"%s મોકલો"
+],
+"Quick Share ya Bluetooth chuno. Dost ko paas me rakho.": [
+"Choose Quick Share or Bluetooth. Keep the phones close.",
+"Quick Share या Bluetooth चुनें। दोनों फ़ोन पास रखें।",
+"Quick Share કે Bluetooth પસંદ કરો. બંને ફોન નજીક રાખો."
+],
+"Ye app pehle tumhare phone me honi chahiye. Pehle install karo.": [
+"This app must be on your phone first. Install it first.",
+"यह ऐप पहले आपके फ़ोन में होनी चाहिए। पहले इंस्टॉल करें।",
+"આ એપ પહેલાં તમારા ફોનમાં હોવી જોઈએ. પહેલાં ઇન્સ્ટોલ કરો."
+],
+"App bhejo": [
+"Send the app",
+"ऐप भेजें",
+"એપ મોકલો"
+],
+"Dost file khole": [
+"Your friend opens the file",
+"दोस्त फ़ाइल खोले",
+"મિત્ર ફાઇલ ખોલે"
+],
+"Dost file JK Store se khole": [
+"Your friend opens it with JK Store",
+"दोस्त फ़ाइल JK Store से खोले",
+"મિત્ર ફાઇલ JK Store થી ખોલે"
+],
+"File dabaye, Install kare, phir JK Store khole.": [
+"Tap the file, tap Install, then open JK Store.",
+"फ़ाइल दबाएं, इंस्टॉल करें, फिर JK Store खोलें।",
+"ફાઇલ દબાવો, ઇન્સ્ટોલ કરો, પછી JK Store ખોલો."
+],
+"File dabakar JK Store chune. Na dikhe to JK Store me Settings > Madad > \"Dost se aayi app lagao\". JK Store file jaanch kar install karega.": [
+"Tap the file and choose JK Store. If it is not shown, open JK Store > Settings > Help > \"Install an app from a friend\". JK Store checks the file, then installs it.",
+"फ़ाइल दबाकर JK Store चुनें। न दिखे तो JK Store में Settings > मदद > \"दोस्त से आई ऐप लगाएं\"। JK Store फ़ाइल जाँचकर इंस्टॉल करेगा।",
+"ફાઇલ દબાવીને JK Store પસંદ કરો. ન દેખાય તો JK Store માં Settings > મદદ > \"મિત્ર પાસેથી આવેલી એપ લગાવો\". JK Store ફાઇલ તપાસીને ઇન્સ્ટોલ કરશે."
+],
+"JK Store se verify karo": [
+"Verify with JK Store",
+"JK Store से वेरिफ़ाई करें",
+"JK Store થી વેરિફાય કરો"
+],
+"Ye app JK Store se nahi lagi hai": [
+"This app was not installed by JK Store",
+"यह ऐप JK Store से नहीं लगी है",
+"આ એપ JK Store થી નથી લાગી"
+],
+"Ek baar verify karo, tab app poori chalegi aur update bhi khud aayenge. App ka data nahi mitega.": [
+"Verify it once so the app works fully and updates arrive by themselves. The app's data stays.",
+"एक बार वेरिफ़ाई करें, तब ऐप पूरी चलेगी और अपडेट भी खुद आएंगे। ऐप का डेटा नहीं मिटेगा।",
+"એક વાર વેરિફાય કરો, પછી એપ પૂરી ચાલશે અને અપડેટ પણ જાતે આવશે. એપનો ડેટા નહીં જાય."
+],
+"Bina internet dost ko app bhejo, teen kadam me": [
+"Send an app to a friend without internet, in three steps",
+"बिना इंटरनेट दोस्त को ऐप भेजें, तीन कदम में",
+"ઇન્ટરનેટ વગર મિત્રને એપ મોકલો, ત્રણ પગલાંમાં"
+],
+"Dost se aayi app jaanch kar JK Store se lagao": [
+"Install an app from a friend through JK Store, after a check",
+"दोस्त से आई ऐप जाँचकर JK Store से लगाएं",
+"મિત્ર પાસેથી આવેલી એપ તપાસીને JK Store થી લગાવો"
+],
+"Bahar se lagi app ek tap me verify karo": [
+"Verify an app installed from outside with one tap",
+"बाहर से लगी ऐप एक टैप में वेरिफ़ाई करें",
+"બહારથી લાગેલી એપ એક ટૅપમાં વેરિફાય કરો"
 ]
 }

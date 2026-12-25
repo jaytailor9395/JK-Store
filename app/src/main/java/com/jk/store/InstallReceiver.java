@@ -61,8 +61,9 @@ public final class InstallReceiver extends BroadcastReceiver {
             Ledger.installed(app, from == null || from.isEmpty(), i.getLongExtra("size", 0));
             if (BaseActivity.visible()) Sound.play(app, from == null || from.isEmpty() ? Sound.DONE : Sound.UPDATE);
             HomeWidget.refresh(app);
+            Installer.clean(app, pkg);
         }
-        if (st == PackageInstaller.STATUS_SUCCESS && from != null && !from.isEmpty()) { // My apps me "1.0 se 2.0" dikhane ke liye
+        if (st == PackageInstaller.STATUS_SUCCESS && from != null && !from.isEmpty() && !from.equals(i.getStringExtra("to"))) { // My apps me "1.0 se 2.0" dikhane ke liye
             UpdateJob.prefs(app).edit().putString("was_" + pkg, from + "\n" + i.getStringExtra("to") + "\n" + System.currentTimeMillis()).apply();
         }
         if (pkg.equals(forPkg)) waiting = null;

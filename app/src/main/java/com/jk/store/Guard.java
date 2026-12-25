@@ -115,7 +115,7 @@ final class Guard {
             if (p.receivers != null) for (ActivityInfo a : p.receivers) if (a.exported && a.permission == null) odd.add(a.name);
             if (p.services != null) for (android.content.pm.ServiceInfo a : p.services) if (a.exported && a.permission == null) odd.add(a.name);
             if (p.providers != null) for (android.content.pm.ProviderInfo a : p.providers) if (a.exported) odd.add(a.name);
-            return when(odd.isEmpty(), "Sirf app ka icon aur jkstore:// link khulte hain", "Bina zaroorat khule: " + odd);
+            return when(odd.isEmpty(), "Sirf app ka icon, jkstore:// link aur APK file ki jaanch khulte hain", "Bina zaroorat khule: " + odd);
         }).quick();
 
         zone = INPUT;

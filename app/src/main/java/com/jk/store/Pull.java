@@ -48,6 +48,9 @@ final class Pull extends ScrollView {
         red.setColor(brand);
     }
 
+    /** Android poori unchai ginta hai, nav bar wali jagah bhi; tab aakhri patti chhupi reh jaati aur page nahi khisakta. */
+    @Override protected int computeVerticalScrollExtent() { return Math.max(1, getHeight() - getPaddingTop() - getPaddingBottom()); }
+
     float pulled() { return pull; }
 
     private void pull(float v) {

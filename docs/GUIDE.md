@@ -95,6 +95,12 @@ Hinglish text code me hai; English, Hindi, Gujarati `app/src/main/res/raw/lang.j
 Settings > Pages > Source: **Deploy from a branch**, Branch: `main`, folder: `/docs`, phir Save. Uske baad Actions > **Store list update** > Run workflow.
 QR aur share link tab is page par khulte hain: JK Store ho to app ka page, na ho to download. Page band ho to link sirf un phone me khulta hai jinme JK Store hai.
 
+## Sirf JK Store se install (check)
+Apni app me check lagane ka taiyar code aur tareeka: [`kit/`](../kit/README.md). Bahar se lagi app 7 din chalti hai, phir JK Store me "Verify" dabane par.
+
+## Bina internet bhejna
+App ka page > Share > **Bina internet bhejo**. Dost file JK Store se kholta hai, ya Settings > Madad > **Dost se aayi app lagao**. JK Store list ke SHA-256 ya JK ki signing key se asli file pehchanta hai. Nayi signing key ho to `Origin.java` ke `KEYS` me jodo.
+
 ## Broadcast (JK Channel)
 `store/broadcast.json` kholo, pencil dabao, `[ ]` ke andar message likho, Commit karo. 1-2 minute me list banti hai. Samay hamesha **India time** hai.
 
