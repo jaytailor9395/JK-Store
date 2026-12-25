@@ -37,6 +37,7 @@ final class Pull extends ScrollView {
 
     Pull(BaseActivity a) {
         super(a);
+        Compat.noShade(this);
         this.a = a;
         d = getResources().getDisplayMetrics().density;
         slop = ViewConfiguration.get(a).getScaledTouchSlop();

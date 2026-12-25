@@ -518,8 +518,8 @@ abstract class BaseActivity extends Activity {
         long was = Shelf.bytes(this, a.pkg), by = a.size - was;
         App.Delta d = a.delta(this);
         if (d != null) return Lang.f("Sirf %s download", Shelf.size(d.size));
-        if (was == 0 || a.size == 0) return a.sizeText();
-        return Shelf.size(was) + " → " + a.sizeText() + (Math.abs(by) < 1024 ? "" : " (" + (by > 0 ? "+" : "−") + Shelf.size(Math.abs(by)) + ")");
+        if (was == 0 || a.size == 0 || Math.abs(by) < 1024) return a.sizeText();
+        return Shelf.size(was) + " → " + a.sizeText() + " (" + (by > 0 ? "+" : "−") + Shelf.size(Math.abs(by)) + ")";
     }
 
     /** Store me kahin na dikhe; Settings > Suraksha se wapas. */

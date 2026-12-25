@@ -143,6 +143,9 @@ final class Compat {
                 : new int[] {c.getColor(android.R.color.system_accent1_600), c.getColor(android.R.color.system_accent1_100), 0xFFFFFFFF, c.getColor(android.R.color.system_accent1_600)};
     }
 
+    /** Keyboard ya remote se list par focus aaye to poori list kaali na pade; andar ke button ka nishan rehta hai. */
+    static void noShade(android.view.View v) { if (Build.VERSION.SDK_INT >= 26) v.setDefaultFocusHighlightEnabled(false); }
+
     static boolean canPin(Context c) {
         return Build.VERSION.SDK_INT >= 26 && c.getSystemService(android.appwidget.AppWidgetManager.class) != null
                 && c.getSystemService(android.appwidget.AppWidgetManager.class).isRequestPinAppWidgetSupported();

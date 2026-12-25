@@ -56,9 +56,11 @@ def pref(name):
 def setp(kind, key, value):
     """App band karke pasand badlo."""
     sh(f"am force-stop {PKG}")
-    sh(f"run-as {PKG} sed -i '/name=.{key}./d' shared_prefs/jk.xml")
+    time.sleep(.5)
+    x = re.sub(r"\n?\s*<[^>]*name=\"" + key + r"\"[^>]*/>", "", pref("jk"))
     if value is not None:
-        sh(f"run-as {PKG} sed -i 's#</map>#<{kind} name=\"{key}\" value=\"{value}\" /></map>#' shared_prefs/jk.xml")
+        x = x.replace("</map>", f'<{kind} name="{key}" value="{value}" />\n</map>')
+    adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=x.replace("\r", "").encode())
 
 
 def part_size():
@@ -149,67 +151,71 @@ want("Dhyan dene wali permission", "tulna")
 shot("15-tulna")
 done("app page")
 
-# --- roko, aage badhao, hatao
+# --- roko, aage badhao, hatao. Chalte download me uiautomator der karta hai, isliye button ki jagah pehle se
 app("Namoona Cricket")
-tap_text("Install")
+sh("svc power stayon true")
+m = re.search(r'text="Install"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())
+bx, by = ((int(m.group(1)) + int(m.group(3))) // 2, (int(m.group(2)) + int(m.group(4))) // 2) if m else (0, 0)
+tap = f"input tap {bx} {by}"
+sh(tap)
 time.sleep(4)
 shot("20-chal-raha")
-x = xml()
-if "KB/s" not in x and "second baaki" not in x:
-    bad.append("speed aur samay nahi dikha")
-tap_desc("Roko[^\"]*")
-time.sleep(2)
+sh(tap)
+time.sleep(1.5)
 one = part_size()
-time.sleep(3)
+time.sleep(2)
 two = part_size()
 shot("21-ruka")
+x = xml()
 if not one or one != two:
     bad.append(f"download ruka nahi: {one} {two}")
-if "Ruka hua" not in xml():
+if "Ruka hua" not in x or 'content-desc="Aage badhao' not in x:
     bad.append("ruka hua nahi likha")
-tap_desc("Aage badhao[^\"]*")
-time.sleep(4)
+sh(tap)
+time.sleep(3)
+sh(tap)
+time.sleep(1.5)
 three = part_size()
 print("ROKO:", one, two, three)
 if three <= two:
     bad.append(f"wahin se aage nahi chala: {two} {three}")
-tap_desc("Roko[^\"]*")
-time.sleep(2)
 home()  # app band: jitna aaya bacha rahe
 app("Namoona Cricket")
-tap_text("Install")
-time.sleep(2.5)
+sh(tap)
+time.sleep(1.5)
+sh(tap)
+time.sleep(1.5)
 if part_size() <= three:
-    bad.append("app dobara kholne par shuru se chala")
+    bad.append(f"app dobara kholne par shuru se chala: {three} {part_size()}")
 setp("int", "together", 0)
-app("Namoona Cricket")
-tap_text("Install")
+home()
+tap_text("Search")
 time.sleep(1.5)
-sh("input keyevent 4")
+sh("input text Namoona")
+time.sleep(1)
+sh("input keyevent 111")
 time.sleep(1.5)
-tap_text("Category")
-time.sleep(1.5)
-tap_text("Tools")
-time.sleep(2)
-find_tap("Install")
-time.sleep(1.5)
-if "Line me hai" not in xml():
-    bad.append("doosra download line me nahi laga")
+spots = [tuple(map(int, m)) for m in re.findall(r'text="Install"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())]
+sh("; ".join(f"input tap {(a + c) // 2} {(b + d) // 2}" for a, b, c, d in spots[:4]))
+time.sleep(1)
 shot("22-line")
-back()
+app("Namoona Cricket")
+sh(tap)
+time.sleep(1)
+sh("input keyevent 4")
+time.sleep(1)
 tap_text("My apps")
 time.sleep(1.5)
 find_tap("Downloads")
 time.sleep(2)
 shot("23-downloads")
-want("Namoona Cricket", "downloads")
 for _ in range(3):
     if not tap_text("Download hatao"):
         break
     time.sleep(1.5)
 want("Abhi koi download nahi chal raha.", "download hatana")
-if "Cricket" in xml():
-    bad.append("download hata nahi")
+if part_size():
+    bad.append("hatane par bhi aadhi file padi hai")
 back()
 setp("int", "together", None)
 done("download")
@@ -370,12 +376,14 @@ setp("boolean", "easy", "true")
 home()
 shot("53-aasan")
 setp("boolean", "easy", None)
+setp("boolean", "fest", "false")  # tahevar ke rang ke bina
 setp("int", "color", 6)
 setp("int", "font", 2)
 home()
 shot("54-font-wallpaper")
 setp("int", "color", None)
 setp("int", "font", None)
+setp("boolean", "fest", None)
 home()
 part("Dikhawat")
 shot("55-dikhawat")

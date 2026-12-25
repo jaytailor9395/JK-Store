@@ -138,14 +138,25 @@ def find_tap(text):
 
 
 def tap_desc(desc):
-    sh("uiautomator dump /sdcard/u.xml")
-    m = re.search(r'content-desc="' + desc + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh("cat /sdcard/u.xml"))
-    if not m:
-        bad.append(desc + " nahi mila")
-        alive()
-        return
-    a, b, c, d = map(int, m.groups())
-    sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+    """Naam se nishan dabao; nav bar ke peeche ho to thoda upar khiska kar."""
+    for go in range(3):
+        sh("uiautomator dump /sdcard/u.xml")
+        x = sh("cat /sdcard/u.xml")
+        w, h = size()
+        nav = re.search(r'text="My apps"[^>]*bounds="\[\d+,(\d+)\]', x)
+        end = int(nav.group(1)) if nav and int(nav.group(1)) > h * .7 else h
+        spots = [tuple(map(int, m)) for m in re.findall(r'content-desc="' + desc + r'"[^>]*bounds="\[(-?\d+),(-?\d+)\]\[(\d+),(\d+)\]"', x)]
+        for a, b, c, d in spots:
+            if c > a and d > b and b < end - 20 * dp and (b + min(d, end)) // 2 > 0:
+                sh(f"input tap {(a + c) // 2} {(max(0, b) + min(d, end)) // 2}")
+                return True
+        if not spots:
+            break
+        sh(f"input swipe {w // 2} {int(h * .6)} {w // 2} {int(h * .4)} 300")
+        time.sleep(1)
+    bad.append(desc + " nahi mila")
+    alive()
+    return False
 
 
 def shows(text):

@@ -61,16 +61,13 @@ public final class DetailActivity extends BaseActivity {
             if (isDestroyed()) return;
             tone = t;
             int bg = col(R.color.bg);
-            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                    new int[] {ActionButton.blend(bg, t, .34f), ActionButton.blend(bg, t, .12f), bg}) {
-                @Override protected void onBoundsChange(android.graphics.Rect r) { super.onBoundsChange(new android.graphics.Rect(r.left, r.top, r.right, Math.min(r.bottom, r.top + dp(420)))); }
-                @Override public void draw(android.graphics.Canvas c) {
-                    c.save();
-                    c.clipRect(0, 0, page0.getWidth(), dp(420));
-                    super.draw(c);
-                    c.restore();
-                }
+            android.graphics.Paint k = new android.graphics.Paint();
+            k.setShader(new android.graphics.LinearGradient(0, 0, 0, dp(420), new int[] {ActionButton.blend(bg, t, .34f), ActionButton.blend(bg, t, .12f), bg}, null, android.graphics.Shader.TileMode.CLAMP));
+            android.graphics.drawable.ShapeDrawable g = new android.graphics.drawable.ShapeDrawable() {
+                @Override public void draw(android.graphics.Canvas c) { c.drawRect(getBounds(), k); }
+                @Override public void setAlpha(int a) { k.setAlpha(a); invalidateSelf(); }
             };
+            for (int i = 0; i < bar.getChildCount(); i++) if (bar.getChildAt(i).getBackground() != null) bar.getChildAt(i).setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22808080), null, circle(-1)));
             page0.setBackground(g);
             if (Compat.animationsOn()) android.animation.ObjectAnimator.ofInt(g, "alpha", 0, 255).setDuration(420).start();
         });

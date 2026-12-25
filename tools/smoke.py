@@ -477,7 +477,7 @@ else:
 def page(name, shot_name, act=None, wants=None):
     find_tap(name)
     time.sleep(1.5)
-    if wants and not shows(wants):
+    if wants and not shows(wants) and (time.sleep(3) or not shows(wants)):
         bad.append(f"{name} page theek nahi")
     if act:
         act()

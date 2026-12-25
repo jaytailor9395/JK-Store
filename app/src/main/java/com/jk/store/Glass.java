@@ -43,7 +43,7 @@ final class Glass extends Drawable {
             ((Blur) blur).draw(c, behind, s[0] - m[0], s[1] - m[1], b.width(), b.height(), 18 * d);
             c.restore();
             fade = 165;
-        } else if (on) fade = 238;
+        }
         p.setColor(bg);
         p.setAlpha(fade);
         c.drawRect(b, p);

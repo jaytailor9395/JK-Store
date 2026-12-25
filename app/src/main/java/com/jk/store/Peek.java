@@ -17,7 +17,8 @@ final class Peek extends FrameLayout {
     private final View over;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float d;
-    private float at = .5f;
+    private float at = .5f, downX, downY;
+    private boolean held;
 
     Peek(BaseActivity a, String before, String after) {
         super(a);
@@ -74,7 +75,13 @@ final class Peek extends FrameLayout {
 
     @SuppressLint("ClickableViewAccessibility")
     @Override public boolean onTouchEvent(MotionEvent e) {
-        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) getParent().requestDisallowInterceptTouchEvent(true);
+        int act = e.getActionMasked();
+        if (act == MotionEvent.ACTION_DOWN) { downX = e.getX(); downY = e.getY(); held = false; }
+        if (act == MotionEvent.ACTION_MOVE && !held && Math.abs(e.getX() - downX) > 6 * d && Math.abs(e.getX() - downX) > Math.abs(e.getY() - downY)) {
+            held = true; // aada khiskaya: lakeer hamari. Upar-neeche ho to page scroll hota rahe
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        if (!held && act != MotionEvent.ACTION_UP) return true;
         at = Math.max(.03f, Math.min(.97f, e.getX() / getWidth()));
         invalidate();
         return true;
