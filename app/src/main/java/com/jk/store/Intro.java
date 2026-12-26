@@ -258,7 +258,8 @@ final class Intro extends FrameLayout {
     private static float mix(float a, float b, float q) { return a + (b - a) * q; }
 
     private float w, h, u, cx, by, size, titleY, titleSize, rowY, fromY, footTop, footShow, askShow;
-    private boolean wide;
+    private float fx;       // neeche ke hisse ka beech
+    private boolean wide, side; // side: aada phone, Continue daayen aur bag baayen
 
     /** Chhota phone, aada phone ya tablet: sab is naap se. */
     private void measureAll() {
@@ -267,7 +268,9 @@ final class Intro extends FrameLayout {
         wide = w > h;
         float top = a.edge[1], low = a.edge[3];
         u = Math.max(.5f, Math.min(1.45f, Math.min(w / d / 360, h / d / (wide ? 600 : 700)))) * d;
-        cx = (a.edge[0] + w - a.edge[2]) / 2;
+        side = ask && wide && h < 480 * d;
+        fx = cx = (a.edge[0] + w - a.edge[2]) / 2;
+        if (side) { cx = (a.edge[0] + w * .48f) / 2; fx = (w * .52f + w - a.edge[2]) / 2; }
         titleSize = (wide ? 40 : 45) * u;
         titleY = Math.max(top + (fest >= 0 ? 32 * d : 4 * d) + titleSize * .75f, h * (fest >= 0 ? .145f : .135f));
         float links = h - low - (wide ? 2 : 10) * d - 22 * d; // Terms · Privacy ka beech
@@ -275,7 +278,12 @@ final class Intro extends FrameLayout {
         fromY = rowY - 27 * d;
         footTop = fromY - 20 * d;
         float asked = ask ? go.getMeasuredHeight() + line1.getMeasuredHeight() + 26 * d : 0;
-        float a0 = titleY + titleSize * .6f + (fest >= 0 ? 30 * u : 8 * u), b0 = footTop - asked - 34 * u;
+        if (side) { // khada dher poori unchai ke beech me
+            float tall = asked + links + 22 * d - footTop, move = (h - low + top) / 2 + tall / 2 - (links + 22 * d);
+            move = Math.min(0, move);
+            rowY += move; fromY += move; footTop += move;
+        }
+        float a0 = titleY + titleSize * .6f + (fest >= 0 ? 30 * u : 8 * u), b0 = side ? h - low - 16 * d : footTop - asked - 34 * u;
         size = Math.min((wide ? 330 : 394) * u, Math.max(60 * d, b0 - a0) / .6f);
         by = mix(a0, b0, .53f);
     }
@@ -283,8 +291,10 @@ final class Intro extends FrameLayout {
     @Override protected void onLayout(boolean changed, int l, int t0, int r, int b) {
         if (w0 != r - l) { // chaudai ke hisaab se line aur button
             w0 = r - l;
-            int most = (int) Math.min(w0 - 48 * d - a.edge[0] - a.edge[2], 420 * d);
-            line1.setMaxWidth((int) Math.min(w0 - 40 * d, (w0 > b - t0 ? 640 : 330) * d));
+            boolean half = ask && w0 > b - t0 && b - t0 < 480 * d;
+            float room = half ? w0 * .48f - a.edge[2] - 40 * d : w0 - 48 * d - a.edge[0] - a.edge[2];
+            int most = (int) Math.min(room, 420 * d);
+            line1.setMaxWidth((int) Math.min(room, (w0 > b - t0 && !half ? 640 : 330) * d));
             go.setMinWidth(most);
             go.setMinHeight((int) (52 * d));
             for (View v : new View[] {terms, privacy, line1, go}) v.measure(MeasureSpec.makeMeasureSpec(w0, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
@@ -314,13 +324,13 @@ final class Intro extends FrameLayout {
         footShow = OUT.getInterpolation(part(t, 120, 480));
         askShow = ask ? OUT.getInterpolation(part(t, LENGTH - 550, 420)) : 0;
         float al = footShow * (1 - bye), down = (1 - footShow) * 30 * d + MOVE.getInterpolation(bye) * 60 * d;
-        float gap = 7 * d, sum = terms.getMeasuredWidth() + privacy.getMeasuredWidth() + gap, x = cx - sum / 2, y = rowY + 33 * d - terms.getMeasuredHeight() / 2f + down;
+        float gap = 7 * d, sum = terms.getMeasuredWidth() + privacy.getMeasuredWidth() + gap, x = fx - sum / 2, y = rowY + 33 * d - terms.getMeasuredHeight() / 2f + down;
         put(terms, x, y, al);
         put(privacy, x + terms.getMeasuredWidth() + gap, y, al);
         if (!ask) return;
         float gy = footTop - go.getMeasuredHeight() - 2 * d;
-        put(go, cx - go.getMeasuredWidth() / 2f, gy + down + (1 - askShow) * 24 * d, askShow * (1 - bye));
-        put(line1, cx - line1.getMeasuredWidth() / 2f, gy - line1.getMeasuredHeight() - 12 * d + down + (1 - askShow) * 24 * d, askShow * (1 - bye));
+        put(go, fx - go.getMeasuredWidth() / 2f, gy + down + (1 - askShow) * 24 * d, askShow * (1 - bye));
+        put(line1, fx - line1.getMeasuredWidth() / 2f, gy - line1.getMeasuredHeight() - 12 * d + down + (1 - askShow) * 24 * d, askShow * (1 - bye));
     }
 
     // ---------------------------------------------------------------- tasveer
@@ -445,21 +455,21 @@ final class Intro extends FrameLayout {
         float down = (1 - footShow) * 30 * d + MOVE.getInterpolation(bye) * 60 * d;
         float asked = ask ? (go.getMeasuredHeight() + line1.getMeasuredHeight() + 20 * d) * askShow : 0;
         float top = footTop - asked - 62 * u, full = footTop - asked + 4 * d;
-        deep.setShader(new LinearGradient(0, top, 0, full, new int[] {DEEP & 0xFFFFFF, 0xE05A1A0C, DEEP}, new float[] {0, .72f, 1}, Shader.TileMode.CLAMP));
+        deep.setShader(new LinearGradient(side ? w * .42f : 0, side ? 0 : top, side ? w * .54f : 0, side ? 0 : full, new int[] {DEEP & 0xFFFFFF, 0xE05A1A0C, DEEP}, new float[] {0, .72f, 1}, Shader.TileMode.CLAMP));
         deep.setAlpha((int) (255 * al));
         c.save();
         c.translate(0, down);
-        c.drawRect(0, top, w, h + 90 * d, deep);
+        c.drawRect(side ? w * .42f : 0, side ? -60 * d : top, w, h + 90 * d, deep);
 
         word.setTypeface(Typeface.DEFAULT);
         word.setColor(0xFFFFFFFF);
         word.setTextSize(12 * sp);
         word.setAlpha((int) (210 * al));
-        c.drawText("from", cx, fromY + 4 * sp, word);
+        c.drawText("from", fx, fromY + 4 * sp, word);
         word.setTypeface(BaseActivity.BOLD);
         word.setTextSize(18 * sp);
         word.setAlpha((int) (255 * al));
-        float n = word.measureText("JK Store"), s = 24 * d, r = 8 * d, x = cx - (s + 8 * d + n + 7 * d + 2 * r) / 2;
+        float n = word.measureText("JK Store"), s = 24 * d, r = 8 * d, x = fx - (s + 8 * d + n + 7 * d + 2 * r) / 2;
         tile(c, x + s / 2, rowY, s, al, 0);
         bag.fade = al;
         bag.draw(c, x + s / 2, rowY, s * 1.5f, 1, 1, 0);
@@ -469,7 +479,7 @@ final class Intro extends FrameLayout {
         p.setColor(0xFFFFFFFF);
         p.setAlpha((int) (200 * al));
         float sum = terms.getMeasuredWidth() + privacy.getMeasuredWidth() + 7 * d;
-        c.drawCircle(cx - sum / 2 + terms.getMeasuredWidth() + 3.5f * d, rowY + 33 * d, 2 * d, p);
+        c.drawCircle(fx - sum / 2 + terms.getMeasuredWidth() + 3.5f * d, rowY + 33 * d, 2 * d, p);
         c.restore();
     }
 

@@ -113,6 +113,7 @@ clean()
 film("pehli", 8, launch)
 until("Continue") or bad.append("pehli baar Continue nahi")
 shot("s10-pehli")
+spot = [(int(m[0]) + int(m[2])) // 2 for m in re.findall(r'text="Privacy Policy"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())[:1]] + [(int(m[1]) + int(m[3])) // 2 for m in re.findall(r'text="Privacy Policy"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())[:1]]
 for t, w in ((TERMS, "Sevaa kya hai"), ("Privacy Policy", "Seedhi baat")):
     tap_text(t) or bad.append(t + " link nahi")
     time.sleep(3)
@@ -144,10 +145,12 @@ x = xml()
 if 'text="Continue"' in x or 'text="My apps"' not in x:
     bad.append("dobara khulne par home nahi")
 shot("s20-dobara")
-sh(f"am force-stop {PKG}")  # splash ke beech link
+sh(f"am force-stop {PKG}")  # splash ke beech link: jagah pehle dekhi hui hai
 launch()
-for _ in range(6):
-    if tap_text("Privacy Policy"):
+for _ in range(14):
+    time.sleep(.25)
+    sh(f"input tap {spot[0]} {spot[1]}")
+    if "InfoActivity" in sh("dumpsys activity activities | grep -m3 -i resumed"):
         time.sleep(3)
         shot("s21-link-beech-me")
         want("Seedhi baat", "splash ka link")
@@ -156,7 +159,7 @@ for _ in range(6):
         want("My apps", "link ke baad home")
         break
 else:
-    print("splash itna tez ki link nahi pakda")
+    bad.append("splash ke beech link nahi khula")
 
 # --- 4. dark, tahevar, chhota phone, kam animation
 sh("cmd uimode night yes")
@@ -204,7 +207,10 @@ print("JANK:", " | ".join(re.findall(r"(?:Total frames rendered|Janky frames|90t
 sh("cmd connectivity airplane-mode disable; svc wifi enable; svc data enable")
 
 # --- 5. icon: launcher me naya, chune hue icon ko mat badlo
-sh(f"pm disable {PKG}/com.jk.store.IconRed; pm enable {PKG}/com.jk.store.IconFlag")
+start()
+part("Dikhawat")
+find_tap("Tiranga")
+time.sleep(4)
 adb("install", "-r", NEW)
 time.sleep(2)
 q = sh(f"cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}") if SDK >= 26 else "IconFlag"

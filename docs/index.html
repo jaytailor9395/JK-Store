@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;padding:24px}
 main{width:100%;max-width:400px;text-align:center}
-img,svg.logo{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 20px}
+img,svg.logo{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 20px;box-shadow:0 0 0 1px #f0cfc4}
 h1{font-size:28px;line-height:1.2;margin:0 0 6px}
 p{margin:0 0 24px;color:var(--muted)}
 .b{display:block;padding:15px 20px;border-radius:16px;font-weight:600;text-decoration:none;margin-top:12px;background:var(--soft);color:var(--ink)}
@@ -28,7 +28,7 @@ nav button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weigh
 </head>
 <body>
 <main>
-<svg class="logo" id="logo" viewBox="18 18 72 72" role="img" aria-label="JK Store"><path fill="#C8321A" d="M0 0h108v108H0z"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#fff" stroke-width="4" d="M44 43v-5a10 10 0 0 1 20 0v5"/><path fill="#fff" d="M34 42h40l3 31a4 4 0 0 1-4 4H35a4 4 0 0 1-4-4z"/><path stroke="#C8321A" stroke-width="4.5" d="M49 50v13a5 5 0 0 1-10 0M57 50v18M68 50 57 60M61 57l8 11"/></g></svg>
+<svg class="logo" id="logo" viewBox="18 18 72 72" role="img" aria-label="JK Store"><path fill="#fff" d="M0 0h108v108H0z"/><g transform="translate(5.78 8.016) scale(.89297)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#F5A524" stroke-width="4" d="M44 43v-5a10 10 0 0 1 20 0v5"/><path fill="#C8321A" d="M34 42h40l3 31a4 4 0 0 1-4 4H35a4 4 0 0 1-4-4z"/><path stroke="#fff" stroke-width="4.5" d="M49 50v13a5 5 0 0 1-10 0M57 50v18M68 50 57 60M61 57l8 11"/></g></svg>
 <img id="icon" alt="" hidden>
 <h1 id="name">JK Store</h1>
 <p id="about"></p>

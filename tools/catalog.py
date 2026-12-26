@@ -73,7 +73,13 @@ def fresh(path):
         return f"{path}?v={hashlib.sha256(x.read()).hexdigest()[:8]}"
 
 
-def details(pkg):
+def icon_for(d, code):
+    """icon-from-6.png = versionCode 6 aane par hi: list ka icon hamesha phone me lagne wali app jaisa rahe."""
+    hit = [(int(m.group(1)), n) for n in (os.listdir(d) if os.path.isdir(d) else []) for m in [re.fullmatch(r"icon-from-(\d+)\.png", n)] if m and int(m.group(1)) <= code]
+    return [max(hit)[1]] if hit else []
+
+
+def details(pkg, code=0):
     """Hand-written info aur photos."""
     d = os.path.join(STORE, pkg)
     out = {}
@@ -82,7 +88,7 @@ def details(pkg):
         with open(info, encoding="utf-8") as f:
             raw = json.load(f)
         out = {k: raw[k] for k in ("name", "developer", "category", "summary", "description", "video", "kids", "tags", "ram") if raw.get(k)}
-    for n in ("icon.png", "auto-icon.png", "auto-icon.webp"):
+    for n in icon_for(d, code) + ["icon.png", "auto-icon.png", "auto-icon.webp"]:
         if os.path.exists(os.path.join(d, n)):
             out["icon"] = fresh(f"store/{pkg}/{n}")
             break
@@ -184,7 +190,7 @@ def build(rels, fetch, old):
     line = lambda a: {k: a[k] for k in ("package", "label", "whatsNew", "updated", "apk", "assetId", *FACTS)}
     apps = []
     for p, a in best.items():
-        x = {**a, "downloads": total[p], "history": [line(past[p][v]) for v in sorted(past[p], reverse=True)[:20]], **details(p)}
+        x = {**a, "downloads": total[p], "history": [line(past[p][v]) for v in sorted(past[p], reverse=True)[:20]], **details(p, a["versionCode"])}
         if p in beta and beta[p]["versionCode"] > a["versionCode"]:
             x["beta"] = line(beta[p])
         small(x, fetch, next((o for o in old if o["package"] == p), {}), failed)
