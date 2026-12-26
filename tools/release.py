@@ -90,7 +90,8 @@ print("SCAN:", re.findall(r'content-desc="(\w+:[A-Z ]+)"', x))
 back()
 back()
 def popups():
-    return len(re.findall(r"START u0 [^\n]*CONFIRM_(?:INSTALL|PERMISSIONS)", sh("logcat -d -s ActivityTaskManager:I ActivityManager:I")))
+    # Android 15 ek hi popup ke liye andar se doosri line bhi likhta hai (InstallStart -> PackageInstallerActivity): wo nahi ginni
+    return len(re.findall(r"START u0 [^\n]*CONFIRM_(?:INSTALL|PERMISSIONS)(?![^\n]*/com.android.packageinstaller.PackageInstallerActivity)", sh("logcat -d -s ActivityTaskManager:I ActivityManager:I")))
 # do app ek saath: do hi popup, ek ke baad ek, aur jaldi Install dabane par bhi dobara nahi
 sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
 sh("settings put secure install_non_market_apps 1")
@@ -148,9 +149,24 @@ if m:
     if 'text="Install"' in x:  # is emulator par chal sakti ho to asli 100 MB ka poora safar
         sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
         sh("settings put secure install_non_market_apps 1")
+        def button(what):
+            m = re.search(r'content-desc="' + what + r' · (\d+)%"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())
+            if m:
+                n, a, b, c, d = map(int, m.groups())
+                sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+                return n
         tap_text("Install")
-        time.sleep(2)
+        at = button("Roko")  # 4 raaston wala download: roko, thodi der baad wahin se aage
         shot("12-download")
+        if at is not None:
+            time.sleep(4)
+            y = button("Aage badhao")
+            print("ROKA:", at, "AAGE:", y)
+            if y is None and "Aage badhao" not in xml() and at < 60:
+                bad.append("rok kar aage nahi badha")
+        else:
+            print("ROKA: download itni jaldi hua ki rokne ka mauka nahi mila")
+        time.sleep(2)
         sh("input keyevent 3")  # app se bahar: download chalta rahe, upar dikhe, aur ho jaane par install poochhe
         time.sleep(4)
         sh("cmd statusbar expand-notifications")
@@ -183,6 +199,9 @@ if m:
         print("GAME:", has(GAME))
         if not has(GAME):
             bad.append("asli game install nahi hui")
+        print("KUL POPUP:", popups())
+        if popups() != 3:
+            bad.append(f"3 app par {popups()} popup")
         # purana 1.0.0 lagao: Update dikhta rahe, aur Wi-Fi par naya khud aa jaaye
         find_tap("Version history")
         time.sleep(3)
