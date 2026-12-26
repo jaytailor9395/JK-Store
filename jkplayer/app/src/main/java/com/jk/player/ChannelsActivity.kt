@@ -77,12 +77,22 @@ class ChannelsActivity : GuardedActivity() {
         }
     }
 
-    private fun download(url: String): String {
+    private fun download(url: String, hops: Int = 5): String {
+        if (hops <= 0) error("bahu redirect thaya")
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 15000
         c.readTimeout = 20000
+        c.instanceFollowRedirects = true
+        c.setRequestProperty("User-Agent", UA)
         try {
-            if (c.responseCode != 200) error("server error ${c.responseCode}")
+            when (c.responseCode) {
+                200 -> { /* aagad vadho */ }
+                301, 302, 303, 307, 308 -> {
+                    val next = c.getHeaderField("Location") ?: error("redirect par link nathi")
+                    return download(java.net.URL(java.net.URL(url), next).toString(), hops - 1)
+                }
+                else -> error("server error ${c.responseCode}")
+            }
             val out = ByteArrayOutputStream()
             val buf = ByteArray(16384)
             c.inputStream.use { input ->

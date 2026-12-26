@@ -51,7 +51,7 @@ class PlayerActivity : GuardedActivity() {
         if (player != null || blocked()) return
         val channels = ChannelsActivity.playing
         if (channels.isEmpty()) return
-        val http = DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true)
+        val http = DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(UA)
         val p = ExoPlayer.Builder(this)
             .setMediaSourceFactory(DefaultMediaSourceFactory(this).setDataSourceFactory(http))
             .build()

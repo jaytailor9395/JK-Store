@@ -5,7 +5,7 @@ def keyFile = System.getenv("JK_KEY_FILE")
 android {
     namespace "com.jk.player"
     compileSdk 34
-    defaultConfig { applicationId "com.jk.player"; minSdk 24; targetSdk 34; versionCode 1; versionName "1.0.0" }
+    defaultConfig { applicationId "com.jk.player"; minSdk 24; targetSdk 34; versionCode 2; versionName "1.0.1" }
     signingConfigs {
         if (keyFile) {
             release {

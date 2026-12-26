@@ -1,13 +1,28 @@
 package com.jk.player;
 
-import java.net.URI;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public final class M3u {
     public static final class Channel {
         public final String name, group, url;
         Channel(String name, String group, String url) { this.name = name; this.group = group; this.url = url; }
+    }
+
+    private static final Pattern ABSOLUTE = Pattern.compile("(?i)^[a-z][a-z0-9+.\\-]*://.*");
+
+    /** Ghani real IPTV link ma password/characters hoy chhe je java.net.URI strict rite reject kare chhe.
+        java.net.URL vadhare lenient chhe, etle URI ni jagya e aa vaparyu chhe. */
+    private static String resolve(String source, String line) {
+        if (ABSOLUTE.matcher(line).matches()) return line; // pehle thi j http(s)://, rtmp:// vagere
+        try {
+            return new URL(new URL(source), line).toString();
+        } catch (MalformedURLException e) {
+            return null;
+        }
     }
 
     public static List<Channel> parse(String text, String source) {
@@ -18,7 +33,7 @@ public final class M3u {
             return out;
         }
         String name = null, group = "Other";
-        for (String raw : text.split("\n")) {
+        for (String raw : text.split("\r\n|\r|\n")) {
             String line = raw.replace("\uFEFF", "").trim();
             if (line.startsWith("#EXTINF")) {
                 int g = line.indexOf("group-title=\"");
@@ -33,11 +48,9 @@ public final class M3u {
                     else if (c == ',' && !quoted) { name = line.substring(i + 1).trim(); break; }
                 }
             } else if (!line.isEmpty() && !line.startsWith("#")) {
-                try {
-                    String url = URI.create(source).resolve(line.replace(" ", "%20")).toString();
-                    if (url.startsWith("http"))
-                        out.add(new Channel(name == null || name.isEmpty() ? "Channel " + (out.size() + 1) : name, group, url));
-                } catch (IllegalArgumentException ignored) { }
+                String url = resolve(source, line);
+                if (url != null && url.toLowerCase(java.util.Locale.ROOT).startsWith("http"))
+                    out.add(new Channel(name == null || name.isEmpty() ? "Channel " + (out.size() + 1) : name, group, url));
                 name = null;
                 group = "Other";
             }
