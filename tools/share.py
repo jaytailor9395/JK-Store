@@ -122,7 +122,8 @@ def link(u, why, ok):
         return
     a, b, c, d = map(int, m.groups())
     sh(f"input tap {(a + c) // 2} {(b + d) // 2}; " + ("input keycombination 113 29; input keyevent 67" if NEW else "input keyevent KEYCODE_MOVE_END; input keyevent " + " ".join(["67"] * 110)))
-    sh(f"input text '{u}'")
+    for i in range(0, len(u), 8 if NEW else 999):  # Android 15 emulator har akshar par 5 second, adb 90 second me band
+        sh(f"input text '{u[i:i + (8 if NEW else 999)]}'")
     for _ in range(25):  # emulator dheere type karta hai: poora link aane do
         if u in xml():
             break
