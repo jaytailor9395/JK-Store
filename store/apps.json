@@ -83,7 +83,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.8/JK-Car-Game.apk",
    "updated": "2026-12-26T03:51:58Z",
    "whatsNew": "What is new in 1.0.8\r\n\r\n- JK Pass: 30 days, 30 levels, free for everybody\r\n- First season: Uttarayan\r\n- 3 tasks every day and 1 big task every week\r\n- Store: colours, stickers, wheels, neon light, horns, clothes, caps, glasses and dances\r\n- See everything in 3D before you buy\r\n- New things for your home and your pet\r\n- 4 offers every day and a free gift every day\r\n- Send gifts to a friend on the same Wi-Fi\r\n- New vehicle at level 30: JK Maidan 4x4\r\n- Only coins of the game, never real money",
-   "downloads": 75,
+   "downloads": 76,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -399,7 +399,7 @@
   },
   {
    "package": "com.jk.player",
-   "name": "JK Player",
+   "label": "JK Player",
    "versionCode": 1,
    "versionName": "1.0.0",
    "minSdk": 24,
@@ -411,7 +411,7 @@
    ],
    "size": 3794082,
    "sha256": "39316cb8e0cae2fa34aff9a9d34e17944ad4fbfe24a7d36cfc10e4f374e7e676",
-   "label": "JK Player",
+   "name": "JK Player",
    "assetId": 944554750,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.0/JK-Player.apk",
    "updated": "2026-12-26T05:02:33Z",
@@ -438,7 +438,22 @@
      "sha256": "39316cb8e0cae2fa34aff9a9d34e17944ad4fbfe24a7d36cfc10e4f374e7e676"
     }
    ],
-   "screenshots": []
+   "developer": "JK",
+   "category": "Entertainment",
+   "summary": "Play your own m3u / m3u8 playlists",
+   "description": "Add your own playlist with a name and a link, then watch its channels.\n\nCategories, search, favourites and recently watched.\n\nFull screen player with next and previous.\n\nWorks on mobile data only, with VPN turned off. Rooted phones are not supported.\n\nJK Player has no channels of its own. Add only links that you have the right to watch.",
+   "tags": [
+    "video"
+   ],
+   "icon": "store/com.jk.player/icon.png?v=493ba7ce",
+   "video": "store/com.jk.player/trailer.mp4?v=99323c1a",
+   "screenshots": [
+    "store/com.jk.player/screenshots/1.png?v=4cf81192",
+    "store/com.jk.player/screenshots/2.png?v=1af6b24f",
+    "store/com.jk.player/screenshots/3.png?v=de0ae47a",
+    "store/com.jk.player/screenshots/4.png?v=f8748549",
+    "store/com.jk.player/screenshots/5.png?v=a0c702b1"
+   ]
   },
   {
    "package": "com.jk.store",
