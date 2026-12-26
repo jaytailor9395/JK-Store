@@ -1,13 +1,20 @@
 package com.jk.player
 
 import android.app.Activity
+import android.app.AlertDialog
+import android.app.PictureInPictureParams
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
+import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.Toast
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -29,7 +36,14 @@ class PlayerActivity : GuardedActivity() {
         view = PlayerView(this)
         view.setShowNextButton(true)
         view.setShowPreviousButton(true)
-        setContentView(view)
+        val tracksBtn = Button(this).apply {
+            text = "Audio/Subtitle"
+            setOnClickListener { showTrackPicker() }
+        }
+        setContentView(FrameLayout(this).apply {
+            addView(view, FrameLayout.LayoutParams(-1, -1))
+            addView(tracksBtn, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.END).apply { topMargin = 24; rightMargin = 24 })
+        })
     }
 
     override fun onBlocked() = stopPlayer()
@@ -51,7 +65,7 @@ class PlayerActivity : GuardedActivity() {
         if (player != null || blocked()) return
         val channels = ChannelsActivity.playing
         if (channels.isEmpty()) return
-        val http = DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(UA)
+        val http = DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(Net.userAgent(this))
         val p = ExoPlayer.Builder(this)
             .setMediaSourceFactory(DefaultMediaSourceFactory(this).setDataSourceFactory(http))
             .build()
@@ -73,6 +87,33 @@ class PlayerActivity : GuardedActivity() {
         player = p
     }
 
+    private fun showTrackPicker() {
+        val p = player ?: return
+        val tracks = p.currentTracks
+        val labels = mutableListOf<String>()
+        val actions = mutableListOf<() -> Unit>()
+        labels.add("Subtitle: Band karo")
+        actions.add { p.trackSelectionParameters = p.trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build() }
+        for (group in tracks.groups) {
+            val type = group.type
+            if (type != C.TRACK_TYPE_AUDIO && type != C.TRACK_TYPE_TEXT) continue
+            for (i in 0 until group.length) {
+                val f = group.getTrackFormat(i)
+                val lang = f.language ?: "?"
+                val kind = if (type == C.TRACK_TYPE_AUDIO) "Audio" else "Subtitle"
+                labels.add("$kind: ${f.label ?: lang} ($lang)")
+                actions.add {
+                    p.trackSelectionParameters = p.trackSelectionParameters.buildUpon()
+                        .setTrackTypeDisabled(type, false)
+                        .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, i))
+                        .build()
+                }
+            }
+        }
+        if (labels.size == 1) { Toast.makeText(this, "Koi extra audio/subtitle track nathi", Toast.LENGTH_SHORT).show(); return }
+        AlertDialog.Builder(this).setTitle("Audio / Subtitle").setItems(labels.toTypedArray()) { _, which -> actions[which]() }.show()
+    }
+
     private fun stopPlayer() {
         player?.let { index = it.currentMediaItemIndex; it.release() }
         player = null
@@ -81,6 +122,13 @@ class PlayerActivity : GuardedActivity() {
     override fun onStop() {
         stopPlayer()
         super.onStop()
+    }
+
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && player?.isPlaying == true) {
+            runCatching { enterPictureInPictureMode(PictureInPictureParams.Builder().build()) }
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

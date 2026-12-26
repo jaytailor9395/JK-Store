@@ -8,8 +8,8 @@ import java.util.regex.Pattern;
 
 public final class M3u {
     public static final class Channel {
-        public final String name, group, url;
-        Channel(String name, String group, String url) { this.name = name; this.group = group; this.url = url; }
+        public final String name, group, url, tvgId;
+        Channel(String name, String group, String url, String tvgId) { this.name = name; this.group = group; this.url = url; this.tvgId = tvgId; }
     }
 
     private static final Pattern ABSOLUTE = Pattern.compile("(?i)^[a-z][a-z0-9+.\\-]*://.*");
@@ -25,22 +25,30 @@ public final class M3u {
         }
     }
 
+    private static String attr(String line, String key) {
+        int i = line.indexOf(key + "=\"");
+        if (i < 0) return null;
+        int start = i + key.length() + 2;
+        int end = line.indexOf('"', start);
+        return end > start ? line.substring(start, end) : (end == start ? "" : null);
+    }
+
     public static List<Channel> parse(String text, String source) {
         List<Channel> out = new ArrayList<>();
         // Aa list nathi, sidho stream che: ek channel tarike chalavo
         if (text.contains("#EXT-X-TARGETDURATION") || text.contains("#EXT-X-STREAM-INF")) {
-            out.add(new Channel("Live", "Other", source));
+            out.add(new Channel("Live", "Other", source, null));
             return out;
         }
-        String name = null, group = "Other";
+        String name = null, group = "Other", tvgId = null;
         for (String raw : text.split("\r\n|\r|\n")) {
             String line = raw.replace("\uFEFF", "").trim();
             if (line.startsWith("#EXTINF")) {
-                int g = line.indexOf("group-title=\"");
-                if (g >= 0) {
-                    int end = line.indexOf('"', g + 13);
-                    if (end > g + 13) group = line.substring(g + 13, end);
-                }
+                String g = attr(line, "group-title");
+                if (g != null) group = g;
+                String id = attr(line, "tvg-id");
+                if (id == null) id = attr(line, "tvg-name");
+                tvgId = id;
                 boolean quoted = false;
                 for (int i = 0; i < line.length(); i++) {
                     char c = line.charAt(i);
@@ -50,9 +58,10 @@ public final class M3u {
             } else if (!line.isEmpty() && !line.startsWith("#")) {
                 String url = resolve(source, line);
                 if (url != null && url.toLowerCase(java.util.Locale.ROOT).startsWith("http"))
-                    out.add(new Channel(name == null || name.isEmpty() ? "Channel " + (out.size() + 1) : name, group, url));
+                    out.add(new Channel(name == null || name.isEmpty() ? "Channel " + (out.size() + 1) : name, group, url, tvgId));
                 name = null;
                 group = "Other";
+                tvgId = null;
             }
         }
         return out;
