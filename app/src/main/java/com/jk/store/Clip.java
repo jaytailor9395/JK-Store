@@ -143,6 +143,15 @@ final class Clip extends FrameLayout implements TextureView.SurfaceTextureListen
     /** View hat gayi to player bhi; warna memory aur awaaz peeche reh jaaye. */
     @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); free(); }
 
+    /** Kitna hua ki patli safed lakeer. Bas dobara rangti hai, isliye screen reader ko baar-baar khabar nahi jaati. */
+    static final class Line extends android.view.View {
+        private final android.graphics.Paint p = new android.graphics.Paint();
+        private float part;
+        Line(Context c) { super(c); p.setColor(0xFFFFFFFF); setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO); }
+        void set(float x) { part = Math.max(0, Math.min(1, x)); invalidate(); }
+        @Override protected void onDraw(android.graphics.Canvas c) { c.drawRect(0, 0, getWidth() * part, getHeight(), p); }
+    }
+
     // ---------------------------------------------------------------- phone me rakha video
 
     private static final ExecutorService BG = Executors.newSingleThreadExecutor();

@@ -26,7 +26,8 @@ final class Habit {
     static Intent screen(Context c) {
         Intent i = new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
         Intent own = new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:" + c.getPackageName()));
-        return own.resolveActivity(c.getPackageManager()) != null ? own : i;
+        // apna alag task: warna JK Store dobara kholne par bhi phone ki Settings hi saamne aati hai
+        return (own.resolveActivity(c.getPackageManager()) != null ? own : i).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     }
 
     private static Map<String, UsageStats> stats(Context c, int days) {

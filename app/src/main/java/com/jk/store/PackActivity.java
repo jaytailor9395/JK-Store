@@ -30,6 +30,8 @@ public final class PackActivity extends PageActivity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        body.setFocusableInTouchMode(true); // keyboard khud na khule, naam likhna zaroori nahi
+        Compat.noShade(body);
         if (b != null) { pick.addAll(b.getStringArrayList("pick")); title = b.getString("title", ""); }
     }
 
@@ -61,6 +63,7 @@ public final class PackActivity extends PageActivity {
         body.removeAllViews();
         clearButtons();
         if (got() != null) open(); else make();
+        body.requestFocus();
     }
 
     private void open() {

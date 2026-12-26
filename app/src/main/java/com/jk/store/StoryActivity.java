@@ -95,7 +95,7 @@ public final class StoryActivity extends BaseActivity {
         long l = left - (SystemClock.elapsedRealtime() - since);
         if (l <= 0) { turn(1); return; }
         View v = bars.getChildAt(at);
-        if (v != null) ((FrameLayout) v).getChildAt(0).setScaleX(1 - l / (float) LONG);
+        if (v != null) ((Clip.Line) v).set(1 - l / (float) LONG);
         root.postDelayed(beat, 60);
     }
 
@@ -133,13 +133,9 @@ public final class StoryActivity extends BaseActivity {
         }
         bars.removeAllViews();
         for (int i = 0; i < list.size(); i++) {
-            FrameLayout f = new FrameLayout(this);
+            Clip.Line f = new Clip.Line(this);
             f.setBackgroundColor(0x59FFFFFF);
-            View v = new View(this);
-            v.setBackgroundColor(0xFFFFFFFF);
-            v.setPivotX(0);
-            v.setScaleX(i < n ? 1 : 0);
-            f.addView(v, MATCH, MATCH);
+            f.set(i < n ? 1 : 0);
             bars.addView(f, lp(0, MATCH, 1, 2, 0, 2, 0));
         }
         foot.removeAllViews();

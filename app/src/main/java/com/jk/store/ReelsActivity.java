@@ -162,7 +162,7 @@ public final class ReelsActivity extends BaseActivity {
         private final ImageView one, two;
         private final LinearLayout info, side;
         private final TextView play;
-        private final View line;
+        private final Clip.Line line;
         private final ImageView heart, voice;
         private Clip clip;
         private int shot;
@@ -218,10 +218,7 @@ public final class ReelsActivity extends BaseActivity {
             info.addView(actionButton(a, true), MATCH, dp(50));
             addView(info, new LayoutParams(MATCH, WRAP, Gravity.BOTTOM));
 
-            line = new View(getContext());
-            line.setBackgroundColor(0xFFFFFFFF);
-            line.setPivotX(0);
-            line.setScaleX(0);
+            line = new Clip.Line(getContext());
             addView(line, new LayoutParams(MATCH, dp(2), Gravity.BOTTOM));
             setContentDescription(a.name);
             setOnClickListener(v -> toggle());
@@ -301,11 +298,11 @@ public final class ReelsActivity extends BaseActivity {
             removeCallbacks(next);
             removeCallbacks(beat);
             if (clip != null) { removeView(clip); clip = null; one.setAlpha(1f); }
-            line.setScaleX(0);
+            line.set(0);
         }
 
         private void beat() {
-            if (clip != null) line.setScaleX(Math.max(0, clip.part()));
+            if (clip != null) line.set(clip.part());
             postDelayed(beat, 700);
         }
 

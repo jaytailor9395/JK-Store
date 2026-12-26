@@ -303,6 +303,15 @@ if "mp4" not in sh(f"run-as {PKG} ls cache/clip"):
 home()
 time.sleep(4)
 shot("28-home")
+swipe(.5, .6, .5, .35)
+x = xml()
+m = re.search(r'text="All"[^>]*bounds="\[\d+,\d+\]\[\d+,(\d+)\]"', x)
+if m:
+    w, h = size()
+    y = min(int(m.group(1)) + int(90 * dp), int(h * .85))
+    sh(f"input swipe {int(w * .8)} {y} {int(w * .2)} {y} 250")
+    time.sleep(4)
+    shot("28b-banner")
 for i, lang in enumerate(("1", "3")):
     setp("int", "lang", lang)
     home()
