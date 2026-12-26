@@ -89,6 +89,39 @@ if "sign:FAIL" not in x:
 print("SCAN:", re.findall(r'content-desc="(\w+:[A-Z ]+)"', x))
 back()
 back()
+def popups():
+    return len(re.findall(r"START u0 [^\n]*CONFIRM_(?:INSTALL|PERMISSIONS)", sh("logcat -d -s ActivityTaskManager:I ActivityManager:I")))
+# do app ek saath: do hi popup, ek ke baad ek, aur jaldi Install dabane par bhi dobara nahi
+sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
+sh("settings put secure install_non_market_apps 1")
+adb("logcat", "-c")
+sh(f"am start -a android.intent.action.VIEW -d 'jkstore://app?pack=com.jk.calculator,com.jk.ludo' {PKG}")
+time.sleep(6)
+shot("13b-pack")
+tap_text("Sab install karo") or bad.append("Sab install karo nahi")
+two = ("com.jk.calculator", "com.jk.ludo")
+for i in range(40):
+    time.sleep(1)
+    x = xml()
+    if "parsing the package" in x or "parse" in x.lower():
+        bad.append("parse package ki gadbad dikhi")
+        shot("13c-parse")
+        break
+    if all(has(p) for p in two):
+        break
+    tap_text("Install", dialog=True) or tap_text("INSTALL", dialog=True)
+time.sleep(6)
+shot("13d-pack-baad")
+print("DO APP:", [has(p) for p in two], "POPUP:", popups())
+if not all(has(p) for p in two):
+    bad.append("dono app nahi lagi")
+if popups() != 2:
+    bad.append(f"2 app par {popups()} popup")
+start()
+time.sleep(2)
+back()
+start()
+time.sleep(3)
 tap_text("Search")
 time.sleep(1.5)
 sh("input text Car")

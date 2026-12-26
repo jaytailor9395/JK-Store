@@ -7,18 +7,60 @@ import android.content.pm.PackageInstaller;
 
 /** Android batata hai ki install ka kya hua. */
 public final class InstallReceiver extends BroadcastReceiver {
-    private static Intent waiting; // app band thi, popup abhi baaki
-    private static String forPkg;
+    /** Jin apps par Android ko user se poochna hai, line me. Ek baar me ek hi popup, aur har app ka ek hi baar. */
+    private static final java.util.LinkedHashMap<String, Intent> ASKS = new java.util.LinkedHashMap<>();
+    private static String open;     // jiska popup abhi kholne ko kaha
+    private static boolean shown;   // wo sach me upar aa gaya
+    private static int tries;
+    static final int ASK = 78;
 
-    /** Install popup kholo. Android kabhi app badalte waqt use chupchaap rok deta hai, isliye dekh kar 4 baar tak koshish. */
-    static void resume(BaseActivity a, int left) {
-        if (waiting == null) return;
-        if (Installer.state(forPkg) != Installer.INSTALLING) { waiting = null; return; }
-        a.startActivity(new Intent(waiting));
-        a.getWindow().getDecorView().postDelayed(() -> {
-            if (a != BaseActivity.top) { if (BaseActivity.visible() || android.os.Build.VERSION.SDK_INT < 29) waiting = null; return; } // popup upar aa gaya; app band hui to agli baar
-            if (left > 0) resume(a, left - 1); else waiting = null;
-        }, 2000);
+    /** Line ka agla popup. Store saamne ho tabhi. */
+    static void next(BaseActivity a) {
+        if (a == null || a != BaseActivity.top || open != null) return;
+        while (!ASKS.isEmpty()) {
+            String pkg = ASKS.keySet().iterator().next();
+            if (Installer.state(pkg) != Installer.INSTALLING) { ASKS.remove(pkg); continue; }
+            open = pkg;
+            shown = false;
+            Notify.clear(a, pkg);
+            try {
+                a.startActivityForResult(new Intent(ASKS.get(pkg)), ASK);
+            } catch (RuntimeException e) {
+                Diary.fail("ask", e);
+                ASKS.remove(pkg);
+                open = null;
+                Installer.set(pkg, Installer.IDLE);
+                continue;
+            }
+            return;
+        }
+    }
+
+    /** Store ke upar kuch aaya: popup dikh gaya, ab ye dobara kabhi nahi khulega. */
+    static void covered() {
+        if (open == null || shown) return;
+        shown = true;
+        tries = 0;
+        ASKS.remove(open);
+    }
+
+    /** Store wapas saamne: pichla popup nipat gaya. */
+    static void back(BaseActivity a) {
+        if (shown) open = null;
+        next(a);
+    }
+
+    /** Ghoomte button par dabaya: popup baaki ho to kholo; bahut der se koi jawab hi na ho to button chhudao. */
+    static void nudge(BaseActivity a, App app) {
+        if (!ASKS.containsKey(app.pkg) && Installer.stuck(a, app.pkg)) { if (app.pkg.equals(open)) open = null; Installer.set(app.pkg, Installer.IDLE); }
+        next(a);
+    }
+
+    /** Popup khule bina hi jawab aa gaya, yaani Android ne use roka (app badalte waqt hota hai): zara ruk kar phir. */
+    static void refused(BaseActivity a) {
+        if (open == null || shown) return;
+        open = null;
+        if (++tries < 5) a.getWindow().getDecorView().postDelayed(() -> next(a), 800); else tries = 0; // button dabane par phir khulega
     }
 
     @Override public void onReceive(Context c, Intent i) {
@@ -26,35 +68,21 @@ public final class InstallReceiver extends BroadcastReceiver {
         String pkg = i.getStringExtra("pkg"), name = i.getStringExtra("name");
         boolean quiet = i.getBooleanExtra("quiet", false);
         int st = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+        // Isi app ki purani, chhodi hui koshish ka jawab: nayi wali ko mat chhedo
+        if (st != PackageInstaller.STATUS_SUCCESS && !Installer.mine(pkg, i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1))) return;
         if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-            if (quiet && !BaseActivity.visible()) {
-                // Android popup maang raha hai par app band hai: notification pehle hi ja chuki hai.
-                try {
-                    c.getPackageManager().getPackageInstaller()
-                            .abandonSession(i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1));
-                } catch (RuntimeException ignored) {
-                    // session pehle hi khatm
-                }
+            if (quiet) {
+                // Khud hone wala update popup maang raha hai: user ke beech me nahi aana, bas khabar.
+                Installer.abandon(c, i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1));
                 Installer.set(pkg, Installer.IDLE);
                 UpdateJob.askFirst(c, pkg, i.getLongExtra("code", -1), true);
-                Notify.confirm(c, pkg, name, new Intent(c, DetailActivity.class).putExtra("pkg", pkg));
+                Notify.confirm(c, pkg, name);
                 return;
             }
             Intent ask = i.getParcelableExtra(Intent.EXTRA_INTENT);
-            if (ask != null && !BaseActivity.visible()) {
-                waiting = ask;
-                forPkg = pkg;
-                Notify.confirm(c, pkg, name, new Intent(ask));
-                return;
-            }
-            if (ask != null && BaseActivity.top != null) {
-                waiting = ask;
-                forPkg = pkg;
-                resume(BaseActivity.top, 3);
-                return;
-            }
             if (ask != null) {
-                c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                ASKS.put(pkg, ask);
+                if (BaseActivity.visible()) next(BaseActivity.top); else Notify.confirm(c, pkg, name);
                 return;
             }
         }
@@ -74,9 +102,12 @@ public final class InstallReceiver extends BroadcastReceiver {
         if (st == PackageInstaller.STATUS_SUCCESS && from != null && !from.isEmpty() && !from.equals(i.getStringExtra("to"))) { // My apps me "1.0 se 2.0" dikhane ke liye
             UpdateJob.prefs(app).edit().putString("was_" + pkg, from + "\n" + i.getStringExtra("to") + "\n" + System.currentTimeMillis()).apply();
         }
-        if (pkg.equals(forPkg)) waiting = null;
+        ASKS.remove(pkg);
+        if (pkg.equals(open)) open = null;
+        if (st == PackageInstaller.STATUS_SUCCESS || st == PackageInstaller.STATUS_FAILURE_INVALID) Installer.drop(app, pkg, i.getLongExtra("code", -1));
+        Catalog.UI.postDelayed(() -> next(BaseActivity.top), 400);
         if (quiet) {
-            if (st == PackageInstaller.STATUS_SUCCESS) { Installer.drop(app, pkg, i.getLongExtra("code", -1)); Notify.updated(app, pkg, name); }
+            if (st == PackageInstaller.STATUS_SUCCESS) Notify.updated(app, pkg, name);
             else UpdateJob.askFirst(app, pkg, i.getLongExtra("code", -1), false);
             return;
         }

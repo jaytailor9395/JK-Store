@@ -114,7 +114,7 @@ abstract class BaseActivity extends Activity {
 
     static BaseActivity top; // jo page abhi saamne hai; hatte hi khaali
 
-    @Override protected void onPause() { super.onPause(); if (top == this) top = null; }
+    @Override protected void onPause() { super.onPause(); if (top == this) { top = null; InstallReceiver.covered(); } }
 
     private void afterShown(Runnable r) { getWindow().getDecorView().postDelayed(() -> { if (top == this) r.run(); }, 500); }
 
@@ -134,7 +134,7 @@ abstract class BaseActivity extends Activity {
         waiting = null;
         if (a != null && Compat.canInstall(this)) Installer.start(this, a);
         top = this;
-        afterShown(() -> InstallReceiver.resume(this, 3));
+        afterShown(() -> InstallReceiver.back(this));
         render();
         if (this instanceof TestActivity) { if (testBar != null) { ((ViewGroup) testBar.getParent()).removeView(testBar); testBar = null; } } else testBar();
     }
@@ -279,6 +279,7 @@ abstract class BaseActivity extends Activity {
 
     @Override protected void onActivityResult(int request, int result, android.content.Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == InstallReceiver.ASK) { InstallReceiver.refused(this); return; }
         if (request == 79) {
             asking = false;
             Runnable r = then;

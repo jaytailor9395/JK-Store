@@ -5248,5 +5248,20 @@
 "View",
 "देखें",
 "જુઓ"
+],
+"Install popup ab ek hi baar aata hai, 'parse package' ki gadbad theek": [
+"The install prompt now appears only once; the 'parse package' error is fixed",
+"इंस्टॉल पॉपअप अब एक ही बार आता है, 'parse package' की गड़बड़ ठीक",
+"ઇન્સ્ટોલ પૉપઅપ હવે એક જ વાર આવે છે, 'parse package' ની ભૂલ સુધારી"
+],
+"Badi apps ka download ab ek saath 4 raaston se, zyada tez": [
+"Big apps now download over 4 connections at once, faster",
+"बड़ी ऐप का डाउनलोड अब एक साथ 4 रास्तों से, ज़्यादा तेज़",
+"મોટી એપનું ડાઉનલોડ હવે એકસાથે 4 રસ્તે, વધુ ઝડપી"
+],
+"Install cancel karne par dobara download nahi": [
+"No second download if you cancel an install",
+"इंस्टॉल कैंसल करने पर दोबारा डाउनलोड नहीं",
+"ઇન્સ્ટોલ કૅન્સલ કરો તો ફરી ડાઉનલોડ નહીં"
 ]
 }

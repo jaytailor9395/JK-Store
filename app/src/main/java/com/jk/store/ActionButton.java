@@ -74,7 +74,8 @@ final class ActionButton extends View {
     }
 
     private void tap() {
-        if (dead || k.mode == PUT || k.mode == DONE) return;
+        if (k.mode == PUT) { InstallReceiver.nudge(a, app); return; } // popup kisi wajah se na khula ho
+        if (dead || k.mode == DONE) return;
         a.buzz(this);
         if (k.mode == LOAD) { if (held == 0) Installer.pause(app); else if (held == 1) Installer.start(a, app); else Installer.cancel(a, app); }
         else if (solid) a.tapInstall(app);

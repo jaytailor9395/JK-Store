@@ -1,3 +1,8 @@
+JK Store 1.0.4
+- Install popup ab ek hi baar aata hai, 'parse package' ki gadbad theek
+- Badi apps ka download ab ek saath 4 raaston se, zyada tez
+- Install cancel karne par dobara download nahi
+
 JK Store 1.0.3
 - Reels: har app ka trailer poori screen par
 - Home ke banner par trailer aur kone wala chhota player

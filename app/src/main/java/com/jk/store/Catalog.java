@@ -147,16 +147,17 @@ final class Catalog {
     static String link(App a) { return site.isEmpty() ? "jkstore://app?id=" + a.pkg : site + (site.contains("?") ? "&" : "?") + "a=" + a.pkg; }
 
     static HttpURLConnection open(String url) throws IOException { return open(url, 0); }
+    static HttpURLConnection open(String url, long from) throws IOException { return open(url, from, 0); }
 
     /** Server pal bhar ke liye byast ho (503, 429…) ya jawab na aaye to 2 baar aur: 0.8 aur 2.4 second baad. */
-    static HttpURLConnection open(String url, long from) throws IOException {
+    static HttpURLConnection open(String url, long from, long to) throws IOException {
         if (!url.startsWith("https://")) throw new IOException("https only");
         for (int go = 1; ; go++) {
             HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
             h.setConnectTimeout(15000);
             h.setReadTimeout(30000);
             h.setRequestProperty("Accept-Encoding", "identity"); // beech se lene ke liye asli byte chahiye
-            if (from > 0) h.setRequestProperty("Range", "bytes=" + from + "-");
+            if (from > 0 || to > 0) h.setRequestProperty("Range", "bytes=" + from + "-" + (to > 0 ? to - 1 : ""));
             IOException wrong;
             boolean again;
             try {

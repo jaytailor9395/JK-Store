@@ -718,7 +718,7 @@ if "Jay" in log_text.split("== SYSTEM LOG ==")[0]:
 back()
 part("Jaankari")
 page("About JK Store", "46-about", None, "Developer")
-page("Kya naya hai", "47-news", None, "Version 1.0.0")
+page("Kya naya hai", "47-news", None, "Version " + re.search(r'versionName "([^"]+)"', open("app/build.gradle").read()).group(1))
 find_tap("Privacy policy")
 time.sleep(1.5)
 shot("41-privacy")
