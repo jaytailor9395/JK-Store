@@ -338,9 +338,9 @@
   },
   {
    "package": "com.jk.store",
-   "label": "JK Store",
-   "versionCode": 3,
-   "versionName": "1.0.2",
+   "name": "JK Store",
+   "versionCode": 4,
+   "versionName": "1.0.3",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -356,15 +356,42 @@
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
    ],
-   "size": 450246,
-   "sha256": "638243936ffa0fffce1a628f6eda8d015df6db928fbcdc2cd30d1ba305eeb1fa",
-   "name": "JK Store",
-   "assetId": 942132678,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.2/JK-Store.apk",
-   "updated": "2026-12-25T18:34:40Z",
-   "whatsNew": "- Trailer have app na page par j chale\r\n- Wi-Fi par jate chalu, awaaz vagar\r\n- Awaaz, aagal-pachhal ane full screen button\r\n- Settings ma trailer jate chalu ke bandh",
+   "size": 503830,
+   "sha256": "29789a570563814b16af5fa94c6e0afc20dc9ce6e6b0aaf5842ba8c87ff9615c",
+   "label": "JK Store",
+   "assetId": 944487007,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.3/JK-Store.apk",
+   "updated": "2026-12-26T04:42:52Z",
+   "whatsNew": "- Reels: badhi app na trailer full screen\r\n- Game Zone: ketlu ramya, phone ni haalat, aaram ni yaad\r\n- Mood thi app shodho\r\n- App pack: ghani app ek link ma dost ne\r\n- Meri top 5 card, status mate\r\n- Update pahela juo shu navu chhe\r\n- Jagya khali karo, story ane biju ghanu",
    "downloads": 46,
    "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "- Reels: badhi app na trailer full screen\r\n- Game Zone: ketlu ramya, phone ni haalat, aaram ni yaad\r\n- Mood thi app shodho\r\n- App pack: ghani app ek link ma dost ne\r\n- Meri top 5 card, status mate\r\n- Update pahela juo shu navu chhe\r\n- Jagya khali karo, story ane biju ghanu",
+     "updated": "2026-12-26T04:42:52Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.3/JK-Store.apk",
+     "assetId": 944487007,
+     "versionCode": 4,
+     "versionName": "1.0.3",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 503830,
+     "sha256": "29789a570563814b16af5fa94c6e0afc20dc9ce6e6b0aaf5842ba8c87ff9615c"
+    },
     {
      "package": "com.jk.store",
      "label": "JK Store",
@@ -460,7 +487,7 @@
     "store/com.jk.store/screenshots/6.jpg?v=8179ccf5",
     "store/com.jk.store/screenshots/7.jpg?v=cfd159d6"
    ],
-   "deltaKey": "1aff1534669b-638243936ffa"
+   "deltaKey": "638243936ffa-29789a570563"
   }
  ],
  "banners": [],
