@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/img/banner.png" alt="JK Store: apna khud ka Android app store" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.6-C8321A" alt="Version 1.0.6">
+  <img src="https://img.shields.io/badge/version-1.0.7-C8321A" alt="Version 1.0.7">
   <img src="https://img.shields.io/badge/Android-7%2B-1B7447" alt="Android 7+">
   <img src="https://img.shields.io/badge/bhasha-4-1F5FBF" alt="4 bhasha">
   <img src="https://img.shields.io/badge/size-~300%20KB-7A3B9E" alt="Size lagbhag 300 KB">
@@ -49,6 +49,7 @@ Install dabate hi button gola banta hai, ring bharti hai, girta hua teer tick ba
 | **Khabar** | Naye version aur nayi app ki notification, ghanti me poori list, shaant samay |
 | **Auto update** | Wi-Fi milte hi download, Android 12 ya naye phone me khud lag bhi jaata hai, raat ka samay chun sakte ho |
 | **Apni pasand** | 4 bhasha, 6 rang, wallpaper ka rang, 6 font, light, dark aur kaala theme, 3 icon, widget, badge, kam animation |
+| **APK check** | Mili hui APK ya download link asli hai ya nahi, phone me hi jaanch |
 | **Suraksha** | Har file ki SHA-256 jaanch, app lock, install se pehle fingerprint, bachchon ka mode, chhupi apps, screenshot band karne ka option |
 | **Security aur Health** | 11 scan, saboot ke saath nateeja, Security aur App Health score, history, PDF report |
 | **Madad** | Help, Problem batao, App log, Community, About, Kya naya hai, Privacy policy |

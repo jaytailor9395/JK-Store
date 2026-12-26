@@ -32,10 +32,12 @@ public final class InfoActivity extends PageActivity {
         {"Notification nahi aa rahi?", "Settings me Notifications on karo aur Shaant samay dekho. Battery saver me khabar der se aa sakti hai."},
         {"Khelne ka samay kaise dikhega?", "Game Zone me Permission kholo dabao aur JK Store ko App usage ki permission do. Hisaab sirf phone me rehta hai."},
         {"App pack kya hai?", "Kai apps chuno aur ek link bhejo. Dost link khole ya message copy karke App pack me paste kare, phir Sab install karo dabaye."},
+        {"APK asli hai ya nahi kaise dekhein?", "Home ya My apps par APK check dabao, phir file chuno ya link paste karo. File phone me hi jaanchi jaati hai, kahin bheji nahi jaati."},
         {"Kya JK Store surakshit hai?", "Har file download ke baad jaanchi jaati hai. File zara bhi badli ho to install nahi hoti."},
     };
     /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
     private static final String[][] CHANGES = {
+        {"1.0.7", "APK check ab app ke andar: file asli hai ya nakli, turant pata", "Download link bhi paste karke jaancho, JK Store ka hai ya nahi", "Home aur My apps par alag card, icon dabaye rakhne par bhi"},
         {"1.0.6", "Pehli baar: Continue ke baad seedha home, koi onboarding ya tour nahi", "Neeche ke phone button aur app ke tab ab alag aur saaf", "Home saaf: Namaste, gol nishan, Reels, Game Zone, Mood sab Settings se on karo"},
         {"1.0.5", "Naya icon: safed tile par laal bag", "Naya splash: store ki apps bag me girti hain, bag home ka logo ban jaata hai", "Terms aur Privacy ke poore page, bina internet bhi", "Android 13+ par icon tumhare phone ke rang me"},
         {"1.0.4", "Install popup ab ek hi baar aata hai, 'parse package' ki gadbad theek", "Badi apps ka download ab ek saath 4 raaston se, zyada tez", "Install cancel karne par dobara download nahi"},

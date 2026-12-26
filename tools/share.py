@@ -113,6 +113,37 @@ shot("s14-khaali")
 want("File chuno", "file chunne ka page")
 sh("cmd connectivity airplane-mode disable")
 sh("svc wifi enable; svc data enable")
+# 6. link ki jaanch aur card
+def link(u, why, ok):
+    m = re.search(r'class="android.widget.EditText"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())
+    if not m:
+        bad.append("link ka dabba nahi")
+        return
+    a, b, c, d = map(int, m.groups())
+    sh(f"input tap {(a + c) // 2} {(b + d) // 2}; input keyevent KEYCODE_MOVE_END; input keyevent " + " ".join(["67"] * 110))
+    sh(f"input text '{u}'")
+    time.sleep(1.5)
+    want("Ye link JK Store ka hai. Download ke baad file bhi jaancho." if ok else "Ye JK Store ka link nahi hai. Isse app install mat karo.", why)
+
+
+link("https://github.com/jaytailor9395/JK-Store/releases/download/x/JK-Store.apk", "asli link", True)
+shot("s15-link-asli")
+link("https://github.com/jaytailor9395/JK-Store-x/releases/a.apk", "milta-julta link", False)
+shot("s16-link-nakli")
+link("https://jaytailor9395.github.io.evil.com/a.apk", "nakli website", False)
+sh("input keyevent 111")
+home()
+time.sleep(3)
+find_tap("APK check")
+time.sleep(2)
+want("Tumhari JK app asli hai?", "home ke card se page")
+back()
+time.sleep(1)
+shot("s17-home-card")
+tap_text("My apps")
+time.sleep(2)
+shot("s18-meri-apps")
+want("APK check", "My apps ka card")
 if os.path.exists("tools/extra.py"):
     exec(open("tools/extra.py").read())
 alive()

@@ -768,6 +768,30 @@ public final class MainActivity extends BaseActivity {
         r.addView(c, lp(WRAP, WRAP, 0, 0, 0, 8, 0));
     }
 
+    /** "APK check" ka card: Home aur My apps par, baaki sabse alag rang me. */
+    private void checkCard(int top, int below) {
+        LinearLayout r = row(), m = column();
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(0xFF0E7C86);
+        g.setCornerRadius(dp(24));
+        r.setBackground(new android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), g, g));
+        r.setPadding(dp(16), dp(15), dp(16), dp(15));
+        ImageView i = new ImageView(this);
+        i.setImageResource(R.drawable.ic_shield);
+        i.setImageTintList(ColorStateList.valueOf(0xFF0E7C86));
+        i.setPadding(dp(9), dp(9), dp(9), dp(9));
+        i.setBackground(circle(0xFFFFFFFF));
+        r.addView(i, dp(46), dp(46));
+        TextView a = text("APK check", 18, R.color.ink, true), b = text("File ya link asli hai? Install se pehle jaancho", 14, R.color.ink, false), c = text("›", 26, R.color.ink, false);
+        for (TextView t : new TextView[] {a, b, c}) t.setTextColor(0xFFFFFFFF);
+        m.addView(a);
+        m.addView(b);
+        r.addView(m, lp(0, WRAP, 1, 14, 0, 8, 0));
+        r.addView(c);
+        r.setOnClickListener(v -> { buzz(v); go(new Intent(this, ReceiveActivity.class), v, null, 24, 0xFF0E7C86, 0); });
+        list.addView(r, lp(MATCH, WRAP, 0, 20, top, 20, below));
+    }
+
     private void renderHome() {
         if (prefs().getBoolean("easy", false)) { easyHome(); return; }
         if (shows("mood")) {
@@ -811,6 +835,7 @@ public final class MainActivity extends BaseActivity {
             }
             hs.addView(r);
             list.addView(hs);
+            if (prefs().getBoolean("z_check", true)) checkCard(22, 0);
             App day = Shelf.today();
             if (day != null) list.addView(spotlight(day, "Aaj ki app", Shelf.tone(day.category)), lp(MATCH, WRAP, 0, 20, 24, 20, 0));
             topTen();
@@ -956,6 +981,7 @@ public final class MainActivity extends BaseActivity {
         }
         if (upd.isEmpty() && have.isEmpty()) {
             empty("JK Store ki koi app is phone me nahi mili.");
+            checkCard(12, 0);
             savedApps();
             extras();
             return;
@@ -980,6 +1006,7 @@ public final class MainActivity extends BaseActivity {
         m.addView(text(Lang.f(all == 1 ? "%d app install hai" : "%d apps install hain", all), 14, R.color.muted, false));
         sum.addView(m, lp(0, WRAP, 1, 16, 0, 0, 0));
         list.addView(sum, lp(MATCH, WRAP, 0, 20, 8, 20, 0));
+        checkCard(10, 0);
 
         if (!upd.isEmpty()) updates(upd);
         if (!have.isEmpty()) {

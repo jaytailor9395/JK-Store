@@ -5488,5 +5488,75 @@
 "A poster for your status",
 "स्टेटस पर लगाने वाला पोस्टर",
 "સ્ટેટસ પર મૂકવાનું પોસ્ટર"
+],
+"APK check": [
+"APK check",
+"APK जाँच",
+"APK તપાસ"
+],
+"Tumhari JK app asli hai?": [
+"Is your JK app real?",
+"आपका JK ऐप असली है?",
+"તમારી JK એપ સાચી છે?"
+],
+"Kisi ne APK ya link bheja hai? Install se pehle yahan jaancho.": [
+"Got an APK or a link from someone? Check it here before you install.",
+"किसी ने APK या लिंक भेजा है? इंस्टॉल से पहले यहाँ जाँचें।",
+"કોઈએ APK કે લિંક મોકલી છે? ઇન્સ્ટોલ પહેલાં અહીં તપાસો."
+],
+"Download link jaancho": [
+"Check a download link",
+"डाउनलोड लिंक जाँचें",
+"ડાઉનલોડ લિંક તપાસો"
+],
+"Link yahan paste karo": [
+"Paste the link here",
+"लिंक यहाँ पेस्ट करें",
+"લિંક અહીં પેસ્ટ કરો"
+],
+"Ye link JK Store ka hai. Download ke baad file bhi jaancho.": [
+"This link belongs to JK Store. After downloading, check the file too.",
+"यह लिंक JK Store का है। डाउनलोड के बाद फ़ाइल भी जाँचें।",
+"આ લિંક JK Store ની છે. ડાઉનલોડ પછી ફાઇલ પણ તપાસો."
+],
+"Ye JK Store ka link nahi hai. Isse app install mat karo.": [
+"This is not a JK Store link. Do not install an app from it.",
+"यह JK Store का लिंक नहीं है। इससे ऐप इंस्टॉल न करें।",
+"આ JK Store ની લિંક નથી. એમાંથી એપ ઇન્સ્ટોલ ન કરો."
+],
+"File ya link asli hai? Install se pehle jaancho": [
+"Is the file or link real? Check before you install",
+"फ़ाइल या लिंक असली है? इंस्टॉल से पहले जाँचें",
+"ફાઇલ કે લિંક સાચી છે? ઇન્સ્ટોલ પહેલાં તપાસો"
+],
+"APK ya link asli hai ya nahi, yahan jaancho": [
+"Check here whether an APK or link is real",
+"APK या लिंक असली है या नहीं, यहाँ जाँचें",
+"APK કે લિંક સાચી છે કે નહીં, અહીં તપાસો"
+],
+"APK asli hai ya nahi kaise dekhein?": [
+"How do I check that an APK is real?",
+"APK असली है या नहीं कैसे देखें?",
+"APK સાચી છે કે નહીં કેવી રીતે જોવું?"
+],
+"Home ya My apps par APK check dabao, phir file chuno ya link paste karo. File phone me hi jaanchi jaati hai, kahin bheji nahi jaati.": [
+"Tap APK check on Home or My apps, then choose the file or paste the link. The file is checked on your phone and not sent anywhere.",
+"Home या My apps पर APK जाँच दबाएँ, फिर फ़ाइल चुनें या लिंक पेस्ट करें। फ़ाइल फ़ोन में ही जाँची जाती है, कहीं भेजी नहीं जाती।",
+"Home કે My apps પર APK તપાસ દબાવો, પછી ફાઇલ પસંદ કરો કે લિંક પેસ્ટ કરો. ફાઇલ ફોનમાં જ તપાસાય છે, ક્યાંય મોકલાતી નથી."
+],
+"APK check ab app ke andar: file asli hai ya nakli, turant pata": [
+"APK check is now inside the app: see at once if a file is real",
+"APK जाँच अब ऐप के अंदर: फ़ाइल असली है या नकली, तुरंत पता",
+"APK તપાસ હવે એપની અંદર: ફાઇલ સાચી છે કે નકલી, તરત ખબર"
+],
+"Download link bhi paste karke jaancho, JK Store ka hai ya nahi": [
+"Paste a download link to check if it belongs to JK Store",
+"डाउनलोड लिंक भी पेस्ट करके जाँचें, JK Store का है या नहीं",
+"ડાઉનલોડ લિંક પણ પેસ્ટ કરીને તપાસો, JK Store ની છે કે નહીં"
+],
+"Home aur My apps par alag card, icon dabaye rakhne par bhi": [
+"Its own card on Home and My apps, and when you hold the icon",
+"Home और My apps पर अलग कार्ड, आइकन दबाए रखने पर भी",
+"Home અને My apps પર અલગ કાર્ડ, આઇકન દબાવી રાખો ત્યારે પણ"
 ]
 }

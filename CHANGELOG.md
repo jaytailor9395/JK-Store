@@ -1,3 +1,8 @@
+JK Store 1.0.7
+- APK check ab app ke andar: file asli hai ya nakli, turant pata
+- Download link bhi paste karke jaancho, JK Store ka hai ya nahi
+- Home aur My apps par alag card, icon dabaye rakhne par bhi
+
 JK Store 1.0.6
 - Pehli baar: Continue ke baad seedha home, koi onboarding ya tour nahi
 - Neeche ke phone button aur app ke tab ab alag aur saaf

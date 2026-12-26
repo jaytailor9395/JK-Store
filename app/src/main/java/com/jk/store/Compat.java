@@ -155,15 +155,15 @@ final class Compat {
         shortcuts(c);
     }
 
-    /** Icon dabaye rakhne par: Search, My apps, Update all. */
+    /** Icon dabaye rakhne par: Search, My apps, Update all, APK check. */
     static void shortcuts(android.app.Activity c) {
         if (Build.VERSION.SDK_INT < 25) return;
         android.content.pm.ShortcutManager m = c.getSystemService(android.content.pm.ShortcutManager.class);
         if (m == null) return;
-        String[] to = {"search", "mine", "all"}, name = {"Search", "My apps", "Update all"};
-        int[] icon = {R.drawable.ic_s_search, R.drawable.ic_s_apps, R.drawable.ic_s_update};
+        String[] to = {"search", "mine", "all", "file"}, name = {"Search", "My apps", "Update all", "APK check"};
+        int[] icon = {R.drawable.ic_s_search, R.drawable.ic_s_apps, R.drawable.ic_s_update, R.drawable.ic_s_check};
         java.util.List<android.content.pm.ShortcutInfo> all = new java.util.ArrayList<>();
-        for (int i = 0; i < 3; i++) all.add(new android.content.pm.ShortcutInfo.Builder(c, to[i]).setShortLabel(Lang.t(name[i])).setRank(i)
+        for (int i = 0; i < to.length; i++) all.add(new android.content.pm.ShortcutInfo.Builder(c, to[i]).setShortLabel(Lang.t(name[i])).setRank(i)
                 .setActivity(new android.content.ComponentName(c, FACES[face(c)])).setIcon(android.graphics.drawable.Icon.createWithResource(c, icon[i]))
                 .setIntent(new Intent(Intent.ACTION_VIEW).setClass(c, JumpActivity.class).putExtra("to", to[i])).build());
         try {

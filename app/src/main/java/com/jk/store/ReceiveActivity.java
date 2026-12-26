@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/** Dost se bina internet aayi APK: jaanch, phir JK Store se hi install. */
+/** APK ya link asli hai ya nahi: jaanch, phir JK Store se hi install. Dost se bina internet aayi file bhi yahin. */
 public final class ReceiveActivity extends PageActivity {
     /** Bahar se khuli file; kholne wali screen band ho jaaye tab bhi padhi ja sake. */
     static ParcelFileDescriptor waiting;
@@ -25,7 +25,7 @@ public final class ReceiveActivity extends PageActivity {
     private Origin.Result got;
     private TextView live;
 
-    @Override String title() { return "Dost se aayi app"; }
+    @Override String title() { return "APK check"; }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -137,6 +137,9 @@ public final class ReceiveActivity extends PageActivity {
         if (!a.supported()) { centre(text(Lang.f("%s is phone par nahi chalegi.", a.name), 15, R.color.muted, false), 0); return; }
         body.addView(verifyButton(a), lp(MATCH, dp(48), 0, 28, 0, 28, 0));
         centre(text("Internet nahi lagega.", 13, R.color.muted, false), 10);
+        TextView b = button("Doosri file chuno", false);
+        b.setOnClickListener(v -> { buzz(v); choose(); });
+        body.addView(b, lp(MATCH, WRAP, 0, 28, 14, 28, 0));
     }
 
     private void wrong() {
@@ -166,11 +169,48 @@ public final class ReceiveActivity extends PageActivity {
     }
 
     private void how() {
-        centre(text("Dost ne Quick Share ya Bluetooth se app bheji hai? JK Store use jaanch kar install karega.", 16, R.color.muted, false), 14);
+        middle(new Lively.Seal(this), 84, 18);
+        centre(text("Tumhari JK app asli hai?", 23, R.color.ink, true), 14);
+        centre(text("Kisi ne APK ya link bheja hai? Install se pehle yahan jaancho.", 16, R.color.muted, false), 6);
         TextView b = button("File chuno", true);
         b.setOnClickListener(v -> { buzz(v); choose(); });
         body.addView(b, lp(MATCH, WRAP, 0, 28, 20, 28, 0));
         centre(text("File aksar Downloads ya Quick Share folder me hoti hai.", 13, R.color.muted, false), 10);
+        link();
+    }
+
+    /** Link kholta nahi, sirf uska pata milata hai. */
+    private void link() {
+        heading("Download link jaancho");
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setHint("https://");
+        e.setContentDescription(Lang.t("Link yahan paste karo"));
+        e.setSingleLine(true);
+        e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        e.setTextSize(16);
+        e.setTextColor(col(R.color.ink));
+        e.setHintTextColor(col(R.color.muted));
+        e.setBackground(box(R.color.surface, 14));
+        e.setPadding(dp(16), 0, dp(16), 0);
+        body.addView(e, lp(MATCH, dp(54), 0, 20, 0, 20, 0));
+        TextView say = text("Link yahan paste karo", 15, R.color.muted, false);
+        say.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        body.addView(say, lp(MATCH, WRAP, 0, 20, 10, 20, 20));
+        e.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int c, int d) {}
+            @Override public void onTextChanged(CharSequence s, int a, int c, int d) {}
+            @Override public void afterTextChanged(android.text.Editable x) {
+                String s = x.toString().trim();
+                boolean ask = !s.matches("(?s).*\\S\\.\\S{2,}.*"), ok = !ask && Origin.ours(s);
+                say.setText(Lang.t(ask ? "Link yahan paste karo" : ok ? "Ye link JK Store ka hai. Download ke baad file bhi jaancho." : "Ye JK Store ka link nahi hai. Isse app install mat karo."));
+                say.setPadding(ask ? 0 : dp(16), ask ? 0 : dp(14), ask ? 0 : dp(16), ask ? 0 : dp(14));
+                say.setTextColor(ask ? col(R.color.muted) : 0xFFFFFFFF);
+                android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+                g.setCornerRadius(dp(16));
+                g.setColor(ok ? 0xFF1B7447 : 0xFFB3261E);
+                say.setBackground(ask ? null : g);
+            }
+        });
     }
 
     private void choose() {

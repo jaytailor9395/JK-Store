@@ -96,5 +96,20 @@ final class Origin {
         return false;
     }
 
+    /** Link JK Store ka hai? Sirf https, aur sirf JK ke GitHub ya website ka pata. Link khulta nahi. */
+    static boolean ours(String link) {
+        try {
+            java.net.URI u = new java.net.URI(link.matches("(?i)[a-z][a-z0-9+.-]*:.*") ? link : "https://" + link);
+            java.util.List<String> repo = android.net.Uri.parse(BuildConfig.BASE_URL).getPathSegments(); // naam, repo, main
+            if (!"https".equalsIgnoreCase(u.getScheme()) || u.getHost() == null || u.getRawUserInfo() != null || u.getPort() != -1 || repo.size() < 2) return false;
+            String host = u.getHost().toLowerCase(java.util.Locale.US), raw = u.getRawPath() == null ? "" : u.getRawPath(), mine = "/" + repo.get(0) + "/" + repo.get(1) + "/";
+            if (raw.contains("%") || (raw + "/").contains("/../") || raw.contains("\\")) return false;
+            if (host.equals(repo.get(0).toLowerCase(java.util.Locale.US) + ".github.io")) return true;
+            return host.equals("github.com") && (raw + "/").startsWith(mine + "releases/") || host.equals("raw.githubusercontent.com") && raw.startsWith(mine + "main/");
+        } catch (java.net.URISyntaxException e) {
+            return false;
+        }
+    }
+
     private Origin() {}
 }

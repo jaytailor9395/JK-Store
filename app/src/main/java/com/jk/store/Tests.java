@@ -251,7 +251,7 @@ final class Tests {
         see("skip", g, "Version chhodna", "Update wali app me Ye version mat dikhao, update gayab ho");
         see("old", g, "Purana version", "Version history se purana lagao, pehle data mitne ki baat bataye");
         see("offshare", g, "Bina internet bhejna", "Share se Bina internet bhejo, teen kadam dikhein, Quick Share khule");
-        see("offget", g, "Dost se aayi app", "Settings > Madad se file chuno, jaanch ho kar Install aaye");
+        see("offget", g, "APK check", "Home ya My apps ke card se file chuno, jaanch ho kar Install aaye. Link paste karo, asli ya nahi bataye");
         see("verify", g, "JK Store se verify", "Bahar se lagi app ka page kholo, verify dabao, patti hat jaaye");
         see("saver", g, "Data saver", "Mobile data par on karo, nayi photo na aaye");
         see("beta", g, "Beta tester club", "On karo, beta version wali app par Beta version likha aaye");

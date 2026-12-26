@@ -27,7 +27,7 @@ public final class SettingsActivity extends PageActivity {
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
             "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast",
-            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode", "z_story", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon"};
+            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode", "z_check", "z_story", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon"};
 
     private final SettingsActivity a = this;
     private LinearLayout group;
@@ -173,6 +173,7 @@ public final class SettingsActivity extends PageActivity {
         toggle("Mood", "Mood se app dhoondho", "z_mood", false, this::home);
         toggle("App pack", "Kai apps ek link me dost ko", "z_pack", false, this::home);
         toggle("Meri top 5", "Status par lagane wala poster", "z_top", false, this::home);
+        toggle("APK check", "File ya link asli hai? Install se pehle jaancho", "z_check", true, this::home);
         toggle("Aane wali", "Jaldi aane wali apps aur vote", "z_soon", false, this::home);
         group("Mahaul");
         toggle("Mausam", "Mahine ke hisaab se baarish, kohra aur dhoop", "weather", true, this::home);
@@ -200,7 +201,7 @@ public final class SettingsActivity extends PageActivity {
         page(InfoActivity.COMMUNITY, "WhatsApp, Telegram, Discord aur baaki");
         rate();
         setting("JK Store share karo", "App ki file dost ko bhejo", arrow(), v -> share());
-        setting("Dost se aayi app lagao", "Bina internet aayi file jaanch kar install", arrow(), v -> go(new Intent(a, ReceiveActivity.class), v, null, 18, col(R.color.surface), 0));
+        setting("Dost se aayi app lagao", "APK ya link asli hai ya nahi, yahan jaancho", arrow(), v -> go(new Intent(a, ReceiveActivity.class), v, null, 18, col(R.color.surface), 0));
     }
 
     private void about() {
