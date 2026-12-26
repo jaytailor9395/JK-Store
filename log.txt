@@ -1,0 +1,42 @@
+POPUP ["Pixel Launcher isn't responding"]
+SDK 34 WEBVIEW ['113.0.5672.136']
+store ['Success']
+A outside ['Success']
+POPUP ["Pixel Launcher isn't responding"]
+A []
+POPUP ["Pixel Launcher isn't responding"]
+B 1.0.0 from store ['Success']
+POPUP ["Pixel Launcher isn't responding"]
+POPUP ["Pixel Launcher isn't responding"]
+START ['Starting: Intent { cmp=com.jk.ludo/.MainActivity }', 'Status: ok', 'LaunchState: COLD', 'Activity: com.jk.ludo/.MainActivity']
+front ['com.jk.ludo/.MainActivity']
+front ['com.jk.ludo/.MainActivity']
+front ['com.jk.ludo/.MainActivity']
+front ['com.jk.ludo/.MainActivity']
+front ['com.jk.ludo/.MainActivity']
+front ['com.jk.ludo/.MainActivity']
+front ['com.jk.ludo/.MainActivity']
+front ['com.jk.ludo/.MainActivity']
+B []
+C updated ['Success']
+LEFT THE GAME after update ['com.google.android.apps.nexuslauncher/.NexusLauncherActivity']
+TAP Custom
+TAP 5 min
+NOT FOUND Start with one token out
+NOT FOUND Two dice
+NOT FOUND Capture backwards
+NOT FOUND Magic squares
+D rounds 78 seconds 463
+D ['JK Ludo', 'Back', 'Original Ludo', 'Sound effects', 'Rules', '\xa0', 'Computer 1', '\xa0', 'Computer 2', 'P', 'Roll dice', 'Player', '\xa0', 'Computer 3', 'Roll dice', "Tap a player's picture to switch between player and computer."]
+E ['JK Ludo', 'Back', 'Play in a room', 'Room code', '550703', 'Share code', 'Players 2/4', 'EmuJay34', 'Waiting for player', 'Waiting for player', 'Computer', 'Mitesh', 'Waiting for player', 'Waiting for player', 'Computer', 'Game mode', 'Original', 'Custom', 'Start game']
+SERVER wss://broker.emqx.io:8084/mqtt connected
+SERVER wss://broker.hivemq.com:8884/mqtt connected
+ROOM on wss://broker.emqx.io:8084/mqtt human:EmuJay34 open: open: open:
+ROOM on wss://broker.hivemq.com:8884/mqtt human:EmuJay34 open: open: open:
+ROOM on wss://broker.emqx.io:8084/mqtt human:EmuJay34 open: human:Mitesh open:
+ROOM on wss://broker.hivemq.com:8884/mqtt human:EmuJay34 open: human:Mitesh open:
+
+F offline []
+ALIVE 16975
+CRASH ['12-26 08:29:23.367  6105  6117 E AndroidRuntime: FATAL EXCEPTION: UiAutomation']
+JS ['(1)] "Uncaught ReferenceError: jkTime is not defined", source: file:///android_asset/gate.html?update (1)']
