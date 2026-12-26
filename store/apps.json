@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 43,
+   "downloads": 45,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -95,7 +95,7 @@
   },
   {
    "package": "com.jk.cargame",
-   "name": "JK Car Game",
+   "label": "JK Car Game",
    "versionCode": 11,
    "versionName": "1.0.10",
    "minSdk": 24,
@@ -110,12 +110,12 @@
    ],
    "size": 121263281,
    "sha256": "8b76e7592b2c99c7f65e83ccacc7ea5787d943639b0f1022355b56d8554e10af",
-   "label": "JK Car Game",
+   "name": "JK Car Game",
    "assetId": 947264120,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.10/JK-Car-Game.apk",
    "updated": "2026-12-26T15:52:17Z",
    "whatsNew": "All new sound.\r\n\r\n- Horns, trains, rain, thunder, animals, footsteps and many engines now come from real recordings\r\n- Each kind of vehicle has its own engine sound\r\n- Four new songs: Drive, Garba, Night and Tapi. Choose one in Settings, or keep All\r\n- Birds by day, crickets at night, cows and dogs near you\r\n- Rain on the roof when you are inside a vehicle\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are.",
-   "downloads": 126,
+   "downloads": 133,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -412,7 +412,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.3/JK-Ludo.apk",
    "updated": "2026-12-26T15:49:33Z",
    "whatsNew": "New in JK Ludo 1.0.3\r\n\r\n- New capture animations: smash, push and spin, with slow motion close to home\r\n- 3D dice, stars at home, winners' podium and match summary\r\n- Pause and resume, and custom pause limits\r\n- Room chat with ready messages, and mute\r\n- 24 pictures with colours and frames\r\n- A moving demo of every rule\r\n- Rules of the running game on one button\r\n- 4 board designs, bigger board view, shapes on tokens\r\n- Press and hold a token to see where it lands\r\n- Computer speed: slow, normal, fast\r\n- Now in Hindi too\r\n\r\nSaved games stay.",
-   "downloads": 49,
+   "downloads": 57,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -498,7 +498,7 @@
     "offline"
    ],
    "icon": "store/com.jk.ludo/icon.png?v=2d017a60",
-   "video": "store/com.jk.ludo/trailer.mp4?v=3aefa3e5",
+   "video": "store/com.jk.ludo/trailer.mp4?v=c835dfd6",
    "screenshots": [
     "store/com.jk.ludo/screenshots/1.jpg?v=509c1c28",
     "store/com.jk.ludo/screenshots/2.jpg?v=e2ff7a52",
