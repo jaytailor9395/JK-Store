@@ -1,14 +1,14 @@
 {
- "time": "2026-12-26T10:47:49Z",
- "commit": "8857f61",
- "files": 255,
+ "time": "2026-12-26T11:05:29Z",
+ "commit": "fea3c75",
+ "files": 262,
  "checks": [
   {
    "id": "secret",
    "name": "Hardcoded secret aur key",
    "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "255 files dekhi, koi secret nahi",
+   "evidence": "262 files dekhi, koi secret nahi",
    "fix": ""
   },
   {
@@ -184,7 +184,7 @@
    "name": "Dependency ki jaani hui kamzoriyan",
    "status": "PASS",
    "severity": "HIGH",
-   "evidence": "App me 3 library. Build tool AGP 8.7.3: OSV database me kuch nahi",
+   "evidence": "App me 4 library. Build tool AGP 8.7.3: OSV database me kuch nahi",
    "fix": ""
   },
   {
@@ -208,7 +208,7 @@
    "name": "Third-party SDK",
    "status": "WARN",
    "severity": "INFO",
-   "evidence": "androidx.media3:media3-exoplayer:1.4.1, androidx.media3:media3-exoplayer-hls:1.4.1, androidx.media3:media3-ui:1.4.1",
+   "evidence": "androidx.media3:media3-exoplayer:1.4.1, androidx.media3:media3-exoplayer-hls:1.4.1, androidx.media3:media3-ui:1.4.1, androidx.core:core-splashscreen:1.0.1",
    "fix": ""
   },
   {
