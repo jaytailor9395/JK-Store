@@ -5,7 +5,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { api: [29, 33, 35] } }
+    strategy: { fail-fast: false, matrix: { api: [31, 33, 34, 35] } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: |
