@@ -245,7 +245,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.0/JK-Ludo.apk",
    "updated": "2026-12-25T19:03:35Z",
    "whatsNew": "First release of JK Ludo.\r\n- Original Ludo rules, and a Custom mode with 8 rules to turn on or off\r\n- Computer at Easy, Hard and Master level\r\n- 2 to 4 on one phone: choose a player, a computer or an empty seat for each colour\r\n- Rooms: send a 6 digit code and play on your own phones\r\n- Every game saves by itself, with backup and restore\r\n- 22 festival themes, own music and sounds\r\n- English and Gujarati",
-   "downloads": 0,
+   "downloads": 1,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -308,7 +308,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.2/JK-Store.apk",
    "updated": "2026-12-25T18:34:40Z",
    "whatsNew": "- Trailer have app na page par j chale\r\n- Wi-Fi par jate chalu, awaaz vagar\r\n- Awaaz, aagal-pachhal ane full screen button\r\n- Settings ma trailer jate chalu ke bandh",
-   "downloads": 32,
+   "downloads": 33,
    "history": [
     {
      "package": "com.jk.store",
