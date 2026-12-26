@@ -2,7 +2,7 @@
  "apps": [
   {
    "package": "com.jk.calculator",
-   "name": "JK Calculator",
+   "label": "JK Calculator",
    "versionCode": 1,
    "versionName": "1.0.0",
    "minSdk": 24,
@@ -16,12 +16,12 @@
    ],
    "size": 6199531,
    "sha256": "6e1967287d8a7bd636e2287d2c1775edc2e96b4390aa9f4c509906d835961cdd",
-   "label": "JK Calculator",
+   "name": "JK Calculator",
    "assetId": 944495369,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.0/JK-Calculator.apk",
    "updated": "2026-12-26T04:45:09Z",
    "whatsNew": "- First version: 100 calculators in one app\r\n- Loan EMI, GST, income tax, gold, tailoring, land and more\r\n- Scientific keys, history and dark look\r\n- Solve from photo, speak to calculate\r\n- Small calculator on top of other apps\r\n- Photo vault with PIN\r\n- No ads, no login",
-   "downloads": 0,
+   "downloads": 2,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -83,7 +83,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.8/JK-Car-Game.apk",
    "updated": "2026-12-26T03:51:58Z",
    "whatsNew": "What is new in 1.0.8\r\n\r\n- JK Pass: 30 days, 30 levels, free for everybody\r\n- First season: Uttarayan\r\n- 3 tasks every day and 1 big task every week\r\n- Store: colours, stickers, wheels, neon light, horns, clothes, caps, glasses and dances\r\n- See everything in 3D before you buy\r\n- New things for your home and your pet\r\n- 4 offers every day and a free gift every day\r\n- Send gifts to a friend on the same Wi-Fi\r\n- New vehicle at level 30: JK Maidan 4x4\r\n- Only coins of the game, never real money",
-   "downloads": 73,
+   "downloads": 75,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -398,6 +398,49 @@
    "deltaKey": "72c045fc01a7-4d467c83a544"
   },
   {
+   "package": "com.jk.player",
+   "name": "JK Player",
+   "versionCode": 1,
+   "versionName": "1.0.0",
+   "minSdk": 24,
+   "abis": [],
+   "permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.INTERNET",
+    "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   ],
+   "size": 3794082,
+   "sha256": "39316cb8e0cae2fa34aff9a9d34e17944ad4fbfe24a7d36cfc10e4f374e7e676",
+   "label": "JK Player",
+   "assetId": 944554750,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.0/JK-Player.apk",
+   "updated": "2026-12-26T05:02:33Z",
+   "whatsNew": "JK Player 1.0.0",
+   "downloads": 0,
+   "history": [
+    {
+     "package": "com.jk.player",
+     "label": "JK Player",
+     "whatsNew": "JK Player 1.0.0",
+     "updated": "2026-12-26T05:02:33Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.0/JK-Player.apk",
+     "assetId": 944554750,
+     "versionCode": 1,
+     "versionName": "1.0.0",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+     ],
+     "size": 3794082,
+     "sha256": "39316cb8e0cae2fa34aff9a9d34e17944ad4fbfe24a7d36cfc10e4f374e7e676"
+    }
+   ],
+   "screenshots": []
+  },
+  {
    "package": "com.jk.store",
    "label": "JK Store",
    "versionCode": 4,
@@ -424,7 +467,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.3/JK-Store.apk",
    "updated": "2026-12-26T04:42:52Z",
    "whatsNew": "- Reels: badhi app na trailer full screen\r\n- Game Zone: ketlu ramya, phone ni haalat, aaram ni yaad\r\n- Mood thi app shodho\r\n- App pack: ghani app ek link ma dost ne\r\n- Meri top 5 card, status mate\r\n- Update pahela juo shu navu chhe\r\n- Jagya khali karo, story ane biju ghanu",
-   "downloads": 46,
+   "downloads": 50,
    "history": [
     {
      "package": "com.jk.store",
