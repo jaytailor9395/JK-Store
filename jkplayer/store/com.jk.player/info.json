@@ -1,0 +1,8 @@
+{
+  "name": "JK Player",
+  "developer": "JK",
+  "category": "Entertainment",
+  "summary": "Play your own m3u / m3u8 playlists",
+  "description": "Add your own playlist with a name and a link, then watch its channels.\n\nCategories, search, favourites and recently watched.\n\nFull screen player with next and previous.\n\nWorks on mobile data only, with VPN turned off. Rooted phones are not supported.\n\nJK Player has no channels of its own. Add only links that you have the right to watch.",
+  "tags": ["video"]
+}

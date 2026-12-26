@@ -1,0 +1,106 @@
+"""Emulator par JK Player chalavi ne screenshot ane trailer banave. Channel badha ahiya j banela test video che."""
+import os, re, subprocess, time, functools, threading, http.server
+
+PKG = "com.jk.player"
+OUT = "shots"
+os.makedirs(OUT + "/screenshots", exist_ok=True)
+os.makedirs("/tmp/www", exist_ok=True)
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+def run(*a, **k): return subprocess.run(a, check=True, capture_output=True, **k).stdout
+def adb(*a): return run("adb", *a)
+def sh(cmd): return adb("shell", cmd).decode()
+
+CHANNELS = [("Demo One", "Demo", "0x7a1f10", "0xe0662b"), ("Demo Two", "Demo", "0x0f3d6e", "0x2bb0e0"),
+            ("Nature Test", "Test", "0x0f5132", "0x8ac926"), ("Music Test", "Test", "0x3c1361", "0xd1495b")]
+lines = ["#EXTM3U"]
+for i, (name, group, a, b) in enumerate(CHANNELS):
+    os.makedirs(f"/tmp/www/{i}", exist_ok=True)
+    run("ffmpeg", "-y", "-f", "lavfi", "-i", f"gradients=s=1280x720:c0={a}:c1={b}:d=90:speed=0.02:r=25",
+        "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "90",
+        "-vf", f"drawtext=fontfile={FONT}:text='{name}':fontsize=96:fontcolor=white:x=(w-tw)/2:y=(h-th)/2",
+        "-c:v", "libx264", "-profile:v", "baseline", "-pix_fmt", "yuv420p", "-g", "50", "-c:a", "aac",
+        "-hls_time", "4", "-hls_playlist_type", "vod", f"/tmp/www/{i}/index.m3u8")
+    lines.append(f'#EXTINF:-1 group-title="{group}",{name}\n{i}/index.m3u8')
+open("/tmp/www/list.m3u", "w").write("\n".join(lines) + "\n")
+server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), functools.partial(http.server.SimpleHTTPRequestHandler, directory="/tmp/www"))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+
+def xml():
+    for _ in range(5):
+        try:
+            sh("uiautomator dump /sdcard/u.xml")
+            return sh("cat /sdcard/u.xml")
+        except subprocess.CalledProcessError:
+            time.sleep(2)
+    raise SystemExit("uiautomator dump nathi thatu")
+
+def tap(text):
+    for _ in range(10):
+        m = re.search(r'(?:text|content-desc)="' + re.escape(text) + r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())
+        if m:
+            x1, y1, x2, y2 = map(int, m.groups())
+            sh(f"input tap {(x1+x2)//2} {(y1+y2)//2}")
+            time.sleep(1.5)
+            return
+        time.sleep(1)
+    raise SystemExit("screen par na malyu: " + text)
+
+def want(text):
+    for _ in range(10):
+        if text in xml(): return
+        time.sleep(1)
+    shot("fail")
+    raise SystemExit("screen par na dekhayu: " + text)
+
+def shot(name): open(f"{OUT}/screenshots/{name}.png", "wb").write(adb("exec-out", "screencap", "-p"))
+
+adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk")
+sh("settings put secure immersive_mode_confirmations confirmed")
+sh("svc wifi disable; svc data enable")
+time.sleep(10)
+sh(f"am start -W -n {PKG}/.MainActivity")
+want("Playlist umero")
+rec = subprocess.Popen(["adb", "shell", "screenrecord --bit-rate 8000000 --time-limit 170 /sdcard/r.mp4"])
+tap("+ Playlist umero")
+tap("Naam"); sh("input text My%sList")
+tap("URL (http / https)"); sh("input text http://10.0.2.2:8000/list.m3u")
+sh("input keyevent 111"); time.sleep(1)
+shot("1")
+tap("SAVE")
+want("My List")
+shot("2")
+tap("My List")
+want("4 channel")
+shot("3")
+tap("Demo Two")
+time.sleep(8)
+shot("4")
+sh("input keyevent 4"); time.sleep(2)
+want("Demo One")
+m = re.search(r'text="Demo One"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())
+x1, y1, x2, y2 = map(int, m.groups())
+sh(f"input swipe {(x1+x2)//2} {(y1+y2)//2} {(x1+x2)//2} {(y1+y2)//2} 900")
+want("★ Demo One")
+shot("5")
+sh("pkill -INT screenrecord"); rec.wait(); time.sleep(3)
+adb("pull", "/sdcard/r.mp4", "/tmp/r.mp4")
+# WiFi chalu karo etle block thavu joiye
+sh("svc wifi enable; cmd wifi connect-network AndroidWifi open")
+want("fakt mobile data")
+shot("wifi-block")
+os.rename(f"{OUT}/screenshots/wifi-block.png", f"{OUT}/wifi-block.png")
+
+def card(path, big, small):
+    run("ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=0xC8321A:s=720x1280:r=30:d=2.5", "-vf",
+        f"drawtext=fontfile={FONT}:text='{big}':fontsize=90:fontcolor=white:x=(w-tw)/2:y=(h-th)/2-50,"
+        f"drawtext=fontfile={FONT}:text='{small}':fontsize=36:fontcolor=white:x=(w-tw)/2:y=(h)/2+60",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", path)
+
+card("/tmp/a.mp4", "JK Player", "Your playlists, one place")
+card("/tmp/z.mp4", "JK Player", "Get it on JK Store")
+run("ffmpeg", "-y", "-i", "/tmp/a.mp4", "-i", "/tmp/r.mp4", "-i", "/tmp/z.mp4", "-filter_complex",
+    "[1:v]fps=30,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,setpts=PTS/1.4,format=yuv420p[m];"
+    "[0:v][m][2:v]concat=n=3:v=1[v]", "-map", "[v]", "-c:v", "libx264", "-crf", "26", "-movflags", "+faststart", f"{OUT}/trailer.mp4")
+server.shutdown()
+print("OK")
