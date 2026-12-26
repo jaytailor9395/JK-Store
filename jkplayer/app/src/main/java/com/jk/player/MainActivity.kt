@@ -64,7 +64,7 @@ class MainActivity : GuardedActivity() {
                 })
                 list.emptyView = empty
             }, FrameLayout.LayoutParams(-1, -1))
-            addView(fab, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.END).apply {
+            addView(fab, FrameLayout.LayoutParams(Ui.dp(this@MainActivity, 56), Ui.dp(this@MainActivity, 56), Gravity.BOTTOM or Gravity.END).apply {
                 val m = Ui.dp(this@MainActivity, 20); setMargins(0, 0, m, m)
             })
         })
