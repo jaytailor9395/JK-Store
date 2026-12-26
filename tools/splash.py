@@ -113,7 +113,15 @@ clean()
 film("pehli", 8, launch)
 until("Continue") or bad.append("pehli baar Continue nahi")
 shot("s10-pehli")
-spot = [(int(m[0]) + int(m[2])) // 2 for m in re.findall(r'text="Privacy Policy"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())[:1]] + [(int(m[1]) + int(m[3])) // 2 for m in re.findall(r'text="Privacy Policy"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())[:1]]
+spot = None
+for _ in range(6):
+    m = re.search(r'text="Privacy Policy"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())
+    if m:
+        a, b, c, d = map(int, m.groups())
+        spot = (a + c) // 2, (b + d) // 2
+        break
+    time.sleep(1)
+print("LINK:", spot)
 for t, w in ((TERMS, "Sevaa kya hai"), ("Privacy Policy", "Seedhi baat")):
     tap_text(t) or bad.append(t + " link nahi")
     time.sleep(3)
@@ -141,14 +149,16 @@ shot("s13-home-bina-internet")
 # --- 3. dobara: Continue nahi, 2 second, phir home
 sh(f"am force-stop {PKG}")
 film("dobara", 7, launch)
+until("My apps")
 x = xml()
 if 'text="Continue"' in x or 'text="My apps"' not in x:
     bad.append("dobara khulne par home nahi")
 shot("s20-dobara")
 sh(f"am force-stop {PKG}")  # splash ke beech link: jagah pehle dekhi hui hai
 launch()
-for _ in range(14):
-    time.sleep(.25)
+for _ in range(30):
+    if PKG not in sh("dumpsys window | grep mCurrentFocus"):
+        continue  # abhi launcher hai: wahan mat dabao
     sh(f"input tap {spot[0]} {spot[1]}")
     if "InfoActivity" in sh("dumpsys activity activities | grep -m3 -i resumed"):
         time.sleep(3)

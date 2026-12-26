@@ -171,7 +171,7 @@ if m:
         sh("cmd statusbar expand-notifications")
         time.sleep(2)
         shot("12b-notification")
-        if "JK Car Game download ho rahi hai" not in sh("dumpsys notification --noredact").split("mArchive")[0] and "JK Car Game download ho gayi" not in sh("dumpsys notification --noredact"):
+        if not re.search("JK Car Game download ho (rahi hai|gayi)", sh("dumpsys notification --noredact").split("mArchive")[0]):  # ek hi baar padho: beech me badal sakti hai
             bad.append("chalte download ki notification nahi")
         sh("cmd statusbar collapse")
         for i in range(60):

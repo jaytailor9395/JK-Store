@@ -134,7 +134,7 @@ final class Intro extends FrameLayout {
         v.setMinHeight((int) (44 * d));
         v.setPadding((int) (10 * d), 0, (int) (10 * d), 0);
         v.setOnClickListener(x -> {
-            if (gone >= 0 || paused) return;
+            if (gone >= 0 || paused || x.getAlpha() < .5f) return;
             paused = true; // wapas aane par yahin se aage
             a.startActivity(new Intent(a, InfoActivity.class).putExtra("page", page));
         });

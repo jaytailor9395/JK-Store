@@ -82,7 +82,7 @@ public final class JKSplash extends FrameLayout {
             v.setMinHeight((int) (44 * d));
             v.setGravity(Gravity.CENTER);
             v.setPadding((int) (10 * d), 0, (int) (10 * d), 0);
-            v.setOnClickListener(x -> { if (gone < 0 && !paused) { paused = true; links.open(v == privacy); } });
+            v.setOnClickListener(x -> { if (gone < 0 && !paused && v.getAlpha() > .5f) { paused = true; links.open(v == privacy); } });
         }
         agree = text("By continuing, you agree to the Terms & Conditions and Privacy Policy", 14);
         agree.setGravity(Gravity.CENTER);
