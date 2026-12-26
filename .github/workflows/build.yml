@@ -44,9 +44,10 @@ jobs:
           v=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' app/build.gradle)
           cp app/build/outputs/apk/release/app-release.apk JK-Store.apk
           tag="jk-store-$v"
+          awk 'NR>1 && /^JK Store /{exit} /^- /' CHANGELOG.md > "$RUNNER_TEMP/notes.md" # sirf is version ki lines
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" JK-Store.apk --clobber
           else
-            gh release create "$tag" JK-Store.apk --title "JK Store $v" --notes-file CHANGELOG.md
+            gh release create "$tag" JK-Store.apk --title "JK Store $v" --notes-file "$RUNNER_TEMP/notes.md"
           fi
           gh workflow run catalog.yml --ref main
