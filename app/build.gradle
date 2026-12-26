@@ -42,4 +42,10 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
     lint { checkReleaseBuilds false }
+    sourceSets { debug { java.srcDir "$buildDir/kit/java"; res.srcDir "$buildDir/kit/res" } }
 }
+
+// kit/splash wahi file, bas package badal kar, test build me: kit toote to test turant bataye.
+tasks.register("kitJava", Copy) { from "$rootDir/kit/splash/JKSplash.java"; into "$buildDir/kit/java/com/jk/store"; filter { it.replaceFirst("package com.jk.yourapp;.*", "package com.jk.store;") } }
+tasks.register("kitRes", Copy) { from "$rootDir/kit/splash/jk_store_logo.png"; into "$buildDir/kit/res/drawable-nodpi" }
+preBuild.dependsOn "kitJava", "kitRes"

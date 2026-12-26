@@ -216,4 +216,23 @@ time.sleep(2)
 q = sh(f"cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}") if SDK >= 26 else "IconFlag"
 if "IconFlag" not in q or "IconRed" in q:
     bad.append("chuna hua icon badal gaya: " + q[:200])
+
+# --- 6. baaki JK apps ka kit
+kit = f"am start -n {PKG}/com.jk.store.KitActivity"
+film("kit-pehli", 6, lambda: sh(kit))
+until("Continue") or bad.append("kit: Continue nahi")
+shot("s60-kit")
+tap_text("Privacy Policy")
+time.sleep(3)
+want("Seedhi baat", "kit ka link")
+sh("input keyevent 4")
+time.sleep(2)
+film("kit-aage", 5, lambda: tap_text("Continue") or bad.append("kit: wapas aakar Continue nahi"))
+want("KIT HOME", "kit ke baad home")
+if 'text="Continue"' in xml():
+    bad.append("kit: splash hata nahi")
+sh(f"am force-stop {PKG}")
+film("kit-dobara", 6, lambda: sh(kit))
+if 'text="Continue"' in xml() or "KIT HOME" not in xml():
+    bad.append("kit: dobara theek nahi")
 finish()
