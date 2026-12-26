@@ -79,6 +79,11 @@ final class Images {
         byte[] b = bytes(c, url);
         Bitmap raw = BitmapFactory.decodeByteArray(b, 0, b.length);
         if (raw == null) throw new IOException("photo nahi khuli");
+        return round(raw, px);
+    }
+
+    private static Bitmap round(Bitmap raw, int px) {
+        if (raw == null) return null;
         Bitmap out = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
         android.graphics.Canvas k = new android.graphics.Canvas(out);
         android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.FILTER_BITMAP_FLAG);
@@ -90,6 +95,20 @@ final class Images {
         k.drawRoundRect(0, 0, px, px, px * .22f, px * .22f, p);
         return out;
     }
+
+    /** Sirf phone me rakhi photo, internet nahi; na ho to null. Peeche wale thread par. */
+    static Bitmap saved(Context c, String url, int px) {
+        File f = file(c, url);
+        if (!f.exists()) return null;
+        try (FileInputStream in = new FileInputStream(f)) {
+            byte[] b = Catalog.read(in);
+            return round(BitmapFactory.decodeByteArray(b, 0, b.length), px);
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    static Bitmap packed(Context c, int id, int px) { return round(BitmapFactory.decodeResource(c.getResources(), id), px); }
 
     private static final long DAY = 24 * 60 * 60 * 1000L;
 
@@ -137,8 +156,10 @@ final class Images {
         return n == 0 ? 0 : 0xFF000000 | (int) (rgb[best][0] / n) << 16 | (int) (rgb[best][1] / n) << 8 | (int) (rgb[best][2] / n);
     }
 
+    private static File file(Context c, String url) { return new File(dir(c), Integer.toHexString(url.hashCode()) + "-" + url.length()); }
+
     private static byte[] bytes(Context c, String url) throws IOException {
-        File f = new File(dir(c), Integer.toHexString(url.hashCode()) + "-" + url.length());
+        File f = file(c, url);
         boolean have = f.exists();
         if (!have && saving(c)) throw new IOException("data saver");
         if (!have || !saving(c) && System.currentTimeMillis() - f.lastModified() > DAY) {

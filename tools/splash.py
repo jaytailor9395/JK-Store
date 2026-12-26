@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Naya splash har haal me, aur JK Store ka khud purane version (1.0.4) se naye par jaana."""
+import hashlib, json, os, re, subprocess, sys, time
+from phone import *
+
+SDK = int(sh("getprop ro.build.version.sdk"))
+NEW = "app/build/outputs/apk/debug/app-debug.apk"
+CODE = int(re.search(r"versionCode (\d+)", open("app/build.gradle").read()).group(1))
+TERMS = "Terms &amp; Conditions"
+
+
+def film(name, sec, act):
+    rec = subprocess.Popen(["adb", "shell", f"screenrecord --time-limit {sec} --bit-rate 12000000 /sdcard/f.mp4"])
+    time.sleep(1)
+    act()
+    rec.wait()
+    adb("pull", "/sdcard/f.mp4", f"shots/{name}.mp4")
+
+
+def launch():
+    sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
+
+
+def clean():
+    sh(f"pm clear {PKG}")
+    sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
+    sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
+    time.sleep(2)
+
+
+def until(text, n=12):
+    for _ in range(n):
+        if f'text="{text}"' in xml():
+            return True
+        time.sleep(1)
+    return False
+
+
+def pages():
+    for i in range(3):
+        time.sleep(2.2)
+        tap_text("Next" if i < 2 else "Shuru karo") or bad.append("onboarding ruki")
+
+
+def tour():
+    time.sleep(4)
+    for _ in range(9):
+        if not (tap_text("Next") or tap_text("Done")):
+            break
+        time.sleep(1.2)
+    popup()
+
+
+if "again" in sys.argv:
+    time.sleep(60)
+    adb("wait-for-device")
+    adb("uninstall", PKG)
+sh("settings put secure install_non_market_apps 1")
+
+# --- 1. JK Store khud ko update kare: 1.0.4 ka asli code -> naya version, usi key se
+old = "/tmp/old"
+if not os.path.exists(old):
+    subprocess.run("git fetch -q --depth 60 origin main && git worktree add -f /tmp/old 27b4f14 && cd /tmp/old && gradle :app:assembleDebug --no-daemon -q", shell=True, check=True)
+print(adb("install", "-r", old + "/" + NEW).stdout.decode())
+adb("logcat", "-G", "16M")
+adb("logcat", "-c")
+adb("logcat", "-b", "crash", "-c")
+sh("svc wifi disable; svc data disable; cmd connectivity airplane-mode enable")  # list badle nahi, file phone me hi hai
+sh(f"run-as {PKG} mkdir -p shared_prefs cache/dl files")
+sh(f"run-as {PKG} chmod 771 shared_prefs cache files")
+adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=b'<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n<int name="terms" value="2" />\n<boolean name="tour" value="true" />\n<boolean name="asked" value="true" />\n<string name="name">Jay</string>\n<int name="color" value="2" />\n</map>\n')
+apk = open(NEW, "rb").read()
+me = {"package": PKG, "name": "JK Store", "versionCode": CODE, "versionName": "naya", "minSdk": 24, "size": len(apk), "sha256": hashlib.sha256(apk).hexdigest(), "apk": "https://example.invalid/x.apk"}
+where = re.search(r'File file\(Context c\).*?"([^"]+)"', open("app/src/main/java/com/jk/store/Catalog.java").read(), re.S).group(1)
+adb("shell", f"run-as {PKG} sh -c 'cat > files/{where}'", input=json.dumps({"apps": [me]}).encode())
+adb("push", NEW, "/data/local/tmp/n.apk")
+sh(f"chmod 644 /data/local/tmp/n.apk; cat /data/local/tmp/n.apk | run-as {PKG} sh -c 'cat > cache/dl/{PKG}-{CODE}.part'")
+sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
+start()
+sh(f"am start -a android.intent.action.VIEW -d 'jkstore://app?id={PKG}' {PKG}")
+time.sleep(5)
+shot("s01-purana-1.0.4")
+tap_text("Update") or bad.append("1.0.4 me JK Store ka Update button nahi")
+for i in range(25):
+    time.sleep(2)
+    if has(PKG) >= CODE:
+        break
+    if i == 2:
+        shot("s02-popup")
+    for t in ("Update", "UPDATE", "Install", "INSTALL"):
+        if tap_text(t, dialog=True):
+            break
+print("KHUD UPDATE:", has(PKG))
+if has(PKG) != CODE:
+    bad.append("JK Store khud update nahi hua")
+time.sleep(3)
+x = pref("jk")
+if ">Jay<" not in x or 'name="color" value="2"' not in x:
+    bad.append("update ke baad settings gayi")
+sh(f"am force-stop {PKG}")
+launch()
+until("Continue") or bad.append("purane user se naye terms nahi pooche")
+shot("s03-purana-user")
+tap_text("Continue")
+time.sleep(4)
+shot("s04-purana-user-home")
+x = xml()
+if 'text="Next"' in x or 'text="My apps"' not in x:
+    bad.append("purane user ko onboarding dobara")
+
+# --- 2. pehli baar, bina internet
+clean()
+film("pehli", 8, launch)
+until("Continue") or bad.append("pehli baar Continue nahi")
+shot("s10-pehli")
+for t, w in ((TERMS, "Sevaa kya hai"), ("Privacy Policy", "Seedhi baat")):
+    tap_text(t) or bad.append(t + " link nahi")
+    time.sleep(3)
+    want(w, t)
+    want("inoxticjaytailor@gmail.com", t + " me sampark")
+    shot("s11-" + w.split()[0])
+    sh("input keyevent 4")
+    time.sleep(2)
+    if 'text="Continue"' not in xml():
+        bad.append(t + " se wapas aakar splash nahi")
+if 'name="terms"' in pref("jk"):
+    bad.append("bina Continue terms save")
+rotate(True)
+until("Continue") or bad.append("ghumane par Continue gaya")
+shot("s12-aada")
+rotate(False)
+until("Continue")
+film("aage", 9, lambda: (tap_text("Continue"), pages()))
+if 'name="terms"' not in pref("jk"):
+    bad.append("terms save nahi")
+tour()
+time.sleep(2)
+shot("s13-home-bina-internet")
+
+# --- 3. dobara: Continue nahi, 2 second, phir home
+sh(f"am force-stop {PKG}")
+film("dobara", 7, launch)
+x = xml()
+if 'text="Continue"' in x or 'text="My apps"' not in x:
+    bad.append("dobara khulne par home nahi")
+shot("s20-dobara")
+sh(f"am force-stop {PKG}")  # splash ke beech link
+launch()
+for _ in range(6):
+    if tap_text("Privacy Policy"):
+        time.sleep(3)
+        shot("s21-link-beech-me")
+        want("Seedhi baat", "splash ka link")
+        sh("input keyevent 4")
+        time.sleep(5)
+        want("My apps", "link ke baad home")
+        break
+else:
+    print("splash itna tez ki link nahi pakda")
+
+# --- 4. dark, tahevar, chhota phone, kam animation
+sh("cmd uimode night yes")
+sh(f"am force-stop {PKG}")
+film("dark", 7, launch)
+shot("s30-dark")
+sh("cmd uimode night no")
+setp("int", "theme", 2)  # phone light, app dark
+film("app-dark", 6, launch)
+setp("int", "theme", None)
+clean()
+sh("cmd uimode night yes")
+launch()
+until("Continue")
+shot("s31-dark-pehli")
+sh("cmd uimode night no")
+time.sleep(3)
+until("Continue") or bad.append("theme badli to Continue gaya")
+sh("wm size 480x800; wm density 240")
+clean()
+launch()
+until("Continue") or bad.append("chhote phone par Continue nahi")
+shot("s40-chhota")
+sh("wm size 800x480")
+time.sleep(4)
+shot("s41-chhota-aada")
+tap_text("Continue") or bad.append("chhoti aadi screen par Continue nahi dabta")
+sh("wm size reset; wm density reset")
+time.sleep(3)
+clean()
+for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+    sh(f"settings put global {k} 0")
+launch()
+until("Continue") or bad.append("bina animation Continue nahi")
+shot("s50-bina-animation")
+tap_text("Continue")
+pages()
+tour()
+sh(f"am force-stop {PKG}")
+start()
+want("My apps", "bina animation dobara")
+shot("s51-bina-animation-home")
+sh("settings put global animator_duration_scale 1; settings put global window_animation_scale 1; settings put global transition_animation_scale 1")
+print("JANK:", " | ".join(re.findall(r"(?:Total frames rendered|Janky frames|90th percentile)[^\n]*", sh(f"dumpsys gfxinfo {PKG}"))[:3]))
+sh("cmd connectivity airplane-mode disable; svc wifi enable; svc data enable")
+
+# --- 5. icon: launcher me naya, chune hue icon ko mat badlo
+sh(f"pm disable {PKG}/com.jk.store.IconRed; pm enable {PKG}/com.jk.store.IconFlag")
+adb("install", "-r", NEW)
+time.sleep(2)
+q = sh(f"cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}") if SDK >= 26 else "IconFlag"
+if "IconFlag" not in q or "IconRed" in q:
+    bad.append("chuna hua icon badal gaya: " + q[:200])
+finish()

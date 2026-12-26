@@ -90,7 +90,7 @@ public final class GameActivity extends BaseActivity {
         Field(GameActivity a) {
             super(a);
             this.a = a;
-            bag = new Bag(a.col(R.color.brand));
+            bag = new Bag();
             d = getResources().getDisplayMetrics().density;
             for (int i = 0; i < tones.length; i++) tones[i] = a.getColor(INK[i]);
             setFocusable(true);
@@ -127,9 +127,8 @@ public final class GameActivity extends BaseActivity {
             pop = Math.max(0, pop - dt * 4);
             if (live && a.start.getVisibility() != VISIBLE) step(now, dt, w, h, base, s);
             for (Drop q : all) paint(c, q);
-            p.setColor(a.col(R.color.brand));
             float sx = 1 + .12f * pop, sy = 1 - .1f * pop;
-            c.drawRoundRect(x - s / 2 * sx, base + s / 2 - s * sy, x + s / 2 * sx, base + s / 2, s * .24f, s * .24f, p);
+            Bag.tile(c, p, x - s / 2 * sx, base + s / 2 - s * sy, x + s / 2 * sx, base + s / 2, getResources().getDisplayMetrics().density);
             bag.draw(c, x, base, s * 1.5f, sx, sy, 8 * pop);
             if (live && a.start.getVisibility() != VISIBLE && !paused || dt == 0 && live) { paused = false; postInvalidateOnAnimation(); }
         }

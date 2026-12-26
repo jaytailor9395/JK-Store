@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Purane Android ka pehla pal: Android 12+ ke system splash jaisa hi, safed gole me icon -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/brand" />
-    <item android:drawable="@drawable/ic_fg" android:width="288dp" android:height="288dp" android:gravity="center" />
+    <item android:drawable="@color/splash" />
+    <item android:width="160dp" android:height="160dp" android:gravity="center"><shape android:shape="oval"><solid android:color="@color/tile" /></shape></item>
+    <item android:drawable="@drawable/ic_fg" android:width="240dp" android:height="240dp" android:gravity="center" />
 </layer-list>

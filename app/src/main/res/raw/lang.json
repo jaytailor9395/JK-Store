@@ -469,21 +469,6 @@
 "नियम और शर्तें",
 "નિયમો અને શરતો"
 ],
-"Maine terms padh liye, main sehmat hoon": [
-"I have read the terms and I agree",
-"मैंने शर्तें पढ़ लीं, मैं सहमत हूँ",
-"મેં શરતો વાંચી છે, હું સહમત છું"
-],
-"Agree and continue": [
-"Agree and continue",
-"सहमत हूँ, आगे बढ़ें",
-"સહમત છું, આગળ વધો"
-],
-"Pehle terms par tick karo": [
-"Tick the box first",
-"पहले शर्तों पर टिक करें",
-"પહેલાં શરતો પર ટિક કરો"
-],
 "JK Store se tum JK ki apps download, install aur update kar sakte ho. Install se pehle Android tumse permission leta hai.": [
 "JK Store lets you download, install and update JK apps. Android asks for your permission before installing.",
 "JK Store से आप JK के ऐप डाउनलोड, इंस्टॉल और अपडेट कर सकते हैं। इंस्टॉल से पहले Android आपसे अनुमति लेता है।",
@@ -502,7 +487,7 @@
 "Rating aur review": [
 "Ratings and reviews",
 "रेटिंग और रिव्यू",
-"રેટિંગ અને રિવ્યુ"
+"રેટિંગ અને રિવ્યૂ"
 ],
 "Review dena zaroori nahi. Doge to star, text aur naam (agar likho) sabko dikhega aur Google Firebase par rahega, ek anjaan ID ke saath. Apna review kabhi bhi badal ya hata sakte ho. Gaali, spam ya kisi ki niji jaankari mat likho; aise review hataye ja sakte hain.": [
 "Reviews are optional. If you write one, the stars, text and name (if you give one) are visible to everyone and stored on Google Firebase with an anonymous ID. You can change or delete your review at any time. Do not post abuse, spam or anyone's private information; such reviews may be removed.",
@@ -525,19 +510,19 @@
 "યોગ્ય ઉપયોગ"
 ],
 "Store ya iski apps ko gair-kanooni kaam ke liye use mat karo, aur bina permission badal kar aage mat baanto.": [
-"Do not use the store or its apps for anything illegal, and do not modify and redistribute them without permission.",
-"स्टोर या इसके ऐप को ग़ैर-क़ानूनी काम के लिए इस्तेमाल न करें, और बिना अनुमति बदलकर आगे न बाँटें।",
-"સ્ટોર કે તેની એપનો ગેરકાયદે કામ માટે ઉપયોગ ન કરો, અને પરવાનગી વગર બદલીને આગળ ન વહેંચો."
+"Do not use the store or its apps for anything illegal, and do not share changed copies without permission.",
+"स्टोर या इसकी ऐप को गैर-कानूनी काम के लिए इस्तेमाल न करें, और बिना अनुमति बदलकर आगे न बाँटें।",
+"સ્ટોર કે તેની એપનો ગેરકાયદે કામ માટે ઉપયોગ ન કરો, અને પરવાનગી વિના બદલીને આગળ ન વહેંચો."
 ],
 "Zimmedari": [
-"Liability",
+"Responsibility",
 "ज़िम्मेदारी",
 "જવાબદારી"
 ],
 "Apps jaisi hain waisi di jaati hain. Koi app kabhi band ho sakti hai ya badal sakti hai. Kanoon se mile tumhare adhikar bane rehte hain.": [
-"Apps are provided as they are. Any app may change or stop at any time. Your rights under the law still apply.",
-"ऐप जैसे हैं वैसे दिए जाते हैं। कोई भी ऐप कभी बंद हो सकता है या बदल सकता है। क़ानून से मिले आपके अधिकार बने रहते हैं।",
-"એપ જેવી છે તેવી અપાય છે. કોઈ પણ એપ ક્યારેય બંધ થઈ શકે કે બદલાઈ શકે છે. કાયદાએ આપેલા તમારા અધિકાર ચાલુ રહે છે."
+"Apps are provided as they are. An app can change or stop at any time. Your rights under the law stay as they are.",
+"ऐप जैसी हैं वैसी दी जाती हैं। कोई ऐप कभी बंद हो सकती है या बदल सकती है। कानून से मिले आपके अधिकार बने रहते हैं।",
+"એપ જેવી છે તેવી આપવામાં આવે છે. કોઈ એપ ગમે ત્યારે બંધ થઈ કે બદલાઈ શકે. કાયદાથી મળેલા તમારા અધિકાર કાયમ રહે છે."
 ],
 "Badlav": [
 "Changes",
@@ -5263,5 +5248,190 @@
 "No second download if you cancel an install",
 "इंस्टॉल कैंसल करने पर दोबारा डाउनलोड नहीं",
 "ઇન્સ્ટોલ કૅન્સલ કરો તો ફરી ડાઉનલોડ નહીં"
+],
+"Sevaa kya hai": [
+"What the service is",
+"सेवा क्या है",
+"સેવા શું છે"
+],
+"JK Store se tum JK ki apps dekh, download, install aur update kar sakte ho. Istemal muft hai aur account ki zaroorat nahi.": [
+"JK Store lets you browse, download, install and update apps made by JK. It is free and needs no account.",
+"JK Store से आप JK की ऐप देख, डाउनलोड, इंस्टॉल और अपडेट कर सकते हैं। इस्तेमाल मुफ़्त है और अकाउंट की ज़रूरत नहीं।",
+"JK Store થી તમે JK ની એપ જોઈ, ડાઉનલોડ, ઇન્સ્ટોલ અને અપડેટ કરી શકો છો. ઉપયોગ મફત છે અને એકાઉન્ટની જરૂર નથી."
+],
+"Install aur update": [
+"Installs and updates",
+"इंस्टॉल और अपडेट",
+"ઇન્સ્ટોલ અને અપડેટ"
+],
+"Pehli baar install par Android tumse poochta hai. Auto update on ho to JK Store se lagi apps Wi-Fi par khud update ho sakti hain; Android 12 aur upar ye bina poochhe bhi ho sakta hai. Settings me ise band kar sakte ho.": [
+"Android asks you before the first install. With auto update on, apps installed by JK Store can update by themselves on Wi-Fi; on Android 12 and later this can happen without asking. You can turn it off in Settings.",
+"पहली बार इंस्टॉल पर Android आपसे पूछता है। ऑटो अपडेट चालू हो तो JK Store से लगी ऐप Wi-Fi पर खुद अपडेट हो सकती हैं; Android 12 और ऊपर यह बिना पूछे भी हो सकता है। Settings में इसे बंद कर सकते हैं।",
+"પહેલી વાર ઇન્સ્ટોલ કરતાં Android તમને પૂછે છે. ઑટો અપડેટ ચાલુ હોય તો JK Store થી લાગેલી એપ Wi-Fi પર જાતે અપડેટ થઈ શકે; Android 12 અને ઉપર આ પૂછ્યા વિના પણ થઈ શકે. Settings માં તેને બંધ કરી શકાય."
+],
+"Internet ka kharch": [
+"Internet use",
+"इंटरनेट का खर्च",
+"ઇન્ટરનેટનો ખર્ચ"
+],
+"List, photo, trailer aur apps internet se aate hain. Mobile data par iska kharch tumhare network plan se katta hai.": [
+"The app list, images, trailers and apps come over the internet. On mobile data your network plan pays for it.",
+"सूची, फ़ोटो, ट्रेलर और ऐप इंटरनेट से आते हैं। मोबाइल डेटा पर इसका खर्च आपके नेटवर्क प्लान से कटता है।",
+"યાદી, ફોટા, ટ્રેલર અને એપ ઇન્ટરનેટથી આવે છે. મોબાઇલ ડેટા પર તેનો ખર્ચ તમારા નેટવર્ક પ્લાનમાંથી કપાય છે."
+],
+"JK apps ki jaanch": [
+"Checks inside JK apps",
+"JK ऐप की जाँच",
+"JK એપની તપાસ"
+],
+"Kuch JK apps tabhi khulti hain jab wo JK Store se lagi hon, aur naya version aane par update maangti hain. JK Store khud par ye rok nahi hai.": [
+"Some JK apps open only if JK Store installed them, and ask for the update when a new version is out. JK Store itself has no such limit.",
+"कुछ JK ऐप तभी खुलती हैं जब वे JK Store से लगी हों, और नया वर्शन आने पर अपडेट माँगती हैं। JK Store खुद पर यह रोक नहीं है।",
+"કેટલીક JK એપ JK Store થી લાગેલી હોય તો જ ખૂલે છે, અને નવું વર્ઝન આવે ત્યારે અપડેટ માગે છે. JK Store પોતે આવી રોક રાખતું નથી."
+],
+"Review ki suvidha on ho to sach likho. Gaali, spam ya kisi ki niji jaankari mat likho; aisa review hataya ja sakta hai.": [
+"When reviews are switched on, write honestly. No abuse, spam or anyone's private details; such reviews can be removed.",
+"रिव्यू की सुविधा चालू हो तो सच लिखें। गाली, स्पैम या किसी की निजी जानकारी न लिखें; ऐसा रिव्यू हटाया जा सकता है।",
+"રિવ્યૂની સુવિધા ચાલુ હોય ત્યારે સાચું લખો. ગાળ, સ્પામ કે કોઈની ખાનગી માહિતી ન લખો; એવો રિવ્યૂ હટાવી શકાય છે."
+],
+"Ye terms badle to JK Store khulte waqt tumse ek baar phir Continue poochega.": [
+"If these terms change, JK Store will ask you to tap Continue once more when it opens.",
+"ये शर्तें बदलीं तो JK Store खुलते समय आपसे एक बार फिर Continue पूछेगा।",
+"આ શરતો બદલાય તો JK Store ખૂલતી વખતે તમને એક વાર ફરી Continue પૂછશે."
+],
+"Seedhi baat": [
+"In short",
+"सीधी बात",
+"ટૂંકમાં"
+],
+"JK Store login, phone number ya email nahi maangta. Isme na vigyapan hain, na koi tracking ya bahari library.": [
+"JK Store does not ask for a login, phone number or email. It has no ads, no tracking and no outside libraries.",
+"JK Store लॉगिन, फ़ोन नंबर या ईमेल नहीं माँगता। इसमें न विज्ञापन हैं, न कोई ट्रैकिंग या बाहरी लाइब्रेरी।",
+"JK Store લૉગિન, ફોન નંબર કે ઈમેલ માગતું નથી. તેમાં જાહેરાત, ટ્રૅકિંગ કે બહારની લાઇબ્રેરી નથી."
+],
+"Phone me kya rehta hai": [
+"What stays on your phone",
+"फ़ोन में क्या रहता है",
+"ફોનમાં શું રહે છે"
+],
+"Profile ka naam aur photo, settings, search, lists, points, download ka hisaab aur App log. Ye sab sirf phone me rehta hai aur tabhi bahar jaata hai jab tum khud share karo.": [
+"Your profile name and picture, settings, searches, lists, points, download history and the app log. All of it stays on the phone and leaves only when you share it yourself.",
+"प्रोफ़ाइल का नाम और फ़ोटो, सेटिंग, सर्च, सूचियाँ, पॉइंट, डाउनलोड का हिसाब और ऐप लॉग। यह सब सिर्फ़ फ़ोन में रहता है और तभी बाहर जाता है जब आप खुद शेयर करें।",
+"પ્રોફાઇલનું નામ અને ફોટો, સેટિંગ, સર્ચ, યાદીઓ, પૉઇન્ટ, ડાઉનલોડનો હિસાબ અને ઍપ લૉગ. આ બધું ફક્ત ફોનમાં રહે છે અને તમે જાતે શેર કરો ત્યારે જ બહાર જાય છે."
+],
+"Internet par kahan judta hai": [
+"What it connects to",
+"इंटरनेट पर कहाँ जुड़ता है",
+"ઇન્ટરનેટ પર ક્યાં જોડાય છે"
+],
+"App ki list, photo, trailer aur APK files GitHub se aati hain. Naye version ke liye list background me bhi dekhi jaati hai; kitni baar, ye Settings me chuno. GitHub ko tumhara IP address aur phone ki aam jaankari dikh sakti hai, jaise har website ko dikhti hai.": [
+"The app list, images, trailers and APK files come from GitHub. The list is also checked in the background for new versions; choose how often in Settings. GitHub can see your IP address and basic phone details, as any website can.",
+"ऐप की सूची, फ़ोटो, ट्रेलर और APK फ़ाइलें GitHub से आती हैं। नए वर्शन के लिए सूची बैकग्राउंड में भी देखी जाती है; कितनी बार, यह Settings में चुनें। GitHub को आपका IP पता और फ़ोन की आम जानकारी दिख सकती है, जैसे हर वेबसाइट को दिखती है।",
+"એપની યાદી, ફોટા, ટ્રેલર અને APK ફાઇલ GitHub થી આવે છે. નવા વર્ઝન માટે યાદી બૅકગ્રાઉન્ડમાં પણ તપાસાય છે; કેટલી વાર, તે Settings માં પસંદ કરો. GitHub ને તમારું IP સરનામું અને ફોનની સામાન્ય માહિતી દેખાઈ શકે, જેમ દરેક વેબસાઇટને દેખાય છે."
+],
+"Kaunsi app installed hai, ye sirf phone me dekha jaata hai, taaki Install, Update ya Open sahi dikhe. Ye list kahin bheji nahi jaati. Har file lagne se pehle phone me hi jaanchi jaati hai.": [
+"Which apps are installed is checked only on the phone, to show Install, Update or Open correctly. That list is not sent anywhere. Every file is verified on the phone before it is installed.",
+"कौन-सी ऐप इंस्टॉल है, यह सिर्फ़ फ़ोन में देखा जाता है, ताकि Install, Update या Open सही दिखे। यह सूची कहीं भेजी नहीं जाती। हर फ़ाइल लगने से पहले फ़ोन में ही जाँची जाती है।",
+"કઈ એપ ઇન્સ્ટોલ છે તે ફક્ત ફોનમાં જોવાય છે, જેથી Install, Update કે Open સાચું દેખાય. આ યાદી ક્યાંય મોકલાતી નથી. દરેક ફાઇલ લાગતા પહેલાં ફોનમાં જ તપાસાય છે."
+],
+"Download ki ginti": [
+"Download counts",
+"डाउनलोड की गिनती",
+"ડાઉનલોડની ગણતરી"
+],
+"App ke page par dikhne wali ginti GitHub ka kul jod hai. Kisne download kiya, ye JK Store ko pata nahi chalta.": [
+"The number on an app's page is GitHub's total. JK Store does not learn who downloaded it.",
+"ऐप के पेज पर दिखने वाली गिनती GitHub का कुल जोड़ है। किसने डाउनलोड किया, यह JK Store को पता नहीं चलता।",
+"એપના પેજ પર દેખાતી ગણતરી GitHub નો કુલ સરવાળો છે. કોણે ડાઉનલોડ કર્યું તે JK Store ને ખબર પડતી નથી."
+],
+"Ye suvidha abhi band hai, isliye koi review kahin nahi jaata. On hone par tumhare star, text aur likha hua naam Google Firebase par ek anjaan ID ke saath rahega aur sabko dikhega. Tum use app ke page se badal ya hata sakoge.": [
+"This feature is off right now, so no review is sent anywhere. When it is switched on, your stars, text and the name you type will be stored on Google Firebase under an anonymous ID and shown to everyone. You will be able to edit or delete it from the app's page.",
+"यह सुविधा अभी बंद है, इसलिए कोई रिव्यू कहीं नहीं जाता। चालू होने पर आपके स्टार, टेक्स्ट और लिखा हुआ नाम Google Firebase पर एक अनजान ID के साथ रहेगा और सबको दिखेगा। आप उसे ऐप के पेज से बदल या हटा सकेंगे।",
+"આ સુવિધા હાલ બંધ છે, તેથી કોઈ રિવ્યૂ ક્યાંય જતો નથી. ચાલુ થાય ત્યારે તમારા સ્ટાર, લખાણ અને લખેલું નામ Google Firebase પર એક અજાણી ID સાથે રહેશે અને બધાને દેખાશે. તમે તેને એપના પેજ પરથી બદલી કે હટાવી શકશો."
+],
+"Notification": [
+"Notifications",
+"नोटिफ़िकेशन",
+"નોટિફિકેશન"
+],
+"Naye version, download aur JK ki khabar ki notification phone khud banata hai. Iske liye koi push service nahi hai. Settings me har tarah ki khabar alag se band hoti hai.": [
+"Your phone itself creates the notifications for new versions, downloads and JK news. No push service is used. Each kind can be turned off separately in Settings.",
+"नए वर्शन, डाउनलोड और JK की ख़बर की नोटिफ़िकेशन फ़ोन खुद बनाता है। इसके लिए कोई पुश सर्विस नहीं है। Settings में हर तरह की ख़बर अलग से बंद होती है।",
+"નવા વર્ઝન, ડાઉનલોડ અને JK ના સમાચારની નોટિફિકેશન ફોન જાતે બનાવે છે. તેના માટે કોઈ પુશ સેવા નથી. Settings માં દરેક પ્રકારની ખબર અલગથી બંધ થાય છે."
+],
+"Internet aur network: list aur download. Apps install, update aur hatana: tumhare button dabane par, aur auto update. Installed apps dekhna: sahi button dikhane ke liye. Notification: khabar. Phone chalu hona aur background kaam: update ki jaanch aur chalta download. App usage: sirf tum on karo to, Game Zone ke liye.": [
+"Internet and network: the list and downloads. Installing, updating and removing apps: when you tap a button, and for auto update. Seeing installed apps: to show the right button. Notifications: news. Start-up and background work: update checks and running downloads. App usage: only if you turn it on, for Game Zone.",
+"इंटरनेट और नेटवर्क: सूची और डाउनलोड। ऐप इंस्टॉल, अपडेट और हटाना: आपके बटन दबाने पर, और ऑटो अपडेट। इंस्टॉल ऐप देखना: सही बटन दिखाने के लिए। नोटिफ़िकेशन: ख़बर। फ़ोन चालू होना और बैकग्राउंड काम: अपडेट की जाँच और चलता डाउनलोड। ऐप usage: सिर्फ़ आप चालू करें तो, Game Zone के लिए।",
+"ઇન્ટરનેટ અને નેટવર્ક: યાદી અને ડાઉનલોડ. એપ ઇન્સ્ટોલ, અપડેટ અને હટાવવી: તમે બટન દબાવો ત્યારે, અને ઑટો અપડેટ. ઇન્સ્ટોલ એપ જોવી: સાચું બટન બતાવવા. નોટિફિકેશન: ખબર. ફોન ચાલુ થવો અને બૅકગ્રાઉન્ડ કામ: અપડેટની તપાસ અને ચાલતું ડાઉનલોડ. ઍપ usage: ફક્ત તમે ચાલુ કરો તો, Game Zone માટે."
+],
+"Doosri services": [
+"Other services",
+"दूसरी सेवाएँ",
+"બીજી સેવાઓ"
+],
+"Mic dabane par awaaz tumhare phone ki voice service (jaise Google) samajhti hai; JK Store use record nahi karta. Security scan me phone github.com aur badssl.com se judta hai, bas ye dekhne ke liye ki nakli certificate rukta hai. WhatsApp ya email se bheja message us app ke apne niyam se chalta hai.": [
+"When you tap the mic, your phone's voice service (such as Google) handles the audio; JK Store does not record it. During a security scan the phone contacts github.com and badssl.com, only to see that fake certificates are blocked. A message you send by WhatsApp or email follows that app's own rules.",
+"माइक दबाने पर आवाज़ आपके फ़ोन की वॉइस सेवा (जैसे Google) समझती है; JK Store उसे रिकॉर्ड नहीं करता। सिक्योरिटी स्कैन में फ़ोन github.com और badssl.com से जुड़ता है, बस यह देखने के लिए कि नकली सर्टिफ़िकेट रुकता है। WhatsApp या ईमेल से भेजा संदेश उस ऐप के अपने नियम से चलता है।",
+"માઇક દબાવતાં અવાજ તમારા ફોનની વૉઇસ સેવા (જેમ કે Google) સમજે છે; JK Store તેને રેકોર્ડ કરતું નથી. સિક્યોરિટી સ્કૅનમાં ફોન github.com અને badssl.com સાથે જોડાય છે, ફક્ત એ જોવા કે નકલી સર્ટિફિકેટ અટકે છે. WhatsApp કે ઈમેલથી મોકલેલો સંદેશ તે એપના પોતાના નિયમથી ચાલે છે."
+],
+"Data kaise hataye": [
+"How to delete your data",
+"डेटा कैसे हटाएँ",
+"ડેટા કેવી રીતે હટાવવો"
+],
+"1. Phone ki Settings kholo, Apps me JK Store chuno.\n2. Storage me Clear storage dabao, ya app uninstall karo. Phone me rakha sab kuch turant hat jaata hai.\n3. Kabhi review diya ho to pehle app ke page se use hatao. Na hate to niche wale email par likho.": [
+"1. Open your phone's Settings, then Apps, then JK Store.\n2. Under Storage tap Clear storage, or uninstall the app. Everything kept on the phone is removed at once.\n3. If you ever posted a review, delete it first from the app's page. If that fails, write to the email below.",
+"1. फ़ोन की Settings खोलें, Apps में JK Store चुनें।\n2. Storage में Clear storage दबाएँ, या ऐप अनइंस्टॉल करें। फ़ोन में रखा सब कुछ तुरंत हट जाता है।\n3. कभी रिव्यू दिया हो तो पहले ऐप के पेज से उसे हटाएँ। न हटे तो नीचे वाले ईमेल पर लिखें।",
+"1. ફોનની Settings ખોલો, Apps માં JK Store પસંદ કરો.\n2. Storage માં Clear storage દબાવો, અથવા એપ અનઇન્સ્ટોલ કરો. ફોનમાં રાખેલું બધું તરત હટી જાય છે.\n3. ક્યારેય રિવ્યૂ આપ્યો હોય તો પહેલાં એપના પેજ પરથી હટાવો. ન હટે તો નીચેના ઈમેલ પર લખો."
+],
+"Shuru karo": [
+"Get started",
+"शुरू करें",
+"શરૂ કરો"
+],
+"Aakhri badlav": [
+"Last updated",
+"आख़िरी बदलाव",
+"છેલ્લો ફેરફાર"
+],
+"Sampark": [
+"Contact",
+"संपर्क",
+"સંપર્ક"
+],
+"Privacy Policy": [
+"Privacy Policy",
+"प्राइवेसी पॉलिसी",
+"પ્રાઇવસી પૉલિસી"
+],
+"Banane wala": [
+"Developer",
+"बनाने वाला",
+"બનાવનાર"
+],
+"Android ka bahari code": [
+"Outside code",
+"बाहरी कोड",
+"બહારનો કોડ"
+],
+"Naya icon: safed tile par laal bag": [
+"New icon: a red bag on a white tile",
+"नया आइकन: सफ़ेद टाइल पर लाल बैग",
+"નવો આઇકન: સફેદ ટાઇલ પર લાલ બૅગ"
+],
+"Naya splash: store ki apps bag me girti hain, bag home ka logo ban jaata hai": [
+"New splash: the store's apps drop into the bag, and the bag becomes the home logo",
+"नया स्प्लैश: स्टोर की ऐप बैग में गिरती हैं, बैग होम का लोगो बन जाता है",
+"નવો સ્પ્લૅશ: સ્ટોરની એપ બૅગમાં પડે છે, બૅગ હોમનો લોગો બની જાય છે"
+],
+"Terms aur Privacy ke poore page, bina internet bhi": [
+"Full Terms and Privacy pages, offline too",
+"शर्तों और प्राइवेसी के पूरे पेज, बिना इंटरनेट भी",
+"શરતો અને પ્રાઇવસીના પૂરા પેજ, ઇન્ટરનેટ વિના પણ"
+],
+"Android 13+ par icon tumhare phone ke rang me": [
+"Themed icon in your phone's colours on Android 13+",
+"Android 13+ पर आइकन आपके फ़ोन के रंग में",
+"Android 13+ પર આઇકન તમારા ફોનના રંગમાં"
 ]
 }

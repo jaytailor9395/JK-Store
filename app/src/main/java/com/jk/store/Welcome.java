@@ -4,7 +4,6 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
-import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -14,40 +13,29 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.animation.LinearInterpolator;
 import android.view.animation.PathInterpolator;
-import android.widget.CheckBox;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
 /**
- * Pehli baar ka safar: splash (0) -> 3 onboarding page (1..3) -> terms (4) -> phir se laal screen -> home.
+ * Pehli baar ka safar, splash par Continue ke baad: splash ka bag (0) -> 3 onboarding page (1..3) -> phir se khaali splash -> home.
  * Sab kuch ek number "pos" se chalta hai, isliye ungli se kheencho ya Next dabao, morph kabhi tootta nahi.
  */
 final class Welcome extends FrameLayout {
     /** Terms badlo to ise 1 badha do; tab sabse ek baar dobara poocha jayega. */
-    static final int TERMS_VERSION = 2;
+    static final int TERMS_VERSION = 3;
 
     interface Host {
-        void bars(boolean topRed, boolean bottomRed);
-        void agreed(int iconPx);
+        void done(int iconPx);
     }
 
-    private static final int LAST = 4;
+    private static final int LAST = 3;
     private static final PathInterpolator MOVE = new PathInterpolator(.45f, 0, .1f, 1);
     private static final String[][] PAGES = {
         {"Saari JK apps, ek jagah", "Har app isi bag me milegi. Dhoondho, dekho aur pasand aaye to le lo."},
         {"Ek tap me install", "Install dabao. Download ke baad file ki jaanch hoti hai, phir app phone me aa jaati hai."},
         {"Hamesha naya version", "Naya version aane par notification milegi. Wi-Fi par apps khud bhi update ho sakti hain."},
-    };
-    static final String[][] TERMS = {
-        {"Apps", "JK Store se tum JK ki apps download, install aur update kar sakte ho. Install se pehle Android tumse permission leta hai."},
-        {"Tumhara data", "JK Store tumse number ya email nahi maangta. Profile ka naam sirf phone me rehta hai. Kaunsi app installed hai, ye sirf phone me hi dekha jaata hai, kahin bheja nahi jaata. Download ke waqt hosting service ko IP address jaisi aam jaankari dikh sakti hai."},
-        {"Rating aur review", "Review dena zaroori nahi. Doge to star, text aur naam (agar likho) sabko dikhega aur Google Firebase par rahega, ek anjaan ID ke saath. Apna review kabhi bhi badal ya hata sakte ho. Gaali, spam ya kisi ki niji jaankari mat likho; aise review hataye ja sakte hain."},
-        {"Internet", "Download me tumhara mobile data lag sakta hai. Store naye version dekhne ke liye background me list check karta hai. Auto update sirf Wi-Fi par chalta hai aur Settings me band ho sakta hai."},
-        {"Sahi istemal", "Store ya iski apps ko gair-kanooni kaam ke liye use mat karo, aur bina permission badal kar aage mat baanto."},
-        {"Zimmedari", "Apps jaisi hain waisi di jaati hain. Koi app kabhi band ho sakti hai ya badal sakti hai. Kanoon se mile tumhare adhikar bane rehte hain."},
-        {"Badlav", "Ye terms badle to JK Store tumse dobara poochega."},
     };
 
     private final BaseActivity a;
@@ -59,28 +47,25 @@ final class Welcome extends FrameLayout {
     private final Path path = new Path();
     private final View[] pages = new View[LAST + 1];
     private final TextView skip, next;
-    private final CheckBox agree;
     private final ValueAnimator clock;
     private ValueAnimator mover;
-    private final MadeInIndia made;
-    private float hello;
     private float pos, fillUp, time = 1.5f, box0, top, bottom, ml, mr, skipX;
     private boolean entered, leaving;
     private float downX, downY, downPos;
-    private int lastBars = -1;
+    private final boolean night;
 
     Welcome(BaseActivity a, Host host) {
         super(a);
         this.a = a;
         this.host = host;
         d = getResources().getDisplayMetrics().density;
-        box0 = 288 * d;
+        box0 = 240 * d;
+        night = Intro.night(a);
         brand = a.getColor(R.color.brand);
-        soft = 0xFFFBE6E0;
+        soft = night ? 0xFFFBE6E0 : 0xFFFFFFFF;
         muted = a.col(R.color.line);
         onAccent = a.col(R.color.on_accent);
-        bag = new Bag(brand);
-        made = new MadeInIndia(a, 0xFFFFFFFF, true);
+        bag = new Bag();
         line.setStyle(Paint.Style.STROKE);
         line.setStrokeCap(Paint.Cap.ROUND);
         line.setStrokeJoin(Paint.Join.ROUND);
@@ -99,31 +84,6 @@ final class Welcome extends FrameLayout {
             addView(pages[i + 1] = sc, new LayoutParams(MATCH, MATCH));
         }
 
-        LinearLayout terms = a.column();
-        TextView tt = a.text("Terms & Conditions", 22, R.color.ink, true);
-        tt.setGravity(Gravity.CENTER_VERTICAL);
-        terms.addView(tt, a.lp(MATCH, a.dp(64), 0, 80, 0, 0, 0));
-        LinearLayout list = a.column();
-        for (String[] x : TERMS) {
-            list.addView(a.text(x[0], 16, R.color.ink, true), a.lp(MATCH, WRAP, 0, 0, 18, 0, 0));
-            TextView s = a.text(x[1], 14, R.color.muted, false);
-            s.setLineSpacing(0, 1.25f);
-            list.addView(s, a.lp(MATCH, WRAP, 0, 0, 4, 0, 0));
-        }
-        ScrollView sc = new ScrollView(a);
-        sc.addView(list);
-        sc.setVerticalFadingEdgeEnabled(true);
-        terms.addView(sc, new LinearLayout.LayoutParams(MATCH, 0, 1));
-        agree = new CheckBox(a);
-        agree.setText(Lang.t("Maine terms padh liye, main sehmat hoon"));
-        agree.setTextSize(15);
-        agree.setTextColor(a.col(R.color.ink));
-        agree.setButtonTintList(ColorStateList.valueOf(a.col(R.color.accent)));
-        agree.setMinHeight(a.dp(52));
-        agree.setOnCheckedChangeListener((v, on) -> apply());
-        terms.addView(agree, MATCH, WRAP);
-        addView(pages[LAST] = terms, new LayoutParams(MATCH, MATCH));
-
         skip = a.text("Skip", 15, R.color.muted, true);
         skip.setGravity(Gravity.CENTER);
         skip.setOnClickListener(v -> go(LAST));
@@ -138,7 +98,7 @@ final class Welcome extends FrameLayout {
         clock.setInterpolator(new LinearInterpolator());
         clock.addUpdateListener(x -> {
             time = (float) x.getAnimatedValue();
-            if (pos > 0 && pos < LAST) invalidate(); // terms par kuch hilta nahi, battery bachao
+            if (pos > 0) invalidate();
         });
         apply();
     }
@@ -175,8 +135,7 @@ final class Welcome extends FrameLayout {
         float textLeft = wide() ? panelRight() + 32 * d : ml, textRight = wide() ? 24 * d + a.edge[2] : mr;
         for (int i = 1; i <= LAST; i++) {
             LayoutParams p = (LayoutParams) pages[i].getLayoutParams();
-            if (i == LAST) p.setMargins((int) ml, (int) top + a.dp(20), (int) mr, under);
-            else p.setMargins((int) textLeft, (int) (wide() ? top + 40 * d : panel() + 32 * d), (int) textRight, under);
+            p.setMargins((int) textLeft, (int) (wide() ? top + 40 * d : panel() + 32 * d), (int) textRight, under);
             pages[i].setLayoutParams(p);
         }
         skipX = textLeft - 16 * d;
@@ -193,13 +152,7 @@ final class Welcome extends FrameLayout {
         if (entered) return;
         entered = true;
         if (iconPx > 0) box0 = iconPx;
-        ValueAnimator v = ValueAnimator.ofFloat(0, 1).setDuration(Intro.HELLO); // pehle version aur Made in India
-        v.setInterpolator(new LinearInterpolator());
-        v.addUpdateListener(x -> { hello = (float) x.getAnimatedValue(); invalidate(); });
-        v.addListener(new AnimatorListenerAdapter() {
-            @Override public void onAnimationEnd(Animator x) { go(1); }
-        });
-        v.start();
+        go(1);
     }
 
     boolean entered() { return entered; }
@@ -226,18 +179,14 @@ final class Welcome extends FrameLayout {
         if (leaving) return;
         int now = Math.round(pos);
         if (now < LAST) { go(now + 1); return; }
-        if (!agree.isChecked()) {
-            ObjectAnimator.ofFloat(agree, "translationX", 0, 10 * d, -8 * d, 5 * d, 0).setDuration(320).start();
-            agree.announceForAccessibility(Lang.t("Pehle terms par tick karo"));
-            return;
-        }
         leaving = true;
-        host.bars(true, true);
+        if (mover != null) mover.cancel();
+        pos = LAST;
         ValueAnimator v = ValueAnimator.ofFloat(0, 1).setDuration(520);
         v.setInterpolator(MOVE);
-        v.addUpdateListener(x -> { fillUp = (float) x.getAnimatedValue(); invalidate(); });
+        v.addUpdateListener(x -> { fillUp = (float) x.getAnimatedValue(); apply(); });
         v.addListener(new AnimatorListenerAdapter() {
-            @Override public void onAnimationEnd(Animator x) { host.agreed((int) box0); }
+            @Override public void onAnimationEnd(Animator x) { host.done((int) box0); }
         });
         v.start();
     }
@@ -248,27 +197,24 @@ final class Welcome extends FrameLayout {
     /** pos ke hisaab se text aur button. */
     private void apply() {
         for (int i = 1; i <= LAST; i++) {
-            float al = clamp(1 - 2 * Math.abs(pos - i));
+            float al = clamp(1 - 2 * Math.abs(pos - i)) * clamp(1 - 2.5f * fillUp);
             pages[i].setAlpha(al);
             pages[i].setVisibility(al == 0 ? INVISIBLE : VISIBLE);
             pages[i].setTranslationX((i - pos) * getWidth() * .35f);
         }
-        float in = clamp((pos - .5f) * 2), q = clamp(pos - 3);
+        float in = clamp((pos - .5f) * 2) * clamp(1 - 2.5f * fillUp), q = clamp(pos - 2);
         skip.setAlpha(in * clamp(1 - 2 * q));
         skip.setVisibility(skip.getAlpha() == 0 ? INVISIBLE : VISIBLE);
         next.setAlpha(in);
         next.setTranslationY((1 - in) * 40 * d);
-        next.setText(Lang.t(q > .5f ? "Agree and continue" : "Next"));
-        boolean ready = q < .5f || agree.isChecked();
-        next.setTextColor((ready ? onAccent : a.col(R.color.muted)) & 0xFFFFFF | (int) (255 * Math.abs(2 * q - 1)) << 24);
-        next.setBackground(a.box(ready ? R.color.accent : R.color.line, 14));
+        next.setText(Lang.t(q > .5f ? "Shuru karo" : "Next"));
+        next.setTextColor(onAccent & 0xFFFFFF | (int) (255 * Math.abs(2 * q - 1)) << 24);
+        next.setBackground(a.box(R.color.accent, 14));
         int w = getWidth() == 0 ? a.dp(116) : (int) mix(a.dp(116), getWidth() - ml - mr, q);
         if (next.getLayoutParams().width != w) {
             next.getLayoutParams().width = w;
             next.requestLayout();
         }
-        int bars = (pos < 1.5f ? 1 : 0) | (pos < .6f ? 2 : 0);
-        if (bars != lastBars) { lastBars = bars; host.bars((bars & 1) != 0, (bars & 2) != 0); }
         invalidate();
     }
 
@@ -301,7 +247,7 @@ final class Welcome extends FrameLayout {
                 return new float[] {pl + 24 * d, top + 12 * d, pr - 24 * d, pb, 56 * d, cx, y, 150 * u, cx, ty, 66 * u,
                         cx, ty, 84 * u, 0, cx, y, 0, 60, cx, y, 0, -60};
             }
-            case 3: {
+            default: {
                 float D = Math.min(Math.min(pr - pl - 72 * d, pb - top - 12 * d), 440 * d), y = mid + 6 * d, R = D * .35f;
                 s = new float[] {cx - D / 2, y - D / 2, cx + D / 2, y + D / 2, D / 2, cx, y, D * .56f, cx, y, R,
                         0, 0, 46 * u, 0, 0, 0, 46 * u, 0, 0, 0, 46 * u, 0};
@@ -311,11 +257,6 @@ final class Welcome extends FrameLayout {
                     s[12 + k * 4] = y + R * (float) Math.sin(g);
                 }
                 return s;
-            }
-            default: {
-                float x = ml, y = top + 20 * d, z = 64 * d, bx = x + z / 2, by = y + z / 2;
-                return new float[] {x, y, x + z, y + z, z * Intro.CORNER, bx, by, z * 1.5f, bx, by, 8 * d,
-                        bx, by, 0, 40, bx, by, 0, -40, bx, by, 0, 40};
             }
         }
     }
@@ -330,41 +271,29 @@ final class Welcome extends FrameLayout {
 
     @Override protected void dispatchDraw(Canvas c) {
         float[] s = now();
-        if (!leaving) {
-            stage(c, s);
-            dots(c);
-            float ms = hello * Intro.HELLO, show = Math.min(1, ms / 650), f = clamp((ms - 560) / 620);
-            made.draw(c, getWidth() / 2f, getHeight() - bottom - 28 * d, 1 - (1 - show) * (1 - show), f * f * (3 - 2 * f), ms / 1000, 1 - clamp(pos * 6));
-        }
+        stage(c, s); // jaate waqt yahi manch phail kar poori screen ban jaata hai
+        dots(c);
         super.dispatchDraw(c);
-        if (leaving) { // Agree button uth kar laal parda banta hai, logo beech me aakar usme ghul jaata hai
-            fill.setColor(brand);
-            float w = getWidth(), h = getHeight();
-            float corner = (14 * (1 - fillUp) + 44 * (float) Math.sin(Math.PI * fillUp)) * d;
-            c.drawRoundRect(mix(next.getLeft(), 0, fillUp), mix(next.getTop(), 0, fillUp), mix(next.getRight(), w, fillUp),
-                    mix(next.getBottom(), h, fillUp), corner, corner, fill);
-            float z = mix(32, 96, fillUp) * d;
-            s[0] = s[5] - z; s[1] = s[6] - z; s[2] = s[5] + z; s[3] = s[6] + z; s[4] = 2 * z * Intro.CORNER;
-            stage(c, s);
-        }
     }
 
     private void stage(Canvas c, float[] s) {
-        fill.setColor(brand);
+        float on = Math.min(1, pos) * (1 - fillUp); // 0 = splash ka rang
+        fill.setColor(ActionButton.blend(night ? 0xFF1F1411 : 0xFFFBE6E0, night ? 0xFF3A221B : 0xFFFBE6E0, on));
         c.drawRoundRect(s[0], s[1], s[2], s[3], s[4], s[4], fill);
-        float w1 = clamp(1 - Math.abs(pos - 1)), w2 = clamp(1 - 1.6f * Math.abs(pos - 2)), w3 = clamp(1 - 1.6f * Math.abs(pos - 3));
+        float w1 = clamp(1 - Math.abs(pos - 1)), w2 = clamp(1 - 1.6f * Math.abs(pos - 2)) * (1 - fillUp), w3 = clamp(1 - 1.6f * Math.abs(pos - 3)) * (1 - fillUp);
         float turn = time % 2.8f, done = clamp(turn / 1.7f);
 
         line.setStrokeWidth(5 * d);
+        int ring = night ? 0xF5A524 : 0xC8321A;
         float x = s[8], y = s[9], r = s[10];
         if (w2 > 0) { // download ring
-            line.setColor(0xFFFFFF | (int) (70 * w2) << 24);
+            line.setColor(ring | (int) (70 * w2) << 24);
             c.drawCircle(x, y, r, line);
-            line.setColor(0xFFFFFF | (int) (255 * w2) << 24);
+            line.setColor(ring | (int) (255 * w2) << 24);
             c.drawArc(x - r, y - r, x + r, y + r, -90, 360 * done, false, line);
         }
         if (w3 > 0) { // update ke ghoomte teer
-            line.setColor(0xFFFFFF | (int) (120 * w3) << 24);
+            line.setColor(ring | (int) (120 * w3) << 24);
             for (int k = 0; k < 3; k++) c.drawArc(x - r, y - r, x + r, y + r, -90 + k * 120 + time * 24 + 26, 68, false, line);
         }
         for (int k = 2; k >= 0; k--) {
@@ -374,9 +303,9 @@ final class Welcome extends FrameLayout {
         float ok = w2 * clamp((turn - 1.7f) / .2f) * clamp((2.8f - turn) / .15f);
         if (ok > 0) {
             float bx = x + r * .7f, by = y + r * .7f, z = 17 * d * ok;
-            fill.setColor(0xFFFFFFFF);
+            fill.setColor(0xFF0E7C86);
             c.drawCircle(bx, by, z, fill);
-            line.setColor(brand);
+            line.setColor(0xFFFFFFFF);
             line.setStrokeWidth(3.5f * d * ok);
             path.rewind();
             path.moveTo(bx - z * .4f, by);
@@ -419,7 +348,7 @@ final class Welcome extends FrameLayout {
 
     /** Lamba dot ungli ke saath khisakta hai; terms par gayab. */
     private void dots(Canvas c) {
-        float al = clamp((pos - .5f) * 2) * clamp(1 - 2 * (pos - 3));
+        float al = clamp((pos - .5f) * 2) * clamp(1 - 2 * (pos - 2)) * (1 - fillUp);
         if (al == 0) return;
         float gap = 16 * d, x = (skipX + 72 * d + getWidth() - mr - 116 * d) / 2 - 27 * d, // Skip aur Next ke beech
                  y = getHeight() - bottom - 50 * d, r = 4 * d;

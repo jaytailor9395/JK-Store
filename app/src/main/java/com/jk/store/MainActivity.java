@@ -56,6 +56,8 @@ public final class MainActivity extends BaseActivity {
     private Pull body;
     private List<View> heads;
     private Welcome welcome;
+    private Intro intro;
+    private boolean launched;
     private Tour tour;
     private boolean busy;         // animation ke dauraan list nahi badalti
     private boolean renderLater;
@@ -209,15 +211,48 @@ public final class MainActivity extends BaseActivity {
         heads = Arrays.asList(title, corner);
         body = sc;
         if (Catalog.apps.isEmpty()) Catalog.loadSaved(this);
-        boolean fresh = b == null && Compat.animationsOn() && !locked(this);
-        if (prefs().getInt("terms", 0) < Welcome.TERMS_VERSION) { showWelcome(fresh, b); return; }
-        if (!fresh) { body.post(this::startTour); return; }
-        render(); // apps ki jagah pehle se pata ho, tabhi udkar sahi baithengi
+        boolean fresh = b == null && !locked(this);
+        boolean ask = prefs().getInt("terms", 0) < Welcome.TERMS_VERSION, pages = prefs().getBoolean("pages", prefs().getInt("terms", 0) == 0);
+        if (ask || fresh) splash(ask, pages, fresh);
+        else if (pages) showWelcome(b == null ? 1 : Math.max(1, b.getFloat("page", 1)), 0);
+        else body.post(this::startTour);
+    }
+
+    /** ask: terms par Continue chahiye; pages: aage onboarding; fresh: poora drishya, warna seedha ruka hua. */
+    private void splash(boolean ask, boolean pages, boolean fresh) {
+        render(); // neeche ka home pehle se taiyar
         busy = true;
-        bars(true, true);
-        Intro in = new Intro(this);
-        overlay(in);
-        afterSplash(in::started, px -> play(true, in, px));
+        intro = new Intro(this, ask, pages, false, new Intro.Host() {
+            @Override public void agreed() {
+                android.content.SharedPreferences.Editor e = prefs().edit().putInt("terms", Welcome.TERMS_VERSION).putLong("terms_at", System.currentTimeMillis());
+                if (pages) e.putBoolean("pages", true); // beech me band ho jaaye to agli baar onboarding yahin se
+                e.apply();
+            }
+            @Override public void calm() { settle(); }
+            @Override public void bars(boolean bottomDark) { MainActivity.this.bars(false, bottomDark); }
+            @Override public void end() {
+                Intro old = intro;
+                intro = null;
+                if (pages) showWelcome(0, 1); else ready();
+                if (pages) body.postDelayed(() -> drop(old), 60); else drop(old);
+            }
+        });
+        Intro in = intro;
+        if (fresh && launched) { overlay(in, () -> in.start(0, false, logo, under())); return; } // "Splash dobara dekho"
+        launched = true;
+        if (fresh) { overlay(in); afterSplash(in::started, px -> in.start(px, false, logo, under())); }
+        else overlay(in, () -> in.start(0, true, logo, under()));
+    }
+
+    private List<View> under() { return Arrays.asList(heads.get(0), heads.get(1), pill, body, nav); }
+
+    /** Splash ruka hua hai, tabhi nayi list home par rakh do: morph ke beech me jhatka na lage. */
+    private void settle() {
+        if (!renderLater) return;
+        busy = false;
+        render();
+        busy = true;
+        for (View v : under()) v.setAlpha(0);
     }
 
     private void overlay(View v) { ((ViewGroup) getWindow().getDecorView()).addView(v, MATCH, MATCH); }
@@ -240,31 +275,32 @@ public final class MainActivity extends BaseActivity {
         body.postDelayed(() -> { if (!started.getAsBoolean()) go.accept(0); }, Build.VERSION.SDK_INT >= 31 ? 700 : 120);
     }
 
-    private void play(boolean hello, Intro in, int iconPx) {
-        in.bottomEdge = edge[3];
-        in.start(hello, iconPx, logo, heroIcons, Arrays.asList(heads.get(0), heads.get(1), pill, body, nav),
-                () -> bars(false, false), () -> { drop(in); ready(); });
+    /** Pehli baar: onboarding. Poora hone ke baad kabhi dobara nahi. */
+    private void showWelcome(float page, int how) {
+        busy = false;
+        welcome = new Welcome(this, iconPx -> {
+            prefs().edit().putBoolean("pages", false).apply();
+            Welcome w = welcome;
+            welcome = null;
+            render(); // onboarding ke dauraan list aa chuki hoti hai
+            home(iconPx, () -> drop(w));
+        });
+        Welcome w = welcome;
+        if (how == 0) { overlay(w); w.jump(page); }
+        else overlay(w, () -> w.enter(0));
     }
 
-    /** Pehli baar: onboarding aur terms. "Agree" ke baad kabhi dobara nahi. */
-    private void showWelcome(boolean fresh, Bundle b) {
-        welcome = new Welcome(this, new Welcome.Host() {
-            @Override public void bars(boolean top, boolean bottom) { MainActivity.this.bars(top, bottom); }
-            @Override public void agreed(int iconPx) {
-                prefs().edit().putInt("terms", Welcome.TERMS_VERSION).apply();
-                Welcome w = welcome;
-                welcome = null;
-                if (!Compat.animationsOn()) { drop(w); MainActivity.this.bars(false, false); ready(); return; }
-                render(); // onboarding ke dauraan list aa chuki hoti hai
-                busy = true;
-                Intro in = new Intro(MainActivity.this); // isi laal screen aur bag se aage
-                overlay(in, () -> { play(false, in, iconPx); drop(w); });
-            }
+    /** Khaali splash aur bag se header ke logo tak. */
+    private void home(int iconPx, Runnable covered) {
+        busy = true;
+        Intro[] in = {null};
+        in[0] = new Intro(this, false, false, true, new Intro.Host() {
+            @Override public void agreed() {}
+            @Override public void calm() {}
+            @Override public void bars(boolean bottomDark) { MainActivity.this.bars(false, bottomDark); }
+            @Override public void end() { drop(in[0]); ready(); }
         });
-        overlay(welcome);
-        Welcome w = welcome;
-        if (fresh) afterSplash(w::entered, w::enter);
-        else w.jump(b == null ? 1 : Math.max(1, b.getFloat("page", 1)));
+        overlay(in[0], () -> { in[0].start(iconPx, false, logo, under()); covered.run(); });
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
@@ -322,6 +358,7 @@ public final class MainActivity extends BaseActivity {
         super.onResume();
         if (prefs().getBoolean("tilt", true) && Compat.animationsOn()) tilt.on();
         if (System.currentTimeMillis() - lastRefresh > 60000) refresh();
+        if (intro != null) { intro.resume(); return; } // Terms ya Privacy padh kar wapas
         if (festMoved()) return;
         if (wantSplash) { wantSplash = false; body.post(this::replaySplash); }
         if (wantTour) { wantTour = false; replayTour(); }
@@ -380,11 +417,8 @@ public final class MainActivity extends BaseActivity {
     /** Settings > Festival > Splash dobara dekho. */
     private void replaySplash() {
         pick(HOME);
-        busy = true;
         testBar();
-        bars(true, true);
-        Intro in = new Intro(this);
-        overlay(in, () -> play(true, in, 0));
+        splash(false, false, true);
     }
 
     /** Widget, icon ke shortcut ya QR link se aaye to seedha wahin. */

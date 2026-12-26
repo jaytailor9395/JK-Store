@@ -1,3 +1,9 @@
+JK Store 1.0.5
+- Naya icon: safed tile par laal bag
+- Naya splash: store ki apps bag me girti hain, bag home ka logo ban jaata hai
+- Terms aur Privacy ke poore page, bina internet bhi
+- Android 13+ par icon tumhare phone ke rang me
+
 JK Store 1.0.4
 - Install popup ab ek hi baar aata hai, 'parse package' ki gadbad theek
 - Badi apps ka download ab ek saath 4 raaston se, zyada tez

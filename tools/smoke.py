@@ -5,9 +5,12 @@ from phone import *
 
 
 def onboarding(tag):
-    for i in range(1, 5):
+    shot(f"{tag}-splash")
+    tap_text("Continue") or bad.append(tag + ": Continue nahi mila")
+    time.sleep(3)
+    for i in range(1, 4):
         shot(f"{tag}-page{i}")
-        if i < 4:
+        if i < 3:
             tap_text("Next")
             time.sleep(2.2)
 
@@ -27,21 +30,18 @@ start()
 onboarding("1")
 # ghuma kar: isi jagah se chalna chahiye
 rotate(True)
-shot("2-rotated-terms")
+shot("2-rotated-page")
 sh(f"pm clear {PKG}")
 time.sleep(4)
 start()
 onboarding("3-rotated")
 rotate(False)
 
-tap_text("Agree and continue")  # bina tick: aage nahi jaana chahiye
-time.sleep(1)
-if "terms" in sh(f"run-as {PKG} cat shared_prefs/jk.xml"):
-    bad.append("bina tick ke terms paas ho gaye")
-tap_text("Maine terms padh liye, main sehmat hoon")
-time.sleep(.6)
-shot("4-ticked")
-tap_text("Agree and continue")
+if 'name="tour"' in sh(f"run-as {PKG} cat shared_prefs/jk.xml"):
+    bad.append("onboarding ke bina hi tour ho gaya")
+if "Terms &amp; Conditions" in xml():
+    bad.append("onboarding me terms dobara")
+tap_text("Shuru karo") or bad.append("Shuru karo nahi mila")
 time.sleep(5)
 for i in range(9):
     shot(f"5-tour{i}")
@@ -719,11 +719,8 @@ back()
 part("Jaankari")
 page("About JK Store", "46-about", None, "Developer")
 page("Kya naya hai", "47-news", None, "Version " + re.search(r'versionName "([^"]+)"', open("app/build.gradle").read()).group(1))
-find_tap("Privacy policy")
-time.sleep(1.5)
-shot("41-privacy")
-tap_text("THEEK HAI") or tap_text("Theek hai")
-time.sleep(1)
+page("Privacy Policy", "41-privacy", None, "inoxticjaytailor@gmail.com")
+page("Terms &amp; Conditions", "41a-terms", None, "2026-12-26")
 shot("41b-reset-se-pehle")
 find_tap("Sab reset karo")
 time.sleep(1.5)

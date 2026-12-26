@@ -28,15 +28,6 @@ public final class SettingsActivity extends PageActivity {
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
             "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast",
             "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode"};
-    private static final String[][] PRIVACY = {
-        Welcome.TERMS[1], Welcome.TERMS[2],
-        {"Permissions", "Installed apps dekhne ki permission sirf Install, Update ya Open button dikhane ke liye hai. Notification ki permission kabhi bhi band kar sakte ho."},
-        {"Data hatana", "Phone ka data app uninstall karte hi hat jaata hai. Review app ke page se khud hata sakte ho, uninstall karne se pehle."},
-        {"Voice search", "Mic dabane par awaaz tumhare phone ki voice service (jaise Google) samajhti hai. JK Store awaaz record ya save nahi karta."},
-        {"Suraksha ki jaanch", "Network scan me app expired, self-signed.badssl.com jaisi jaanch wali site se judti hai, bas ye dekhne ke liye ki nakli certificate ruk raha hai. Scan ka nateeja phone me hi rehta hai, jab tak tum report share na karo."},
-        {"App ka istemal aur points", "App usage ki permission tumhare on karne par hi milti hai. Usse sirf JK Store ki apps ka chalna dekha jaata hai. Points, list aur report sab phone me hi rehte hain."},
-        {"App log", "App log sirf phone me rehta hai aur tabhi kahin jaata hai jab tum use share karo. Isme tumhara naam ya review ka text nahi hota."},
-    };
 
     private final SettingsActivity a = this;
     private LinearLayout group;
@@ -210,8 +201,8 @@ public final class SettingsActivity extends PageActivity {
         page(InfoActivity.NEWS, "Har version me kya badla");
         setting("App ka tour", "Phir se dekho", arrow(), v -> { MainActivity.wantTour = true; finish(); });
         group("Niyam");
-        setting("Privacy policy", "Tumhara data kahan rehta hai", arrow(), v -> read("Privacy policy", PRIVACY));
-        setting("Terms & Conditions", "Dobara padho", arrow(), v -> read("Terms & Conditions", Welcome.TERMS));
+        setting("Privacy Policy", "Tumhara data kahan rehta hai", arrow(), v -> info(InfoActivity.PRIVACY, v));
+        setting("Terms & Conditions", "Dobara padho", arrow(), v -> info(InfoActivity.TERMS, v));
         group("Reset");
         setting("Sab reset karo", "Settings pehle jaisi ho jayengi", arrow(), v -> new AlertDialog.Builder(this)
                 .setTitle(Lang.t("Sab reset karo"))
@@ -622,17 +613,5 @@ public final class SettingsActivity extends PageActivity {
         i.setClipData(ClipData.newRawUri("JK Store", u));
         a.startActivity(Intent.createChooser(i, Lang.t("JK Store share karo")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, new android.content.ComponentName[] {new android.content.ComponentName(a, LinkActivity.class)}));
-    }
-
-    private void read(String title, String[][] parts) {
-        LinearLayout c = a.column();
-        c.setPadding(a.dp(24), a.dp(4), a.dp(24), a.dp(8));
-        for (String[] x : parts) {
-            c.addView(a.text(x[0], 16, R.color.ink, true), a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 0, 14, 0, 2));
-            c.addView(a.text(x[1], 14, R.color.muted, false));
-        }
-        ScrollView sc = new ScrollView(a);
-        sc.addView(c);
-        new AlertDialog.Builder(a).setTitle(Lang.t(title)).setView(sc).setPositiveButton(Lang.t("Theek hai"), null).show();
     }
 }

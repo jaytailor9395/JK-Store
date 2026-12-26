@@ -18,6 +18,7 @@ import android.widget.TextView;
 
 /** About, Help, Community, Kya naya hai, Problem batao: sab ek hi tarah ke page. */
 public final class InfoActivity extends PageActivity {
+    static final String TERMS = "Terms & Conditions", PRIVACY = "Privacy Policy";
     static final String ABOUT = "About JK Store", HELP = "Help aur documentation", COMMUNITY = "Community",
             NEWS = "Kya naya hai", REPORT = "Problem batao";
 
@@ -35,6 +36,7 @@ public final class InfoActivity extends PageActivity {
     };
     /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
     private static final String[][] CHANGES = {
+        {"1.0.5", "Naya icon: safed tile par laal bag", "Naya splash: store ki apps bag me girti hain, bag home ka logo ban jaata hai", "Terms aur Privacy ke poore page, bina internet bhi", "Android 13+ par icon tumhare phone ke rang me"},
         {"1.0.4", "Install popup ab ek hi baar aata hai, 'parse package' ki gadbad theek", "Badi apps ka download ab ek saath 4 raaston se, zyada tez", "Install cancel karne par dobara download nahi"},
         {"1.0.3", "Reels: har app ka trailer poori screen par", "Home ke banner par trailer aur kone wala chhota player", "Update se pehle dekho kya naya hai, photo me", "Game Zone: hafte ka samay, phone ki haalat aur aaram ki yaad", "Mood se app dhoondho", "Pehle se pata: app tumhare phone par chalegi ya nahi", "Kai apps ek saath hatao, jagah khali karo", "App pack: kai apps ek link me dost ko", "Meri top 5 ka card, status ke liye", "Story, aane wali apps aur vote", "Bronze se Diamond tak level"},
         {"1.0.2", "Trailer app ke page par hi chalta hai, poori screen ka button bhi", "Trailer khud chale ya nahi: Settings me chuno"},
@@ -80,6 +82,8 @@ public final class InfoActivity extends PageActivity {
             case COMMUNITY: community(); break;
             case NEWS: news(); break;
             case REPORT: report(); break;
+            case TERMS: legal(Legal.TERMS); break;
+            case PRIVACY: legal(Legal.PRIVACY); break;
             default: about();
         }
     }
@@ -147,6 +151,14 @@ public final class InfoActivity extends PageActivity {
         pair(cr, "Kolam ki lakeer", "Bharat ki paramparik rangoli");
         pair(cr, "Bahari library", "Koi nahi, sirf Android");
 
+        LinearLayout law = row();
+        TextView tc = button(TERMS, false), pp = button(PRIVACY, false);
+        tc.setOnClickListener(v -> info(TERMS, v));
+        pp.setOnClickListener(v -> info(PRIVACY, v));
+        law.addView(tc, lp(0, WRAP, 1, 0, 0, 6, 0));
+        law.addView(pp, lp(0, WRAP, 1, 6, 0, 0, 0));
+        body.addView(law, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
+
         LinearLayout go = row();
         TextView a = button("Community", false), b = button("Problem batao", false);
         a.setOnClickListener(v -> info(COMMUNITY, v));
@@ -155,6 +167,27 @@ public final class InfoActivity extends PageActivity {
         go.addView(b, lp(0, WRAP, 1, 6, 0, 0, 0));
         body.addView(go, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
         body.addView(new MadeInIndia.Strip(this), lp(MATCH, WRAP, 0, 0, 28, 0, 8));
+    }
+
+    // ---------------------------------------------------------------- terms, privacy
+
+    private void legal(String[][] parts) {
+        LinearLayout top = card();
+        pair(top, "Banane wala", Legal.DEVELOPER);
+        pair(top, "Sampark", Catalog.email.isEmpty() ? Legal.EMAIL : Catalog.email);
+        pair(top, "Aakhri badlav", Legal.UPDATED);
+        for (String[] x : parts) {
+            LinearLayout c = card();
+            head(c, x[0]);
+            TextView t = text(x[1], 15, R.color.muted, false);
+            t.setLineSpacing(0, 1.3f);
+            c.addView(t, MATCH, WRAP);
+        }
+        LinearLayout cr = card();
+        head(cr, "Credits");
+        pair(cr, "Idea aur store", Legal.DEVELOPER);
+        pair(cr, "Code aur design", Lang.f("%s, Claude AI ki madad se", Legal.DEVELOPER));
+        pair(cr, "Bahari library", "Koi nahi, sirf Android");
     }
 
     // ---------------------------------------------------------------- help

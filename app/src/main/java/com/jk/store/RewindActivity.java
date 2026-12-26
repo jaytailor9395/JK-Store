@@ -96,7 +96,7 @@ public final class RewindActivity extends BaseActivity {
         Story(BaseActivity a, Runnable turned) {
             super(a);
             this.turned = turned;
-            bag = new Bag(TONE[0]);
+            bag = new Bag();
             d = getResources().getDisplayMetrics().density;
             year = Ledger.month(0).substring(0, 4);
             v = Ledger.year(a, year);
@@ -164,6 +164,8 @@ public final class RewindActivity extends BaseActivity {
             float up = (1 - e) * 40 * d;
             if (n == 0 || n == PAGES - 1) {
                 float s = (n == 0 ? 130 : 84) * d * (.6f + .4f * e), y = n == 0 ? h * .36f : h * .17f;
+                p.setAlpha(255);
+                Bag.tile(c, p, w / 2 - s / 2, y - s / 2, w / 2 + s / 2, y + s / 2, d);
                 bag.draw(c, w / 2, y, s * 1.5f, 1, 1, 3 * (float) Math.sin(Math.min(t, 40) * 3));
             }
             int a = (int) (255 * e), a2 = (int) (235 * e2);

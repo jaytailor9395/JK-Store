@@ -9,6 +9,9 @@
     <color name="accent_soft">#FBE6E0</color>
     <color name="brand">#C8321A</color>
     <color name="on_brand">#FFFFFF</color>
+    <!-- JK Store ke pakke rang: laal brand hi hai -->
+    <color name="amber">#F5A524</color><color name="teal">#0E7C86</color><color name="navy">#26324A</color><color name="tile">#FFFFFF</color>
+    <color name="splash">#FBE6E0</color>
     <color name="accent_1">#1F5FBF</color><color name="soft_1">#E2ECFA</color><color name="on_1">#FFFFFF</color><color name="brand_1">#1F5FBF</color>
     <color name="accent_2">#1B7447</color><color name="soft_2">#DFF2E7</color><color name="on_2">#FFFFFF</color><color name="brand_2">#1B7447</color>
     <color name="accent_3">#7A3B9E</color><color name="soft_3">#F1E6F7</color><color name="on_3">#FFFFFF</color><color name="brand_3">#7A3B9E</color>

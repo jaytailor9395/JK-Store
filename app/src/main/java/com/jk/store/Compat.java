@@ -66,6 +66,14 @@ final class Compat {
             });
     }
 
+    /** Phone ke icon ka aakaar (gol, squircle…), 100x100 me: splash isi tile se khulta hai. */
+    static android.graphics.Path iconMask() {
+        if (Build.VERSION.SDK_INT >= 31) return new android.graphics.Path(new android.graphics.drawable.AdaptiveIconDrawable(null, null).getIconMask());
+        android.graphics.Path p = new android.graphics.Path();
+        p.addCircle(50, 50, 50, android.graphics.Path.Direction.CW);
+        return p;
+    }
+
     static android.app.Notification.Builder notification(Context c) {
         if (Build.VERSION.SDK_INT < 26) return new android.app.Notification.Builder(c);
         c.getSystemService(android.app.NotificationManager.class).createNotificationChannel(

@@ -23,14 +23,13 @@ adb("logcat", "-b", "crash", "-c")
 sh("svc wifi enable; cmd wifi connect-network AndroidWifi open")
 time.sleep(20)
 start()
-for i in range(4):
+shot("01-splash")
+tap_text("Continue") or bad.append("Continue nahi mila")
+time.sleep(3)
+for i in range(3):
     shot(f"01-welcome{i}")
-    if i < 3:
-        tap_text("Next")
-        time.sleep(2.2)
-tap_text("Maine terms padh liye, main sehmat hoon")
-time.sleep(.6)
-tap_text("Agree and continue")
+    tap_text("Next") if i < 2 else tap_text("Shuru karo") or bad.append("Shuru karo nahi mila")
+    time.sleep(2.2)
 time.sleep(5)
 for i in range(9):
     if not (tap_text("Next") or tap_text("Done")):

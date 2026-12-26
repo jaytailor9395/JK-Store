@@ -44,7 +44,7 @@ final class Pull extends ScrollView {
         need = 76 * d;
         int brand = a.fest >= 0 ? a.col(R.color.brand) : a.getColor(R.color.brand);
         art = new Scenery(d);
-        bag = new Bag(brand);
+        bag = new Bag();
         red.setColor(brand);
     }
 
@@ -182,7 +182,7 @@ final class Pull extends ScrollView {
             c.save();
             c.rotate((1 - k) * -50, cx, cy);
             float w = s / 2 * sx, h = s / 2 * sy, foot = cy + s / 2;
-            c.drawRoundRect(cx - w, foot - 2 * h, cx + w, foot, s * Intro.CORNER, s * Intro.CORNER, red);
+            Bag.tile(c, red, cx - w, foot - 2 * h, cx + w, foot, getResources().getDisplayMetrics().density);
             bag.draw(c, cx, cy, s * 1.5f, sx, sy, lift - 3);
             if (a.fest >= 0) art.mark(a.fest, c, cx - s / 2, foot - 2 * h, s, SystemClock.uptimeMillis() % 60000 / 1000f);
             c.restore();
