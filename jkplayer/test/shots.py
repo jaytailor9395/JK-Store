@@ -67,10 +67,11 @@ time.sleep(30)
 sh("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS")
 sh("svc wifi disable; svc data enable")
 time.sleep(10)
-sh(f"am start -n {PKG}/.SplashActivity")
-tap("Continue")  # first-launch terms/privacy consent, shown once the splash scene finishes
-want("Playlist umero")
 rec = subprocess.Popen(["adb", "shell", "screenrecord --bit-rate 8000000 --time-limit 170 /sdcard/r.mp4"])
+time.sleep(1)  # recorder shuru thava do, pehla frame miss na thaye
+sh(f"am start -n {PKG}/.SplashActivity")
+tap("Continue")  # first-launch terms/privacy consent, shown once the splash scene finishes (icon, "from JK Store - Verified", Terms/Privacy footer are all on screen here)
+want("Playlist umero")
 tap("+ Playlist umero")
 tap("Naam"); sh("input text My%sList")
 tap("Playlist URL (m3u / m3u8)"); sh("input text http://10.0.2.2:8000/list.m3u")
@@ -93,6 +94,7 @@ sh(f"input swipe {(x1+x2)//2} {(y1+y2)//2} {(x1+x2)//2} {(y1+y2)//2} 900")
 tap("Favorite ma umero")
 want("★ Demo One")
 shot("5")
+time.sleep(3)  # outro badge ne baadma chhod stable shot
 sh("pkill -INT screenrecord"); rec.wait(); time.sleep(3)
 adb("pull", "/sdcard/r.mp4", "/tmp/r.mp4")
 
@@ -128,16 +130,13 @@ want("fakt mobile data")
 shot("wifi-block")
 os.rename(f"{OUT}/screenshots/wifi-block.png", f"{OUT}/wifi-block.png")
 
-def card(path, big, small):
-    run("ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=0xC8321A:s=720x1280:r=30:d=2.5", "-vf",
-        f"drawtext=fontfile={FONT}:text='{big}':fontsize=90:fontcolor=white:x=(w-tw)/2:y=(h-th)/2-50,"
-        f"drawtext=fontfile={FONT}:text='{small}':fontsize=36:fontcolor=white:x=(w-tw)/2:y=(h)/2+60",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", path)
-
-card("/tmp/a.mp4", "JK Player", "Your playlists, one place")
-card("/tmp/z.mp4", "JK Player", "Get it on JK Store")
-run("ffmpeg", "-y", "-i", "/tmp/a.mp4", "-i", "/tmp/r.mp4", "-i", "/tmp/z.mp4", "-filter_complex",
-    "[1:v]fps=30,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,setpts=PTS/1.4,format=yuv420p[m];"
-    "[0:v][m][2:v]concat=n=3:v=1[v]", "-map", "[v]", "-c:v", "libx264", "-crf", "26", "-movflags", "+faststart", f"{OUT}/trailer.mp4")
+# Real footage ONLY (splash with the new icon + "from JK Store - Verified" + Terms/Privacy footer,
+# the Welcome popup, then the playlist/channel flow) - same house style as the other JK apps' trailers,
+# no hand-drawn title cards. Outro badge via the shared tools/verified/verified.py + strip.mov.
+run("ffmpeg", "-y", "-i", "/tmp/r.mp4", "-vf",
+    "fps=30,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p",
+    "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "/tmp/raw-trailer.mp4")
+dur = float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nk=1:nw=1", "/tmp/raw-trailer.mp4"))
+run("python3", "../tools/verified/verified.py", "/tmp/raw-trailer.mp4", f"{OUT}/trailer.mp4", str(round(dur - 3, 2)))
 server.shutdown()
 print("OK")
