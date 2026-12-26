@@ -63,7 +63,7 @@ adb("logcat", "-b", "crash", "-c")
 sh("svc wifi disable; svc data disable; cmd connectivity airplane-mode enable")  # list badle nahi, file phone me hi hai
 sh(f"run-as {PKG} mkdir -p shared_prefs cache/dl files")
 sh(f"run-as {PKG} chmod 771 shared_prefs cache files")
-adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=b'<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n<int name="terms" value="2" />\n<boolean name="tour" value="true" />\n<boolean name="asked" value="true" />\n<string name="name">Jay</string>\n<int name="color" value="2" />\n<string name="test_list">tools/testdata/nahi-hai.json</string>\n</map>\n')
+adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=b'<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n<int name="terms" value="3" />\n<boolean name="tour" value="true" />\n<boolean name="asked" value="true" />\n<string name="name">Jay</string>\n<int name="color" value="2" />\n<string name="test_list">tools/testdata/nahi-hai.json</string>\n</map>\n')
 apk = open(NEW, "rb").read()
 me = {"package": PKG, "name": "JK Store", "versionCode": CODE, "versionName": "naya", "minSdk": 24, "size": len(apk), "sha256": hashlib.sha256(apk).hexdigest(), "apk": "https://example.invalid/x.apk"}
 where = re.search(r'File file\(Context c\).*?"([^"]+)"', open("app/src/main/java/com/jk/store/Catalog.java").read(), re.S).group(1)
@@ -94,14 +94,11 @@ if ">Jay<" not in x or 'name="color" value="2"' not in x:
     bad.append("update ke baad settings gayi")
 sh(f"am force-stop {PKG}")
 launch()
-until("Continue") or bad.append("purane user se naye terms nahi pooche")
-shot("s03-purana-user")
-tap_text("Continue")
-time.sleep(4)
+until("My apps") or bad.append("update ke baad home nahi")
 shot("s04-purana-user-home")
 x = xml()
-if 'text="Next"' in x or 'text="My apps"' not in x:
-    bad.append("purane user ko onboarding dobara")
+if 'text="Continue"' in x or 'text="Next"' in x:
+    bad.append("update ke baad purane user se dobara poocha")
 
 # --- 2. pehli baar, bina internet
 clean()

@@ -282,7 +282,7 @@ def fresh():
     sh(f"run-as {PKG} chmod 771 shared_prefs")  # Android khud itna hi khula rakhta hai
     terms = re.search(r"int VERSION = (\d+)", open("app/src/main/java/com/jk/store/Legal.java").read()).group(1)
     adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=(
-        f'<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n<int name="terms" value="{terms}" />\n<boolean name="tour" value="true" />\n<boolean name="mood" value="true" />\n<boolean name="stories" value="true" />\n<boolean name="z_reels" value="true" />\n<boolean name="z_game" value="true" />\n<boolean name="z_mood" value="true" />\n<boolean name="z_pack" value="true" />\n<boolean name="z_top" value="true" />\n<boolean name="z_soon" value="true" />\n<boolean name="asked" value="true" />\n</map>\n').encode())
+        f'<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n<int name="terms" value="{terms}" />\n<boolean name="tour" value="true" />\n<boolean name="mood" value="true" />\n<boolean name="z_story" value="true" />\n<boolean name="z_reels" value="true" />\n<boolean name="z_game" value="true" />\n<boolean name="z_mood" value="true" />\n<boolean name="z_pack" value="true" />\n<boolean name="z_top" value="true" />\n<boolean name="z_soon" value="true" />\n<boolean name="asked" value="true" />\n</map>\n').encode())
     sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
     sh("settings put secure install_non_market_apps 1")
