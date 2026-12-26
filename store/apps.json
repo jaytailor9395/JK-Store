@@ -400,8 +400,8 @@
   {
    "package": "com.jk.player",
    "name": "JK Player",
-   "versionCode": 4,
-   "versionName": "1.0.2",
+   "versionCode": 5,
+   "versionName": "1.0.3",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -409,15 +409,34 @@
     "android.permission.INTERNET",
     "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
    ],
-   "size": 3805758,
-   "sha256": "9c8f24f093994aa28bd946f5143686eab4d14077e50912f877422f7ac554e095",
+   "size": 3813266,
+   "sha256": "a1c27086422a97f2c0fc16c22a27bdbd426b632aa7eb0bb9817e2c1818c4e959",
    "label": "JK Player",
-   "assetId": 944995691,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.2/JK-Player.apk",
-   "updated": "2026-12-26T07:00:00Z",
-   "whatsNew": "JK Player 1.0.2",
-   "downloads": 9,
+   "assetId": 945083650,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.3/JK-Player.apk",
+   "updated": "2026-12-26T07:24:13Z",
+   "whatsNew": "JK Player 1.0.3",
+   "downloads": 17,
    "history": [
+    {
+     "package": "com.jk.player",
+     "label": "JK Player",
+     "whatsNew": "JK Player 1.0.3",
+     "updated": "2026-12-26T07:24:13Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.3/JK-Player.apk",
+     "assetId": 945083650,
+     "versionCode": 5,
+     "versionName": "1.0.3",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+     ],
+     "size": 3813266,
+     "sha256": "a1c27086422a97f2c0fc16c22a27bdbd426b632aa7eb0bb9817e2c1818c4e959"
+    },
     {
      "package": "com.jk.player",
      "label": "JK Player",
@@ -511,15 +530,7 @@
     "store/com.jk.player/screenshots/4.png?v=f8748549",
     "store/com.jk.player/screenshots/5.png?v=a0c702b1"
    ],
-   "deltaKey": "422ef992051c-9c8f24f09399",
-   "deltas": [
-    {
-     "from": 3,
-     "fromSha": "422ef992051cf5f9fe8be88ceec10f38577cf793c07b86394cbfb5d01d7c0c33",
-     "size": 10309,
-     "url": "store/com.jk.player/delta/422ef992051c-9c8f24f09399.jkp"
-    }
-   ]
+   "deltaKey": "9c8f24f09399-a1c27086422a"
   },
   {
    "package": "com.jk.store",
