@@ -349,7 +349,7 @@
     "offline"
    ],
    "icon": "store/com.jk.cargame/icon.png?v=ec3d8694",
-   "video": "store/com.jk.cargame/trailer.mp4?v=0cd51db6",
+   "video": "store/com.jk.cargame/trailer.mp4?v=3a4c9b85",
    "screenshots": [
     "store/com.jk.cargame/screenshots/01.jpg?v=8abb8187",
     "store/com.jk.cargame/screenshots/02.jpg?v=aad7322a",
@@ -390,7 +390,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
    "updated": "2026-12-26T10:17:18Z",
    "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
-   "downloads": 44,
+   "downloads": 45,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -482,7 +482,7 @@
   },
   {
    "package": "com.jk.store",
-   "name": "JK Store",
+   "label": "JK Store",
    "versionCode": 7,
    "versionName": "1.0.6",
    "minSdk": 24,
@@ -502,12 +502,12 @@
    ],
    "size": 586593,
    "sha256": "dd48d29c60b29237274e14ce8984ff0c9c13169e0a0dbf50324d1ca81746f5fc",
-   "label": "JK Store",
+   "name": "JK Store",
    "assetId": 946595096,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.6/JK-Store.apk",
    "updated": "2026-12-26T13:25:36Z",
    "whatsNew": "- Continue ke baad seedha home, onboarding aur tour nahi\r\n- Phone ke button aur app ke tab ab alag aur saaf\r\n- Namaste, gol nishan, Reels, Game Zone, Mood ab Settings se on karo",
-   "downloads": 91,
+   "downloads": 97,
    "history": [
     {
      "package": "com.jk.store",
