@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.0/JK-Calculator.apk",
    "updated": "2026-12-26T04:45:09Z",
    "whatsNew": "- First version: 100 calculators in one app\r\n- Loan EMI, GST, income tax, gold, tailoring, land and more\r\n- Scientific keys, history and dark look\r\n- Solve from photo, speak to calculate\r\n- Small calculator on top of other apps\r\n- Photo vault with PIN\r\n- No ads, no login",
-   "downloads": 2,
+   "downloads": 3,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -399,9 +399,9 @@
   },
   {
    "package": "com.jk.player",
-   "label": "JK Player",
-   "versionCode": 1,
-   "versionName": "1.0.0",
+   "name": "JK Player",
+   "versionCode": 2,
+   "versionName": "1.0.1",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -409,15 +409,34 @@
     "android.permission.INTERNET",
     "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
    ],
-   "size": 3794082,
-   "sha256": "39316cb8e0cae2fa34aff9a9d34e17944ad4fbfe24a7d36cfc10e4f374e7e676",
-   "name": "JK Player",
-   "assetId": 944554750,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.0/JK-Player.apk",
-   "updated": "2026-12-26T05:02:33Z",
-   "whatsNew": "JK Player 1.0.0",
-   "downloads": 0,
+   "size": 3794518,
+   "sha256": "8b1ceaac6da9e2b5b14bf429fe81bcc1eb4a732246edbbf7b3b6cb703da8cff4",
+   "label": "JK Player",
+   "assetId": 944844072,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.1/JK-Player.apk",
+   "updated": "2026-12-26T06:18:03Z",
+   "whatsNew": "JK Player 1.0.1",
+   "downloads": 4,
    "history": [
+    {
+     "package": "com.jk.player",
+     "label": "JK Player",
+     "whatsNew": "JK Player 1.0.1",
+     "updated": "2026-12-26T06:18:03Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.1/JK-Player.apk",
+     "assetId": 944844072,
+     "versionCode": 2,
+     "versionName": "1.0.1",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+     ],
+     "size": 3794518,
+     "sha256": "8b1ceaac6da9e2b5b14bf429fe81bcc1eb4a732246edbbf7b3b6cb703da8cff4"
+    },
     {
      "package": "com.jk.player",
      "label": "JK Player",
@@ -453,7 +472,8 @@
     "store/com.jk.player/screenshots/3.png?v=de0ae47a",
     "store/com.jk.player/screenshots/4.png?v=f8748549",
     "store/com.jk.player/screenshots/5.png?v=a0c702b1"
-   ]
+   ],
+   "deltaKey": "39316cb8e0ca-8b1ceaac6da9"
   },
   {
    "package": "com.jk.store",
@@ -482,7 +502,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.3/JK-Store.apk",
    "updated": "2026-12-26T04:42:52Z",
    "whatsNew": "- Reels: badhi app na trailer full screen\r\n- Game Zone: ketlu ramya, phone ni haalat, aaram ni yaad\r\n- Mood thi app shodho\r\n- App pack: ghani app ek link ma dost ne\r\n- Meri top 5 card, status mate\r\n- Update pahela juo shu navu chhe\r\n- Jagya khali karo, story ane biju ghanu",
-   "downloads": 50,
+   "downloads": 51,
    "history": [
     {
      "package": "com.jk.store",
