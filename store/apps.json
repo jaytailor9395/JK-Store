@@ -2,9 +2,9 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "label": "JK Car Game",
-   "versionCode": 8,
-   "versionName": "1.0.7",
+   "name": "JK Car Game",
+   "versionCode": 9,
+   "versionName": "1.0.8",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -15,15 +15,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 115239659,
-   "sha256": "04a7f4ed31ea0b284cd850093046ff754ece591a04bb729863070e221fdfb1f7",
-   "name": "JK Car Game",
-   "assetId": 942200570,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.7/JK-Car-Game.apk",
-   "updated": "2026-12-25T18:50:26Z",
-   "whatsNew": "What is new in 1.0.7\r\n\r\n- The game opens only when it is installed from JK Store\r\n- The 5 minute time is gone\r\n- Every new version must be updated before playing\r\n- Coins, vehicles and story stay as they are",
+   "size": 119168839,
+   "sha256": "18f074c1f777fe4cf93ee2bfcafb109b7fb02fac4ba41c3cdc98b63c97b502ab",
+   "label": "JK Car Game",
+   "assetId": 944304780,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.8/JK-Car-Game.apk",
+   "updated": "2026-12-26T03:51:58Z",
+   "whatsNew": "What is new in 1.0.8\r\n\r\n- JK Pass: 30 days, 30 levels, free for everybody\r\n- First season: Uttarayan\r\n- 3 tasks every day and 1 big task every week\r\n- Store: colours, stickers, wheels, neon light, horns, clothes, caps, glasses and dances\r\n- See everything in 3D before you buy\r\n- New things for your home and your pet\r\n- 4 offers every day and a free gift every day\r\n- Send gifts to a friend on the same Wi-Fi\r\n- New vehicle at level 30: JK Maidan 4x4\r\n- Only coins of the game, never real money",
    "downloads": 63,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "What is new in 1.0.8\r\n\r\n- JK Pass: 30 days, 30 levels, free for everybody\r\n- First season: Uttarayan\r\n- 3 tasks every day and 1 big task every week\r\n- Store: colours, stickers, wheels, neon light, horns, clothes, caps, glasses and dances\r\n- See everything in 3D before you buy\r\n- New things for your home and your pet\r\n- 4 offers every day and a free gift every day\r\n- Send gifts to a friend on the same Wi-Fi\r\n- New vehicle at level 30: JK Maidan 4x4\r\n- Only coins of the game, never real money",
+     "updated": "2026-12-26T03:51:58Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.8/JK-Car-Game.apk",
+     "assetId": 944304780,
+     "versionCode": 9,
+     "versionName": "1.0.8",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 119168839,
+     "sha256": "18f074c1f777fe4cf93ee2bfcafb109b7fb02fac4ba41c3cdc98b63c97b502ab"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -223,13 +245,13 @@
     "store/com.jk.cargame/screenshots/7.jpg?v=b88b326b",
     "store/com.jk.cargame/screenshots/8.jpg?v=010d277d"
    ],
-   "deltaKey": "47bae7b731a4-04a7f4ed31ea",
+   "deltaKey": "04a7f4ed31ea-18f074c1f777",
    "deltas": [
     {
-     "from": 7,
-     "fromSha": "47bae7b731a48e65c693f55af47db384f2336dc234b8c1690388fcef3e9a1c88",
-     "size": 257401,
-     "url": "store/com.jk.cargame/delta/47bae7b731a4-04a7f4ed31ea.jkp"
+     "from": 8,
+     "fromSha": "04a7f4ed31ea0b284cd850093046ff754ece591a04bb729863070e221fdfb1f7",
+     "size": 1112038,
+     "url": "store/com.jk.cargame/delta/04a7f4ed31ea-18f074c1f777.jkp"
     }
    ]
   },
@@ -322,7 +344,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.2/JK-Store.apk",
    "updated": "2026-12-25T18:34:40Z",
    "whatsNew": "- Trailer have app na page par j chale\r\n- Wi-Fi par jate chalu, awaaz vagar\r\n- Awaaz, aagal-pachhal ane full screen button\r\n- Settings ma trailer jate chalu ke bandh",
-   "downloads": 34,
+   "downloads": 37,
    "history": [
     {
      "package": "com.jk.store",
