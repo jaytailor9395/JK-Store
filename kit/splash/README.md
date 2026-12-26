@@ -9,7 +9,7 @@ Har app nu splash **alag drishya** rakhe che, pan niche no bhag badha ma **ek sa
 | `colors.json` | Pakka rang |
 | `icons/` | Final icon. Navi app nu final icon ahi `<app>.png` (512) ane `<app>.svg` tarike mukvu |
 
-Atyare `icons/` ma khali JK Store che. JK Car Game, JK Ludo, JK Calculator ane JK Player na final icon haju avva na baki che.
+Atyare `icons/` ma: JK Store, JK Car Game, JK Ludo, JK Calculator. JK Player no final icon enu navu version ave tyare umervo.
 
 ## Android app ma lagavo
 1. `JKSplash.java` package folder ma, paheli line ma potanu package. `jk_store_logo.png` ne `res/drawable-nodpi/` ma.
