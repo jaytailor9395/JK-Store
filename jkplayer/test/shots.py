@@ -57,6 +57,9 @@ def shot(name): open(f"{OUT}/screenshots/{name}.png", "wb").write(adb("exec-out"
 
 adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk")
 sh("settings put secure immersive_mode_confirmations confirmed")
+sh("settings put global hide_error_dialogs 1")
+time.sleep(30)
+sh("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS")
 sh("svc wifi disable; svc data enable")
 time.sleep(10)
 sh(f"am start -W -n {PKG}/.MainActivity")
