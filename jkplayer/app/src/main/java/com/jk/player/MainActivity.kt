@@ -1,23 +1,29 @@
 package com.jk.player
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
 import android.widget.*
 import java.net.URLEncoder
 
 class MainActivity : GuardedActivity() {
     private val prefs by lazy { getSharedPreferences("playlists", MODE_PRIVATE) }
     private val items = mutableListOf<Playlist>()
-    private lateinit var adapter: ArrayAdapter<String>
+    private lateinit var adapter: PlaylistAdapter
+    private lateinit var empty: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         items.addAll(loadPlaylists(prefs.getString("list", "[]") ?: "[]"))
 
-        adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, labels())
+        adapter = PlaylistAdapter()
         val list = ListView(this)
+        list.divider = null
+        list.dividerHeight = Ui.dp(this, 10)
         list.adapter = adapter
         list.setOnItemClickListener { _, _, i, _ ->
             val p = items[i]
@@ -35,24 +41,32 @@ class MainActivity : GuardedActivity() {
                 }.show()
             true
         }
-        val add = Button(this).apply { text = "+ Playlist umero"; setOnClickListener { edit(-1) } }
-        val settings = Button(this).apply { text = "Settings"; setOnClickListener { startActivity(Intent(this@MainActivity, SettingsActivity::class.java)) } }
-        setContentView(LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            fitsSystemWindows = true
-            setPadding(32, 32, 32, 0)
-            addView(TextView(this@MainActivity).apply { text = "JK Player"; textSize = 30f; setTextColor(0xFFFFFFFF.toInt()); setPadding(16, 24, 16, 24) })
+        val settings = Ui.iconButton(this, "\u2699", "Settings").apply {
+            setOnClickListener { startActivity(Intent(this@MainActivity, SettingsActivity::class.java)) }
+        }
+        val fab = Ui.fab(this).apply {
+            contentDescription = "+ Playlist umero"
+            setOnClickListener { edit(-1) }
+        }
+        empty = TextView(this).apply {
+            text = "Haju koi playlist nathi.\nNiche \u2795 dabavi ne naam ane link umero."
+            textSize = 16f; gravity = Gravity.CENTER; setTextColor(Color.parseColor("#B3ACAA"))
+        }
+        setContentView(FrameLayout(this).apply {
+            setBackgroundColor(Color.parseColor("#121212"))
             addView(LinearLayout(this@MainActivity).apply {
-                addView(add, LinearLayout.LayoutParams(0, -2, 1f))
-                addView(settings, LinearLayout.LayoutParams(0, -2, 1f))
+                orientation = LinearLayout.VERTICAL
+                fitsSystemWindows = true
+                addView(Ui.header(this@MainActivity, "JK Player", settings))
+                addView(empty, LinearLayout.LayoutParams(-1, 0, 1f).apply { val p = Ui.dp(this@MainActivity, 24); setMargins(p, p, p, p) })
+                addView(list, LinearLayout.LayoutParams(-1, 0, 1f).apply {
+                    val p = Ui.dp(this@MainActivity, 16); setMargins(p, Ui.dp(this@MainActivity, 8), p, p)
+                })
+                list.emptyView = empty
+            }, FrameLayout.LayoutParams(-1, -1))
+            addView(fab, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.END).apply {
+                val m = Ui.dp(this@MainActivity, 20); setMargins(0, 0, m, m)
             })
-            val empty = TextView(this@MainActivity).apply {
-                text = "Haju koi playlist nathi.\nUpar nu button dabavi ne naam ane link umero."
-                textSize = 16f; gravity = android.view.Gravity.CENTER; alpha = 0.7f
-            }
-            addView(empty, LinearLayout.LayoutParams(-1, 0, 1f))
-            addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
-            list.emptyView = empty
         })
     }
 
@@ -66,26 +80,51 @@ class MainActivity : GuardedActivity() {
             .putExtra("name", p.name).putExtra("url", p.url).putExtra("epg", p.epg))
     }
 
-    private fun labels() = items.map { (if (it.locked) "\uD83D\uDD12 " else "") + it.name }
+    private fun refresh() = adapter.notifyDataSetChanged()
 
-    private fun refresh() {
-        adapter.clear()
-        adapter.addAll(labels())
+    private inner class PlaylistAdapter : BaseAdapter() {
+        override fun getCount() = items.size
+        override fun getItem(i: Int) = items[i]
+        override fun getItemId(i: Int) = i.toLong()
+        override fun getView(i: Int, convertView: View?, parent: ViewGroup?): View {
+            val p = items[i]
+            val row = LinearLayout(this@MainActivity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setBackgroundResource(R.drawable.bg_card_ripple)
+                isClickable = false
+                val pad = Ui.dp(this@MainActivity, 16)
+                setPadding(pad, pad, pad, pad)
+            }
+            row.addView(TextView(this@MainActivity).apply {
+                text = "\u25B6"; textSize = 18f; setTextColor(Color.parseColor("#FF6B4A"))
+                setPadding(0, 0, Ui.dp(this@MainActivity, 16), 0)
+            })
+            row.addView(TextView(this@MainActivity).apply {
+                text = p.name
+                textSize = 17f
+                setTextColor(Color.WHITE)
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+            if (p.locked) row.addView(TextView(this@MainActivity).apply {
+                text = "\uD83D\uDD12"; textSize = 16f
+            })
+            return row
+        }
     }
 
     private fun edit(index: Int) {
-        val xtream = CheckBox(this).apply { text = "Xtream Codes login (host + username + password)" }
-        val name = EditText(this).apply { hint = "Naam"; setSingleLine() }
-        val url = EditText(this).apply { hint = "Playlist URL (m3u / m3u8)"; setSingleLine() }
-        val epg = EditText(this).apply { hint = "EPG / TV guide URL (optional)"; setSingleLine() }
-        val server = EditText(this).apply { hint = "Server (host:port)"; setSingleLine() }
-        val user = EditText(this).apply { hint = "Username"; setSingleLine() }
-        val pass = EditText(this).apply { hint = "Password"; setSingleLine() }
+        val xtream = CheckBox(this).apply { text = "Xtream Codes login (host + username + password)"; setTextColor(Color.parseColor("#B3ACAA")) }
+        val name = Ui.field(this, "Naam")
+        val url = Ui.field(this, "Playlist URL (m3u / m3u8)")
+        val epg = Ui.field(this, "EPG / TV guide URL (optional)")
+        val server = Ui.field(this, "Server (host:port)")
+        val user = Ui.field(this, "Username")
+        val pass = Ui.field(this, "Password")
         val m3uBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; addView(url); addView(epg) }
-        val xtreamBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; addView(server); addView(user); addView(pass); visibility = android.view.View.GONE }
+        val xtreamBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; addView(server); addView(user); addView(pass); visibility = View.GONE }
         xtream.setOnCheckedChangeListener { _, checked ->
-            m3uBox.visibility = if (checked) android.view.View.GONE else android.view.View.VISIBLE
-            xtreamBox.visibility = if (checked) android.view.View.VISIBLE else android.view.View.GONE
+            m3uBox.visibility = if (checked) View.GONE else View.VISIBLE
+            xtreamBox.visibility = if (checked) View.VISIBLE else View.GONE
         }
         if (index >= 0) {
             val p = items[index]
@@ -93,6 +132,8 @@ class MainActivity : GuardedActivity() {
         }
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            val pad = Ui.dp(this@MainActivity, 8)
+            setPadding(pad, pad, pad, pad)
             addView(name); addView(xtream); addView(m3uBox); addView(xtreamBox)
         }
         val dialog = AlertDialog.Builder(this).setTitle("Playlist").setView(ScrollView(this).apply { addView(box) })

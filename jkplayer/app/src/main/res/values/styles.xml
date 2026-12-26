@@ -1,9 +1,15 @@
 <resources>
     <style name="JK" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:colorAccent">#FF6B4A</item>
-        <item name="android:colorPrimaryDark">#14100F</item>
-        <item name="android:windowBackground">#14100F</item>
-        <item name="android:colorButtonNormal">#C8321A</item>
-        <item name="android:navigationBarColor">#14100F</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/primary_dark</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorButtonNormal">@color/primary</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:editTextColor">@color/text_primary</item>
     </style>
 </resources>

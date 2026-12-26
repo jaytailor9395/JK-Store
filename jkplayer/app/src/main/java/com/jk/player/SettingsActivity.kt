@@ -1,7 +1,7 @@
 package com.jk.player
 
-import android.app.Activity
 import android.app.AlertDialog
+import android.graphics.Color
 import android.os.Bundle
 import android.text.InputType
 import android.widget.*
@@ -11,22 +11,17 @@ class SettingsActivity : GuardedActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val ua = EditText(this).apply {
-            setText(Net.userAgent(this@SettingsActivity))
-            hint = "User-Agent"
-        }
-        val uaSave = Button(this).apply {
-            text = "User-Agent save karo"
+        val ua = Ui.field(this, "User-Agent").apply { setText(Net.userAgent(this@SettingsActivity)) }
+        val uaSave = Ui.pill(this, "User-Agent save karo").apply {
             setOnClickListener {
                 Net.setUserAgent(this@SettingsActivity, ua.text.toString())
                 Toast.makeText(this@SettingsActivity, "Save thayu", Toast.LENGTH_SHORT).show()
             }
         }
-        val uaReset = Button(this).apply {
-            text = "Default par pacha jao"
+        val uaReset = Ui.pill(this, "Default", outline = true).apply {
             setOnClickListener { ua.setText(Net.defaultUserAgent()) }
         }
-        pinBtn = Button(this)
+        pinBtn = Ui.pill(this, "")
         refreshPinBtn()
         pinBtn.setOnClickListener {
             if (Pin.isSet(this)) {
@@ -37,20 +32,24 @@ class SettingsActivity : GuardedActivity() {
                     }.show()
             } else askPin { Pin.set(this, it); refreshPinBtn() }
         }
+        val pad = Ui.dp(this, 20)
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
-            setPadding(32, 32, 32, 32)
-            addView(TextView(this@SettingsActivity).apply { text = "Settings"; textSize = 26f; setPadding(0, 0, 0, 32) })
-            addView(TextView(this@SettingsActivity).apply {
-                text = "User-Agent (koi specific service mate badlo):"; setPadding(0, 0, 0, 8)
+            setBackgroundColor(Color.parseColor("#121212"))
+            addView(Ui.header(this@SettingsActivity, "Settings"))
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(pad, pad, pad, pad)
+                addView(Ui.sectionLabel(this@SettingsActivity, "USER-AGENT"))
+                addView(ua)
+                addView(LinearLayout(this@SettingsActivity).apply {
+                    addView(uaSave, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = Ui.dp(this@SettingsActivity, 12) })
+                    addView(uaReset)
+                })
+                addView(Ui.sectionLabel(this@SettingsActivity, "PARENTAL LOCK"))
+                addView(pinBtn, LinearLayout.LayoutParams(-2, -2))
             })
-            addView(ua)
-            addView(LinearLayout(this@SettingsActivity).apply { addView(uaSave); addView(uaReset) })
-            addView(TextView(this@SettingsActivity).apply {
-                text = "Parental lock:"; setPadding(0, 48, 0, 8)
-            })
-            addView(pinBtn)
         })
     }
 
