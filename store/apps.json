@@ -22,7 +22,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.8/JK-Car-Game.apk",
    "updated": "2026-12-26T03:51:58Z",
    "whatsNew": "What is new in 1.0.8\r\n\r\n- JK Pass: 30 days, 30 levels, free for everybody\r\n- First season: Uttarayan\r\n- 3 tasks every day and 1 big task every week\r\n- Store: colours, stickers, wheels, neon light, horns, clothes, caps, glasses and dances\r\n- See everything in 3D before you buy\r\n- New things for your home and your pet\r\n- 4 offers every day and a free gift every day\r\n- Send gifts to a friend on the same Wi-Fi\r\n- New vehicle at level 30: JK Maidan 4x4\r\n- Only coins of the game, never real money",
-   "downloads": 70,
+   "downloads": 73,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -257,7 +257,7 @@
   },
   {
    "package": "com.jk.ludo",
-   "name": "JK Ludo",
+   "label": "JK Ludo",
    "versionCode": 2,
    "versionName": "1.0.1",
    "minSdk": 24,
@@ -268,12 +268,12 @@
    ],
    "size": 1599340,
    "sha256": "4d467c83a54416ecc5eb51bdadc8522ee3d96246fe1113e86d4d05b37ecdd657",
-   "label": "JK Ludo",
+   "name": "JK Ludo",
    "assetId": 944388747,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.1/JK-Ludo.apk",
    "updated": "2026-12-26T04:15:20Z",
    "whatsNew": "What is new in 1.0.1\r\n\r\n- 24 custom rules to turn on or off\r\n- Two dice, magic squares and saved sixes\r\n- Teams of two\r\n- Timed games: 5, 10 or 15 minutes\r\n- Capture backwards and walk in pairs",
-   "downloads": 3,
+   "downloads": 7,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -363,7 +363,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.2/JK-Store.apk",
    "updated": "2026-12-25T18:34:40Z",
    "whatsNew": "- Trailer have app na page par j chale\r\n- Wi-Fi par jate chalu, awaaz vagar\r\n- Awaaz, aagal-pachhal ane full screen button\r\n- Settings ma trailer jate chalu ke bandh",
-   "downloads": 42,
+   "downloads": 46,
    "history": [
     {
      "package": "com.jk.store",
