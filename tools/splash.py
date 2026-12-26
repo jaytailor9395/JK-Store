@@ -154,19 +154,29 @@ x = xml()
 if 'text="Continue"' in x or 'text="My apps"' not in x:
     bad.append("dobara khulne par home nahi")
 shot("s20-dobara")
-sh(f"am force-stop {PKG}")  # splash ke beech link: jagah pehle dekhi hui hai
-sh(f"am start -W -n {PKG}/com.jk.store.MainActivity; i=0; while [ $i -lt 12 ]; do input tap {spot[0]} {spot[1]} & sleep 0.2; i=$((i+1)); done; wait")  # phone ke andar se hi, warna 2 second nikal jaate hain
+setp("int", "splash_ms", 25000)
+launch()
+time.sleep(5)
+shot("s21a-splash-beech-me")
 for _ in range(1):
+    tap_text("Privacy Policy") or bad.append("splash par link dikhta nahi")
+    time.sleep(2)
     if "InfoActivity" in sh("dumpsys activity activities | grep -m3 -i resumed"):
         time.sleep(3)
         shot("s21-link-beech-me")
         want("Seedhi baat", "splash ka link")
         sh("input keyevent 4")
-        time.sleep(5)
+        time.sleep(3)
+        want("Privacy Policy", "link se wapas splash")
+        w, h = size()
+        sh(f"input tap {w // 2} {h // 2}")  # tap = aage badho
+        time.sleep(4)
         want("My apps", "link ke baad home")
         break
 else:
     bad.append("splash ke beech link nahi khula")
+
+setp("int", "splash_ms", None)
 
 # --- 4. dark, tahevar, chhota phone, kam animation
 sh("cmd uimode night yes")

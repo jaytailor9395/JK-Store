@@ -47,6 +47,7 @@ final class Intro extends FrameLayout {
 
     private final BaseActivity a;
     private final Host host;
+    private final int length; // test build me lamba ho sakta hai, taaki dheema emulator beech me tap kar sake
     private final boolean ask, fold, plain; // Continue chahiye; aage onboarding; onboarding ke baad ka aakhri hissa
     private final Bag bag = new Bag();
     private final Scenery art;
@@ -71,6 +72,7 @@ final class Intro extends FrameLayout {
         super(a);
         this.a = a;
         this.host = host;
+        length = BuildConfig.DEBUG ? a.prefs().getInt("splash_ms", LENGTH) : LENGTH;
         this.ask = ask;
         this.fold = fold;
         this.plain = plain;
@@ -192,7 +194,7 @@ final class Intro extends FrameLayout {
         t += dt;
         if (gone >= 0) gone += dt;
         else if (!calm && t >= DROP + EACH * (apps.length - 1) + FALL + 260) { calm = true; host.calm(); }
-        else if (t >= LENGTH && !asking()) leave();
+        else if (t >= length && !asking()) leave();
         if (asking() && t > 6500 && fest < 0) return; // Continue ka intezaar: battery bachao
         step();
     }
