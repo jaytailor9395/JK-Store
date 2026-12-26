@@ -25,6 +25,6 @@ print('D updated over it',inst('-r','-i','com.jk.store','ludo.apk')); start(8); 
 start(8); at('set',3); shot('05-settings')
 for _ in range(4): sh(f'input swipe {W//2} {int(H*.85)} {W//2} {int(H*.3)} 200'); time.sleep(1.2)
 shot('06-settings-end'); at('upd',1.5); shot('07-checking'); time.sleep(12); shot('08-answer'); stop()
-print('P patch build',inst('-r','-i','com.jk.store','pgood.apk')); start(3); ui('10-offer',30); at('pnow',9); shot('11-patch-on'); stop(); start(8); shot('12-again'); stop()
-print('B broken patch build',inst('-r','-i','com.jk.store','pbad.apk')); start(3); ui('20-second',30); at('pnow',10); shot('21-after-broken'); adb('root'); time.sleep(4); print(sh('cat /data/data/com.jk.ludo/shared_prefs/patch.xml')); stop(); start(9); shot('22-next'); stop()
+print('P patch build',inst('-r','-i','com.jk.store','pgood.apk')); start(3); ui('10-offer',20); at('pnow',9); shot('11-patch-on'); stop(); start(8); shot('12-again'); stop()
+print('B broken patch build',inst('-r','-i','com.jk.store','pbad.apk')); start(3); ui('20-second',20); at('pnow',10); shot('21-after-broken'); adb('root'); time.sleep(4); print(sh('cat /data/data/com.jk.ludo/shared_prefs/patch.xml')); stop(); start(9); shot('22-next'); stop()
 log=adb('logcat','-d').stdout.decode(errors='replace'); L=log.splitlines(); print('CRASH',[l for l in L if ('VerifyError' in l or 'ANR in com.jk' in l or ('Process: com.jk.ludo' in l))][:5]); print('JS',sorted({l.split('CONSOLE')[1][-190:] for l in L if 'CONSOLE' in l and 'android_asset' in l})[:10])
