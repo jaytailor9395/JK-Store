@@ -35,9 +35,13 @@ def xml():
             time.sleep(2)
     raise SystemExit("uiautomator dump nathi thatu")
 
+def xmlesc(s):  # uiautomator dump ni XML ma & jevа characters escape thai jay chhe
+    return s.replace("&", "&amp;")
+
 def tap(text):
+    pattern = re.escape(xmlesc(text))
     for _ in range(10):
-        m = re.search(r'(?:text|content-desc)="' + re.escape(text) + r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml(), re.I)
+        m = re.search(r'(?:text|content-desc)="' + pattern + r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml(), re.I)
         if m:
             x1, y1, x2, y2 = map(int, m.groups())
             sh(f"input tap {(x1+x2)//2} {(y1+y2)//2}")
@@ -47,8 +51,9 @@ def tap(text):
     raise SystemExit("screen par na malyu: " + text)
 
 def want(text):
+    needle = xmlesc(text).lower()
     for _ in range(10):
-        if text.lower() in xml().lower(): return
+        if needle in xml().lower(): return
         time.sleep(1)
     shot("fail")
     raise SystemExit("screen par na dekhayu: " + text)
