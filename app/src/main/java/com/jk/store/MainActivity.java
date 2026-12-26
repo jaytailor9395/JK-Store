@@ -775,7 +775,7 @@ public final class MainActivity extends BaseActivity {
             s.setOnClickListener(v -> { buzz(v); go(new Intent(this, PrizeActivity.class), v, null, 22, col(R.color.accent_soft), 0); });
             list.addView(s, lp(MATCH, WRAP, 0, 20, 2, 20, 12));
         }
-        List<Story> news = Kids.on(this) || !shows("stories") ? Collections.<Story>emptyList() : Story.live(this);
+        List<Story> news = Kids.on(this) || !shows("z_story") ? Collections.<Story>emptyList() : Story.live(this);
         if (!news.isEmpty()) list.addView(Story.row(this, news), lp(MATCH, WRAP, 0, 0, 0, 0, 12));
         for (Cast x : Cast.live(this, Cast.PATTI)) { list.addView(new CastView.Patti(this, x.text.isEmpty() ? x.title : x.title.isEmpty() ? x.text : x.title + "  •  " + x.text), lp(MATCH, WRAP, 0, 20, 2, 20, 12)); break; }
         updateStrip();

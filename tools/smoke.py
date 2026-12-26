@@ -50,7 +50,7 @@ rotate(True)
 shot("8-rotated-home")
 rotate(False)
 
-for k in ("mood", "stories", "z_reels", "z_game", "z_mood", "z_pack"):  # aage ke test ke liye sab hisse on
+for k in ("mood", "z_story", "z_reels", "z_game", "z_mood", "z_pack"):  # aage ke test ke liye sab hisse on
     setp("boolean", k, "true")
 start()
 want("Mood", "on karne par home")
