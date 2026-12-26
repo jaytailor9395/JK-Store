@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 37,
+   "downloads": 39,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -115,7 +115,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.9/JK-Car-Game.apk",
    "updated": "2026-12-26T10:29:07Z",
    "whatsNew": "New start screen, new icon and clear pages.\r\n\r\n- New icon in the final JK Store style\r\n- Start screen: sunset over Utran, the road and the car, then straight into the menu\r\n- The city now loads behind the start screen\r\n- Terms & Conditions, Privacy Policy and Credits, in English and Gujarati, also without internet\r\n- The same pages are in Settings and About\r\n- The what is new message no longer disappears by itself\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are. No real money anywhere in the game.",
-   "downloads": 116,
+   "downloads": 120,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -390,7 +390,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
    "updated": "2026-12-26T10:17:18Z",
    "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
-   "downloads": 42,
+   "downloads": 44,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -482,9 +482,9 @@
   },
   {
    "package": "com.jk.store",
-   "label": "JK Store",
-   "versionCode": 6,
-   "versionName": "1.0.5",
+   "name": "JK Store",
+   "versionCode": 7,
+   "versionName": "1.0.6",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -500,15 +500,42 @@
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
    ],
-   "size": 594842,
-   "sha256": "2b9c513c8c0dd9a818990b121feda30fb00a2fda842da8f60a15fd391c34220d",
-   "name": "JK Store",
-   "assetId": 946018190,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.5/JK-Store.apk",
-   "updated": "2026-12-26T11:14:43Z",
-   "whatsNew": "- Naya icon\r\n- Naya splash: apps bag me girti hain\r\n- Terms aur Privacy ke poore page, bina internet bhi\r\n- Android 13+ par themed icon",
+   "size": 586593,
+   "sha256": "dd48d29c60b29237274e14ce8984ff0c9c13169e0a0dbf50324d1ca81746f5fc",
+   "label": "JK Store",
+   "assetId": 946595096,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.6/JK-Store.apk",
+   "updated": "2026-12-26T13:25:36Z",
+   "whatsNew": "- Continue ke baad seedha home, onboarding aur tour nahi\r\n- Phone ke button aur app ke tab ab alag aur saaf\r\n- Namaste, gol nishan, Reels, Game Zone, Mood ab Settings se on karo",
    "downloads": 91,
    "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "- Continue ke baad seedha home, onboarding aur tour nahi\r\n- Phone ke button aur app ke tab ab alag aur saaf\r\n- Namaste, gol nishan, Reels, Game Zone, Mood ab Settings se on karo",
+     "updated": "2026-12-26T13:25:36Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.6/JK-Store.apk",
+     "assetId": 946595096,
+     "versionCode": 7,
+     "versionName": "1.0.6",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 586593,
+     "sha256": "dd48d29c60b29237274e14ce8984ff0c9c13169e0a0dbf50324d1ca81746f5fc"
+    },
     {
      "package": "com.jk.store",
      "label": "JK Store",
@@ -687,7 +714,7 @@
     "store/com.jk.store/screenshots/8.jpg?v=9e282a7c",
     "store/com.jk.store/screenshots/9.jpg?v=071a5158"
    ],
-   "deltaKey": "00a263446c4b-2b9c513c8c0d"
+   "deltaKey": "2b9c513c8c0d-dd48d29c60b2"
   }
  ],
  "banners": [],
