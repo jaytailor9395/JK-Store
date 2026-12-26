@@ -374,24 +374,42 @@
   },
   {
    "package": "com.jk.ludo",
-   "label": "JK Ludo",
-   "versionCode": 3,
-   "versionName": "1.0.2",
+   "name": "JK Ludo",
+   "versionCode": 4,
+   "versionName": "1.0.3",
    "minSdk": 24,
    "abis": [],
    "permissions": [
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 1600043,
-   "sha256": "18b0f5632dd3581e0ea111519cd476e6aa02c6da24b7b1b20d2048d2d805e692",
-   "name": "JK Ludo",
-   "assetId": 945777706,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
-   "updated": "2026-12-26T10:17:18Z",
-   "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
+   "size": 1842068,
+   "sha256": "821f031b1ecf34dcbe3fa6486b7684483ecbf0b1660c49fbcf949b9665f6e996",
+   "label": "JK Ludo",
+   "assetId": 947252978,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.3/JK-Ludo.apk",
+   "updated": "2026-12-26T15:49:33Z",
+   "whatsNew": "New in JK Ludo 1.0.3\r\n\r\n- New capture animations: smash, push and spin, with slow motion close to home\r\n- 3D dice, stars at home, winners' podium and match summary\r\n- Pause and resume, and custom pause limits\r\n- Room chat with ready messages, and mute\r\n- 24 pictures with colours and frames\r\n- A moving demo of every rule\r\n- Rules of the running game on one button\r\n- 4 board designs, bigger board view, shapes on tokens\r\n- Press and hold a token to see where it lands\r\n- Computer speed: slow, normal, fast\r\n- Now in Hindi too\r\n\r\nSaved games stay.",
    "downloads": 49,
    "history": [
+    {
+     "package": "com.jk.ludo",
+     "label": "JK Ludo",
+     "whatsNew": "New in JK Ludo 1.0.3\r\n\r\n- New capture animations: smash, push and spin, with slow motion close to home\r\n- 3D dice, stars at home, winners' podium and match summary\r\n- Pause and resume, and custom pause limits\r\n- Room chat with ready messages, and mute\r\n- 24 pictures with colours and frames\r\n- A moving demo of every rule\r\n- Rules of the running game on one button\r\n- 4 board designs, bigger board view, shapes on tokens\r\n- Press and hold a token to see where it lands\r\n- Computer speed: slow, normal, fast\r\n- Now in Hindi too\r\n\r\nSaved games stay.",
+     "updated": "2026-12-26T15:49:33Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.3/JK-Ludo.apk",
+     "assetId": 947252978,
+     "versionCode": 4,
+     "versionName": "1.0.3",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 1842068,
+     "sha256": "821f031b1ecf34dcbe3fa6486b7684483ecbf0b1660c49fbcf949b9665f6e996"
+    },
     {
      "package": "com.jk.ludo",
      "label": "JK Ludo",
@@ -470,15 +488,7 @@
     "store/com.jk.ludo/screenshots/8.jpg?v=ae995e5c",
     "store/com.jk.ludo/screenshots/9.jpg?v=24c0bba6"
    ],
-   "deltaKey": "4d467c83a544-18b0f5632dd3",
-   "deltas": [
-    {
-     "from": 2,
-     "fromSha": "4d467c83a54416ecc5eb51bdadc8522ee3d96246fe1113e86d4d05b37ecdd657",
-     "size": 83425,
-     "url": "store/com.jk.ludo/delta/4d467c83a544-18b0f5632dd3.jkp"
-    }
-   ]
+   "deltaKey": "18b0f5632dd3-821f031b1ecf"
   },
   {
    "package": "com.jk.store",
