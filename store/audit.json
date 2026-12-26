@@ -1,14 +1,14 @@
 {
- "time": "2026-12-26T11:54:43Z",
- "commit": "ae8ed5b",
- "files": 262,
+ "time": "2026-12-26T11:57:14Z",
+ "commit": "42193a6",
+ "files": 222,
  "checks": [
   {
    "id": "secret",
    "name": "Hardcoded secret aur key",
    "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "262 files dekhi, koi secret nahi",
+   "evidence": "222 files dekhi, koi secret nahi",
    "fix": ""
   },
   {
@@ -184,7 +184,7 @@
    "name": "Dependency ki jaani hui kamzoriyan",
    "status": "PASS",
    "severity": "HIGH",
-   "evidence": "App me 4 library. Build tool AGP 8.7.3: OSV database me kuch nahi",
+   "evidence": "App me 0 library. Build tool AGP 8.7.3: OSV database me kuch nahi",
    "fix": ""
   },
   {
@@ -200,15 +200,15 @@
    "name": "GitHub Actions tay version par",
    "status": "PASS",
    "severity": "MEDIUM",
-   "evidence": "16 action apne poore SHA par bandhe",
+   "evidence": "9 action apne poore SHA par bandhe",
    "fix": ""
   },
   {
    "id": "sdk",
    "name": "Third-party SDK",
-   "status": "WARN",
+   "status": "PASS",
    "severity": "INFO",
-   "evidence": "androidx.media3:media3-exoplayer:1.4.1, androidx.media3:media3-exoplayer-hls:1.4.1, androidx.media3:media3-ui:1.4.1, androidx.core:core-splashscreen:1.0.1",
+   "evidence": "Koi ad, analytics ya tracking SDK nahi",
    "fix": ""
   },
   {
