@@ -63,9 +63,9 @@
   },
   {
    "package": "com.jk.cargame",
-   "label": "JK Car Game",
-   "versionCode": 9,
-   "versionName": "1.0.8",
+   "name": "JK Car Game",
+   "versionCode": 10,
+   "versionName": "1.0.9",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -76,15 +76,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 119168839,
-   "sha256": "18f074c1f777fe4cf93ee2bfcafb109b7fb02fac4ba41c3cdc98b63c97b502ab",
-   "name": "JK Car Game",
-   "assetId": 944304780,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.8/JK-Car-Game.apk",
-   "updated": "2026-12-26T03:51:58Z",
-   "whatsNew": "What is new in 1.0.8\r\n\r\n- JK Pass: 30 days, 30 levels, free for everybody\r\n- First season: Uttarayan\r\n- 3 tasks every day and 1 big task every week\r\n- Store: colours, stickers, wheels, neon light, horns, clothes, caps, glasses and dances\r\n- See everything in 3D before you buy\r\n- New things for your home and your pet\r\n- 4 offers every day and a free gift every day\r\n- Send gifts to a friend on the same Wi-Fi\r\n- New vehicle at level 30: JK Maidan 4x4\r\n- Only coins of the game, never real money",
-   "downloads": 95,
+   "size": 117629232,
+   "sha256": "96f5ccfcf6994a8401149161576604260154cb5f4933bb3bb443753f85ccdf52",
+   "label": "JK Car Game",
+   "assetId": 945826618,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.9/JK-Car-Game.apk",
+   "updated": "2026-12-26T10:29:07Z",
+   "whatsNew": "New start screen, new icon and clear pages.\r\n\r\n- New icon in the final JK Store style\r\n- Start screen: sunset over Utran, the road and the car, then straight into the menu\r\n- The city now loads behind the start screen\r\n- Terms & Conditions, Privacy Policy and Credits, in English and Gujarati, also without internet\r\n- The same pages are in Settings and About\r\n- The what is new message no longer disappears by itself\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are. No real money anywhere in the game.",
+   "downloads": 96,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "New start screen, new icon and clear pages.\r\n\r\n- New icon in the final JK Store style\r\n- Start screen: sunset over Utran, the road and the car, then straight into the menu\r\n- The city now loads behind the start screen\r\n- Terms & Conditions, Privacy Policy and Credits, in English and Gujarati, also without internet\r\n- The same pages are in Settings and About\r\n- The what is new message no longer disappears by itself\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are. No real money anywhere in the game.",
+     "updated": "2026-12-26T10:29:07Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.9/JK-Car-Game.apk",
+     "assetId": 945826618,
+     "versionCode": 10,
+     "versionName": "1.0.9",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 117629232,
+     "sha256": "96f5ccfcf6994a8401149161576604260154cb5f4933bb3bb443753f85ccdf52"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -306,13 +328,13 @@
     "store/com.jk.cargame/screenshots/7.jpg?v=b88b326b",
     "store/com.jk.cargame/screenshots/8.jpg?v=010d277d"
    ],
-   "deltaKey": "04a7f4ed31ea-18f074c1f777",
+   "deltaKey": "18f074c1f777-96f5ccfcf699",
    "deltas": [
     {
-     "from": 8,
-     "fromSha": "04a7f4ed31ea0b284cd850093046ff754ece591a04bb729863070e221fdfb1f7",
-     "size": 1112038,
-     "url": "store/com.jk.cargame/delta/04a7f4ed31ea-18f074c1f777.jkp"
+     "from": 9,
+     "fromSha": "18f074c1f777fe4cf93ee2bfcafb109b7fb02fac4ba41c3cdc98b63c97b502ab",
+     "size": 2290083,
+     "url": "store/com.jk.cargame/delta/18f074c1f777-96f5ccfcf699.jkp"
     }
    ]
   },
@@ -334,7 +356,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
    "updated": "2026-12-26T10:17:18Z",
    "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
-   "downloads": 25,
+   "downloads": 27,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -642,7 +664,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.4/JK-Store.apk",
    "updated": "2026-12-26T09:21:02Z",
    "whatsNew": "- Install popup ab ek hi baar\r\n- Parse package ki gadbad theek\r\n- Badi apps ka download zyada tez\r\n- Cancel karne par dobara download nahi",
-   "downloads": 82,
+   "downloads": 84,
    "history": [
     {
      "package": "com.jk.store",
