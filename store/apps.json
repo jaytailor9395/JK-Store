@@ -318,24 +318,42 @@
   },
   {
    "package": "com.jk.ludo",
-   "label": "JK Ludo",
-   "versionCode": 2,
-   "versionName": "1.0.1",
+   "name": "JK Ludo",
+   "versionCode": 3,
+   "versionName": "1.0.2",
    "minSdk": 24,
    "abis": [],
    "permissions": [
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 1599340,
-   "sha256": "4d467c83a54416ecc5eb51bdadc8522ee3d96246fe1113e86d4d05b37ecdd657",
-   "name": "JK Ludo",
-   "assetId": 944388747,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.1/JK-Ludo.apk",
-   "updated": "2026-12-26T04:15:20Z",
-   "whatsNew": "What is new in 1.0.1\r\n\r\n- 24 custom rules to turn on or off\r\n- Two dice, magic squares and saved sixes\r\n- Teams of two\r\n- Timed games: 5, 10 or 15 minutes\r\n- Capture backwards and walk in pairs",
+   "size": 1600043,
+   "sha256": "18b0f5632dd3581e0ea111519cd476e6aa02c6da24b7b1b20d2048d2d805e692",
+   "label": "JK Ludo",
+   "assetId": 945777706,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
+   "updated": "2026-12-26T10:17:18Z",
+   "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
    "downloads": 22,
    "history": [
+    {
+     "package": "com.jk.ludo",
+     "label": "JK Ludo",
+     "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
+     "updated": "2026-12-26T10:17:18Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
+     "assetId": 945777706,
+     "versionCode": 3,
+     "versionName": "1.0.2",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 1600043,
+     "sha256": "18b0f5632dd3581e0ea111519cd476e6aa02c6da24b7b1b20d2048d2d805e692"
+    },
     {
      "package": "com.jk.ludo",
      "label": "JK Ludo",
@@ -395,7 +413,15 @@
     "store/com.jk.ludo/screenshots/7.jpg?v=ae995e5c",
     "store/com.jk.ludo/screenshots/8.jpg?v=42e97b07"
    ],
-   "deltaKey": "72c045fc01a7-4d467c83a544"
+   "deltaKey": "4d467c83a544-18b0f5632dd3",
+   "deltas": [
+    {
+     "from": 2,
+     "fromSha": "4d467c83a54416ecc5eb51bdadc8522ee3d96246fe1113e86d4d05b37ecdd657",
+     "size": 83425,
+     "url": "store/com.jk.ludo/delta/4d467c83a544-18b0f5632dd3.jkp"
+    }
+   ]
   },
   {
    "package": "com.jk.player",
