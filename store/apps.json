@@ -462,24 +462,42 @@
   },
   {
    "package": "com.jk.ludo",
-   "label": "JK Ludo",
-   "versionCode": 5,
-   "versionName": "1.0.4",
+   "name": "JK Ludo",
+   "versionCode": 6,
+   "versionName": "1.0.5",
    "minSdk": 24,
    "abis": [],
    "permissions": [
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 1854356,
-   "sha256": "b478c033d66a45995f1a9b01c56a0f429618e5d57bf85675bdb290912124e475",
-   "name": "JK Ludo",
-   "assetId": 947758128,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.4/JK-Ludo.apk",
-   "updated": "2026-12-26T17:39:33Z",
-   "whatsNew": "New in JK Ludo 1.0.4\r\n\r\n- Festival theme goes by India's date from a server, and can be turned on or off\r\n- Block and unblock players\r\n- Room chat: all, ready messages only, or off\r\n- Small fixes now come inside the game as a patch\r\n- The new version page shows what is new\r\n- Check for updates in Settings\r\n\r\nSaved games stay.",
+   "size": 1874899,
+   "sha256": "f3ed37b6a3b40d524395ce660671fd9a89ab2dbf15021d09f7cfd51766fb2a65",
+   "label": "JK Ludo",
+   "assetId": 947921538,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.5/JK-Ludo.apk",
+   "updated": "2026-12-26T18:17:12Z",
+   "whatsNew": "New in JK Ludo 1.0.5\r\n\r\n- Learn every rule step by step: without it, with it, then you try\r\n- Hold any token to see its shining path and what will happen there\r\n- New dice: 4 designs, glow, big number, shake them in your hand\r\n- Highlights: where tokens can stop, whom they can capture, the last move\r\n- Game time: when it started, when it finished, how long you played\r\n- A list of finished games\r\n\r\nSaved games stay.",
    "downloads": 66,
    "history": [
+    {
+     "package": "com.jk.ludo",
+     "label": "JK Ludo",
+     "whatsNew": "New in JK Ludo 1.0.5\r\n\r\n- Learn every rule step by step: without it, with it, then you try\r\n- Hold any token to see its shining path and what will happen there\r\n- New dice: 4 designs, glow, big number, shake them in your hand\r\n- Highlights: where tokens can stop, whom they can capture, the last move\r\n- Game time: when it started, when it finished, how long you played\r\n- A list of finished games\r\n\r\nSaved games stay.",
+     "updated": "2026-12-26T18:17:12Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.5/JK-Ludo.apk",
+     "assetId": 947921538,
+     "versionCode": 6,
+     "versionName": "1.0.5",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 1874899,
+     "sha256": "f3ed37b6a3b40d524395ce660671fd9a89ab2dbf15021d09f7cfd51766fb2a65"
+    },
     {
      "package": "com.jk.ludo",
      "label": "JK Ludo",
@@ -594,13 +612,13 @@
     "store/com.jk.ludo/screenshots/8.jpg?v=985c7e7e",
     "store/com.jk.ludo/screenshots/9.jpg?v=f1856e24"
    ],
-   "deltaKey": "821f031b1ecf-b478c033d66a",
+   "deltaKey": "b478c033d66a-f3ed37b6a3b4",
    "deltas": [
     {
-     "from": 4,
-     "fromSha": "821f031b1ecf34dcbe3fa6486b7684483ecbf0b1660c49fbcf949b9665f6e996",
-     "size": 96777,
-     "url": "store/com.jk.ludo/delta/821f031b1ecf-b478c033d66a.jkp"
+     "from": 5,
+     "fromSha": "b478c033d66a45995f1a9b01c56a0f429618e5d57bf85675bdb290912124e475",
+     "size": 97565,
+     "url": "store/com.jk.ludo/delta/b478c033d66a-f3ed37b6a3b4.jkp"
     }
    ]
   },
