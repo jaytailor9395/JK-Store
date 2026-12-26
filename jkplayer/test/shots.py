@@ -91,12 +91,16 @@ shot("5")
 sh("pkill -INT screenrecord"); rec.wait(); time.sleep(3)
 adb("pull", "/sdcard/r.mp4", "/tmp/r.mp4")
 
+# Back out of the channel list to Home (the FAB content-desc only exists there).
+sh("input keyevent 4"); time.sleep(2)
+want("+ Playlist umero")
+
 # Rotation: screen should survive a rotate without crashing, still on Home.
 sh("settings put system accelerometer_rotation 0")
 sh("settings put system user_rotation 1"); time.sleep(2)
-want("My List")
+want("+ Playlist umero")
 sh("settings put system user_rotation 0"); time.sleep(2)
-want("My List")
+want("+ Playlist umero")
 
 # Terms & Conditions / Privacy Policy: both links, reached from Settings, go back cleanly.
 tap("Settings")
@@ -109,7 +113,7 @@ want("no sign-in, no account")
 sh("input keyevent 4"); time.sleep(1)
 want("ABOUT")
 sh("input keyevent 4"); time.sleep(1)
-want("My List")
+want("+ Playlist umero")
 
 # WiFi chalu karo etle block thavu joiye
 sh("svc wifi enable")
