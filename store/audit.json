@@ -1,14 +1,14 @@
 {
- "time": "2026-12-25T18:01:24Z",
- "commit": "cabb56a",
- "files": 183,
+ "time": "2026-12-26T03:20:37Z",
+ "commit": "3d5e6c9",
+ "files": 207,
  "checks": [
   {
    "id": "secret",
    "name": "Hardcoded secret aur key",
    "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "183 files dekhi, koi secret nahi",
+   "evidence": "207 files dekhi, koi secret nahi",
    "fix": ""
   },
   {
@@ -102,10 +102,10 @@
   {
    "id": "clip",
    "name": "Clipboard me jaankari",
-   "status": "PASS",
+   "status": "FAIL",
    "severity": "LOW",
-   "evidence": "App clipboard ko chhoo-ti nahi",
-   "fix": ""
+   "evidence": "PackActivity.java:3; PackActivity.java:179",
+   "fix": "Password jaisi cheez copy na karo"
   },
   {
    "id": "native",
