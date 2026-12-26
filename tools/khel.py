@@ -42,8 +42,12 @@ adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=x.replace(
 home()
 time.sleep(6)
 home()
+for _ in range(20):  # dheema emulator: splash hatne tak ruko
+    x = xml()
+    if 'text="Game Zone"' in x:
+        break
+    time.sleep(3)
 shot("01-home")
-x = xml()
 for t in ("Reels", "Game Zone"):
     if f'text="{t}"' not in x:
         bad.append(f"home par {t} nahi")
