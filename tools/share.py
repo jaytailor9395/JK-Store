@@ -122,7 +122,13 @@ def link(u, why, ok):
     a, b, c, d = map(int, m.groups())
     sh(f"input tap {(a + c) // 2} {(b + d) // 2}; input keyevent KEYCODE_MOVE_END; input keyevent " + " ".join(["67"] * 110))
     sh(f"input text '{u}'")
-    time.sleep(2.5)
+    for _ in range(25):  # emulator dheere type karta hai: poora link aane do
+        if u in xml():
+            break
+        time.sleep(2)
+    else:
+        bad.append(why + ": link poora type nahi hua")
+    time.sleep(1.5)
     want("Ye link JK Store ka hai. Download ke baad file bhi jaancho." if ok else "Ye JK Store ka link nahi hai. Isse app install mat karo.", why)
 
 
