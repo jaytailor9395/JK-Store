@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 19,
+   "downloads": 24,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -115,7 +115,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.9/JK-Car-Game.apk",
    "updated": "2026-12-26T10:29:07Z",
    "whatsNew": "New start screen, new icon and clear pages.\r\n\r\n- New icon in the final JK Store style\r\n- Start screen: sunset over Utran, the road and the car, then straight into the menu\r\n- The city now loads behind the start screen\r\n- Terms & Conditions, Privacy Policy and Credits, in English and Gujarati, also without internet\r\n- The same pages are in Settings and About\r\n- The what is new message no longer disappears by itself\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are. No real money anywhere in the game.",
-   "downloads": 101,
+   "downloads": 103,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -388,7 +388,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
    "updated": "2026-12-26T10:17:18Z",
    "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
-   "downloads": 28,
+   "downloads": 29,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -480,9 +480,9 @@
   },
   {
    "package": "com.jk.player",
-   "label": "JK Player",
-   "versionCode": 8,
-   "versionName": "1.0.6",
+   "name": "JK Player",
+   "versionCode": 9,
+   "versionName": "1.0.7",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -490,15 +490,34 @@
     "android.permission.INTERNET",
     "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
    ],
-   "size": 3823727,
-   "sha256": "f1e0979e03526c166908bfaa585c9c941bfe7aa169b7f8ebd5ea76470569b898",
-   "name": "JK Player",
-   "assetId": 945410994,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.6/JK-Player.apk",
-   "updated": "2026-12-26T08:49:00Z",
-   "whatsNew": "JK Player 1.0.6",
+   "size": 3865009,
+   "sha256": "72526b87324f370cac1663aa755d7ff57151a04bc6fa676fabcb865cce487050",
+   "label": "JK Player",
+   "assetId": 945965238,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.7/JK-Player.apk",
+   "updated": "2026-12-26T11:02:13Z",
+   "whatsNew": "JK Player 1.0.7",
    "downloads": 39,
    "history": [
+    {
+     "package": "com.jk.player",
+     "label": "JK Player",
+     "whatsNew": "JK Player 1.0.7",
+     "updated": "2026-12-26T11:02:13Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.7/JK-Player.apk",
+     "assetId": 945965238,
+     "versionCode": 9,
+     "versionName": "1.0.7",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+     ],
+     "size": 3865009,
+     "sha256": "72526b87324f370cac1663aa755d7ff57151a04bc6fa676fabcb865cce487050"
+    },
     {
      "package": "com.jk.player",
      "label": "JK Player",
@@ -668,7 +687,7 @@
     "store/com.jk.player/screenshots/4.png?v=f8748549",
     "store/com.jk.player/screenshots/5.png?v=a0c702b1"
    ],
-   "deltaKey": "861f935b1675-f1e0979e0352"
+   "deltaKey": "f1e0979e0352-72526b87324f"
   },
   {
    "package": "com.jk.store",
