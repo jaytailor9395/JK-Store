@@ -514,7 +514,7 @@
   },
   {
    "package": "com.jk.store",
-   "name": "JK Store",
+   "label": "JK Store",
    "versionCode": 8,
    "versionName": "1.0.7",
    "minSdk": 24,
@@ -534,7 +534,7 @@
    ],
    "size": 580732,
    "sha256": "d4f77b317d60fec91212896e45075d2a04a76bea55ce25dffee960d0f9ba4252",
-   "label": "JK Store",
+   "name": "JK Store",
    "assetId": 947465443,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
    "updated": "2026-12-26T16:36:05Z",
