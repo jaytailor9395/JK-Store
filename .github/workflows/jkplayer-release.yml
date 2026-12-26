@@ -26,15 +26,15 @@ jobs:
           gradle-version: "8.9"
       - name: Signing key
         env:
-          JK_SIGNING: ${{ secrets.JK_SIGNING }}
+          JK_PLAYER_SIGNING: ${{ secrets.JK_PLAYER_SIGNING }}
         run: |
-          if [ -z "$JK_SIGNING" ]; then
-            echo "::error::JK_SIGNING secret nahi mila. Settings > Secrets and variables > Actions me add karo."
+          if [ -z "$JK_PLAYER_SIGNING" ]; then
+            echo "::error::JK_PLAYER_SIGNING secret nahi mila. Settings > Secrets and variables > Actions me add karo."
             exit 1
           fi
-          pass="${JK_SIGNING%%:*}"
+          pass="${JK_PLAYER_SIGNING%%:*}"
           echo "::add-mask::$pass"
-          printf '%s' "${JK_SIGNING#*:}" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/jk.p12"
+          printf '%s' "${JK_PLAYER_SIGNING#*:}" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/jk.p12"
           echo "JK_KEY_FILE=$RUNNER_TEMP/jk.p12" >> "$GITHUB_ENV"
           echo "JK_KEY_PASS=$pass" >> "$GITHUB_ENV"
       - name: APK banao
