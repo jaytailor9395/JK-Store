@@ -145,7 +145,8 @@ public final class ReceiveActivity extends PageActivity {
     private void wrong() {
         TextView x = text("!", 40, R.color.on_accent, true);
         x.setGravity(Gravity.CENTER);
-        x.setBackground(circle(col(R.color.accent)));
+        x.setTextColor(0xFFFFFFFF);
+        x.setBackground(circle(0xFFB3261E)); // chuna hua rang hara ho to bhi khatra laal hi
         middle(x, 84, 40);
         String t, s;
         switch (got.code) {
@@ -179,6 +180,14 @@ public final class ReceiveActivity extends PageActivity {
         link();
     }
 
+    /** Keyboard ke upar dabba aur jawab dono dikhein. */
+    private void show(View e, View say) {
+        for (int ms : new int[] {60, 450}) body.postDelayed(() -> {
+            if (isDestroyed() || !e.hasFocus() || say.getParent() != body) return;
+            scroll.smoothScrollTo(0, Math.max(0, Math.min(e.getTop() - dp(8), say.getBottom() + dp(16) - scroll.getHeight() + scroll.getPaddingBottom())));
+        }, ms);
+    }
+
     /** Link kholta nahi, sirf uska pata milata hai. */
     private void link() {
         heading("Download link jaancho");
@@ -196,6 +205,7 @@ public final class ReceiveActivity extends PageActivity {
         TextView say = text("Link yahan paste karo", 15, R.color.muted, false);
         say.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         body.addView(say, lp(MATCH, WRAP, 0, 20, 10, 20, 20));
+        e.setOnFocusChangeListener((v, on) -> { if (on) show(e, say); });
         e.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int c, int d) {}
             @Override public void onTextChanged(CharSequence s, int a, int c, int d) {}
@@ -209,6 +219,7 @@ public final class ReceiveActivity extends PageActivity {
                 g.setCornerRadius(dp(16));
                 g.setColor(ok ? 0xFF1B7447 : 0xFFB3261E);
                 say.setBackground(ask ? null : g);
+                show(e, say);
             }
         });
     }

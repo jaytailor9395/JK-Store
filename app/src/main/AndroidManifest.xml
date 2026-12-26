@@ -93,7 +93,7 @@
         <activity android:name=".PosterActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".ComingActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".SendActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
-        <activity android:name=".ReceiveActivity" android:theme="@style/AppTheme.Page" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name=".ReceiveActivity" android:theme="@style/AppTheme.Page" android:windowSoftInputMode="adjustResize" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
         <activity android:name=".CompareActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".PrizeActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".ReportActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
