@@ -83,7 +83,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.9/JK-Car-Game.apk",
    "updated": "2026-12-26T10:29:07Z",
    "whatsNew": "New start screen, new icon and clear pages.\r\n\r\n- New icon in the final JK Store style\r\n- Start screen: sunset over Utran, the road and the car, then straight into the menu\r\n- The city now loads behind the start screen\r\n- Terms & Conditions, Privacy Policy and Credits, in English and Gujarati, also without internet\r\n- The same pages are in Settings and About\r\n- The what is new message no longer disappears by itself\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are. No real money anywhere in the game.",
-   "downloads": 96,
+   "downloads": 99,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -356,7 +356,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
    "updated": "2026-12-26T10:17:18Z",
    "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
-   "downloads": 27,
+   "downloads": 28,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -424,16 +424,17 @@
     "offline"
    ],
    "icon": "store/com.jk.ludo/icon.png?v=2d017a60",
-   "video": "store/com.jk.ludo/trailer.mp4?v=80f94e45",
+   "video": "store/com.jk.ludo/trailer.mp4?v=63133eba",
    "screenshots": [
-    "store/com.jk.ludo/screenshots/1.jpg?v=e2ff7a52",
-    "store/com.jk.ludo/screenshots/2.jpg?v=1777e655",
-    "store/com.jk.ludo/screenshots/3.jpg?v=18c2f230",
-    "store/com.jk.ludo/screenshots/4.jpg?v=17498781",
-    "store/com.jk.ludo/screenshots/5.jpg?v=a40d6321",
-    "store/com.jk.ludo/screenshots/6.jpg?v=35c35944",
-    "store/com.jk.ludo/screenshots/7.jpg?v=ae995e5c",
-    "store/com.jk.ludo/screenshots/8.jpg?v=42e97b07"
+    "store/com.jk.ludo/screenshots/1.jpg?v=509c1c28",
+    "store/com.jk.ludo/screenshots/2.jpg?v=e2ff7a52",
+    "store/com.jk.ludo/screenshots/3.jpg?v=8383133a",
+    "store/com.jk.ludo/screenshots/4.jpg?v=18c2f230",
+    "store/com.jk.ludo/screenshots/5.jpg?v=17498781",
+    "store/com.jk.ludo/screenshots/6.jpg?v=e743b0b4",
+    "store/com.jk.ludo/screenshots/7.jpg?v=0d6a7b33",
+    "store/com.jk.ludo/screenshots/8.jpg?v=ae995e5c",
+    "store/com.jk.ludo/screenshots/9.jpg?v=42e97b07"
    ],
    "deltaKey": "4d467c83a544-18b0f5632dd3",
    "deltas": [
