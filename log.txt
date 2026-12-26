@@ -1,0 +1,9 @@
+SDK 29 store ['Success']
+A outside ['Success']
+B old build number from store ['Success']
+C 1.0.1 from store ['Success']
+D updated over it ['Success']
+front com.jk.ludo/.MainActivity
+front com.jk.ludo/.MainActivity
+CRASH []
+JS ['(159)] "Uncaught TypeError: Cannot read property \'addEventListener\' of null", source: file:///android_asset/app.js (159)', '(2)] "Uncaught SyntaxError: Unexpected token .", source: file:///android_asset/mqtt.min.js (2)', '(250)] "Uncaught ReferenceError: Cannot access \'G\' before initialization", source: file:///android_asset/app.js (250)', '(251)] "Uncaught ReferenceError: Cannot access \'G\' before initialization", source: file:///android_asset/app.js (251)']
