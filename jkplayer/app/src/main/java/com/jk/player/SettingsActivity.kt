@@ -1,6 +1,7 @@
 package com.jk.player
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.text.InputType
@@ -61,6 +62,20 @@ class SettingsActivity : GuardedActivity() {
                 addView(refSave, LinearLayout.LayoutParams(-2, -2))
                 addView(Ui.sectionLabel(this@SettingsActivity, "PARENTAL LOCK"))
                 addView(pinBtn, LinearLayout.LayoutParams(-2, -2))
+                addView(Ui.sectionLabel(this@SettingsActivity, "ABOUT"))
+                addView(Ui.pill(this@SettingsActivity, "Terms & Conditions", outline = true).apply {
+                    setOnClickListener { startActivity(Intent(this@SettingsActivity, LegalActivity::class.java).putExtra("doc", "terms")) }
+                }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = Ui.dp(this@SettingsActivity, 4) })
+                addView(Ui.pill(this@SettingsActivity, "Privacy Policy", outline = true).apply {
+                    setOnClickListener { startActivity(Intent(this@SettingsActivity, LegalActivity::class.java).putExtra("doc", "privacy")) }
+                }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = Ui.dp(this@SettingsActivity, 8) })
+                addView(TextView(this@SettingsActivity).apply {
+                    val v = packageManager.getPackageInfo(packageName, 0).versionName
+                    text = "JK Player $v - by ${Legal.DEVELOPER}\nUses AndroidX Media3 (ExoPlayer) and AndroidX SplashScreen, Apache License 2.0."
+                    setTextColor(Color.parseColor("#8A93A6"))
+                    textSize = 12f
+                    setPadding(0, Ui.dp(this@SettingsActivity, 14), 0, 0)
+                })
             })
         })
     }

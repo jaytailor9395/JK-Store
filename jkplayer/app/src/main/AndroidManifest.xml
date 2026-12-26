@@ -17,6 +17,7 @@
         <activity android:name=".MainActivity" android:exported="false" />
         <activity android:name=".ChannelsActivity" />
         <activity android:name=".SettingsActivity" />
+        <activity android:name=".LegalActivity" />
         <activity android:name=".PlayerActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:screenOrientation="sensorLandscape"

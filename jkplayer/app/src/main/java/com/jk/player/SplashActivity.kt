@@ -26,6 +26,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 class SplashActivity : Activity() {
     private lateinit var scene: SplashView
     private var proceeded = false
+    private var legalOpen = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -45,6 +46,11 @@ class SplashActivity : Activity() {
             setOnClickListener { scene.skip() }
         }
         setContentView(root)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (legalOpen) { legalOpen = false; scene.resume() }
     }
 
     private fun buildFooter(): LinearLayout {
@@ -77,13 +83,13 @@ class SplashActivity : Activity() {
             addView(fromText); addView(storeLogo); addView(storeName); addView(verifiedIcon)
         }
 
-        val terms = legalLink("Terms & Conditions") { showLegalStub("Terms & Conditions") }
+        val terms = legalLink("Terms & Conditions") { openLegal("terms") }
         val dot = TextView(this).apply {
             text = "  \u2022  "
             setTextColor(Color.parseColor("#5A6478"))
             textSize = 11f
         }
-        val privacy = legalLink("Privacy Policy") { showLegalStub("Privacy Policy") }
+        val privacy = legalLink("Privacy Policy") { openLegal("privacy") }
         val legalRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -181,13 +187,11 @@ class SplashActivity : Activity() {
         return dialog
     }
 
-    /**
-     * Pending: the real Terms & Conditions / Privacy Policy pages. Written once the icon and
-     * splash scene are approved - needs the server/consent/Google Sign-In details confirmed first.
-     */
-    private fun showLegalStub(title: String) {
+    /** Tapping a link pauses the scene, opens the real page, and resumes cleanly on return. */
+    private fun openLegal(doc: String) {
         scene.pause()
-        brandedDialog(title, "$title page is coming soon.", "OK") { scene.resume() }.show()
+        legalOpen = true
+        startActivity(Intent(this, LegalActivity::class.java).putExtra("doc", doc))
     }
 
     private fun proceed() {
@@ -210,7 +214,8 @@ class SplashActivity : Activity() {
 
     private fun goNext() {
         if (isFinishing || isDestroyed) return
-        // TODO (pending your OK): Google Sign-In check goes here before MainActivity.
+        // JK Player has no account/sign-in system - it never did, and this update doesn't add
+        // one (that needs a Google/Firebase project set up outside this code first). Straight home.
         startActivity(Intent(this, MainActivity::class.java))
         finish()
     }

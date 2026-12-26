@@ -90,6 +90,27 @@ want("★ Demo One")
 shot("5")
 sh("pkill -INT screenrecord"); rec.wait(); time.sleep(3)
 adb("pull", "/sdcard/r.mp4", "/tmp/r.mp4")
+
+# Rotation: screen should survive a rotate without crashing, still on Home.
+sh("settings put system accelerometer_rotation 0")
+sh("settings put system user_rotation 1"); time.sleep(2)
+want("My List")
+sh("settings put system user_rotation 0"); time.sleep(2)
+want("My List")
+
+# Terms & Conditions / Privacy Policy: both links, reached from Settings, go back cleanly.
+tap("Settings")
+tap("Terms & Conditions")
+want("JK Player has no channels of its own")
+sh("input keyevent 4"); time.sleep(1)
+want("ABOUT")
+tap("Privacy Policy")
+want("no sign-in, no account")
+sh("input keyevent 4"); time.sleep(1)
+want("ABOUT")
+sh("input keyevent 4"); time.sleep(1)
+want("My List")
+
 # WiFi chalu karo etle block thavu joiye
 sh("svc wifi enable")
 time.sleep(8)

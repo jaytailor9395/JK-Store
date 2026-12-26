@@ -4,10 +4,12 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import java.net.URLDecoder
 import java.net.URLEncoder
 
 class MainActivity : GuardedActivity() {
@@ -119,7 +121,10 @@ class MainActivity : GuardedActivity() {
         val epg = Ui.field(this, "EPG / TV guide URL (optional)")
         val server = Ui.field(this, "Server (host:port)")
         val user = Ui.field(this, "Username")
-        val pass = Ui.field(this, "Password")
+        // Password/token characters stay on the device only; masked here so they never show in plain text.
+        val pass = Ui.field(this, "Password").apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        }
         val m3uBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; addView(url); addView(epg) }
         val xtreamBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; addView(server); addView(user); addView(pass); visibility = View.GONE }
         xtream.setOnCheckedChangeListener { _, checked ->
@@ -128,7 +133,19 @@ class MainActivity : GuardedActivity() {
         }
         if (index >= 0) {
             val p = items[index]
-            name.setText(p.name); url.setText(p.url); epg.setText(p.epg ?: "")
+            name.setText(p.name)
+            // An Xtream login is saved as one URL with the username/password inside it; decode
+            // it back into its own (masked) fields instead of showing that URL in plain text.
+            val xtreamUrl = Regex("^(.*)/get\\.php\\?username=([^&]+)&password=([^&]+)&type=m3u_plus&output=ts$").find(p.url)
+            if (xtreamUrl != null) {
+                val (host, u, pw) = xtreamUrl.destructured
+                xtream.isChecked = true
+                server.setText(host)
+                user.setText(URLDecoder.decode(u, "UTF-8"))
+                pass.setText(URLDecoder.decode(pw, "UTF-8"))
+            } else {
+                url.setText(p.url); epg.setText(p.epg ?: "")
+            }
         }
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
