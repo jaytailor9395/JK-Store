@@ -137,6 +137,6 @@ run("ffmpeg", "-y", "-i", "/tmp/r.mp4", "-vf",
     "fps=30,scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p",
     "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "/tmp/raw-trailer.mp4")
 dur = float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nk=1:nw=1", "/tmp/raw-trailer.mp4"))
-run("python3", "../tools/verified/verified.py", "/tmp/raw-trailer.mp4", f"{OUT}/trailer.mp4", str(round(dur - 3, 2)))
+run("python3", "../tools/verified/verified.py", "/tmp/raw-trailer.mp4", f"{OUT}/trailer.mp4", str(round(dur - 3, 2)), "720", "1168")  # portrait phone trailer: patti 720 wide par scale, bottom par
 server.shutdown()
 print("OK")
