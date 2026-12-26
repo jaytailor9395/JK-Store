@@ -7,13 +7,14 @@
     <application android:label="JK Player" android:icon="@drawable/icon" android:banner="@drawable/banner" android:allowBackup="false"
         android:usesCleartextTraffic="true"
         android:theme="@style/JK">
-        <activity android:name=".MainActivity" android:exported="true">
+        <activity android:name=".SplashActivity" android:exported="true" android:theme="@style/JK">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".MainActivity" android:exported="false" />
         <activity android:name=".ChannelsActivity" />
         <activity android:name=".SettingsActivity" />
         <activity android:name=".PlayerActivity"
