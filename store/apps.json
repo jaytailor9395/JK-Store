@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 30,
+   "downloads": 37,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -115,7 +115,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.9/JK-Car-Game.apk",
    "updated": "2026-12-26T10:29:07Z",
    "whatsNew": "New start screen, new icon and clear pages.\r\n\r\n- New icon in the final JK Store style\r\n- Start screen: sunset over Utran, the road and the car, then straight into the menu\r\n- The city now loads behind the start screen\r\n- Terms & Conditions, Privacy Policy and Credits, in English and Gujarati, also without internet\r\n- The same pages are in Settings and About\r\n- The what is new message no longer disappears by itself\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are. No real money anywhere in the game.",
-   "downloads": 109,
+   "downloads": 116,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -390,7 +390,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
    "updated": "2026-12-26T10:17:18Z",
    "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
-   "downloads": 35,
+   "downloads": 42,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -507,7 +507,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.5/JK-Store.apk",
    "updated": "2026-12-26T11:14:43Z",
    "whatsNew": "- Naya icon\r\n- Naya splash: apps bag me girti hain\r\n- Terms aur Privacy ke poore page, bina internet bhi\r\n- Android 13+ par themed icon",
-   "downloads": 90,
+   "downloads": 91,
    "history": [
     {
      "package": "com.jk.store",
@@ -675,15 +675,17 @@
    "summary": "JK ki saari apps ek jagah",
    "description": "JK ki saari apps aur games ek jagah se install aur update karo.\n\nDownload roko aur wahin se aage badhao, raat ko lagao, ya sirf badla hua hissa laao. Har file install se pehle jaanchi jaati hai.\n\nTahevar par app khud sajti hai. Roz ki streak, scratch card, JK Catch khel aur JK Rewind bhi hai.\n\nHinglish, English, Hindi aur Gujarati. Koi ad nahi, login nahi.",
    "icon": "store/com.jk.store/icon-from-6.png?v=471ea047",
-   "video": "store/com.jk.store/trailer.mp4?v=47e2b072",
+   "video": "store/com.jk.store/trailer.mp4?v=752653fb",
    "screenshots": [
-    "store/com.jk.store/screenshots/1.jpg?v=392fbb09",
-    "store/com.jk.store/screenshots/2.jpg?v=52baa65f",
-    "store/com.jk.store/screenshots/3.jpg?v=dff6ba44",
-    "store/com.jk.store/screenshots/4.jpg?v=f215a49a",
-    "store/com.jk.store/screenshots/5.jpg?v=d0bcde10",
-    "store/com.jk.store/screenshots/6.jpg?v=8179ccf5",
-    "store/com.jk.store/screenshots/7.jpg?v=cfd159d6"
+    "store/com.jk.store/screenshots/1.jpg?v=6d95b361",
+    "store/com.jk.store/screenshots/2.jpg?v=6fadc5d4",
+    "store/com.jk.store/screenshots/3.jpg?v=58bc9c97",
+    "store/com.jk.store/screenshots/4.jpg?v=58052fcc",
+    "store/com.jk.store/screenshots/5.jpg?v=afb81890",
+    "store/com.jk.store/screenshots/6.jpg?v=a84d973e",
+    "store/com.jk.store/screenshots/7.jpg?v=ea8a7347",
+    "store/com.jk.store/screenshots/8.jpg?v=9e282a7c",
+    "store/com.jk.store/screenshots/9.jpg?v=071a5158"
    ],
    "deltaKey": "00a263446c4b-2b9c513c8c0d"
   }
