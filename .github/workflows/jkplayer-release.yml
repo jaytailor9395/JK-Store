@@ -2,6 +2,11 @@ name: JK Player release
 # Sirf haath se chalta hai: Actions > JK Player release > Run workflow
 on:
   workflow_dispatch:
+    inputs:
+      notes:
+        description: "What's new in this version (store listing me dikhse)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -44,9 +49,11 @@ jobs:
           v=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' jkplayer/app/build.gradle)
           cp jkplayer/app/build/outputs/apk/release/app-release.apk JK-Player.apk
           tag="jk-player-$v"
+          notes="${{ github.event.inputs.notes }}"
+          notes="${notes:-JK Player $v}"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" JK-Player.apk --clobber
           else
-            gh release create "$tag" JK-Player.apk --title "JK Player $v" --notes "JK Player $v"
+            gh release create "$tag" JK-Player.apk --title "JK Player $v" --notes "$notes"
           fi
           gh workflow run catalog.yml --ref main
