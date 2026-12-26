@@ -53,7 +53,8 @@ if tap_desc("Story: Nayi khabar"):
     time.sleep(2)
     shot("02-story")
     want("Nayi khabar", "story")
-    want("Dekho", "story ka button")
+    if "Doosri khabar" not in xml():  # 7 second me agli aa jaati hai
+        want("Dekho", "story ka button")
     swipe(.8, .3, .8, .3, 60)
     time.sleep(1)
     shot("03-story-2")
@@ -102,8 +103,10 @@ for _ in range(10):
     time.sleep(1)
 else:
     bad.append("trailer khud nahi chala")
-swipe(.5, .85, .5, .2)
-swipe(.5, .85, .5, .2)
+for _ in range(4):
+    swipe(.5, .85, .5, .2)
+    if "Chhota player band karo" in xml():
+        break
 time.sleep(1.5)
 shot("07-mini")
 x = xml()
@@ -222,6 +225,8 @@ if zone("App pack"):
     tap_text("Link bhejo")
     time.sleep(3)
     shot("19-pack-share")
+    sh("input keyevent 4")  # share wala panna JK Store ke task me hi rehta hai
+    time.sleep(1)
     if 'name="packs" value="1"' not in pref("ledger"):
         bad.append("pack ki ginti nahi")
 sh(f"am force-stop {PKG}")
@@ -241,6 +246,8 @@ if zone("Meri top 5"):
     find_tap("Status par lagao ya bhejo")
     time.sleep(4)
     shot("22-poster-share")
+    sh("input keyevent 4")
+    time.sleep(1)
     if "JK-Top-5.png" not in sh(f"run-as {PKG} ls cache"):
         bad.append("poster ki file nahi bani")
 done("poster")

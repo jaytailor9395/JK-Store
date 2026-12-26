@@ -81,8 +81,12 @@ def tap_text(text, dialog=False, above=None):
 
 def size():
     """Abhi ki screen (ghumane ke baad bhi sahi)."""
-    m = re.search(r"cur=(\d+)x(\d+)", sh("dumpsys window displays"))
-    return int(m.group(1)), int(m.group(2))
+    for _ in range(4):  # emulator kabhi khaali jawab deta hai
+        m = re.search(r"cur=(\d+)x(\d+)", sh("dumpsys window displays"))
+        if m:
+            return int(m.group(1)), int(m.group(2))
+        time.sleep(3)
+    return W, H
 
 
 def start():
