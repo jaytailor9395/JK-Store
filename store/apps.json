@@ -400,8 +400,8 @@
   {
    "package": "com.jk.player",
    "name": "JK Player",
-   "versionCode": 5,
-   "versionName": "1.0.3",
+   "versionCode": 6,
+   "versionName": "1.0.4",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -409,15 +409,34 @@
     "android.permission.INTERNET",
     "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
    ],
-   "size": 3813266,
-   "sha256": "a1c27086422a97f2c0fc16c22a27bdbd426b632aa7eb0bb9817e2c1818c4e959",
+   "size": 3813982,
+   "sha256": "1139e27108601858bf2f1a89ce894511395cce7c92fdf7a6d769f345cfe47ee3",
    "label": "JK Player",
-   "assetId": 945083650,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.3/JK-Player.apk",
-   "updated": "2026-12-26T07:24:13Z",
-   "whatsNew": "JK Player 1.0.3",
-   "downloads": 17,
+   "assetId": 945161185,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.4/JK-Player.apk",
+   "updated": "2026-12-26T07:44:02Z",
+   "whatsNew": "JK Player 1.0.4",
+   "downloads": 23,
    "history": [
+    {
+     "package": "com.jk.player",
+     "label": "JK Player",
+     "whatsNew": "JK Player 1.0.4",
+     "updated": "2026-12-26T07:44:02Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.4/JK-Player.apk",
+     "assetId": 945161185,
+     "versionCode": 6,
+     "versionName": "1.0.4",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+     ],
+     "size": 3813982,
+     "sha256": "1139e27108601858bf2f1a89ce894511395cce7c92fdf7a6d769f345cfe47ee3"
+    },
     {
      "package": "com.jk.player",
      "label": "JK Player",
@@ -530,7 +549,7 @@
     "store/com.jk.player/screenshots/4.png?v=f8748549",
     "store/com.jk.player/screenshots/5.png?v=a0c702b1"
    ],
-   "deltaKey": "9c8f24f09399-a1c27086422a"
+   "deltaKey": "a1c27086422a-1139e2710860"
   },
   {
    "package": "com.jk.store",
