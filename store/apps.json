@@ -395,6 +395,72 @@
    ]
   },
   {
+   "package": "com.jk.cricket",
+   "name": "JK Cricket",
+   "versionCode": 1,
+   "versionName": "1.0.0",
+   "minSdk": 24,
+   "abis": [],
+   "permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.INTERNET",
+    "android.permission.VIBRATE"
+   ],
+   "size": 3119664,
+   "sha256": "142fbfdce13a4a773c84b6ae3862d8059699aa8004a9b64efb59719a839f5643",
+   "label": "JK Cricket",
+   "assetId": 947835608,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.0/JK-Cricket.apk",
+   "updated": "2026-12-26T17:57:22Z",
+   "whatsNew": "JK Cricket 1.0.0, first version\r\n\r\n- 3 streets: Govind Park Utran, Maroli and Sunrise\r\n- Cheater Jay, Asli Don and Alarm Alpesh\r\n- Swipe to bat, and bowl fast, slow or spin\r\n- Try ball fights, broken windows, kaka and the dog\r\n- Win before it gets dark\r\n- 3 levels, 1, 2 or 5 overs, and practice\r\n- Challenge Code for friends\r\n- Gujarati voices with words on screen",
+   "downloads": 0,
+   "history": [
+    {
+     "package": "com.jk.cricket",
+     "label": "JK Cricket",
+     "whatsNew": "JK Cricket 1.0.0, first version\r\n\r\n- 3 streets: Govind Park Utran, Maroli and Sunrise\r\n- Cheater Jay, Asli Don and Alarm Alpesh\r\n- Swipe to bat, and bowl fast, slow or spin\r\n- Try ball fights, broken windows, kaka and the dog\r\n- Win before it gets dark\r\n- 3 levels, 1, 2 or 5 overs, and practice\r\n- Challenge Code for friends\r\n- Gujarati voices with words on screen",
+     "updated": "2026-12-26T17:57:22Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.0/JK-Cricket.apk",
+     "assetId": 947835608,
+     "versionCode": 1,
+     "versionName": "1.0.0",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 3119664,
+     "sha256": "142fbfdce13a4a773c84b6ae3862d8059699aa8004a9b64efb59719a839f5643"
+    }
+   ],
+   "developer": "JK",
+   "category": "Games",
+   "summary": "Street cricket in the lanes of Surat, before it gets dark",
+   "description": "Gully cricket the way it is played in Surat. Win before it gets dark.\n\nYour swipe is the bat: its direction and timing decide the shot. Play it off the wall, over the roofs or straight for six. Bowl too: fast, slow or spin.\n\nThree streets, three rivals. Govind Park, Utran has Cheater Jay, who calls your six a try ball. Argue and get your runs back. Maroli has Asli Don and his direct balls. Sunrise has Alarm Alpesh, who yawns, bowls slow and then suddenly fast.\n\nBreak a window and kaka comes running, so run. A dog can steal the ball. One bounce one hand is out. The sun goes down with every ball and the last one is played at dusk.\n\n3 levels, matches of 1, 2 or 5 overs, and a practice mode. Send a Challenge Code to a friend and see who scores more. Share your score as a photo.\n\nGujarati voices with the words on screen, own music and sounds, and Low, Medium and High graphics.\n\nThe game is in Gujarati. No ads, no login. Plays without internet. Online rooms with friends are not on yet and will come later.",
+   "tags": [
+    "quick",
+    "solo",
+    "friends",
+    "offline"
+   ],
+   "icon": "store/com.jk.cricket/icon.png?v=de6f9541",
+   "video": "store/com.jk.cricket/trailer.mp4?v=b13f76b6",
+   "screenshots": [
+    "store/com.jk.cricket/screenshots/01.jpg?v=d06fa8ab",
+    "store/com.jk.cricket/screenshots/02.jpg?v=22f1d722",
+    "store/com.jk.cricket/screenshots/03.jpg?v=0e343f11",
+    "store/com.jk.cricket/screenshots/04.jpg?v=0dfc7694",
+    "store/com.jk.cricket/screenshots/05.jpg?v=1dd438f9",
+    "store/com.jk.cricket/screenshots/06.jpg?v=2ae1d684",
+    "store/com.jk.cricket/screenshots/07.jpg?v=7b5135ff",
+    "store/com.jk.cricket/screenshots/08.jpg?v=110c8130",
+    "store/com.jk.cricket/screenshots/09.jpg?v=b7164068",
+    "store/com.jk.cricket/screenshots/10.jpg?v=5bbf3572"
+   ]
+  },
+  {
    "package": "com.jk.ludo",
    "label": "JK Ludo",
    "versionCode": 5,
@@ -412,7 +478,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.4/JK-Ludo.apk",
    "updated": "2026-12-26T17:39:33Z",
    "whatsNew": "New in JK Ludo 1.0.4\r\n\r\n- Festival theme goes by India's date from a server, and can be turned on or off\r\n- Block and unblock players\r\n- Room chat: all, ready messages only, or off\r\n- Small fixes now come inside the game as a patch\r\n- The new version page shows what is new\r\n- Check for updates in Settings\r\n\r\nSaved games stay.",
-   "downloads": 62,
+   "downloads": 65,
    "history": [
     {
      "package": "com.jk.ludo",
