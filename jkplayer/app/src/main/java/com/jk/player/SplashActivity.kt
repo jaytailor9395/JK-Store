@@ -1,12 +1,15 @@
 package com.jk.player
 
 import android.app.Activity
-import android.app.AlertDialog
+import android.app.Dialog
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.Gravity
+import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -108,17 +111,83 @@ class SplashActivity : Activity() {
     }
 
     /**
+     * A dark branded card - same palette/feel as the splash scene itself - instead of the
+     * stock system AlertDialog, so the popup never looks like a different app bolted on.
+     * Used for both the first-launch consent prompt and the Terms/Privacy stub dialogs.
+     */
+    private fun brandedDialog(title: String, message: String, buttonText: String, onButton: () -> Unit): Dialog {
+        fun dp(v: Int) = Ui.dp(this, v)
+        val dialog = Dialog(this, android.R.style.Theme_Translucent_NoTitleBar)
+
+        val titleView = TextView(this).apply {
+            text = title
+            setTextColor(Color.WHITE)
+            textSize = 18f
+            typeface = Typeface.DEFAULT_BOLD
+        }
+        val messageView = TextView(this).apply {
+            text = message
+            setTextColor(Color.parseColor("#B9C2D6"))
+            textSize = 14f
+            setLineSpacing(dp(3).toFloat(), 1f)
+            val lp = LinearLayout.LayoutParams(-1, -2)
+            lp.topMargin = dp(10); lp.bottomMargin = dp(22)
+            layoutParams = lp
+        }
+        val button = TextView(this).apply {
+            text = buttonText
+            setTextColor(Color.parseColor("#10131F"))
+            typeface = Typeface.DEFAULT_BOLD
+            textSize = 15f
+            gravity = Gravity.CENTER
+            setPadding(0, dp(13), 0, dp(13))
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#F5A524"))
+                cornerRadius = dp(26).toFloat()
+            }
+            isFocusable = true
+            isFocusableInTouchMode = false
+            isClickable = true
+            contentDescription = buttonText
+            setOnClickListener { dialog.dismiss(); onButton() }
+        }
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            val p = dp(24)
+            setPadding(p, p, p, dp(20))
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#1A2036"))
+                cornerRadius = dp(18).toFloat()
+                setStroke(dp(1), Color.parseColor("#2E3A55"))
+            }
+            addView(titleView)
+            addView(messageView)
+            addView(button)
+        }
+        val host = FrameLayout(this).apply {
+            setPadding(dp(32), 0, dp(32), 0)
+            addView(card, FrameLayout.LayoutParams(-1, -2))
+        }
+
+        dialog.setContentView(host)
+        dialog.setCancelable(false)
+        dialog.window?.apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.TRANSPARENT))
+            setDimAmount(0.65f)
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+        }
+        dialog.setOnShowListener { button.requestFocus() }
+        return dialog
+    }
+
+    /**
      * Pending: the real Terms & Conditions / Privacy Policy pages. Written once the icon and
      * splash scene are approved - needs the server/consent/Google Sign-In details confirmed first.
      */
     private fun showLegalStub(title: String) {
         scene.pause()
-        AlertDialog.Builder(this)
-            .setTitle(title)
-            .setMessage("$title page is coming soon.")
-            .setCancelable(false)
-            .setPositiveButton("OK") { d, _ -> d.dismiss(); scene.resume() }
-            .show()
+        brandedDialog(title, "$title page is coming soon.", "OK") { scene.resume() }.show()
     }
 
     private fun proceed() {
@@ -126,16 +195,14 @@ class SplashActivity : Activity() {
         proceeded = true
         val prefs = getSharedPreferences("legal", MODE_PRIVATE)
         if (!prefs.getBoolean("accepted", false)) {
-            AlertDialog.Builder(this)
-                .setTitle("Welcome")
-                .setMessage("By continuing, you agree to the Terms & Conditions and Privacy Policy.")
-                .setCancelable(false)
-                .setPositiveButton("Continue") { d, _ ->
-                    prefs.edit().putBoolean("accepted", true).apply()
-                    d.dismiss()
-                    goNext()
-                }
-                .show()
+            brandedDialog(
+                "Welcome",
+                "By continuing, you agree to the Terms & Conditions and Privacy Policy.",
+                "Continue"
+            ) {
+                prefs.edit().putBoolean("accepted", true).apply()
+                goNext()
+            }.show()
         } else {
             goNext()
         }
