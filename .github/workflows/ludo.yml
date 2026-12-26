@@ -5,16 +5,16 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { api: [33, 34, 35] } }
+    strategy: { fail-fast: false, matrix: { api: [29, 31, 33, 35] } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: |
-          npm i --silent mqtt; true
+          true
           curl -sSL -o store.apk https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.3/JK-Store.apk
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
-        with: { api-level: "${{ matrix.api }}", target: google_apis, arch: x86_64, profile: pixel_6, disable-animations: false, script: "python3 test.py 2>&1 | tee shots.txt" }
+        with: { api-level: "${{ matrix.api }}", target: google_apis, arch: x86_64, profile: pixel_6, disable-animations: false, emulator-options: "-no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim", script: "python3 test.py 2>&1 | tee shots.txt" }
       - if: always()
         run: |
           mkdir -p shots; cp shots.txt shots/log.txt || true; cd shots; git init -q -b "test-ludo-${{ matrix.api }}"; git add -A
