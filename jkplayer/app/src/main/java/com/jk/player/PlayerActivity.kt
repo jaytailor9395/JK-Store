@@ -14,7 +14,9 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
+import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
@@ -65,7 +67,13 @@ class PlayerActivity : GuardedActivity() {
         if (player != null || blocked()) return
         val channels = ChannelsActivity.playing
         if (channels.isEmpty()) return
-        val http = DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(Net.userAgent(this))
+        // Ghana free/public CDN stream pota na domain nu Referer check kare che (hotlink protection).
+        // Settings ma custom Referer na hoy to, har stream na pota na j domain ne Referer tarike mokalay chhe.
+        val base = DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(Net.userAgent(this))
+        val http: DataSource.Factory = ResolvingDataSource.Factory(base) { spec ->
+            val ref = Net.referer(this) ?: "${spec.uri.scheme}://${spec.uri.host}/"
+            spec.withAdditionalHeaders(mapOf("Referer" to ref))
+        }
         val p = ExoPlayer.Builder(this)
             .setMediaSourceFactory(DefaultMediaSourceFactory(this).setDataSourceFactory(http))
             .build()

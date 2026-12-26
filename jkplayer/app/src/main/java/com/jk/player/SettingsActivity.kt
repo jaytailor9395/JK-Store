@@ -21,6 +21,15 @@ class SettingsActivity : GuardedActivity() {
         val uaReset = Ui.pill(this, "Default", outline = true).apply {
             setOnClickListener { ua.setText(Net.defaultUserAgent()) }
         }
+        val referer = Ui.field(this, "Referer (khali = auto, stream na pota na domain nu)").apply {
+            setText(Net.referer(this@SettingsActivity) ?: "")
+        }
+        val refSave = Ui.pill(this, "Referer save karo").apply {
+            setOnClickListener {
+                Net.setReferer(this@SettingsActivity, referer.text.toString())
+                Toast.makeText(this@SettingsActivity, "Save thayu", Toast.LENGTH_SHORT).show()
+            }
+        }
         pinBtn = Ui.pill(this, "")
         refreshPinBtn()
         pinBtn.setOnClickListener {
@@ -47,6 +56,9 @@ class SettingsActivity : GuardedActivity() {
                     addView(uaSave, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = Ui.dp(this@SettingsActivity, 12) })
                     addView(uaReset)
                 })
+                addView(Ui.sectionLabel(this@SettingsActivity, "REFERER"))
+                addView(referer)
+                addView(refSave, LinearLayout.LayoutParams(-2, -2))
                 addView(Ui.sectionLabel(this@SettingsActivity, "PARENTAL LOCK"))
                 addView(pinBtn, LinearLayout.LayoutParams(-2, -2))
             })
