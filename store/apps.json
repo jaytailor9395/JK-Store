@@ -396,24 +396,42 @@
   },
   {
    "package": "com.jk.ludo",
-   "label": "JK Ludo",
-   "versionCode": 4,
-   "versionName": "1.0.3",
+   "name": "JK Ludo",
+   "versionCode": 5,
+   "versionName": "1.0.4",
    "minSdk": 24,
    "abis": [],
    "permissions": [
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 1842068,
-   "sha256": "821f031b1ecf34dcbe3fa6486b7684483ecbf0b1660c49fbcf949b9665f6e996",
-   "name": "JK Ludo",
-   "assetId": 947252978,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.3/JK-Ludo.apk",
-   "updated": "2026-12-26T15:49:33Z",
-   "whatsNew": "New in JK Ludo 1.0.3\r\n\r\n- New capture animations: smash, push and spin, with slow motion close to home\r\n- 3D dice, stars at home, winners' podium and match summary\r\n- Pause and resume, and custom pause limits\r\n- Room chat with ready messages, and mute\r\n- 24 pictures with colours and frames\r\n- A moving demo of every rule\r\n- Rules of the running game on one button\r\n- 4 board designs, bigger board view, shapes on tokens\r\n- Press and hold a token to see where it lands\r\n- Computer speed: slow, normal, fast\r\n- Now in Hindi too\r\n\r\nSaved games stay.",
+   "size": 1854356,
+   "sha256": "b478c033d66a45995f1a9b01c56a0f429618e5d57bf85675bdb290912124e475",
+   "label": "JK Ludo",
+   "assetId": 947758128,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.4/JK-Ludo.apk",
+   "updated": "2026-12-26T17:39:33Z",
+   "whatsNew": "New in JK Ludo 1.0.4\r\n\r\n- Festival theme goes by India's date from a server, and can be turned on or off\r\n- Block and unblock players\r\n- Room chat: all, ready messages only, or off\r\n- Small fixes now come inside the game as a patch\r\n- The new version page shows what is new\r\n- Check for updates in Settings\r\n\r\nSaved games stay.",
    "downloads": 62,
    "history": [
+    {
+     "package": "com.jk.ludo",
+     "label": "JK Ludo",
+     "whatsNew": "New in JK Ludo 1.0.4\r\n\r\n- Festival theme goes by India's date from a server, and can be turned on or off\r\n- Block and unblock players\r\n- Room chat: all, ready messages only, or off\r\n- Small fixes now come inside the game as a patch\r\n- The new version page shows what is new\r\n- Check for updates in Settings\r\n\r\nSaved games stay.",
+     "updated": "2026-12-26T17:39:33Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.4/JK-Ludo.apk",
+     "assetId": 947758128,
+     "versionCode": 5,
+     "versionName": "1.0.4",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 1854356,
+     "sha256": "b478c033d66a45995f1a9b01c56a0f429618e5d57bf85675bdb290912124e475"
+    },
     {
      "package": "com.jk.ludo",
      "label": "JK Ludo",
@@ -510,7 +528,15 @@
     "store/com.jk.ludo/screenshots/8.jpg?v=ae995e5c",
     "store/com.jk.ludo/screenshots/9.jpg?v=24c0bba6"
    ],
-   "deltaKey": "18b0f5632dd3-821f031b1ecf"
+   "deltaKey": "821f031b1ecf-b478c033d66a",
+   "deltas": [
+    {
+     "from": 4,
+     "fromSha": "821f031b1ecf34dcbe3fa6486b7684483ecbf0b1660c49fbcf949b9665f6e996",
+     "size": 96777,
+     "url": "store/com.jk.ludo/delta/821f031b1ecf-b478c033d66a.jkp"
+    }
+   ]
   },
   {
    "package": "com.jk.store",
