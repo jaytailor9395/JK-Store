@@ -11,7 +11,8 @@ import java.security.MessageDigest;
 final class Origin {
     /** JK ki signing key ke fingerprint. Nayi key se bani app yahan jodo, tab wo bina internet bhi pehchani jayegi. */
     private static final String[] KEYS = {Tests.CERT, "c26a4e7653e0cba91874250a8a8cb79d253ec3010a6cbba4f3cc779dabf29211",
-        "d370664d814bb3709e3697f66425d5c8c2313cdabb9b8e62595e42f9af98456c" /* JK Ludo */};
+        "d370664d814bb3709e3697f66425d5c8c2313cdabb9b8e62595e42f9af98456c" /* JK Ludo */,
+        "c3f002f14464e3034cd0d6bd709bdbf5c56aae5374b9c16e99d77710efcdb81d" /* JK Player */};
 
     static final int OK = 0, BROKEN = 1, FOREIGN = 2, FAKE = 3, UNKNOWN = 4;
 
