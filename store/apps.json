@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.0/JK-Calculator.apk",
    "updated": "2026-12-26T04:45:09Z",
    "whatsNew": "- First version: 100 calculators in one app\r\n- Loan EMI, GST, income tax, gold, tailoring, land and more\r\n- Scientific keys, history and dark look\r\n- Solve from photo, speak to calculate\r\n- Small calculator on top of other apps\r\n- Photo vault with PIN\r\n- No ads, no login",
-   "downloads": 4,
+   "downloads": 9,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -83,7 +83,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.8/JK-Car-Game.apk",
    "updated": "2026-12-26T03:51:58Z",
    "whatsNew": "What is new in 1.0.8\r\n\r\n- JK Pass: 30 days, 30 levels, free for everybody\r\n- First season: Uttarayan\r\n- 3 tasks every day and 1 big task every week\r\n- Store: colours, stickers, wheels, neon light, horns, clothes, caps, glasses and dances\r\n- See everything in 3D before you buy\r\n- New things for your home and your pet\r\n- 4 offers every day and a free gift every day\r\n- Send gifts to a friend on the same Wi-Fi\r\n- New vehicle at level 30: JK Maidan 4x4\r\n- Only coins of the game, never real money",
-   "downloads": 76,
+   "downloads": 83,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -334,7 +334,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.1/JK-Ludo.apk",
    "updated": "2026-12-26T04:15:20Z",
    "whatsNew": "What is new in 1.0.1\r\n\r\n- 24 custom rules to turn on or off\r\n- Two dice, magic squares and saved sixes\r\n- Teams of two\r\n- Timed games: 5, 10 or 15 minutes\r\n- Capture backwards and walk in pairs",
-   "downloads": 8,
+   "downloads": 14,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -400,8 +400,8 @@
   {
    "package": "com.jk.player",
    "name": "JK Player",
-   "versionCode": 6,
-   "versionName": "1.0.4",
+   "versionCode": 7,
+   "versionName": "1.0.5",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -409,15 +409,34 @@
     "android.permission.INTERNET",
     "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
    ],
-   "size": 3813982,
-   "sha256": "1139e27108601858bf2f1a89ce894511395cce7c92fdf7a6d769f345cfe47ee3",
+   "size": 3822711,
+   "sha256": "861f935b1675dec0b494e318a03c05d8ac92873e8697be887dc75dfbef460a09",
    "label": "JK Player",
-   "assetId": 945161185,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.4/JK-Player.apk",
-   "updated": "2026-12-26T07:44:02Z",
-   "whatsNew": "JK Player 1.0.4",
-   "downloads": 23,
+   "assetId": 945294867,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.5/JK-Player.apk",
+   "updated": "2026-12-26T08:19:59Z",
+   "whatsNew": "JK Player 1.0.5",
+   "downloads": 30,
    "history": [
+    {
+     "package": "com.jk.player",
+     "label": "JK Player",
+     "whatsNew": "JK Player 1.0.5",
+     "updated": "2026-12-26T08:19:59Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.5/JK-Player.apk",
+     "assetId": 945294867,
+     "versionCode": 7,
+     "versionName": "1.0.5",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "com.jk.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+     ],
+     "size": 3822711,
+     "sha256": "861f935b1675dec0b494e318a03c05d8ac92873e8697be887dc75dfbef460a09"
+    },
     {
      "package": "com.jk.player",
      "label": "JK Player",
@@ -549,7 +568,7 @@
     "store/com.jk.player/screenshots/4.png?v=f8748549",
     "store/com.jk.player/screenshots/5.png?v=a0c702b1"
    ],
-   "deltaKey": "a1c27086422a-1139e2710860"
+   "deltaKey": "1139e2710860-861f935b1675"
   },
   {
    "package": "com.jk.store",
@@ -578,7 +597,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.3/JK-Store.apk",
    "updated": "2026-12-26T04:42:52Z",
    "whatsNew": "- Reels: badhi app na trailer full screen\r\n- Game Zone: ketlu ramya, phone ni haalat, aaram ni yaad\r\n- Mood thi app shodho\r\n- App pack: ghani app ek link ma dost ne\r\n- Meri top 5 card, status mate\r\n- Update pahela juo shu navu chhe\r\n- Jagya khali karo, story ane biju ghanu",
-   "downloads": 52,
+   "downloads": 59,
    "history": [
     {
      "package": "com.jk.store",
