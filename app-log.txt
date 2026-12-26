@@ -1,0 +1,692 @@
+JK STORE LOG
+Sat Dec 26 12:53:58 UTC 2026
+
+== PHONE ==
+JK Store 1.0.6 (7)
+Android 14 (API 34), Google sdk_gphone64_x86_64
+Screen 2560x1480, density 2.0, CPU x86_64, arm64-v8a
+Khali jagah 4810 MB
+Internet Wi-Fi
+Install permission true
+
+== SETTINGS ==
+asked = true
+color = 1
+fest = false
+fest_date = 0
+fest_test = -1
+got_com.jk.sample.b = 2
+got_com.jk.sample.c = 2
+lang = 0
+lock = true
+mood = true
+old_fixed = true
+seen_com.jk.sample.a = 1
+seen_com.jk.sample.b = 2
+seen_com.jk.sample.c = 2
+seen_com.jk.sample.d = 1
+seen_com.jk.sample.e = 1
+shots = true
+size = 3
+terms = 3
+terms_at = 1798286830290
+theme = 0
+tour = true
+was_com.jk.sample.b = 1.0
+2.0
+1798287420226
+was_com.jk.sample.c = 1.0
+2.0
+1798287305436
+z_game = true
+z_mood = true
+z_pack = true
+z_reels = true
+z_story = true
+
+== JK APPS ==
+com.jk.sample.a  store 1.0 (1)  phone nahi hai
+com.jk.sample.b  store 2.0 (2)  phone nahi hai
+com.jk.sample.c  store 2.0 (2)  phone 2.0 (2)
+com.jk.sample.d  store 1.0 (1)  phone nahi hai
+com.jk.sample.e  store 1.0 (1)  phone nahi hai
+
+== APP LOG (naya upar) ==
+2026-12-26 12:53:51  SCREEN  Settings 4
+2026-12-26 12:53:37  SETTING  shots = true
+2026-12-26 12:53:33  SETTING  shots = false
+2026-12-26 12:53:28  SCREEN  Settings 3
+2026-12-26 12:53:16  LIST  5 apps aayi
+2026-12-26 12:52:44  SCREEN  Info Community
+2026-12-26 12:51:59  SCREEN  Info Problem batao
+2026-12-26 12:51:24  SCREEN  Info Help aur documentation
+2026-12-26 12:51:13  SCREEN  Settings 5
+2026-12-26 12:50:48  LIST  5 apps aayi
+2026-12-26 12:50:24  SCREEN  Test
+2026-12-26 12:50:24  TEST  tour = FAIL
+2026-12-26 12:49:15  LIST  5 apps aayi
+2026-12-26 12:49:01  SCREEN  Test
+2026-12-26 12:49:01  TEST  splash = PASS
+2026-12-26 12:48:29  TEST  usage = chhoda, Band hai. Meri report page se on kar sakte ho
+2026-12-26 12:48:29  TEST  ledger = PASS, 42 points, 2026-12
+2026-12-26 12:48:29  TEST  wave = PASS, 5 awaazein
+2026-12-26 12:48:29  TEST  hindi1 = PASS, क्रिकेट → cricket
+2026-12-26 12:48:29  TEST  delta = PASS, JK Store naya
+2026-12-26 12:48:29  TEST  resume = PASS, Namoona A theek
+2026-12-26 12:48:29  TEST  icon = PASS, Laal
+2026-12-26 12:48:29  TEST  log = PASS, 77 KB
+2026-12-26 12:48:20  TEST  backup = PASS, 1 apps ki list
+2026-12-26 12:48:20  TEST  save = PASS, Theek
+2026-12-26 12:48:20  TEST  qr = PASS, 29 x 29
+2026-12-26 12:48:20  TEST  spell = PASS, crikcet → cricket
+2026-12-26 12:48:20  TEST  lang = PASS, 1098 line, 4 bhasha
+2026-12-26 12:48:19  TEST  art = PASS, 14 design bani
+2026-12-26 12:48:19  TEST  window = PASS, 9 se 19 January 2027 sahi
+2026-12-26 12:48:19  TEST  fest = PASS, 72 tareekhein
+2026-12-26 12:48:18  TEST  cert = chhoda, Test build
+2026-12-26 12:48:17  TEST  widget = PASS, Haan
+2026-12-26 12:48:17  TEST  picker = PASS, Mil gaya
+2026-12-26 12:48:17  TEST  voiceapp = PASS, Mil gayi
+2026-12-26 12:48:17  TEST  space = PASS, 4.70 GB
+2026-12-26 12:48:17  TEST  job = PASS, Har 1 ghante
+2026-12-26 12:48:17  TEST  notify = FAIL, Phone ki Settings me band hai
+2026-12-26 12:48:17  TEST  allow = PASS, On hai
+2026-12-26 12:48:17  TEST  download = PASS, Namoona A, 8 KB, asli file
+2026-12-26 12:48:17  TEST  banner = PASS, 2 banner
+2026-12-26 12:48:17  TEST  icons = PASS, 5 icon khule
+2026-12-26 12:48:17  TEST  links = PASS, 5 link theek
+2026-12-26 12:48:16  TEST  cast = PASS, 6 message
+2026-12-26 12:48:16  TEST  saved = PASS, 6 KB
+2026-12-26 12:48:16  TEST  time = PASS, 26 Dec 2026, 6:18 PM
+2026-12-26 12:48:16  TEST  net = PASS, 5 apps, 505 ms
+2026-12-26 12:48:16  LIST  5 apps aayi
+2026-12-26 12:48:07  SCREEN  Test
+2026-12-26 12:47:47  LIST  5 apps aayi
+2026-12-26 12:47:45  SETTING  fest = false
+2026-12-26 12:47:33  LIST  5 apps aayi
+2026-12-26 12:47:32  SETTING  festival test = automatic
+2026-12-26 12:47:23  SCREEN  Settings 7
+2026-12-26 12:46:52  SCREEN  Settings 7
+2026-12-26 12:46:34  LIST  5 apps aayi
+2026-12-26 12:46:34  JOB  naye version ki jaanch
+2026-12-26 12:46:23  LIST  5 apps aayi
+2026-12-26 12:46:22  SCREEN  Main
+2026-12-26 12:46:22  APP  JK Store 1.0.6 shuru
+2026-12-26 12:46:00  SCREEN  Settings 7
+2026-12-26 12:45:39  LIST  5 apps aayi
+2026-12-26 12:45:39  JOB  naye version ki jaanch
+2026-12-26 12:45:26  LIST  5 apps aayi
+2026-12-26 12:45:25  SCREEN  Main
+2026-12-26 12:45:24  APP  JK Store 1.0.6 shuru
+2026-12-26 12:44:58  SCREEN  Settings 7
+2026-12-26 12:44:42  LIST  5 apps aayi
+2026-12-26 12:44:42  JOB  naye version ki jaanch
+2026-12-26 12:44:30  LIST  5 apps aayi
+2026-12-26 12:44:29  SCREEN  Main
+2026-12-26 12:44:29  APP  JK Store 1.0.6 shuru
+2026-12-26 12:44:17  SCREEN  Settings 7
+2026-12-26 12:44:07  LIST  5 apps aayi
+2026-12-26 12:44:07  JOB  naye version ki jaanch
+2026-12-26 12:43:56  LIST  5 apps aayi
+2026-12-26 12:43:55  SCREEN  Main
+2026-12-26 12:43:54  APP  JK Store 1.0.6 shuru
+2026-12-26 12:43:30  SCREEN  Settings 7
+2026-12-26 12:43:06  LIST  5 apps aayi
+2026-12-26 12:43:06  JOB  naye version ki jaanch
+2026-12-26 12:42:55  LIST  5 apps aayi
+2026-12-26 12:42:54  SCREEN  Main
+2026-12-26 12:42:54  APP  JK Store 1.0.6 shuru
+2026-12-26 12:42:40  LIST  5 apps aayi
+2026-12-26 12:42:39  SETTING  festival test = automatic
+2026-12-26 12:42:24  SCREEN  Settings 7
+2026-12-26 12:41:15  LIST  5 apps aayi
+2026-12-26 12:41:14  SETTING  festival test = christmas
+2026-12-26 12:40:46  SCREEN  Settings 7
+2026-12-26 12:39:37  LIST  5 apps aayi
+2026-12-26 12:39:36  SETTING  festival test = holi
+2026-12-26 12:39:25  SCREEN  Settings 7
+2026-12-26 12:38:57  LIST  5 apps aayi
+2026-12-26 12:38:57  JOB  naye version ki jaanch
+2026-12-26 12:38:14  LIST  5 apps aayi
+2026-12-26 12:38:12  SETTING  festival test = diwali
+2026-12-26 12:37:51  SCREEN  Settings 7
+2027-10-29 12:01:06  ERROR  catalog: javax.net.ssl.SSLHandshakeException: Chain validation failed
+2027-10-29 12:01:05  ERROR  job: javax.net.ssl.SSLHandshakeException: Chain validation failed
+2027-10-29 12:01:04  JOB  naye version ki jaanch
+2027-10-29 12:00:45  SCREEN  Settings 7
+2027-10-29 12:00:22  ERROR  job: javax.net.ssl.SSLHandshakeException: Chain validation failed
+2027-10-29 12:00:22  JOB  naye version ki jaanch
+2027-10-29 12:00:06  ERROR  catalog: javax.net.ssl.SSLHandshakeException: Chain validation failed
+2027-10-29 12:00:05  SCREEN  Main
+2027-10-29 12:00:05  APP  JK Store 1.0.6 shuru
+2026-12-26 12:36:29  LIST  5 apps aayi
+2026-12-26 12:36:08  SCREEN  Settings 7
+2026-12-26 12:35:26  LIST  5 apps aayi
+2026-12-26 12:34:50  SCREEN  Channel
+2026-12-26 12:34:11  LIST  5 apps aayi
+2026-12-26 12:34:11  JOB  naye version ki jaanch
+2026-12-26 12:34:05  LIST  5 apps aayi
+2026-12-26 12:34:02  SCREEN  Main
+2026-12-26 12:34:01  APP  JK Store 1.0.6 shuru
+2026-12-26 12:33:53  SCREEN  Settings 3
+2026-12-26 12:33:13  LIST  5 apps aayi
+2026-12-26 12:33:12  SETTING  size = 3
+2026-12-26 12:32:54  LIST  5 apps aayi
+2026-12-26 12:32:43  LIST  5 apps aayi
+2026-12-26 12:32:42  SETTING  lang = 0
+2026-12-26 12:32:29  SCREEN  Settings 2
+2026-12-26 12:31:48  LIST  5 apps aayi
+2026-12-26 12:31:47  SETTING  lang = 3
+2026-12-26 12:31:35  SCREEN  Settings 2
+2026-12-26 12:31:27  LIST  5 apps aayi
+2026-12-26 12:31:21  LIST  5 apps aayi
+2026-12-26 12:31:16  SCREEN  Settings 0
+2026-12-26 12:30:35  LIST  5 apps aayi
+2026-12-26 12:30:35  JOB  naye version ki jaanch
+2026-12-26 12:30:22  LIST  5 apps aayi
+2026-12-26 12:30:21  SCREEN  Main
+2026-12-26 12:30:21  APP  JK Store 1.0.6 shuru
+2026-12-26 12:30:12  SETTING  icon = 0
+2026-12-26 12:29:25  SCREEN  Settings 2
+2026-12-26 12:28:30  LIST  5 apps aayi
+2026-12-26 12:28:29  SCREEN  Main
+2026-12-26 12:26:49  SETTING  icon = 2
+2026-12-26 12:26:01  SCREEN  Settings 2
+2026-12-26 12:25:41  LIST  5 apps aayi
+2026-12-26 12:25:41  JOB  naye version ki jaanch
+2026-12-26 12:25:28  LIST  5 apps aayi
+2026-12-26 12:25:27  SCREEN  Main
+2026-12-26 12:25:27  APP  JK Store 1.0.6 shuru
+2026-12-26 12:22:29  SCREEN  Versions com.jk.sample.c
+2026-12-26 12:22:09  LIST  5 apps aayi
+2026-12-26 12:22:08  SCREEN  Detail com.jk.sample.c
+2026-12-26 12:22:08  JOB  naye version ki jaanch
+2026-12-26 12:22:08  OPEN  com.jk.sample.c
+2026-12-26 12:21:55  LIST  5 apps aayi
+2026-12-26 12:21:53  SCREEN  Main
+2026-12-26 12:21:53  APP  JK Store 1.0.6 shuru
+2026-12-26 12:21:46  SCREEN  Detail com.jk.sample.c
+2026-12-26 12:21:46  OPEN  com.jk.sample.c
+2026-12-26 12:21:32  BACKUP  2 apps ki file kholi
+2026-12-26 12:21:14  BACKUP  banaya
+2026-12-26 12:21:00  SCREEN  Mine Backup aur restore
+2026-12-26 12:20:57  LIST  5 apps aayi
+2026-12-26 12:20:49  SCREEN  Mine Update history
+2026-12-26 12:20:16  SCREEN  Category Sports
+2026-12-26 12:20:02  SCREEN  Category Games
+2026-12-26 12:19:32  LIST  5 apps aayi
+2026-12-26 12:19:19  SCREEN  Detail com.jk.sample.d
+2026-12-26 12:19:19  OPEN  com.jk.sample.d
+2026-12-26 12:18:02  SCREEN  Profile
+2026-12-26 12:17:48  SCREEN  Notifications
+2026-12-26 12:17:41  LIST  5 apps aayi
+2026-12-26 12:17:41  JOB  naye version ki jaanch
+2026-12-26 12:17:28  LIST  5 apps aayi
+2026-12-26 12:17:27  SCREEN  Main
+2026-12-26 12:17:27  APP  JK Store 1.0.6 shuru
+2026-12-26 12:17:00  INSTALL  com.jk.sample.b lag gaya
+2026-12-26 12:16:45  DOWNLOAD  com.jk.sample.b poora, jaanch theek
+2026-12-26 12:16:45  DOWNLOAD  com.jk.sample.b 2.0 shuru, 8 KB
+2026-12-26 12:16:31  SCREEN  Detail com.jk.sample.b
+2026-12-26 12:16:31  OPEN  com.jk.sample.b
+2026-12-26 12:15:38  LIST  5 apps aayi
+2026-12-26 12:15:37  SCREEN  Main
+2026-12-26 12:15:17  NOTIFY  Namoona B ka naya version
+2026-12-26 12:15:17  NOTIFY  Navi app aave chhe
+2026-12-26 12:15:17  LIST  5 apps aayi
+2026-12-26 12:15:17  JOB  naye version ki jaanch
+2026-12-26 12:15:17  APP  JK Store 1.0.6 shuru
+2026-12-26 12:15:05  INSTALL  com.jk.sample.c lag gaya
+2026-12-26 12:14:53  DOWNLOAD  com.jk.sample.c poora, jaanch theek
+2026-12-26 12:14:53  DOWNLOAD  com.jk.sample.c 2.0 shuru, 8 KB
+2026-12-26 12:14:53  UPDATE  1 chuni hui
+2026-12-26 12:14:23  LIST  5 apps aayi
+2026-12-26 12:14:03  INSTALL  com.jk.sample.a lag gaya
+2026-12-26 12:13:52  DOWNLOAD  com.jk.sample.a poora, jaanch theek
+2026-12-26 12:13:49  DOWNLOAD  com.jk.sample.a 1.0 shuru, 8 KB
+2026-12-26 12:13:45  NOTIFY  Namoona C download ho gayi
+2026-12-26 12:13:45  DOWNLOAD  com.jk.sample.c poora, jaanch theek
+2026-12-26 12:13:45  DOWNLOAD  com.jk.sample.c chhota update, 3 KB / 8 KB
+2026-12-26 12:13:43  DOWNLOAD  com.jk.sample.c 2.0 shuru, 8 KB
+2026-12-26 12:13:43  NOTIFY  Namoona B download ho gayi
+2026-12-26 12:13:43  DOWNLOAD  com.jk.sample.b poora, jaanch theek
+2026-12-26 12:13:39  DOWNLOAD  com.jk.sample.b 2.0 shuru, 8 KB
+2026-12-26 12:13:39  LIST  5 apps aayi
+2026-12-26 12:13:39  JOB  Wi-Fi par update
+2026-12-26 12:13:21  SCREEN  Category Tools
+2026-12-26 12:13:02  LIST  5 apps aayi
+2026-12-26 12:12:57  LIST  5 apps aayi
+2026-12-26 12:12:54  LIST  5 apps aayi
+2026-12-26 12:12:53  LIST  5 apps aayi
+2026-12-26 12:12:40  LIST  5 apps aayi
+2026-12-26 12:12:40  JOB  naye version ki jaanch
+2026-12-26 12:12:39  LIST  5 apps aayi
+2026-12-26 12:12:39  SCREEN  Main
+2026-12-26 12:12:38  LIST  5 apps aayi
+2026-12-26 12:12:28  LIST  5 apps aayi
+2026-12-26 12:12:25  SCREEN  Main
+2026-12-26 12:12:25  APP  JK Store 1.0.6 shuru
+2026-12-26 12:11:46  SCREEN  Category Tools
+2026-12-26 12:11:18  LIST  5 apps aayi
+2026-12-26 12:11:10  SCREEN  Settings 2
+2026-12-26 12:10:43  LIST  5 apps aayi
+2026-12-26 12:10:36  SCREEN  Settings 2
+2026-12-26 12:10:14  LIST  5 apps aayi
+2026-12-26 12:10:14  JOB  naye version ki jaanch
+2026-12-26 12:10:01  LIST  5 apps aayi
+2026-12-26 12:10:00  SCREEN  Main
+2026-12-26 12:10:00  APP  JK Store 1.0.6 shuru
+2026-12-26 12:07:40  LIST  5 apps aayi
+2026-12-26 12:07:34  LIST  5 apps aayi
+2026-12-26 12:07:18  LIST  5 apps aayi
+2026-12-26 12:07:17  JOB  naye version ki jaanch
+2026-12-26 12:07:14  BROADCAST  popup t3
+2026-12-26 12:06:59  LIST  5 apps aayi
+2026-12-26 12:06:57  LIST  5 apps aayi
+2026-12-26 12:06:54  LIST  5 apps aayi
+2026-12-26 12:06:43  LIST  5 apps aayi
+2026-12-26 12:06:42  SCREEN  Main
+2026-12-26 12:06:42  APP  JK Store 1.0.6 shuru
+
+== SYSTEM LOG ==
+--------- beginning of main
+12-26 12:50:38.222 19662 19677 D EGL_emulation: app_time_stats: avg=86.80ms min=44.94ms max=105.85ms count=11
+12-26 12:50:39.296 19662 19677 D EGL_emulation: app_time_stats: avg=83.53ms min=31.26ms max=114.34ms count=11
+12-26 12:50:40.318 19662 19677 D EGL_emulation: app_time_stats: avg=78.82ms min=59.51ms max=93.63ms count=12
+12-26 12:50:41.391 19662 19677 D EGL_emulation: app_time_stats: avg=82.53ms min=69.42ms max=93.29ms count=12
+12-26 12:50:42.422 19662 19677 D EGL_emulation: app_time_stats: avg=82.09ms min=64.53ms max=106.03ms count=12
+12-26 12:50:43.464 19662 19677 D EGL_emulation: app_time_stats: avg=82.93ms min=70.45ms max=112.02ms count=12
+12-26 12:50:44.504 19662 19677 D EGL_emulation: app_time_stats: avg=84.52ms min=63.01ms max=104.70ms count=12
+12-26 12:50:45.580 19662 19677 D EGL_emulation: app_time_stats: avg=84.59ms min=71.52ms max=100.98ms count=12
+12-26 12:50:46.609 19662 19677 D EGL_emulation: app_time_stats: avg=92.36ms min=71.10ms max=146.96ms count=10
+12-26 12:50:47.088 19662 19662 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 12:50:47.202 19662 19677 D EGL_emulation: app_time_stats: avg=4120.03ms min=59.22ms max=20217.15ms count=5
+12-26 12:50:47.783 19662 19677 D EGL_emulation: app_time_stats: avg=142.33ms min=54.91ms max=459.95ms count=8
+12-26 12:50:48.298 19662 19669 I m.jk.store.test: Background young concurrent copying GC freed 132198(5665KB) AllocSpace objects, 11(540KB) LOS objects, 32% free, 12MB/18MB, paused 3.783ms,19us total 209.379ms
+12-26 12:50:48.668 19662 19662 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@102a936
+12-26 12:50:48.702 19662 19677 D OpenGLRenderer: endAllActiveAnimators on 0x7a9fb0f00510 (RippleDrawable) with handle 0x7a9f808a8e00
+12-26 12:50:49.004 19662 19677 D EGL_emulation: app_time_stats: avg=305.11ms min=171.29ms max=521.48ms count=4
+12-26 12:50:50.039 19662 19677 D EGL_emulation: app_time_stats: avg=91.66ms min=50.74ms max=135.22ms count=11
+12-26 12:50:50.404 19662 19673 W MediaPlayerNative: info/warning (3, 0)
+12-26 12:50:51.166 19662 19677 D EGL_emulation: app_time_stats: avg=121.17ms min=59.13ms max=204.00ms count=9
+12-26 12:50:52.202 19662 19677 D EGL_emulation: app_time_stats: avg=94.29ms min=51.43ms max=228.27ms count=10
+12-26 12:50:53.236 19662 19677 D EGL_emulation: app_time_stats: avg=83.21ms min=50.70ms max=111.98ms count=12
+12-26 12:50:54.258 19662 19677 D EGL_emulation: app_time_stats: avg=80.97ms min=45.13ms max=109.76ms count=12
+12-26 12:50:55.323 19662 19677 D EGL_emulation: app_time_stats: avg=87.23ms min=63.62ms max=114.27ms count=12
+12-26 12:50:56.438 19662 19677 D EGL_emulation: app_time_stats: avg=98.82ms min=49.22ms max=155.92ms count=11
+12-26 12:50:57.119 19662 19662 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 12:50:57.119 19662 19662 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 12:50:57.174 19662 19662 I ImeTracker: com.jk.store.test:a1224d37: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 12:50:57.235 19662 19662 W MediaPlayer: mediaplayer went away with unhandled events
+12-26 12:50:57.235 19662 19662 W MediaPlayer: mediaplayer went away with unhandled events
+12-26 12:50:57.444 19662 19677 D EGL_emulation: app_time_stats: avg=106.15ms min=47.36ms max=228.69ms count=9
+12-26 12:50:58.477 19662 19677 D EGL_emulation: app_time_stats: avg=89.18ms min=44.36ms max=120.05ms count=11
+12-26 12:51:00.380 19662 19677 D EGL_emulation: app_time_stats: avg=206.60ms min=54.50ms max=1016.37ms count=9
+12-26 12:51:01.405 19662 19677 D EGL_emulation: app_time_stats: avg=335.84ms min=104.60ms max=764.55ms count=3
+12-26 12:51:02.500 19662 19677 D EGL_emulation: app_time_stats: avg=120.84ms min=97.08ms max=147.07ms count=9
+12-26 12:51:03.545 19662 19677 D EGL_emulation: app_time_stats: avg=147.42ms min=102.46ms max=351.35ms count=7
+12-26 12:51:04.600 19662 19677 D EGL_emulation: app_time_stats: avg=150.58ms min=141.77ms max=159.39ms count=7
+12-26 12:51:05.631 19662 19677 D EGL_emulation: app_time_stats: avg=102.79ms min=94.87ms max=108.24ms count=10
+12-26 12:51:06.661 19662 19677 D EGL_emulation: app_time_stats: avg=102.91ms min=92.32ms max=117.14ms count=10
+12-26 12:51:07.745 19662 19677 D EGL_emulation: app_time_stats: avg=108.00ms min=101.12ms max=122.48ms count=10
+12-26 12:51:08.788 19662 19677 D EGL_emulation: app_time_stats: avg=115.90ms min=97.72ms max=155.95ms count=9
+12-26 12:51:09.847 19662 19677 D EGL_emulation: app_time_stats: avg=151.12ms min=143.97ms max=159.42ms count=7
+12-26 12:51:10.861 19662 19677 D EGL_emulation: app_time_stats: avg=101.36ms min=90.93ms max=111.19ms count=10
+12-26 12:51:11.918 19662 19677 D EGL_emulation: app_time_stats: avg=105.64ms min=92.47ms max=115.81ms count=10
+12-26 12:51:12.934 19662 19677 D EGL_emulation: app_time_stats: avg=112.27ms min=92.26ms max=139.98ms count=9
+12-26 12:51:13.944 19662 19677 D EGL_emulation: app_time_stats: avg=126.16ms min=100.53ms max=190.06ms count=8
+12-26 12:51:14.681 19662 20276 I OpenGLRenderer: Davey! duration=798ms; Flags=1, FrameTimelineVsyncId=273812, IntendedVsync=2725205094452, Vsync=2725555094438, InputEventId=0, HandleInputStart=2725567727946, AnimationStart=2725567732737, PerformTraversalsStart=2725568193129, DrawStart=2725923829609, FrameDeadline=2725221761118, FrameInterval=2725567606608, FrameStartTime=16666666, SyncQueued=2725932697251, SyncStart=2725970395948, IssueDrawCommandsStart=2725970687311, SwapBuffers=2725994246330, FrameCompleted=2726040988835, DequeueBufferDuration=8393, QueueBufferDuration=382096, GpuCompleted=2726040988835, SwapBuffersCompleted=2726030414319, DisplayPresentTime=-4454960994222907088, CommandSubmissionCompleted=2725994246330, 
+12-26 12:51:15.111 19662 19677 D EGL_emulation: app_time_stats: avg=127.49ms min=31.03ms max=266.14ms count=9
+12-26 12:51:15.900 19662 19677 D EGL_emulation: app_time_stats: avg=251.31ms min=143.53ms max=394.47ms count=5
+12-26 12:51:16.124 19662 19677 D EGL_emulation: app_time_stats: avg=337.69ms min=254.50ms max=440.77ms count=3
+12-26 12:51:17.054 19662 19677 D EGL_emulation: app_time_stats: avg=288.57ms min=221.91ms max=437.11ms count=4
+12-26 12:51:17.240 19662 19677 D EGL_emulation: app_time_stats: avg=222.94ms min=165.57ms max=246.41ms count=5
+12-26 12:51:18.288 19662 19677 D EGL_emulation: app_time_stats: avg=149.18ms min=109.76ms max=218.84ms count=7
+12-26 12:51:19.438 19662 19677 D EGL_emulation: app_time_stats: avg=143.34ms min=101.69ms max=190.43ms count=8
+12-26 12:51:20.546 19662 19677 D EGL_emulation: app_time_stats: avg=156.43ms min=117.20ms max=185.24ms count=7
+12-26 12:51:21.664 19662 19677 D EGL_emulation: app_time_stats: avg=124.16ms min=119.43ms max=128.62ms count=9
+12-26 12:51:22.765 19662 19677 D EGL_emulation: app_time_stats: avg=136.81ms min=108.23ms max=170.18ms count=8
+12-26 12:51:23.467 19662 19662 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 12:51:23.794 19662 19677 D EGL_emulation: app_time_stats: avg=6739.47ms min=6739.47ms max=6739.47ms count=1
+12-26 12:51:23.997 19662 19677 D EGL_emulation: app_time_stats: avg=153.71ms min=118.67ms max=322.07ms count=8
+12-26 12:51:24.728 19662 19662 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-26 12:51:24.871 19662 19677 D EGL_emulation: app_time_stats: avg=179.53ms min=46.46ms max=314.34ms count=6
+12-26 12:51:25.072 19662 20276 I OpenGLRenderer: Davey! duration=845ms; Flags=1, FrameTimelineVsyncId=274945, IntendedVsync=2735505094040, Vsync=2736105094016, InputEventId=0, HandleInputStart=2736115986890, AnimationStart=2736115991160, PerformTraversalsStart=2736116358423, DrawStart=2736270561545, FrameDeadline=2735521760706, FrameInterval=2736115573142, FrameStartTime=16666666, SyncQueued=2736294204768, SyncStart=2736346445884, IssueDrawCommandsStart=2736346802257, SwapBuffers=2736353859541, FrameCompleted=2736403117121, DequeueBufferDuration=4800, QueueBufferDuration=5238196, GpuCompleted=2736403054546, SwapBuffersCompleted=2736403117121, DisplayPresentTime=134835788822832, CommandSubmissionCompleted=2736353859541, 
+12-26 12:51:25.531 19662 19677 D EGL_emulation: app_time_stats: avg=511.19ms min=283.14ms max=912.71ms count=3
+12-26 12:51:25.584 19662 20276 I OpenGLRenderer: Davey! duration=1210ms; Flags=1, FrameTimelineVsyncId=274945, IntendedVsync=2735505094040, Vsync=2736105094016, InputEventId=0, HandleInputStart=2736115986890, AnimationStart=2736115991160, PerformTraversalsStart=2736116358423, DrawStart=2736404037890, FrameDeadline=2736038427352, FrameInterval=2736115573142, FrameStartTime=16666666, SyncQueued=2736413822639, SyncStart=2736620433270, IssueDrawCommandsStart=2736623938373, SwapBuffers=2736741145676, FrameCompleted=2736922487692, DequeueBufferDuration=63108, QueueBufferDuration=203159, GpuCompleted=2736922487692, SwapBuffersCompleted=2736918248206, DisplayPresentTime=0, CommandSubmissionCompleted=2736741145676, 
+12-26 12:51:25.628 19662 19662 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+12-26 12:51:25.828 19662 19778 I OpenGLRenderer: Davey! duration=942ms; Flags=0, FrameTimelineVsyncId=274985, IntendedVsync=2736121760682, Vsync=2737005093980, InputEventId=0, HandleInputStart=2737016510692, AnimationStart=2737016514552, PerformTraversalsStart=2737017178767, DrawStart=2737028113590, FrameDeadline=2736421760670, FrameInterval=2737015371176, FrameStartTime=16666666, SyncQueued=2737029916775, SyncStart=2737033743582, IssueDrawCommandsStart=2737039065463, SwapBuffers=2737040768366, FrameCompleted=2737068030836, DequeueBufferDuration=4966, QueueBufferDuration=5333746, GpuCompleted=2737067866915, SwapBuffersCompleted=2737068030836, DisplayPresentTime=134829500967928, CommandSubmissionCompleted=2737040768366, 
+12-26 12:51:25.914 19662 20276 I OpenGLRenderer: Davey! duration=1072ms; Flags=0, FrameTimelineVsyncId=274985, IntendedVsync=2736121760682, Vsync=2737005093980, InputEventId=0, HandleInputStart=2737016510692, AnimationStart=2737016514552, PerformTraversalsStart=2737017178767, DrawStart=2737033988395, FrameDeadline=2737055093978, FrameInterval=2737015371176, FrameStartTime=16666666, SyncQueued=2737039043843, SyncStart=2737068342158, IssueDrawCommandsStart=2737068749148, SwapBuffers=2737070964453, FrameCompleted=2737223857884, DequeueBufferDuration=5482, QueueBufferDuration=4761408, GpuCompleted=2737223857884, SwapBuffersCompleted=2737124058785, DisplayPresentTime=0, CommandSubmissionCompleted=2737070964453, 
+12-26 12:51:26.317 19662 19677 D EGL_emulation: app_time_stats: avg=286.99ms min=76.95ms max=581.17ms count=5
+12-26 12:51:26.323 19662 20276 I OpenGLRenderer: Davey! duration=1356ms; Flags=0, FrameTimelineVsyncId=274985, IntendedVsync=2736121760682, Vsync=2737005093980, InputEventId=0, HandleInputStart=2737016510692, AnimationStart=2737016514552, PerformTraversalsStart=2737017178767, DrawStart=2737076896339, FrameDeadline=2736955093982, FrameInterval=2737015371176, FrameStartTime=16666666, SyncQueued=2737078078236, SyncStart=2737222545002, IssueDrawCommandsStart=2737223072125, SwapBuffers=2737445944763, FrameCompleted=2737622421145, DequeueBufferDuration=21426, QueueBufferDuration=376738, GpuCompleted=2737622315949, SwapBuffersCompleted=2737622421145, DisplayPresentTime=0, CommandSubmissionCompleted=2737445944763, 
+12-26 12:51:26.700 19662 19677 D EGL_emulation: app_time_stats: avg=584.27ms min=464.42ms max=704.12ms count=2
+12-26 12:51:26.769 19662 19673 I OpenGLRenderer: Davey! duration=992ms; Flags=0, FrameTimelineVsyncId=275124, IntendedVsync=2737038427312, Vsync=2737255093970, InputEventId=0, HandleInputStart=2737274259157, AnimationStart=2737274263904, PerformTraversalsStart=2737279362449, DrawStart=2737707635832, FrameDeadline=2737655093954, FrameInterval=2737267798210, FrameStartTime=16666666, SyncQueued=2737708845136, SyncStart=2737765497087, IssueDrawCommandsStart=2737772647308, SwapBuffers=2737943862723, FrameCompleted=2738087159473, DequeueBufferDuration=5530, QueueBufferDuration=2926399, GpuCompleted=2738086762805, SwapBuffersCompleted=2738087159473, DisplayPresentTime=0, CommandSubmissionCompleted=2737943862723, 
+12-26 12:51:26.770 19662 19677 D EGL_emulation: app_time_stats: avg=584.43ms min=392.08ms max=696.36ms count=3
+12-26 12:51:26.965 19662 19673 I OpenGLRenderer: Davey! duration=905ms; Flags=0, FrameTimelineVsyncId=275151, IntendedVsync=2737288427302, Vsync=2737771760616, InputEventId=0, HandleInputStart=2737778710665, AnimationStart=2737778713711, PerformTraversalsStart=2737781580039, DrawStart=2738092152515, FrameDeadline=2737738427284, FrameInterval=2737778605093, FrameStartTime=16666666, SyncQueued=2738105407986, SyncStart=2738157838383, IssueDrawCommandsStart=2738158069510, SwapBuffers=2738159164119, FrameCompleted=2738245873894, DequeueBufferDuration=5930, QueueBufferDuration=628812, GpuCompleted=2738245873894, SwapBuffersCompleted=2738223024777, DisplayPresentTime=4744814886318505985, CommandSubmissionCompleted=2738159164119, 
+12-26 12:51:27.196 19662 19673 I OpenGLRenderer: Davey! duration=1166ms; Flags=0, FrameTimelineVsyncId=275151, IntendedVsync=2737288427302, Vsync=2737771760616, InputEventId=0, HandleInputStart=2737778710665, AnimationStart=2737778713711, PerformTraversalsStart=2737781580039, DrawStart=2738158789607, FrameDeadline=2738105093936, FrameInterval=2737778605093, FrameStartTime=16666666, SyncQueued=2738159977245, SyncStart=2738227577055, IssueDrawCommandsStart=2738228001146, SwapBuffers=2738355034194, FrameCompleted=2738522161794, DequeueBufferDuration=5913, QueueBufferDuration=662745, GpuCompleted=2738522161794, SwapBuffersCompleted=2738497197886, DisplayPresentTime=0, CommandSubmissionCompleted=2738355034194, 
+12-26 12:51:27.444 19662 19673 I OpenGLRenderer: Davey! duration=930ms; Flags=0, FrameTimelineVsyncId=275176, IntendedVsync=2737788427282, Vsync=2738221760598, InputEventId=0, HandleInputStart=2738233668539, AnimationStart=2738233672850, PerformTraversalsStart=2738234571462, DrawStart=2738502154714, FrameDeadline=2738555093918, FrameInterval=2738229360432, FrameStartTime=16666666, SyncQueued=2738503400757, SyncStart=2738585353190, IssueDrawCommandsStart=2738585971894, SwapBuffers=2738664148859, FrameCompleted=2738800557083, DequeueBufferDuration=3538, QueueBufferDuration=441593, GpuCompleted=2738800557083, SwapBuffersCompleted=2738786258997, DisplayPresentTime=0, CommandSubmissionCompleted=2738664148859, 
+12-26 12:51:27.826 19662 19673 I OpenGLRenderer: Davey! duration=763ms; Flags=0, FrameTimelineVsyncId=275193, IntendedVsync=2738238427264, Vsync=2738588427250, InputEventId=0, HandleInputStart=2738590867944, AnimationStart=2738590870218, PerformTraversalsStart=2738591027787, DrawStart=2738799854332, FrameDeadline=2738821760574, FrameInterval=2738590659485, FrameStartTime=16666666, SyncQueued=2738806134678, SyncStart=2738846563088, IssueDrawCommandsStart=2738848063552, SwapBuffers=2738905294554, FrameCompleted=2739042186723, DequeueBufferDuration=4085, QueueBufferDuration=571198, GpuCompleted=2739042095197, SwapBuffersCompleted=2739042186723, DisplayPresentTime=0, CommandSubmissionCompleted=2738905294554, 
+12-26 12:51:27.977 19662 19677 D EGL_emulation: app_time_stats: avg=319.26ms min=255.90ms max=410.00ms count=4
+12-26 12:51:29.104 19662 19677 D EGL_emulation: app_time_stats: avg=160.77ms min=121.44ms max=204.52ms count=7
+12-26 12:51:30.238 19662 19677 D EGL_emulation: app_time_stats: avg=188.33ms min=130.34ms max=243.53ms count=6
+12-26 12:51:31.263 19662 19677 D EGL_emulation: app_time_stats: avg=170.67ms min=128.84ms max=200.38ms count=6
+12-26 12:51:32.335 19662 19677 D EGL_emulation: app_time_stats: avg=153.15ms min=133.09ms max=164.94ms count=7
+12-26 12:51:33.505 19662 19677 D EGL_emulation: app_time_stats: avg=194.99ms min=137.04ms max=234.43ms count=6
+12-26 12:51:34.626 19662 19677 D EGL_emulation: app_time_stats: avg=186.77ms min=121.86ms max=277.43ms count=6
+12-26 12:51:35.729 19662 19677 D EGL_emulation: app_time_stats: avg=220.45ms min=202.29ms max=264.31ms count=5
+12-26 12:51:36.777 19662 19677 D EGL_emulation: app_time_stats: avg=148.21ms min=125.12ms max=183.25ms count=7
+12-26 12:51:37.851 19662 19677 D EGL_emulation: app_time_stats: avg=152.00ms min=132.12ms max=174.58ms count=7
+12-26 12:51:38.973 19662 19677 D EGL_emulation: app_time_stats: avg=160.18ms min=132.25ms max=198.49ms count=7
+12-26 12:51:40.285 19662 19677 D EGL_emulation: app_time_stats: avg=187.46ms min=121.11ms max=329.32ms count=7
+12-26 12:51:41.223 19662 19662 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 12:51:41.359 19662 19677 D EGL_emulation: app_time_stats: avg=214.62ms min=138.53ms max=276.26ms count=5
+12-26 12:51:41.418 19662 19677 D EGL_emulation: app_time_stats: avg=3661.84ms min=265.23ms max=13688.00ms count=4
+12-26 12:51:42.523 19662 19677 D EGL_emulation: app_time_stats: avg=290.90ms min=267.28ms max=337.61ms count=4
+12-26 12:51:42.615 19662 19677 D EGL_emulation: app_time_stats: avg=299.15ms min=286.46ms max=323.94ms count=4
+12-26 12:51:42.908 19662 20276 I OpenGLRenderer: Davey! duration=761ms; Flags=0, FrameTimelineVsyncId=276488, IntendedVsync=2753405093324, Vsync=2753705093312, InputEventId=0, HandleInputStart=2753720756555, AnimationStart=2753720759992, PerformTraversalsStart=2753721142948, DrawStart=2753915168058, FrameDeadline=2753938426636, FrameInterval=2753720524114, FrameStartTime=16666666, SyncQueued=2753919409817, SyncStart=2754006416650, IssueDrawCommandsStart=2754010971744, SwapBuffers=2754093020543, FrameCompleted=2754253450926, DequeueBufferDuration=6116, QueueBufferDuration=289679, GpuCompleted=2754253450926, SwapBuffersCompleted=2754232059676, DisplayPresentTime=0, CommandSubmissionCompleted=2754093020543, 
+12-26 12:51:43.538 19662 19677 D EGL_emulation: app_time_stats: avg=253.65ms min=142.50ms max=387.52ms count=4
+12-26 12:51:43.622 19662 19677 D EGL_emulation: app_time_stats: avg=333.49ms min=65.60ms max=478.44ms count=3
+12-26 12:51:44.581 19662 19677 D EGL_emulation: app_time_stats: avg=208.39ms min=152.30ms max=311.71ms count=5
+12-26 12:51:45.768 19662 19677 D EGL_emulation: app_time_stats: avg=229.21ms min=108.10ms max=317.24ms count=5
+12-26 12:51:46.808 19662 19677 D EGL_emulation: app_time_stats: avg=173.34ms min=123.92ms max=210.69ms count=6
+12-26 12:51:47.844 19662 19677 D EGL_emulation: app_time_stats: avg=145.99ms min=130.63ms max=158.43ms count=7
+12-26 12:51:48.923 19662 19677 D EGL_emulation: app_time_stats: avg=153.82ms min=132.13ms max=208.21ms count=7
+12-26 12:51:49.979 19662 19677 D EGL_emulation: app_time_stats: avg=150.90ms min=124.57ms max=180.00ms count=7
+12-26 12:51:51.098 19662 19677 D EGL_emulation: app_time_stats: avg=223.61ms min=201.49ms max=254.93ms count=5
+12-26 12:51:51.538 19662 19677 D EGL_emulation: app_time_stats: avg=7915.89ms min=7915.89ms max=7915.89ms count=1
+12-26 12:51:52.291 19662 19677 D EGL_emulation: app_time_stats: avg=238.61ms min=199.06ms max=307.28ms count=5
+12-26 12:51:52.646 19662 19677 D EGL_emulation: app_time_stats: avg=277.05ms min=262.49ms max=294.44ms count=4
+12-26 12:51:52.669 19662 19674 I OpenGLRenderer: Davey! duration=709ms; Flags=0, FrameTimelineVsyncId=277312, IntendedVsync=2763205092932, Vsync=2763471759588, InputEventId=0, HandleInputStart=2763503872266, AnimationStart=2763503876324, PerformTraversalsStart=2763504502552, DrawStart=2763682968971, FrameDeadline=2763721759578, FrameInterval=2763487518467, FrameStartTime=16666666, SyncQueued=2763684252960, SyncStart=2763758774642, IssueDrawCommandsStart=2763765249122, SwapBuffers=2763843974311, FrameCompleted=2763988722446, DequeueBufferDuration=3752, QueueBufferDuration=347500, GpuCompleted=2763988722446, SwapBuffersCompleted=2763975448935, DisplayPresentTime=0, CommandSubmissionCompleted=2763843974311, 
+12-26 12:51:53.266 19662 19778 I OpenGLRenderer: Davey! duration=866ms; Flags=0, FrameTimelineVsyncId=277335, IntendedVsync=2763505092920, Vsync=2763755092910, InputEventId=0, HandleInputStart=2763764915456, AnimationStart=2763764919349, PerformTraversalsStart=2763832148436, DrawStart=2763987243163, FrameDeadline=2764021759566, FrameInterval=2763759520693, FrameStartTime=16666666, SyncQueued=2763988416026, SyncStart=2764038826105, IssueDrawCommandsStart=2764056377838, SwapBuffers=2764203251767, FrameCompleted=2764421656546, DequeueBufferDuration=3344, QueueBufferDuration=273402, GpuCompleted=2764421656546, SwapBuffersCompleted=2764418273954, DisplayPresentTime=0, CommandSubmissionCompleted=2764203251767, 
+12-26 12:51:53.349 19662 19677 D EGL_emulation: app_time_stats: avg=352.67ms min=297.08ms max=442.81ms count=3
+12-26 12:51:53.522 19662 19677 D EGL_emulation: app_time_stats: avg=13602.47ms min=518.71ms max=26686.25ms count=2
+12-26 12:51:53.574 19662 19778 I OpenGLRenderer: Davey! duration=738ms; Flags=0, FrameTimelineVsyncId=277415, IntendedVsync=2764155092894, Vsync=2764505092880, InputEventId=0, HandleInputStart=2764511399325, AnimationStart=2764511402704, PerformTraversalsStart=2764511544155, DrawStart=2764766078603, FrameDeadline=2764171759560, FrameInterval=2764511296467, FrameStartTime=16666666, SyncQueued=2764783012306, SyncStart=2764814829578, IssueDrawCommandsStart=2764815351754, SwapBuffers=2764842165754, FrameCompleted=2764925790415, DequeueBufferDuration=4605, QueueBufferDuration=157306, GpuCompleted=2764925790415, SwapBuffersCompleted=2764909367431, DisplayPresentTime=16, CommandSubmissionCompleted=2764842165754, 
+12-26 12:51:53.755 19662 19662 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@8261ab9
+12-26 12:51:53.785 19662 19778 I OpenGLRenderer: Davey! duration=907ms; Flags=0, FrameTimelineVsyncId=277415, IntendedVsync=2764155092894, Vsync=2764505092880, InputEventId=0, HandleInputStart=2764511399325, AnimationStart=2764511402704, PerformTraversalsStart=2764511544155, DrawStart=2764838900953, FrameDeadline=2764771759536, FrameInterval=2764511296467, FrameStartTime=16666666, SyncQueued=2764840131257, SyncStart=2764917879836, IssueDrawCommandsStart=2764918065130, SwapBuffers=2764996350521, FrameCompleted=2765140005820, DequeueBufferDuration=3370, QueueBufferDuration=186576, GpuCompleted=2765140005820, SwapBuffersCompleted=2765129259048, DisplayPresentTime=0, CommandSubmissionCompleted=2764996350521, 
+12-26 12:51:53.801 19662 19662 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+12-26 12:51:54.059 19662 19673 I OpenGLRenderer: Davey! duration=855ms; Flags=0, FrameTimelineVsyncId=277447, IntendedVsync=2764521759546, Vsync=2765171759520, InputEventId=0, HandleInputStart=2765198516878, AnimationStart=2765198521779, PerformTraversalsStart=2765199651494, DrawStart=2765199826821, FrameDeadline=2764955092862, FrameInterval=2765188181820, FrameStartTime=16666666, SyncQueued=2765202174747, SyncStart=2765203444608, IssueDrawCommandsStart=2765212050014, SwapBuffers=2765273288417, FrameCompleted=2765378833452, DequeueBufferDuration=9579, QueueBufferDuration=759962, GpuCompleted=2765378833452, SwapBuffersCompleted=2765318071336, DisplayPresentTime=1137246208, CommandSubmissionCompleted=2765273288417, 
+12-26 12:51:54.336 19662 20276 I OpenGLRenderer: Davey! duration=967ms; Flags=0, FrameTimelineVsyncId=277447, IntendedVsync=2764521759546, Vsync=2765171759520, InputEventId=0, HandleInputStart=2765198516878, AnimationStart=2765198521779, PerformTraversalsStart=2765199651494, DrawStart=2765204516951, FrameDeadline=2765171759520, FrameInterval=2765188181820, FrameStartTime=16666666, SyncQueued=2765212944668, SyncStart=2765366981216, IssueDrawCommandsStart=2765372399079, SwapBuffers=2765477380997, FrameCompleted=2765642841140, DequeueBufferDuration=3875, QueueBufferDuration=745100, GpuCompleted=2765642841140, SwapBuffersCompleted=2765616474077, DisplayPresentTime=0, CommandSubmissionCompleted=2765477380997, 
+12-26 12:51:54.573 19662 19677 D EGL_emulation: app_time_stats: avg=407.76ms min=343.54ms max=487.18ms count=3
+12-26 12:51:54.618 19662 19677 D EGL_emulation: app_time_stats: avg=365.10ms min=289.39ms max=408.65ms count=3
+12-26 12:51:54.888 19662 20276 I OpenGLRenderer: Davey! duration=760ms; Flags=0, FrameTimelineVsyncId=277521, IntendedVsync=2765405092844, Vsync=2765721759498, InputEventId=0, HandleInputStart=2765755304510, AnimationStart=2765755308667, PerformTraversalsStart=2765756241639, DrawStart=2765964422644, FrameDeadline=2765988426154, FrameInterval=2765725279350, FrameStartTime=16666666, SyncQueued=2765965946052, SyncStart=2766012022269, IssueDrawCommandsStart=2766012454106, SwapBuffers=2766087602201, FrameCompleted=2766211941936, DequeueBufferDuration=6211, QueueBufferDuration=883883, GpuCompleted=2766211941936, SwapBuffersCompleted=2766194065884, DisplayPresentTime=0, CommandSubmissionCompleted=2766087602201, 
+12-26 12:51:55.731 19662 19677 D EGL_emulation: app_time_stats: avg=163.96ms min=109.68ms max=233.69ms count=7
+12-26 12:51:56.762 19662 19677 D EGL_emulation: app_time_stats: avg=171.67ms min=160.12ms max=177.97ms count=6
+12-26 12:51:57.789 19662 19677 D EGL_emulation: app_time_stats: avg=125.45ms min=106.59ms max=153.97ms count=8
+12-26 12:51:58.835 19662 19677 D EGL_emulation: app_time_stats: avg=148.46ms min=121.17ms max=198.18ms count=7
+12-26 12:51:59.138 19662 19677 D EGL_emulation: app_time_stats: avg=4520.65ms min=4520.65ms max=4520.65ms count=1
+12-26 12:51:59.731 19662 19662 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 12:51:59.897 19662 19677 D EGL_emulation: app_time_stats: avg=212.35ms min=128.22ms max=273.98ms count=5
+12-26 12:52:00.025 19662 19662 D AutofillManager: view not autofillable - has multiline input type
+12-26 12:52:00.025 19662 19662 D AutofillManager: view not autofillable - has multiline input type
+12-26 12:52:00.210 19662 19677 D EGL_emulation: app_time_stats: avg=178.15ms min=51.39ms max=329.61ms count=6
+12-26 12:52:00.571 19662 19777 I OpenGLRenderer: Davey! duration=950ms; Flags=1, FrameTimelineVsyncId=278063, IntendedVsync=2770871759292, Vsync=2771338425940, InputEventId=0, HandleInputStart=2771345899865, AnimationStart=2771345904798, PerformTraversalsStart=2771346290446, DrawStart=2771742813845, FrameDeadline=2770888425958, FrameInterval=2771345773468, FrameStartTime=16666666, SyncQueued=2771766074897, SyncStart=2771801285235, IssueDrawCommandsStart=2771801787028, SwapBuffers=2771801926619, FrameCompleted=2771857489048, DequeueBufferDuration=6833, QueueBufferDuration=9971803, GpuCompleted=2771857435292, SwapBuffersCompleted=2771857489048, DisplayPresentTime=134835788822832, CommandSubmissionCompleted=2771801926619, 
+12-26 12:52:00.953 19662 19662 I Choreographer: Skipped 59 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:00.967 19662 19777 I OpenGLRenderer: Davey! duration=1247ms; Flags=1, FrameTimelineVsyncId=278063, IntendedVsync=2770871759292, Vsync=2771338425940, InputEventId=0, HandleInputStart=2771345899865, AnimationStart=2771345904798, PerformTraversalsStart=2771346290446, DrawStart=2771859071116, FrameDeadline=2771321759274, FrameInterval=2771345773468, FrameStartTime=16666666, SyncQueued=2771860356326, SyncStart=2772011257514, IssueDrawCommandsStart=2772011814172, SwapBuffers=2772139681292, FrameCompleted=2772270637650, DequeueBufferDuration=5740, QueueBufferDuration=530931, GpuCompleted=2772270533854, SwapBuffersCompleted=2772270637650, DisplayPresentTime=0, CommandSubmissionCompleted=2772139681292, 
+12-26 12:52:01.147 19662 19777 I OpenGLRenderer: Davey! duration=1034ms; Flags=0, FrameTimelineVsyncId=278124, IntendedVsync=2771355092606, Vsync=2772338425900, InputEventId=0, HandleInputStart=2772348127610, AnimationStart=2772348132129, PerformTraversalsStart=2772349174593, DrawStart=2772349524083, FrameDeadline=2771888425918, FrameInterval=2772339708567, FrameStartTime=16666666, SyncQueued=2772356607511, SyncStart=2772374492539, IssueDrawCommandsStart=2772381171810, SwapBuffers=2772384062276, FrameCompleted=2772407474744, DequeueBufferDuration=5529, QueueBufferDuration=2242005, GpuCompleted=2772407474744, SwapBuffersCompleted=2772396238826, DisplayPresentTime=134829501350856, CommandSubmissionCompleted=2772384062276, 
+12-26 12:52:01.243 19662 19777 I OpenGLRenderer: Davey! duration=1160ms; Flags=0, FrameTimelineVsyncId=278124, IntendedVsync=2771355092606, Vsync=2772338425900, InputEventId=0, HandleInputStart=2772348127610, AnimationStart=2772348132129, PerformTraversalsStart=2772349174593, DrawStart=2772375108122, FrameDeadline=2772355092566, FrameInterval=2772339708567, FrameStartTime=16666666, SyncQueued=2772381143271, SyncStart=2772400474234, IssueDrawCommandsStart=2772405070591, SwapBuffers=2772493765245, FrameCompleted=2772534652002, DequeueBufferDuration=4644, QueueBufferDuration=6718627, GpuCompleted=2772534581310, SwapBuffersCompleted=2772534652002, DisplayPresentTime=0, CommandSubmissionCompleted=2772493765245, 
+12-26 12:52:01.704 19662 19677 D EGL_emulation: app_time_stats: avg=903.13ms min=820.27ms max=985.98ms count=2
+12-26 12:52:01.802 19662 19677 D EGL_emulation: app_time_stats: avg=318.36ms min=168.88ms max=654.82ms count=5
+12-26 12:52:01.811 19662 19778 I OpenGLRenderer: Davey! duration=1615ms; Flags=0, FrameTimelineVsyncId=278124, IntendedVsync=2771355092606, Vsync=2772338425900, InputEventId=0, HandleInputStart=2772348127610, AnimationStart=2772348132129, PerformTraversalsStart=2772349174593, DrawStart=2772400890452, FrameDeadline=2772288425902, FrameInterval=2772339708567, FrameStartTime=16666666, SyncQueued=2772405057704, SyncStart=2772540206220, IssueDrawCommandsStart=2772540425710, SwapBuffers=2772956318708, FrameCompleted=2773105252063, DequeueBufferDuration=5040, QueueBufferDuration=434735, GpuCompleted=2773105252063, SwapBuffersCompleted=2773091191380, DisplayPresentTime=0, CommandSubmissionCompleted=2772956318708, 
+12-26 12:52:01.977 19662 19662 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:01.987 19662 20932 I OpenGLRenderer: Davey! duration=829ms; Flags=0, FrameTimelineVsyncId=278262, IntendedVsync=2772355092566, Vsync=2772605092556, InputEventId=0, HandleInputStart=2772608240142, AnimationStart=2772608243607, PerformTraversalsStart=2772610578250, DrawStart=2773104604379, FrameDeadline=2772438425896, FrameInterval=2772608119786, FrameStartTime=16666666, SyncQueued=2773121430194, SyncStart=2773198998595, IssueDrawCommandsStart=2773211323041, SwapBuffers=2773231309312, FrameCompleted=2773262561234, DequeueBufferDuration=5924, QueueBufferDuration=9844660, GpuCompleted=2773262430297, SwapBuffersCompleted=2773262561234, DisplayPresentTime=-4404363205405573120, CommandSubmissionCompleted=2773231309312, 
+12-26 12:52:02.252 19662 19677 D EGL_emulation: app_time_stats: avg=593.94ms min=376.78ms max=866.32ms count=3
+12-26 12:52:02.267 19662 20932 I OpenGLRenderer: Davey! duration=1129ms; Flags=0, FrameTimelineVsyncId=278262, IntendedVsync=2772355092566, Vsync=2772605092556, InputEventId=0, HandleInputStart=2772608240142, AnimationStart=2772608243607, PerformTraversalsStart=2772610578250, DrawStart=2773199575289, FrameDeadline=2773138425868, FrameInterval=2772608119786, FrameStartTime=16666666, SyncQueued=2773209023707, SyncStart=2773284218690, IssueDrawCommandsStart=2773284453796, SwapBuffers=2773397070266, FrameCompleted=2773559461739, DequeueBufferDuration=4351, QueueBufferDuration=716048, GpuCompleted=2773559377074, SwapBuffersCompleted=2773559461739, DisplayPresentTime=0, CommandSubmissionCompleted=2773397070266, 
+12-26 12:52:02.346 19662 20932 I OpenGLRenderer: Davey! duration=854ms; Flags=0, FrameTimelineVsyncId=278286, IntendedVsync=2772621759222, Vsync=2773355092526, InputEventId=0, HandleInputStart=2773364612517, AnimationStart=2773364616197, PerformTraversalsStart=2773365810059, DrawStart=2773371721304, FrameDeadline=2773288425862, FrameInterval=2773357288412, FrameStartTime=16666666, SyncQueued=2773378189544, SyncStart=2773560231692, IssueDrawCommandsStart=2773560552917, SwapBuffers=2773562389073, FrameCompleted=2773658336046, DequeueBufferDuration=8545, QueueBufferDuration=676536, GpuCompleted=2773658336046, SwapBuffersCompleted=2773639697146, DisplayPresentTime=-4398008169930948608, CommandSubmissionCompleted=2773562389073, 
+12-26 12:52:02.414 19662 20932 I OpenGLRenderer: Davey! duration=1029ms; Flags=0, FrameTimelineVsyncId=278286, IntendedVsync=2772621759222, Vsync=2773355092526, InputEventId=0, HandleInputStart=2773364612517, AnimationStart=2773364616197, PerformTraversalsStart=2773365810059, DrawStart=2773561384001, FrameDeadline=2773221759198, FrameInterval=2773357288412, FrameStartTime=16666666, SyncQueued=2773562730954, SyncStart=2773654868461, IssueDrawCommandsStart=2773655128820, SwapBuffers=2773656341649, FrameCompleted=2773743169008, DequeueBufferDuration=8582, QueueBufferDuration=588711, GpuCompleted=2773743169008, SwapBuffersCompleted=2773733960967, DisplayPresentTime=134828190877392, CommandSubmissionCompleted=2773656341649, 
+12-26 12:52:02.703 19662 20932 I OpenGLRenderer: Davey! duration=1294ms; Flags=0, FrameTimelineVsyncId=278286, IntendedVsync=2772621759222, Vsync=2773355092526, InputEventId=0, HandleInputStart=2773364612517, AnimationStart=2773364616197, PerformTraversalsStart=2773365810059, DrawStart=2773658740929, FrameDeadline=2773588425850, FrameInterval=2773357288412, FrameStartTime=16666666, SyncQueued=2773660000593, SyncStart=2773734393840, IssueDrawCommandsStart=2773750436947, SwapBuffers=2773835062972, FrameCompleted=2773990460145, DequeueBufferDuration=5204, QueueBufferDuration=458481, GpuCompleted=2773990391803, SwapBuffersCompleted=2773990460145, DisplayPresentTime=0, CommandSubmissionCompleted=2773835062972, 
+12-26 12:52:03.070 19662 19677 D EGL_emulation: app_time_stats: avg=455.26ms min=431.00ms max=468.24ms count=3
+12-26 12:52:03.225 19662 20932 I OpenGLRenderer: Davey! duration=1013ms; Flags=0, FrameTimelineVsyncId=278342, IntendedVsync=2773371759192, Vsync=2773738425844, InputEventId=0, HandleInputStart=2773741385395, AnimationStart=2773741388527, PerformTraversalsStart=2773742058369, DrawStart=2774009274002, FrameDeadline=2774021759166, FrameInterval=2773741266313, FrameStartTime=16666666, SyncQueued=2774010482213, SyncStart=2774098850102, IssueDrawCommandsStart=2774099472666, SwapBuffers=2774314284118, FrameCompleted=2774473323277, DequeueBufferDuration=6268, QueueBufferDuration=588234, GpuCompleted=2774473323277, SwapBuffersCompleted=2774457143344, DisplayPresentTime=0, CommandSubmissionCompleted=2774314284118, 
+12-26 12:52:03.437 19662 19677 D EGL_emulation: app_time_stats: avg=394.77ms min=296.91ms max=481.54ms count=3
+12-26 12:52:03.440 19662 19778 I OpenGLRenderer: Davey! duration=952ms; Flags=0, FrameTimelineVsyncId=278359, IntendedVsync=2773755092510, Vsync=2774121759162, InputEventId=0, HandleInputStart=2774126885503, AnimationStart=2774126888463, PerformTraversalsStart=2774127061978, DrawStart=2774461579612, FrameDeadline=2774505092480, FrameInterval=2774126787212, FrameStartTime=16666666, SyncQueued=2774462803031, SyncStart=2774528372599, IssueDrawCommandsStart=2774531520110, SwapBuffers=2774612914649, FrameCompleted=2774773473899, DequeueBufferDuration=3464, QueueBufferDuration=253364, GpuCompleted=2774773473899, SwapBuffersCompleted=2774757742082, DisplayPresentTime=0, CommandSubmissionCompleted=2774612914649, 
+12-26 12:52:03.820 19662 19778 I OpenGLRenderer: Davey! duration=868ms; Flags=0, FrameTimelineVsyncId=278393, IntendedVsync=2774138436925, Vsync=2774521770197, InputEventId=0, HandleInputStart=2774530627644, AnimationStart=2774530630332, PerformTraversalsStart=2774530803207, DrawStart=2774758626475, FrameDeadline=2774805092468, FrameInterval=2774530498795, FrameStartTime=16666664, SyncQueued=2774759732382, SyncStart=2774825312983, IssueDrawCommandsStart=2774829967047, SwapBuffers=2774898745399, FrameCompleted=2775072256032, DequeueBufferDuration=5325, QueueBufferDuration=5978622, GpuCompleted=2775072256032, SwapBuffersCompleted=2775067418157, DisplayPresentTime=0, CommandSubmissionCompleted=2774898745399, 
+12-26 12:52:04.116 19662 19677 D EGL_emulation: app_time_stats: avg=261.53ms min=210.41ms max=309.64ms count=4
+12-26 12:52:05.166 19662 19677 D EGL_emulation: app_time_stats: avg=149.66ms min=127.92ms max=170.39ms count=7
+12-26 12:52:06.203 19662 19677 D EGL_emulation: app_time_stats: avg=172.15ms min=77.51ms max=257.82ms count=6
+12-26 12:52:07.520 19662 19677 D EGL_emulation: app_time_stats: avg=263.34ms min=191.55ms max=366.02ms count=5
+12-26 12:52:08.562 19662 19677 D EGL_emulation: app_time_stats: avg=148.23ms min=119.50ms max=191.23ms count=7
+12-26 12:52:09.599 19662 19677 D EGL_emulation: app_time_stats: avg=148.05ms min=126.76ms max=160.25ms count=7
+12-26 12:52:10.635 19662 19677 D EGL_emulation: app_time_stats: avg=170.27ms min=119.66ms max=314.05ms count=6
+12-26 12:52:11.839 19662 19677 D EGL_emulation: app_time_stats: avg=239.94ms min=161.32ms max=345.88ms count=5
+12-26 12:52:12.898 19662 19677 D EGL_emulation: app_time_stats: avg=211.62ms min=124.97ms max=267.35ms count=5
+12-26 12:52:13.946 19662 19677 D EGL_emulation: app_time_stats: avg=148.87ms min=132.24ms max=180.03ms count=7
+12-26 12:52:15.058 19662 19677 D EGL_emulation: app_time_stats: avg=158.28ms min=141.00ms max=180.75ms count=7
+12-26 12:52:16.210 19662 19677 D EGL_emulation: app_time_stats: avg=164.44ms min=135.22ms max=193.82ms count=7
+12-26 12:52:17.055 19662 19677 D EGL_emulation: app_time_stats: avg=13617.75ms min=13617.75ms max=13617.75ms count=1
+12-26 12:52:17.298 19662 19677 D EGL_emulation: app_time_stats: avg=272.09ms min=239.42ms max=288.99ms count=4
+12-26 12:52:17.350 19662 20276 I OpenGLRenderer: Davey! duration=742ms; Flags=0, FrameTimelineVsyncId=279566, IntendedVsync=2787905091944, Vsync=2788155091934, InputEventId=0, HandleInputStart=2788166990750, AnimationStart=2788166993869, PerformTraversalsStart=2788167535929, DrawStart=2788397665142, FrameDeadline=2788438436309, FrameInterval=2788166754115, FrameStartTime=16666666, SyncQueued=2788398930925, SyncStart=2788444870613, IssueDrawCommandsStart=2788445219179, SwapBuffers=2788544768499, FrameCompleted=2788694030524, DequeueBufferDuration=4798, QueueBufferDuration=163801, GpuCompleted=2788694030524, SwapBuffersCompleted=2788685548883, DisplayPresentTime=0, CommandSubmissionCompleted=2788544768499, 
+12-26 12:52:17.863 19662 19702 I OpenGLRenderer: Davey! duration=898ms; Flags=0, FrameTimelineVsyncId=279581, IntendedVsync=2788171758600, Vsync=2788438425256, InputEventId=0, HandleInputStart=2788452302314, AnimationStart=2788452306331, PerformTraversalsStart=2788452562628, DrawStart=2788694188560, FrameDeadline=2788721758578, FrameInterval=2788449665785, FrameStartTime=16666666, SyncQueued=2788695309065, SyncStart=2788800147958, IssueDrawCommandsStart=2788800316357, SwapBuffers=2788986079114, FrameCompleted=2789175026807, DequeueBufferDuration=4180, QueueBufferDuration=679088, GpuCompleted=2789175026807, SwapBuffersCompleted=2789169630237, DisplayPresentTime=0, CommandSubmissionCompleted=2788986079114, 
+12-26 12:52:18.124 19662 19677 D EGL_emulation: app_time_stats: avg=355.87ms min=269.18ms max=461.07ms count=3
+12-26 12:52:18.128 19662 19702 I OpenGLRenderer: Davey! duration=914ms; Flags=0, FrameTimelineVsyncId=279604, IntendedVsync=2788471758588, Vsync=2788805091908, InputEventId=0, HandleInputStart=2788805749553, AnimationStart=2788805752037, PerformTraversalsStart=2788806078525, DrawStart=2789171444687, FrameDeadline=2789205091892, FrameInterval=2788805636007, FrameStartTime=16666666, SyncQueued=2789172539328, SyncStart=2789250369377, IssueDrawCommandsStart=2789251587009, SwapBuffers=2789315785875, FrameCompleted=2789464071346, DequeueBufferDuration=4326, QueueBufferDuration=654797, GpuCompleted=2789464071346, SwapBuffersCompleted=2789438864019, DisplayPresentTime=0, CommandSubmissionCompleted=2789315785875, 
+12-26 12:52:18.412 19662 19677 D EGL_emulation: app_time_stats: avg=371.36ms min=269.39ms max=483.84ms count=3
+12-26 12:52:18.469 19662 19702 I OpenGLRenderer: Davey! duration=951ms; Flags=0, FrameTimelineVsyncId=279643, IntendedVsync=2788788425242, Vsync=2789238425224, InputEventId=0, HandleInputStart=2789252035282, AnimationStart=2789252039010, PerformTraversalsStart=2789252559575, DrawStart=2789445297975, FrameDeadline=2789488425214, FrameInterval=2789251543508, FrameStartTime=16666666, SyncQueued=2789447275659, SyncStart=2789516043859, IssueDrawCommandsStart=2789516259327, SwapBuffers=2789645386629, FrameCompleted=2789809012851, DequeueBufferDuration=7920, QueueBufferDuration=516069, GpuCompleted=2789809012851, SwapBuffersCompleted=2789800184609, DisplayPresentTime=0, CommandSubmissionCompleted=2789645386629, 
+12-26 12:52:18.806 19662 19702 I OpenGLRenderer: Davey! duration=821ms; Flags=0, FrameTimelineVsyncId=279666, IntendedVsync=2789255091890, Vsync=2789538425212, InputEventId=0, HandleInputStart=2789539389082, AnimationStart=2789539392284, PerformTraversalsStart=2789539730910, DrawStart=2789808679828, FrameDeadline=2789838425200, FrameInterval=2789539277931, FrameStartTime=16666666, SyncQueued=2789809810578, SyncStart=2789891021942, IssueDrawCommandsStart=2789900777100, SwapBuffers=2790001030946, FrameCompleted=2790158277332, DequeueBufferDuration=3562, QueueBufferDuration=368286, GpuCompleted=2790158277332, SwapBuffersCompleted=2790147651301, DisplayPresentTime=0, CommandSubmissionCompleted=2790001030946, 
+12-26 12:52:19.117 19662 19702 I OpenGLRenderer: Davey! duration=820ms; Flags=0, FrameTimelineVsyncId=279690, IntendedVsync=2789555091878, Vsync=2789888425198, InputEventId=0, HandleInputStart=2789899996064, AnimationStart=2789899998522, PerformTraversalsStart=2789900073438, DrawStart=2790156304129, FrameDeadline=2790188425186, FrameInterval=2789899815310, FrameStartTime=16666666, SyncQueued=2790157251011, SyncStart=2790225080194, IssueDrawCommandsStart=2790225903398, SwapBuffers=2790281328824, FrameCompleted=2790443359805, DequeueBufferDuration=4160, QueueBufferDuration=641374, GpuCompleted=2790443359805, SwapBuffersCompleted=2790424205848, DisplayPresentTime=0, CommandSubmissionCompleted=2790281328824, 
+12-26 12:52:19.523 19662 19677 D EGL_emulation: app_time_stats: avg=277.49ms min=134.58ms max=351.38ms count=4
+12-26 12:52:19.523 19662 20276 I OpenGLRenderer: Davey! duration=810ms; Flags=0, FrameTimelineVsyncId=279713, IntendedVsync=2789905091864, Vsync=2790221758518, InputEventId=0, HandleInputStart=2790227734814, AnimationStart=2790227737463, PerformTraversalsStart=2790227844113, DrawStart=2790428355263, FrameDeadline=2790471758508, FrameInterval=2790227602062, FrameStartTime=16666666, SyncQueued=2790429408155, SyncStart=2790504640312, IssueDrawCommandsStart=2790506693352, SwapBuffers=2790615775012, FrameCompleted=2790790498012, DequeueBufferDuration=3418, QueueBufferDuration=179253, GpuCompleted=2790790498012, SwapBuffersCompleted=2790775578026, DisplayPresentTime=0, CommandSubmissionCompleted=2790615775012, 
+12-26 12:52:19.582 19662 19677 D EGL_emulation: app_time_stats: avg=364.48ms min=269.69ms max=476.30ms count=4
+12-26 12:52:20.621 19662 19677 D EGL_emulation: app_time_stats: avg=272.78ms min=201.63ms max=327.48ms count=4
+12-26 12:52:20.665 19662 19677 D EGL_emulation: app_time_stats: avg=260.34ms min=36.99ms max=494.31ms count=4
+12-26 12:52:21.634 19662 19677 D EGL_emulation: app_time_stats: avg=253.31ms min=169.44ms max=308.01ms count=4
+12-26 12:52:21.869 19662 19677 D EGL_emulation: app_time_stats: avg=401.20ms min=267.63ms max=496.25ms count=3
+12-26 12:52:22.660 19662 19677 D EGL_emulation: app_time_stats: avg=256.21ms min=203.87ms max=290.15ms count=4
+12-26 12:52:23.000 19662 19677 D EGL_emulation: app_time_stats: avg=376.99ms min=281.61ms max=554.80ms count=3
+12-26 12:52:23.716 19662 19662 D AutofillManager: view not autofillable - has multiline input type
+12-26 12:52:23.720 19662 19662 D CompatibilityChangeReporter: Compat change id reported: 163400105; UID 10192; state: ENABLED
+12-26 12:52:23.721 19662 19662 I ImeTracker: com.jk.store.test:5c212e7e: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 12:52:23.722 19662 19662 D InputMethodManager: showSoftInput() view=android.widget.EditText{891f586 VFED..CL. .F.P..ID 40,573-1400,824 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-26 12:52:23.971 19662 19677 D EGL_emulation: app_time_stats: avg=262.26ms min=181.69ms max=337.83ms count=5
+12-26 12:52:24.492 19662 19677 D EGL_emulation: app_time_stats: avg=496.97ms min=251.33ms max=793.49ms count=3
+12-26 12:52:24.517 19662 19662 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:24.936 19662 19742 I OpenGLRenderer: Davey! duration=1021ms; Flags=0, FrameTimelineVsyncId=280170, IntendedVsync=2794855091666, Vsync=2795105091656, InputEventId=0, HandleInputStart=2795128933400, AnimationStart=2795128940153, PerformTraversalsStart=2795129056050, DrawStart=2795488085514, FrameDeadline=2795388436039, FrameInterval=2795117607068, FrameStartTime=16666666, SyncQueued=2795496637797, SyncStart=2795879300399, IssueDrawCommandsStart=2795879434631, SwapBuffers=2796014934110, FrameCompleted=2796259127423, DequeueBufferDuration=8401, QueueBufferDuration=670459, GpuCompleted=2796259127423, SwapBuffersCompleted=2796171330060, DisplayPresentTime=0, CommandSubmissionCompleted=2796014934110, 
+12-26 12:52:25.033 19662 19742 I OpenGLRenderer: Davey! duration=939ms; Flags=0, FrameTimelineVsyncId=280200, IntendedVsync=2795138424988, Vsync=2795888424958, InputEventId=-268207426, HandleInputStart=2795928023476, AnimationStart=2795928028134, PerformTraversalsStart=2795928362042, DrawStart=2795928657248, FrameDeadline=2795921758290, FrameInterval=2795904230015, FrameStartTime=16666666, SyncQueued=2795929191283, SyncStart=2796178258977, IssueDrawCommandsStart=2796178475361, SwapBuffers=2796184467742, FrameCompleted=2796327412893, DequeueBufferDuration=5510, QueueBufferDuration=24777881, GpuCompleted=2796324444495, SwapBuffersCompleted=2796327412893, DisplayPresentTime=4826794438925779032, CommandSubmissionCompleted=2796184467742, 
+12-26 12:52:25.082 19662 19662 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:25.313 19662 19677 D EGL_emulation: app_time_stats: avg=670.64ms min=531.02ms max=810.26ms count=2
+12-26 12:52:25.362 19662 19742 I OpenGLRenderer: Davey! duration=1366ms; Flags=0, FrameTimelineVsyncId=280200, IntendedVsync=2795138424988, Vsync=2795888424958, InputEventId=0, HandleInputStart=2795928023476, AnimationStart=2795928028134, PerformTraversalsStart=2795928362042, DrawStart=2796211704188, FrameDeadline=2796288424942, FrameInterval=2795904230015, FrameStartTime=16666666, SyncQueued=2796212756619, SyncStart=2796416036736, IssueDrawCommandsStart=2796416336935, SwapBuffers=2796561000861, FrameCompleted=2796708046250, DequeueBufferDuration=5834, QueueBufferDuration=727031, GpuCompleted=2796708046250, SwapBuffersCompleted=2796700529240, DisplayPresentTime=0, CommandSubmissionCompleted=2796561000861, 
+12-26 12:52:25.422 19662 19662 D InsetsController: show(ime(), fromIme=true)
+12-26 12:52:25.473 19662 19662 D AutofillManager: notifyViewEnteredForFillDialog:1073741825
+12-26 12:52:26.003 19662 19677 D EGL_emulation: app_time_stats: avg=503.70ms min=448.45ms max=583.86ms count=3
+12-26 12:52:26.018 19662 20932 I OpenGLRenderer: Davey! duration=1239ms; Flags=0, FrameTimelineVsyncId=280390, IntendedVsync=2795955091622, Vsync=2796455091602, InputEventId=0, HandleInputStart=2796469782450, AnimationStart=2796469787046, PerformTraversalsStart=2796469955047, DrawStart=2796715390073, FrameDeadline=2796738424924, FrameInterval=2796469428384, FrameStartTime=16666666, SyncQueued=2796716567947, SyncStart=2796807135133, IssueDrawCommandsStart=2796810439587, SwapBuffers=2797037051533, FrameCompleted=2797285422938, DequeueBufferDuration=3837, QueueBufferDuration=281200, GpuCompleted=2797285422938, SwapBuffersCompleted=2797271789496, DisplayPresentTime=0, CommandSubmissionCompleted=2797037051533, 
+12-26 12:52:26.019 19662 21006 D InteractionJankMonitor: begin failed due to timeout, CUJ=IME_INSETS_ANIMATION
+12-26 12:52:26.020 19662 21006 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:26.074 19662 19677 D EGL_emulation: app_time_stats: avg=12135.57ms min=541.38ms max=23729.76ms count=2
+12-26 12:52:26.153 19662 19674 I OpenGLRenderer: Davey! duration=880ms; Flags=0, FrameTimelineVsyncId=280437, IntendedVsync=2796471758268, Vsync=2796805091568, InputEventId=0, HandleInputStart=2796820249409, AnimationStart=2796820252012, PerformTraversalsStart=2796823272179, DrawStart=2797282568622, FrameDeadline=2796488424934, FrameInterval=2796820051680, FrameStartTime=16666666, SyncQueued=2797283569580, SyncStart=2797412556217, IssueDrawCommandsStart=2797412683550, SwapBuffers=2797419851026, FrameCompleted=2797481468892, DequeueBufferDuration=6355, QueueBufferDuration=233567, GpuCompleted=2797481468892, SwapBuffersCompleted=2797461050449, DisplayPresentTime=134829501151184, CommandSubmissionCompleted=2797419851026, 
+12-26 12:52:26.159 19662 19662 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:26.645 19662 19677 D EGL_emulation: app_time_stats: avg=665.92ms min=571.25ms max=760.58ms count=2
+12-26 12:52:26.728 19662 19674 I OpenGLRenderer: Davey! duration=1490ms; Flags=0, FrameTimelineVsyncId=280437, IntendedVsync=2796471758268, Vsync=2796805091568, InputEventId=0, HandleInputStart=2796820249409, AnimationStart=2796820252012, PerformTraversalsStart=2796823272179, DrawStart=2797466713140, FrameDeadline=2797305091568, FrameInterval=2796820051680, FrameStartTime=16666666, SyncQueued=2797467859815, SyncStart=2797544505103, IssueDrawCommandsStart=2797557282282, SwapBuffers=2797904286022, FrameCompleted=2798038894172, DequeueBufferDuration=5696, QueueBufferDuration=680131, GpuCompleted=2798038894172, SwapBuffersCompleted=2798032732155, DisplayPresentTime=0, CommandSubmissionCompleted=2797904286022, 
+12-26 12:52:27.045 19662 19702 I OpenGLRenderer: Davey! duration=779ms; Flags=0, FrameTimelineVsyncId=280460, IntendedVsync=2796821758254, Vsync=2797538424892, InputEventId=0, HandleInputStart=2797556338560, AnimationStart=2797556341573, PerformTraversalsStart=2797556730713, DrawStart=2797556863931, FrameDeadline=2797505091540, FrameInterval=2797546391386, FrameStartTime=16666666, SyncQueued=2797557271107, SyncStart=2798151400892, IssueDrawCommandsStart=2798152916704, SwapBuffers=2798154412748, FrameCompleted=2798195878295, DequeueBufferDuration=3449, QueueBufferDuration=784974, GpuCompleted=2798195799454, SwapBuffersCompleted=2798195878295, DisplayPresentTime=134835781950536, CommandSubmissionCompleted=2798154412748, 
+12-26 12:52:27.186 19662 19677 D EGL_emulation: app_time_stats: avg=394.17ms min=149.39ms max=607.38ms count=3
+12-26 12:52:27.202 19662 19662 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:27.235 19662 19702 I OpenGLRenderer: Davey! duration=1651ms; Flags=0, FrameTimelineVsyncId=280460, IntendedVsync=2796821758254, Vsync=2797538424892, InputEventId=-222254284, HandleInputStart=2797556338560, AnimationStart=2797556341573, PerformTraversalsStart=2797556730713, DrawStart=2798152200981, FrameDeadline=2798188424866, FrameInterval=2797546391386, FrameStartTime=16666666, SyncQueued=2798152893389, SyncStart=2798269839689, IssueDrawCommandsStart=2798271734124, SwapBuffers=2798432174858, FrameCompleted=2798590417564, DequeueBufferDuration=8303, QueueBufferDuration=759783, GpuCompleted=2798590417564, SwapBuffersCompleted=2798573399207, DisplayPresentTime=0, CommandSubmissionCompleted=2798432174858, 
+12-26 12:52:27.531 19662 19702 I OpenGLRenderer: Davey! duration=1666ms; Flags=0, FrameTimelineVsyncId=280460, IntendedVsync=2796821758254, Vsync=2797538424892, InputEventId=0, HandleInputStart=2797556338560, AnimationStart=2797556341573, PerformTraversalsStart=2797556730713, DrawStart=2798270533775, FrameDeadline=2798071758184, FrameInterval=2797546391386, FrameStartTime=16666666, SyncQueued=2798271723852, SyncStart=2798574409524, IssueDrawCommandsStart=2798579543523, SwapBuffers=2798656417204, FrameCompleted=2798790588868, DequeueBufferDuration=4983, QueueBufferDuration=3176544, GpuCompleted=2798790494041, SwapBuffersCompleted=2798790588868, DisplayPresentTime=0, CommandSubmissionCompleted=2798656417204, 
+12-26 12:52:27.763 19662 19677 D EGL_emulation: app_time_stats: avg=844.77ms min=734.81ms max=954.73ms count=2
+12-26 12:52:27.767 19662 19662 I ImeTracker: com.jk.store.test:5c212e7e: onShown
+12-26 12:52:27.867 19662 19702 I OpenGLRenderer: Davey! duration=1552ms; Flags=0, FrameTimelineVsyncId=280601, IntendedVsync=2797571758224, Vsync=2798588424850, InputEventId=0, HandleInputStart=2798593893939, AnimationStart=2798593979963, PerformTraversalsStart=2798597281590, DrawStart=2798924567367, FrameDeadline=2798221758198, FrameInterval=2798589022326, FrameStartTime=16666666, SyncQueued=2798926099500, SyncStart=2798960539704, IssueDrawCommandsStart=2798961320237, SwapBuffers=2798971667919, FrameCompleted=2799158629148, DequeueBufferDuration=9229, QueueBufferDuration=437452, GpuCompleted=2799158629148, SwapBuffersCompleted=2799150923845, DisplayPresentTime=134835792370880, CommandSubmissionCompleted=2798971667919, 
+12-26 12:52:27.915 19662 19677 D EGL_emulation: app_time_stats: avg=634.88ms min=511.94ms max=757.83ms count=2
+12-26 12:52:28.059 19662 19702 I OpenGLRenderer: Davey! duration=1568ms; Flags=0, FrameTimelineVsyncId=280601, IntendedVsync=2797571758224, Vsync=2798588424850, InputEventId=0, HandleInputStart=2798593893939, AnimationStart=2798593979963, PerformTraversalsStart=2798597281590, DrawStart=2798986134371, FrameDeadline=2798821758174, FrameInterval=2798589022326, FrameStartTime=16666666, SyncQueued=2798987303813, SyncStart=2799152548941, IssueDrawCommandsStart=2799159378828, SwapBuffers=2799257660071, FrameCompleted=2799305360273, DequeueBufferDuration=8484, QueueBufferDuration=526183, GpuCompleted=2799305360273, SwapBuffersCompleted=2799302861656, DisplayPresentTime=0, CommandSubmissionCompleted=2799257660071, 
+12-26 12:52:28.230 19662 19677 D EGL_emulation: app_time_stats: avg=348.06ms min=76.07ms max=660.19ms count=3
+12-26 12:52:28.965 19662 19677 D EGL_emulation: app_time_stats: avg=349.85ms min=240.38ms max=423.09ms count=3
+12-26 12:52:29.238 19662 19677 D EGL_emulation: app_time_stats: avg=335.59ms min=173.35ms max=550.70ms count=3
+12-26 12:52:29.848 19662 19662 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@90370762 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@cfaaee6
+12-26 12:52:30.280 19662 19677 D EGL_emulation: app_time_stats: avg=347.41ms min=170.87ms max=608.95ms count=3
+12-26 12:52:30.388 19662 21006 D InteractionJankMonitor: begin failed due to timeout, CUJ=IME_INSETS_ANIMATION
+12-26 12:52:30.631 19662 19677 D EGL_emulation: app_time_stats: avg=832.59ms min=338.66ms max=1326.52ms count=2
+12-26 12:52:31.048 19662 19677 D EGL_emulation: app_time_stats: avg=3284.52ms min=3284.52ms max=3284.52ms count=1
+12-26 12:52:31.089 19662 21006 D InteractionJankMonitor: end failed due to timeout, CUJ=IME_INSETS_ANIMATION
+12-26 12:52:31.136 19662 19662 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:31.172 19662 19662 I ImeTracker: com.jk.store.test:144c4350: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 12:52:31.174 19662 19662 I ImeTracker: com.jk.store.test:df975986: onHidden
+12-26 12:52:31.599 19662 19677 D EGL_emulation: app_time_stats: avg=598.66ms min=434.30ms max=763.02ms count=2
+12-26 12:52:31.849 19662 19742 I OpenGLRenderer: Davey! duration=921ms; Flags=0, FrameTimelineVsyncId=281123, IntendedVsync=2801938424716, Vsync=2802521758026, InputEventId=0, HandleInputStart=2802526925810, AnimationStart=2802526929374, PerformTraversalsStart=2802527131473, DrawStart=2802527364726, FrameDeadline=2802355091366, FrameInterval=2802523183148, FrameStartTime=16666666, SyncQueued=2802528381005, SyncStart=2802556602005, IssueDrawCommandsStart=2802568590830, SwapBuffers=2802703651705, FrameCompleted=2802887853740, DequeueBufferDuration=4379, QueueBufferDuration=817702, GpuCompleted=2802887758617, SwapBuffersCompleted=2802887853740, DisplayPresentTime=0, CommandSubmissionCompleted=2802703651705, 
+12-26 12:52:31.854 19662 19677 D EGL_emulation: app_time_stats: avg=407.39ms min=297.98ms max=571.18ms count=3
+12-26 12:52:32.884 19662 19677 D EGL_emulation: app_time_stats: avg=257.46ms min=156.74ms max=361.46ms count=4
+12-26 12:52:33.210 19662 19677 D EGL_emulation: app_time_stats: avg=805.53ms min=767.86ms max=843.20ms count=2
+12-26 12:52:33.625 19662 19778 I OpenGLRenderer: Davey! duration=800ms; Flags=0, FrameTimelineVsyncId=281233, IntendedVsync=2804055091298, Vsync=2804271757956, InputEventId=0, HandleInputStart=2804272627223, AnimationStart=2804272629712, PerformTraversalsStart=2804272771693, DrawStart=2804529050031, FrameDeadline=2804571757944, FrameInterval=2804272479926, FrameStartTime=16666666, SyncQueued=2804530107076, SyncStart=2804601123093, IssueDrawCommandsStart=2804601260598, SwapBuffers=2804742726005, FrameCompleted=2804926807184, DequeueBufferDuration=3780, QueueBufferDuration=506419, GpuCompleted=2804926807184, SwapBuffersCompleted=2804908317645, DisplayPresentTime=0, CommandSubmissionCompleted=2804742726005, 
+12-26 12:52:34.140 19662 19677 D EGL_emulation: app_time_stats: avg=251.10ms min=154.03ms max=384.98ms count=5
+12-26 12:52:34.706 19662 19677 D EGL_emulation: app_time_stats: avg=747.70ms min=710.08ms max=785.33ms count=2
+12-26 12:52:35.291 19662 19677 D EGL_emulation: app_time_stats: avg=190.58ms min=131.08ms max=313.91ms count=6
+12-26 12:52:36.282 19662 19677 D EGL_emulation: app_time_stats: avg=787.99ms min=677.33ms max=898.66ms count=2
+12-26 12:52:36.518 19662 19677 D EGL_emulation: app_time_stats: avg=245.26ms min=188.68ms max=318.43ms count=5
+12-26 12:52:37.561 19662 19677 D EGL_emulation: app_time_stats: avg=426.11ms min=282.83ms max=524.57ms count=3
+12-26 12:52:37.563 19662 19662 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:37.642 19662 19677 D EGL_emulation: app_time_stats: avg=6593.57ms min=6593.57ms max=6593.57ms count=1
+12-26 12:52:37.752 19662 19778 I OpenGLRenderer: Davey! duration=830ms; Flags=0, FrameTimelineVsyncId=281551, IntendedVsync=2808155091134, Vsync=2808421757790, InputEventId=0, HandleInputStart=2808428023661, AnimationStart=2808428026535, PerformTraversalsStart=2808428204987, DrawStart=2808895282994, FrameDeadline=2808171757800, FrameInterval=2808427847596, FrameStartTime=16666666, SyncQueued=2808896526219, SyncStart=2808949952170, IssueDrawCommandsStart=2808959737390, SwapBuffers=2808986886306, FrameCompleted=2809038975364, DequeueBufferDuration=4862, QueueBufferDuration=215826, GpuCompleted=2809038975364, SwapBuffersCompleted=2809029538047, DisplayPresentTime=0, CommandSubmissionCompleted=2808986886306, 
+12-26 12:52:38.044 19662 19778 I OpenGLRenderer: Davey! duration=769ms; Flags=0, FrameTimelineVsyncId=281574, IntendedVsync=2808438424456, Vsync=2808938424436, InputEventId=0, HandleInputStart=2808951095655, AnimationStart=2808951098434, PerformTraversalsStart=2808977924810, DrawStart=2809140577276, FrameDeadline=2809071757764, FrameInterval=2808950589294, FrameStartTime=16666666, SyncQueued=2809141108613, SyncStart=2809144928465, IssueDrawCommandsStart=2809145035038, SwapBuffers=2809145975022, FrameCompleted=2809211260006, DequeueBufferDuration=3738, QueueBufferDuration=3331971, GpuCompleted=2809211197979, SwapBuffersCompleted=2809211260006, DisplayPresentTime=4294967296, CommandSubmissionCompleted=2809145975022, 
+12-26 12:52:38.254 19662 19677 D EGL_emulation: app_time_stats: avg=347.04ms min=197.77ms max=751.23ms count=5
+12-26 12:52:38.395 19662 19778 I OpenGLRenderer: Davey! duration=1110ms; Flags=0, FrameTimelineVsyncId=281574, IntendedVsync=2808438424456, Vsync=2808938424436, InputEventId=0, HandleInputStart=2808951095655, AnimationStart=2808951098434, PerformTraversalsStart=2808977924810, DrawStart=2809147282298, FrameDeadline=2808921757770, FrameInterval=2808950589294, FrameStartTime=16666666, SyncQueued=2809148670280, SyncStart=2809259081476, IssueDrawCommandsStart=2809259634873, SwapBuffers=2809474564112, FrameCompleted=2809659139584, DequeueBufferDuration=9904, QueueBufferDuration=588830, GpuCompleted=2809659139584, SwapBuffersCompleted=2809641342861, DisplayPresentTime=0, CommandSubmissionCompleted=2809474564112, 
+12-26 12:52:38.556 19662 19778 I OpenGLRenderer: Davey! duration=792ms; Flags=0, FrameTimelineVsyncId=281620, IntendedVsync=2809021757766, Vsync=2809338424420, InputEventId=0, HandleInputStart=2809351499600, AnimationStart=2809351503826, PerformTraversalsStart=2809352446261, DrawStart=2809703678506, FrameDeadline=2809238424424, FrameInterval=2809343683804, FrameStartTime=16666666, SyncQueued=2809704382798, SyncStart=2809779180191, IssueDrawCommandsStart=2809782715169, SwapBuffers=2809848739406, FrameCompleted=2809889471868, DequeueBufferDuration=5994, QueueBufferDuration=788222, GpuCompleted=2809889383049, SwapBuffersCompleted=2809889471868, DisplayPresentTime=4690347141862785024, CommandSubmissionCompleted=2809848739406, 
+12-26 12:52:38.828 19662 19662 D AutofillManager: view not autofillable - has multiline input type
+12-26 12:52:38.831 19662 19662 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@8f7c108
+12-26 12:52:38.833 19662 19662 D AutofillManager: view not autofillable - has multiline input type
+12-26 12:52:38.836 19662 19677 D OpenGLRenderer: endAllActiveAnimators on 0x7a9fb1010b40 (RippleDrawable) with handle 0x7a9f808c0290
+12-26 12:52:38.841 19662 19662 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:38.844 19662 19778 I OpenGLRenderer: Davey! duration=1073ms; Flags=0, FrameTimelineVsyncId=281620, IntendedVsync=2809021757766, Vsync=2809338424420, InputEventId=0, HandleInputStart=2809351499600, AnimationStart=2809351503826, PerformTraversalsStart=2809352446261, DrawStart=2809779992374, FrameDeadline=2809688424406, FrameInterval=2809343683804, FrameStartTime=16666666, SyncQueued=2809782609515, SyncStart=2809892172124, IssueDrawCommandsStart=2809939078429, SwapBuffers=2810040888779, FrameCompleted=2810205199569, DequeueBufferDuration=9886, QueueBufferDuration=9570498, GpuCompleted=2810205015623, SwapBuffersCompleted=2810205199569, DisplayPresentTime=0, CommandSubmissionCompleted=2810040888779, 
+12-26 12:52:38.961 19662 19677 D EGL_emulation: app_time_stats: avg=439.53ms min=181.71ms max=678.18ms count=3
+12-26 12:52:39.242 19662 19742 I OpenGLRenderer: Davey! duration=988ms; Flags=0, FrameTimelineVsyncId=281652, IntendedVsync=2809355091086, Vsync=2810221757718, InputEventId=0, HandleInputStart=2810229268373, AnimationStart=2810229272509, PerformTraversalsStart=2810229391472, DrawStart=2810238085379, FrameDeadline=2809921757730, FrameInterval=2810228548124, FrameStartTime=16666666, SyncQueued=2810251296151, SyncStart=2810255788871, IssueDrawCommandsStart=2810260004555, SwapBuffers=2810292946258, FrameCompleted=2810348411913, DequeueBufferDuration=4900, QueueBufferDuration=523583, GpuCompleted=2810348106909, SwapBuffersCompleted=2810348411913, DisplayPresentTime=1123858433, CommandSubmissionCompleted=2810292946258, 
+12-26 12:52:39.412 19662 19742 I OpenGLRenderer: Davey! duration=1138ms; Flags=0, FrameTimelineVsyncId=281652, IntendedVsync=2809355091086, Vsync=2810221757718, InputEventId=0, HandleInputStart=2810229268373, AnimationStart=2810229272509, PerformTraversalsStart=2810229391472, DrawStart=2810256274908, FrameDeadline=2810221757718, FrameInterval=2810228548124, FrameStartTime=16666666, SyncQueued=2810259994109, SyncStart=2810397063634, IssueDrawCommandsStart=2810397200297, SwapBuffers=2810486821992, FrameCompleted=2810631061987, DequeueBufferDuration=4466, QueueBufferDuration=2511317, GpuCompleted=2810630982010, SwapBuffersCompleted=2810631061987, DisplayPresentTime=0, CommandSubmissionCompleted=2810486821992, 
+12-26 12:52:39.538 19662 19677 D EGL_emulation: app_time_stats: avg=427.99ms min=294.29ms max=563.74ms count=3
+12-26 12:52:40.024 19662 19742 I OpenGLRenderer: Davey! duration=770ms; Flags=0, FrameTimelineVsyncId=281740, IntendedVsync=2810471757708, Vsync=2810771757696, InputEventId=0, HandleInputStart=2810786098280, AnimationStart=2810786102790, PerformTraversalsStart=2810786792362, DrawStart=2810929343935, FrameDeadline=2810971757688, FrameInterval=2810776339072, FrameStartTime=16666666, SyncQueued=2810930273297, SyncStart=2811014045169, IssueDrawCommandsStart=2811014171377, SwapBuffers=2811083269207, FrameCompleted=2811326110754, DequeueBufferDuration=3541, QueueBufferDuration=302078, GpuCompleted=2811326110754, SwapBuffersCompleted=2811231712144, DisplayPresentTime=0, CommandSubmissionCompleted=2811083269207, 
+12-26 12:52:40.644 19662 19677 D EGL_emulation: app_time_stats: avg=183.09ms min=109.75ms max=306.30ms count=6
+12-26 12:52:41.688 19662 19677 D EGL_emulation: app_time_stats: avg=130.44ms min=108.57ms max=167.66ms count=8
+12-26 12:52:42.792 19662 19677 D EGL_emulation: app_time_stats: avg=183.27ms min=126.64ms max=298.55ms count=6
+12-26 12:52:43.485 19662 19669 I m.jk.store.test: Background concurrent copying GC freed 155373(7880KB) AllocSpace objects, 41(1140KB) LOS objects, 49% free, 10140KB/19MB, paused 28us,19us total 101.051ms
+12-26 12:52:43.555 19662 19677 D EGL_emulation: app_time_stats: avg=1148.56ms min=303.36ms max=3626.84ms count=4
+12-26 12:52:43.873 19662 19662 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.jk.store.test>
+12-26 12:52:44.065 19662 19677 D EGL_emulation: app_time_stats: avg=212.04ms min=175.97ms max=309.52ms count=6
+12-26 12:52:44.636 19662 19677 D EGL_emulation: app_time_stats: avg=269.93ms min=224.80ms max=315.94ms count=4
+12-26 12:52:45.141 19662 19778 I OpenGLRenderer: Davey! duration=902ms; Flags=1, FrameTimelineVsyncId=282241, IntendedVsync=2815571757504, Vsync=2816021757486, InputEventId=0, HandleInputStart=2816035296896, AnimationStart=2816035300453, PerformTraversalsStart=2816035407129, DrawStart=2816362940100, FrameDeadline=2816371763014, FrameInterval=2816035172675, FrameStartTime=16666666, SyncQueued=2816366876415, SyncStart=2816368527447, IssueDrawCommandsStart=2816370004727, SwapBuffers=2816414868924, FrameCompleted=2816476300280, DequeueBufferDuration=852852, QueueBufferDuration=203020, GpuCompleted=2816476300280, SwapBuffersCompleted=2816468942043, DisplayPresentTime=4736997427364495360, CommandSubmissionCompleted=2816414868924, 
+12-26 12:52:45.371 19662 19677 D EGL_emulation: app_time_stats: avg=434.64ms min=254.47ms max=786.93ms count=3
+12-26 12:52:45.372 19662 19662 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:45.593 19662 19778 I OpenGLRenderer: Davey! duration=1100ms; Flags=1, FrameTimelineVsyncId=282241, IntendedVsync=2815571757504, Vsync=2816021757486, InputEventId=0, HandleInputStart=2816035296896, AnimationStart=2816035300453, PerformTraversalsStart=2816035407129, DrawStart=2816368941434, FrameDeadline=2815988424154, FrameInterval=2816035172675, FrameStartTime=16666666, SyncQueued=2816369993198, SyncStart=2816470397172, IssueDrawCommandsStart=2816470567741, SwapBuffers=2816596088820, FrameCompleted=2816772235931, DequeueBufferDuration=5955, QueueBufferDuration=2111644, GpuCompleted=2816772235931, SwapBuffersCompleted=2816758550766, DisplayPresentTime=0, CommandSubmissionCompleted=2816596088820, 
+12-26 12:52:45.608 19662 19727 I OpenGLRenderer: Davey! duration=745ms; Flags=0, FrameTimelineVsyncId=282302, IntendedVsync=2816088424150, Vsync=2816755090790, InputEventId=0, HandleInputStart=2816759811716, AnimationStart=2816759815071, PerformTraversalsStart=2816764088331, DrawStart=2816764313370, FrameDeadline=2816305090792, FrameInterval=2816759428462, FrameStartTime=16666666, SyncQueued=2816768509749, SyncStart=2816851301929, IssueDrawCommandsStart=2816851741163, SwapBuffers=2816851929015, FrameCompleted=2816916521245, DequeueBufferDuration=4300, QueueBufferDuration=669617, GpuCompleted=2816916465131, SwapBuffersCompleted=2816916521245, DisplayPresentTime=134829501115208, CommandSubmissionCompleted=2816851929015, 
+12-26 12:52:46.050 19662 19778 I OpenGLRenderer: Davey! duration=1251ms; Flags=0, FrameTimelineVsyncId=282302, IntendedVsync=2816088424150, Vsync=2816755090790, InputEventId=0, HandleInputStart=2816759811716, AnimationStart=2816759815071, PerformTraversalsStart=2816764088331, DrawStart=2816983775328, FrameDeadline=2816805090788, FrameInterval=2816759428462, FrameStartTime=16666666, SyncQueued=2816989242783, SyncStart=2816990465537, IssueDrawCommandsStart=2817000740616, SwapBuffers=2817209238834, FrameCompleted=2817340845690, DequeueBufferDuration=6968, QueueBufferDuration=613156, GpuCompleted=2817340845690, SwapBuffersCompleted=2817327542306, DisplayPresentTime=0, CommandSubmissionCompleted=2817209238834, 
+12-26 12:52:46.159 19662 19677 D EGL_emulation: app_time_stats: avg=187.90ms min=57.69ms max=566.12ms count=8
+12-26 12:52:46.166 19662 19662 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:46.393 19662 19677 D EGL_emulation: app_time_stats: avg=510.72ms min=452.49ms max=568.96ms count=2
+12-26 12:52:46.480 19662 19778 I OpenGLRenderer: Davey! duration=917ms; Flags=0, FrameTimelineVsyncId=282402, IntendedVsync=2816771757456, Vsync=2817005090780, InputEventId=0, HandleInputStart=2817017685278, AnimationStart=2817017689682, PerformTraversalsStart=2817022466362, DrawStart=2817442146819, FrameDeadline=2817371757432, FrameInterval=2817015534623, FrameStartTime=16666666, SyncQueued=2817443249349, SyncStart=2817551298227, IssueDrawCommandsStart=2817552232080, SwapBuffers=2817646951660, FrameCompleted=2817797371686, DequeueBufferDuration=5336, QueueBufferDuration=448646, GpuCompleted=2817797371686, SwapBuffersCompleted=2817780413954, DisplayPresentTime=0, CommandSubmissionCompleted=2817646951660, 
+12-26 12:52:46.569 19662 19778 I OpenGLRenderer: Davey! duration=727ms; Flags=0, FrameTimelineVsyncId=282450, IntendedVsync=2817021757446, Vsync=2817538424092, InputEventId=0, HandleInputStart=2817653952885, AnimationStart=2817653957071, PerformTraversalsStart=2817660339357, DrawStart=2817660801136, FrameDeadline=2817455090762, FrameInterval=2817552986146, FrameStartTime=16666666, SyncQueued=2817666341667, SyncStart=2817785000796, IssueDrawCommandsStart=2817785990831, SwapBuffers=2817795531193, FrameCompleted=2817868277652, DequeueBufferDuration=3631, QueueBufferDuration=257968, GpuCompleted=2817868213566, SwapBuffersCompleted=2817868277652, DisplayPresentTime=0, CommandSubmissionCompleted=2817795531193, 
+12-26 12:52:46.657 19662 19727 I OpenGLRenderer: Davey! duration=855ms; Flags=0, FrameTimelineVsyncId=282450, IntendedVsync=2817021757446, Vsync=2817538424092, InputEventId=0, HandleInputStart=2817653952885, AnimationStart=2817653957071, PerformTraversalsStart=2817660339357, DrawStart=2817785668431, FrameDeadline=2817588424090, FrameInterval=2817552986146, FrameStartTime=16666666, SyncQueued=2817785979072, SyncStart=2817872281483, IssueDrawCommandsStart=2817873740419, SwapBuffers=2817907801565, FrameCompleted=2817963504917, DequeueBufferDuration=3462, QueueBufferDuration=288966, GpuCompleted=2817963504917, SwapBuffersCompleted=2817941065308, DisplayPresentTime=-4353486521760743375, CommandSubmissionCompleted=2817907801565, 
+12-26 12:52:47.037 19662 19677 D EGL_emulation: app_time_stats: avg=535.55ms min=430.42ms max=634.12ms count=4
+12-26 12:52:47.038 19662 19727 I OpenGLRenderer: Davey! duration=1196ms; Flags=0, FrameTimelineVsyncId=282450, IntendedVsync=2817021757446, Vsync=2817538424092, InputEventId=0, HandleInputStart=2817653952885, AnimationStart=2817653957071, PerformTraversalsStart=2817660339357, DrawStart=2817872681839, FrameDeadline=2817821757414, FrameInterval=2817552986146, FrameStartTime=16666666, SyncQueued=2817873731085, SyncStart=2817947356587, IssueDrawCommandsStart=2817952944565, SwapBuffers=2818135618898, FrameCompleted=2818292324495, DequeueBufferDuration=4223, QueueBufferDuration=712301, GpuCompleted=2818292324495, SwapBuffersCompleted=2818260415272, DisplayPresentTime=0, CommandSubmissionCompleted=2818135618898, 
+12-26 12:52:47.433 19662 19727 I OpenGLRenderer: Davey! duration=932ms; Flags=0, FrameTimelineVsyncId=282488, IntendedVsync=2817671757420, Vsync=2818055090738, InputEventId=0, HandleInputStart=2818056920193, AnimationStart=2818056923173, PerformTraversalsStart=2818057799910, DrawStart=2818288361130, FrameDeadline=2818321757394, FrameInterval=2818056536871, FrameStartTime=16666666, SyncQueued=2818289442383, SyncStart=2818427363975, IssueDrawCommandsStart=2818427616945, SwapBuffers=2818540507279, FrameCompleted=2818742317311, DequeueBufferDuration=7169, QueueBufferDuration=584189, GpuCompleted=2818742317311, SwapBuffersCompleted=2818728107850, DisplayPresentTime=0, CommandSubmissionCompleted=2818540507279, 
+12-26 12:52:47.674 19662 19677 D EGL_emulation: app_time_stats: avg=427.01ms min=333.38ms max=479.98ms count=3
+12-26 12:52:48.034 19662 19742 I OpenGLRenderer: Davey! duration=919ms; Flags=0, FrameTimelineVsyncId=282507, IntendedVsync=2818071757404, Vsync=2818421757390, InputEventId=0, HandleInputStart=2818429019552, AnimationStart=2818429021821, PerformTraversalsStart=2818430442524, DrawStart=2818734096177, FrameDeadline=2818771757376, FrameInterval=2818428896953, FrameStartTime=16666666, SyncQueued=2818735255852, SyncStart=2818820323143, IssueDrawCommandsStart=2818821758354, SwapBuffers=2818928728487, FrameCompleted=2819076338537, DequeueBufferDuration=6297, QueueBufferDuration=2628035, GpuCompleted=2819076338537, SwapBuffersCompleted=2819061607057, DisplayPresentTime=0, CommandSubmissionCompleted=2818928728487, 
+12-26 12:52:48.306 19662 19778 I OpenGLRenderer: Davey! duration=1109ms; Flags=0, FrameTimelineVsyncId=282524, IntendedVsync=2818438424056, Vsync=2818805090708, InputEventId=0, HandleInputStart=2818821414326, AnimationStart=2818821416474, PerformTraversalsStart=2818821452823, DrawStart=2819063748209, FrameDeadline=2819105090696, FrameInterval=2818821310520, FrameStartTime=16666666, SyncQueued=2819066791517, SyncStart=2819133598785, IssueDrawCommandsStart=2819134099139, SwapBuffers=2819422123575, FrameCompleted=2819614482071, DequeueBufferDuration=3962, QueueBufferDuration=697384, GpuCompleted=2819614482071, SwapBuffersCompleted=2819594325441, DisplayPresentTime=0, CommandSubmissionCompleted=2819422123575, 
+12-26 12:52:48.741 19662 19677 D EGL_emulation: app_time_stats: avg=355.55ms min=258.36ms max=530.68ms count=3
+12-26 12:52:49.788 19662 19677 D EGL_emulation: app_time_stats: avg=174.44ms min=131.31ms max=226.58ms count=6
+12-26 12:52:50.926 19662 19677 D EGL_emulation: app_time_stats: avg=162.48ms min=141.85ms max=225.17ms count=7
+12-26 12:52:52.027 19662 19677 D EGL_emulation: app_time_stats: avg=154.83ms min=123.96ms max=180.91ms count=7
+12-26 12:52:53.093 19662 19677 D EGL_emulation: app_time_stats: avg=213.16ms min=131.22ms max=325.76ms count=5
+12-26 12:52:53.598 19662 19662 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 12:52:53.907 19662 19677 D EGL_emulation: app_time_stats: avg=2289.60ms min=309.65ms max=6165.27ms count=3
+12-26 12:52:54.160 19662 19677 D EGL_emulation: app_time_stats: avg=266.61ms min=230.23ms max=332.44ms count=4
+12-26 12:52:54.287 19662 19742 I OpenGLRenderer: Davey! duration=764ms; Flags=0, FrameTimelineVsyncId=283040, IntendedVsync=2824721762684, Vsync=2824988429324, InputEventId=0, HandleInputStart=2825002087900, AnimationStart=2825002092535, PerformTraversalsStart=2825002218221, DrawStart=2825216395352, FrameDeadline=2825255090450, FrameInterval=2824994442993, FrameStartTime=16666665, SyncQueued=2825224875457, SyncStart=2825302738866, IssueDrawCommandsStart=2825305737753, SwapBuffers=2825397783013, FrameCompleted=2825563771332, DequeueBufferDuration=9764, QueueBufferDuration=820227, GpuCompleted=2825563771332, SwapBuffersCompleted=2825547380497, DisplayPresentTime=0, CommandSubmissionCompleted=2825397783013, 
+12-26 12:52:54.514 19662 19742 I OpenGLRenderer: Davey! duration=751ms; Flags=0, FrameTimelineVsyncId=283054, IntendedVsync=2825021757126, Vsync=2825305090448, InputEventId=0, HandleInputStart=2825319074414, AnimationStart=2825319077672, PerformTraversalsStart=2825319411387, DrawStart=2825553473454, FrameDeadline=2825588429265, FrameInterval=2825318950805, FrameStartTime=16666666, SyncQueued=2825554819851, SyncStart=2825587721790, IssueDrawCommandsStart=2825591688956, SwapBuffers=2825675282072, FrameCompleted=2825806123227, DequeueBufferDuration=4939, QueueBufferDuration=3586844, GpuCompleted=2825806123227, SwapBuffersCompleted=2825797836801, DisplayPresentTime=0, CommandSubmissionCompleted=2825675282072, 
+12-26 12:52:55.026 19662 19677 D EGL_emulation: app_time_stats: avg=279.70ms min=252.84ms max=312.95ms count=4
+12-26 12:52:55.310 19662 19677 D EGL_emulation: app_time_stats: avg=286.61ms min=250.44ms max=338.23ms count=4
+12-26 12:52:55.488 19662 19702 I OpenGLRenderer: Davey! duration=777ms; Flags=0, FrameTimelineVsyncId=283123, IntendedVsync=2825905090424, Vsync=2826155090414, InputEventId=0, HandleInputStart=2826166182086, AnimationStart=2826166184619, PerformTraversalsStart=2826170938298, DrawStart=2826413856018, FrameDeadline=2826388423738, FrameInterval=2826165897208, FrameStartTime=16666666, SyncQueued=2826418837668, SyncStart=2826433852732, IssueDrawCommandsStart=2826434492058, SwapBuffers=2826543745638, FrameCompleted=2826697200604, DequeueBufferDuration=5355, QueueBufferDuration=18934963, GpuCompleted=2826689129012, SwapBuffersCompleted=2826697200604, DisplayPresentTime=0, CommandSubmissionCompleted=2826543745638, 
+12-26 12:52:55.995 19662 19662 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@bf0ca71
+12-26 12:52:56.030 19662 19662 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+12-26 12:52:56.158 19662 19677 D EGL_emulation: app_time_stats: avg=4999.13ms min=394.31ms max=9603.95ms count=2
+12-26 12:52:56.182 19662 19727 I OpenGLRenderer: Davey! duration=867ms; Flags=0, FrameTimelineVsyncId=283184, IntendedVsync=2826471757068, Vsync=2826738423724, InputEventId=0, HandleInputStart=2826755363170, AnimationStart=2826755367579, PerformTraversalsStart=2826755494688, DrawStart=2827008617460, FrameDeadline=2827038423712, FrameInterval=2826746054420, FrameStartTime=16666666, SyncQueued=2827012855748, SyncStart=2827075319263, IssueDrawCommandsStart=2827149271144, SwapBuffers=2827220047944, FrameCompleted=2827401775491, DequeueBufferDuration=5526, QueueBufferDuration=356867, GpuCompleted=2827401775491, SwapBuffersCompleted=2827363256724, DisplayPresentTime=0, CommandSubmissionCompleted=2827220047944, 
+12-26 12:52:56.275 19662 19727 I OpenGLRenderer: Davey! duration=760ms; Flags=0, FrameTimelineVsyncId=283215, IntendedVsync=2826771757056, Vsync=2827405090364, InputEventId=0, HandleInputStart=2827418065861, AnimationStart=2827418069772, PerformTraversalsStart=2827418584325, DrawStart=2827427067580, FrameDeadline=2826788423722, FrameInterval=2827417615075, FrameStartTime=16666666, SyncQueued=2827433557917, SyncStart=2827492913652, IssueDrawCommandsStart=2827494484700, SwapBuffers=2827495542692, FrameCompleted=2827591737138, DequeueBufferDuration=4264, QueueBufferDuration=199790, GpuCompleted=2827591737138, SwapBuffersCompleted=2827547717026, DisplayPresentTime=134835781976277, CommandSubmissionCompleted=2827495542692, 
+12-26 12:52:56.492 19662 19677 D EGL_emulation: app_time_stats: avg=394.11ms min=306.21ms max=516.27ms count=3
+12-26 12:52:56.589 19662 19727 I OpenGLRenderer: Davey! duration=1059ms; Flags=0, FrameTimelineVsyncId=283215, IntendedVsync=2826771757056, Vsync=2827405090364, InputEventId=0, HandleInputStart=2827418065861, AnimationStart=2827418069772, PerformTraversalsStart=2827418584325, DrawStart=2827493449348, FrameDeadline=2827421757030, FrameInterval=2827417615075, FrameStartTime=16666666, SyncQueued=2827494476823, SyncStart=2827576243126, IssueDrawCommandsStart=2827580475884, SwapBuffers=2827726635103, FrameCompleted=2827913163032, DequeueBufferDuration=5892, QueueBufferDuration=509495, GpuCompleted=2827913163032, SwapBuffersCompleted=2827880192426, DisplayPresentTime=0, CommandSubmissionCompleted=2827726635103, 
+12-26 12:52:56.985 19662 19778 I OpenGLRenderer: Davey! duration=751ms; Flags=0, FrameTimelineVsyncId=283278, IntendedVsync=2827438423696, Vsync=2827605090336, InputEventId=0, HandleInputStart=2827606528613, AnimationStart=2827606532213, PerformTraversalsStart=2827613341016, DrawStart=2827914215873, FrameDeadline=2827938423676, FrameInterval=2827606378488, FrameStartTime=16666664, SyncQueued=2827915474597, SyncStart=2827966034802, IssueDrawCommandsStart=2827976927969, SwapBuffers=2828109524310, FrameCompleted=2828240517283, DequeueBufferDuration=3579, QueueBufferDuration=206491, GpuCompleted=2828240517283, SwapBuffersCompleted=2828234194564, DisplayPresentTime=0, CommandSubmissionCompleted=2828109524310, 
+12-26 12:52:57.176 19662 19677 D EGL_emulation: app_time_stats: avg=339.32ms min=253.83ms max=416.86ms count=3
+12-26 12:52:57.188 19662 19702 I OpenGLRenderer: Davey! duration=802ms; Flags=0, FrameTimelineVsyncId=283315, IntendedVsync=2827621757022, Vsync=2828021757006, InputEventId=0, HandleInputStart=2828028620692, AnimationStart=2828028624062, PerformTraversalsStart=2828030318083, DrawStart=2828236869133, FrameDeadline=2828271756898, FrameInterval=2828028514047, FrameStartTime=16666666, SyncQueued=2828237953621, SyncStart=2828313882986, IssueDrawCommandsStart=2828314304296, SwapBuffers=2828371867418, FrameCompleted=2828499813374, DequeueBufferDuration=6673, QueueBufferDuration=390956, GpuCompleted=2828499813374, SwapBuffersCompleted=2828484020210, DisplayPresentTime=0, CommandSubmissionCompleted=2828371867418, 
+12-26 12:52:57.603 19662 19677 D EGL_emulation: app_time_stats: avg=221.91ms min=114.10ms max=354.01ms count=5
+12-26 12:52:58.722 19662 19677 D EGL_emulation: app_time_stats: avg=186.56ms min=119.69ms max=261.60ms count=6
+12-26 12:52:59.391 19662 19677 D EGL_emulation: app_time_stats: avg=2214.18ms min=2214.18ms max=2214.18ms count=1
+12-26 12:53:00.006 19662 19677 D EGL_emulation: app_time_stats: avg=213.93ms min=123.27ms max=369.97ms count=6
+12-26 12:53:00.613 19662 19727 I OpenGLRenderer: Davey! duration=800ms; Flags=0, FrameTimelineVsyncId=283627, IntendedVsync=2831105090216, Vsync=2831488423534, InputEventId=0, HandleInputStart=2831492214621, AnimationStart=2831492220435, PerformTraversalsStart=2831492641750, DrawStart=2831684271404, FrameDeadline=2831721756858, FrameInterval=2831488706266, FrameStartTime=16666666, SyncQueued=2831687562048, SyncStart=2831738342813, IssueDrawCommandsStart=2831764745969, SwapBuffers=2831814929733, FrameCompleted=2831956164150, DequeueBufferDuration=5435, QueueBufferDuration=358125, GpuCompleted=2831956164150, SwapBuffersCompleted=2831943535986, DisplayPresentTime=0, CommandSubmissionCompleted=2831814929733, 
+12-26 12:53:00.642 19662 19677 D EGL_emulation: app_time_stats: avg=311.97ms min=268.65ms max=380.08ms count=4
+12-26 12:53:01.050 19662 19727 I OpenGLRenderer: Davey! duration=767ms; Flags=0, FrameTimelineVsyncId=283695, IntendedVsync=2831505090200, Vsync=2831738423524, InputEventId=0, HandleInputStart=2831751540714, AnimationStart=2831751543708, PerformTraversalsStart=2831754438854, DrawStart=2831955695650, FrameDeadline=2831988423514, FrameInterval=2831751393590, FrameStartTime=16666665, SyncQueued=2831981854509, SyncStart=2832033055349, IssueDrawCommandsStart=2832033213334, SwapBuffers=2832192479444, FrameCompleted=2832323582219, DequeueBufferDuration=3350, QueueBufferDuration=329499, GpuCompleted=2832323582219, SwapBuffersCompleted=2832316976005, DisplayPresentTime=0, CommandSubmissionCompleted=2832192479444, 
+12-26 12:53:01.226 19662 19677 D EGL_emulation: app_time_stats: avg=304.85ms min=261.47ms max=373.13ms count=4
+12-26 12:53:01.290 19662 19727 I OpenGLRenderer: Davey! duration=718ms; Flags=0, FrameTimelineVsyncId=283718, IntendedVsync=2831755090190, Vsync=2832038423512, InputEventId=0, HandleInputStart=2832049556769, AnimationStart=2832049560367, PerformTraversalsStart=2832050164623, DrawStart=2832317945853, FrameDeadline=2832355090130, FrameInterval=2832046106176, FrameStartTime=16666666, SyncQueued=2832318897651, SyncStart=2832467290877, IssueDrawCommandsStart=2832467648910, SwapBuffers=2832520496628, FrameCompleted=2832621963973, DequeueBufferDuration=4781, QueueBufferDuration=748857, GpuCompleted=2832621963973, SwapBuffersCompleted=2832613445387, DisplayPresentTime=0, CommandSubmissionCompleted=2832520496628, 
+12-26 12:53:01.506 19662 19727 I OpenGLRenderer: Davey! duration=752ms; Flags=0, FrameTimelineVsyncId=283780, IntendedVsync=2832055090178, Vsync=2832471756828, InputEventId=0, HandleInputStart=2832472850182, AnimationStart=2832472852340, PerformTraversalsStart=2832473687542, DrawStart=2832614981705, FrameDeadline=2832655090154, FrameInterval=2832472707652, FrameStartTime=16666666, SyncQueued=2832616237606, SyncStart=2832676115368, IssueDrawCommandsStart=2832677669602, SwapBuffers=2832760455213, FrameCompleted=2832867042888, DequeueBufferDuration=3780, QueueBufferDuration=566590, GpuCompleted=2832866966907, SwapBuffersCompleted=2832867042888, DisplayPresentTime=0, CommandSubmissionCompleted=2832760455213, 
+12-26 12:53:02.651 19662 19727 I OpenGLRenderer: Davey! duration=743ms; Flags=0, FrameTimelineVsyncId=283805, IntendedVsync=2832488423494, Vsync=2832671756820, InputEventId=0, HandleInputStart=2832678828306, AnimationStart=2832678832659, PerformTraversalsStart=2832679054296, DrawStart=2832893249064, FrameDeadline=2832888423478, FrameInterval=2832677601069, FrameStartTime=16666666, SyncQueued=2832894535427, SyncStart=2832938458729, IssueDrawCommandsStart=2832939195364, SwapBuffers=2833182242873, FrameCompleted=2833276071948, DequeueBufferDuration=5720, QueueBufferDuration=437841, GpuCompleted=2833276071948, SwapBuffersCompleted=2833260693748, DisplayPresentTime=0, CommandSubmissionCompleted=2833182242873, 
+12-26 12:53:02.757 19662 19677 D EGL_emulation: app_time_stats: avg=510.38ms min=253.58ms max=883.92ms count=3
+12-26 12:53:02.758 19662 19662 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+12-26 12:53:03.283 19662 19727 I OpenGLRenderer: Davey! duration=1177ms; Flags=0, FrameTimelineVsyncId=283821, IntendedVsync=2832688423486, Vsync=2832938423476, InputEventId=0, HandleInputStart=2832939769330, AnimationStart=2832939772242, PerformTraversalsStart=2832939949429, DrawStart=2832940165518, FrameDeadline=2833305090128, FrameInterval=2832939161757, FrameStartTime=16666666, SyncQueued=2832942294397, SyncStart=2833261027119, IssueDrawCommandsStart=2833261495528, SwapBuffers=2834044664733, FrameCompleted=2834184799591, DequeueBufferDuration=3737, QueueBufferDuration=231550, GpuCompleted=2834184799591, SwapBuffersCompleted=2834144901898, DisplayPresentTime=0, CommandSubmissionCompleted=2834044664733, 
+12-26 12:53:03.339 19662 19662 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-26 12:53:03.645 19662 19727 I OpenGLRenderer: Davey! duration=913ms; Flags=0, FrameTimelineVsyncId=283837, IntendedVsync=2832955090142, Vsync=2833255090130, InputEventId=0, HandleInputStart=2833265604744, AnimationStart=2833265606961, PerformTraversalsStart=2833265729836, DrawStart=2833265993676, FrameDeadline=2834205090092, FrameInterval=2833265473020, FrameStartTime=16666666, SyncQueued=2833266911232, SyncStart=2834145052399, IssueDrawCommandsStart=2834148569924, SwapBuffers=2834639644730, FrameCompleted=2834746551790, DequeueBufferDuration=3835, QueueBufferDuration=736838, GpuCompleted=2834746551790, SwapBuffersCompleted=2834723114031, DisplayPresentTime=0, CommandSubmissionCompleted=2834639644730, 
+12-26 12:53:03.771 19662 19727 I OpenGLRenderer: Davey! duration=1208ms; Flags=0, FrameTimelineVsyncId=283852, IntendedVsync=2833288423462, Vsync=2834138423428, InputEventId=0, HandleInputStart=2834145931004, AnimationStart=2834145933565, PerformTraversalsStart=2834147227505, DrawStart=2834147452948, FrameDeadline=2834771756736, FrameInterval=2834145579683, FrameStartTime=16666666, SyncQueued=2834148561052, SyncStart=2834723334479, IssueDrawCommandsStart=2834723735875, SwapBuffers=2835032844914, FrameCompleted=2835072190887, DequeueBufferDuration=7688, QueueBufferDuration=702991, GpuCompleted=2835072190887, SwapBuffersCompleted=2835067748923, DisplayPresentTime=0, CommandSubmissionCompleted=2835032844914, 
+12-26 12:53:03.918 19662 19677 D EGL_emulation: app_time_stats: avg=386.76ms min=237.48ms max=578.18ms count=3
+12-26 12:53:04.099 19662 19727 I OpenGLRenderer: Davey! duration=810ms; Flags=0, FrameTimelineVsyncId=284249, IntendedVsync=2834155090094, Vsync=2834721756738, InputEventId=0, HandleInputStart=2834726170827, AnimationStart=2834726173415, PerformTraversalsStart=2834726213473, DrawStart=2834726445336, FrameDeadline=2835105090056, FrameInterval=2834725663731, FrameStartTime=16666666, SyncQueued=2834727619808, SyncStart=2835068048273, IssueDrawCommandsStart=2835070952505, SwapBuffers=2835158534740, FrameCompleted=2835305595848, DequeueBufferDuration=5995, QueueBufferDuration=688196, GpuCompleted=2835305086098, SwapBuffersCompleted=2835305595848, DisplayPresentTime=0, CommandSubmissionCompleted=2835158534740, 
+12-26 12:53:05.030 19662 19677 D EGL_emulation: app_time_stats: avg=277.92ms min=223.15ms max=322.90ms count=4
+12-26 12:53:06.058 19662 19677 D EGL_emulation: app_time_stats: avg=342.43ms min=235.71ms max=465.42ms count=3
+12-26 12:53:07.191 19662 19677 D EGL_emulation: app_time_stats: avg=226.60ms min=141.64ms max=408.41ms count=5
+12-26 12:53:08.267 19662 19677 D EGL_emulation: app_time_stats: avg=268.99ms min=175.52ms max=471.57ms count=4
+12-26 12:53:08.549 19662 20932 I OpenGLRenderer: Davey! duration=714ms; Flags=0, FrameTimelineVsyncId=284589, IntendedVsync=2838838423240, Vsync=2838988423234, InputEventId=0, HandleInputStart=2839004577019, AnimationStart=2839004579158, PerformTraversalsStart=2839004713109, DrawStart=2839004950397, FrameDeadline=2839221756558, FrameInterval=2839004453667, FrameStartTime=16666666, SyncQueued=2839069560542, SyncStart=2839182799864, IssueDrawCommandsStart=2839183173951, SwapBuffers=2839505001156, FrameCompleted=2839666386098, DequeueBufferDuration=4465, QueueBufferDuration=377453, GpuCompleted=2839666386098, SwapBuffersCompleted=2839654346016, DisplayPresentTime=0, CommandSubmissionCompleted=2839505001156, 
+12-26 12:53:09.137 19662 19778 I OpenGLRenderer: Davey! duration=926ms; Flags=0, FrameTimelineVsyncId=284620, IntendedVsync=2839188434321, Vsync=2839671767577, InputEventId=0, HandleInputStart=2839679108686, AnimationStart=2839679111568, PerformTraversalsStart=2839682518532, DrawStart=2839682761735, FrameDeadline=2840121756522, FrameInterval=2839678847184, FrameStartTime=16666664, SyncQueued=2839686777682, SyncStart=2839984405688, IssueDrawCommandsStart=2840083646922, SwapBuffers=2840317374243, FrameCompleted=2840413001204, DequeueBufferDuration=5993, QueueBufferDuration=716495, GpuCompleted=2840412892760, SwapBuffersCompleted=2840413001204, DisplayPresentTime=0, CommandSubmissionCompleted=2840317374243, 
+12-26 12:53:09.298 19662 19677 D EGL_emulation: app_time_stats: avg=343.61ms min=272.23ms max=431.24ms count=3
+12-26 12:53:09.310 19662 19662 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-26 12:53:09.365 19662 19677 D EGL_emulation: app_time_stats: avg=2180.77ms min=236.44ms max=7818.05ms count=4
+12-26 12:53:09.377 19662 20932 I OpenGLRenderer: Davey! duration=714ms; Flags=0, FrameTimelineVsyncId=284891, IntendedVsync=2839688423206, Vsync=2840105089856, InputEventId=0, HandleInputStart=2840123292379, AnimationStart=2840123301427, PerformTraversalsStart=2840123370591, DrawStart=2840123622129, FrameDeadline=2840438434123, FrameInterval=2840111982623, FrameStartTime=16666666, SyncQueued=2840124883593, SyncStart=2840413300445, IssueDrawCommandsStart=2840443073721, SwapBuffers=2840524966402, FrameCompleted=2840691094415, DequeueBufferDuration=9632, QueueBufferDuration=359253, GpuCompleted=2840690951571, SwapBuffersCompleted=2840691094415, DisplayPresentTime=0, CommandSubmissionCompleted=2840524966402, 
+12-26 12:53:09.435 19662 20932 I OpenGLRenderer: Davey! duration=825ms; Flags=0, FrameTimelineVsyncId=284891, IntendedVsync=2839688423206, Vsync=2840105089856, InputEventId=0, HandleInputStart=2840123292379, AnimationStart=2840123301427, PerformTraversalsStart=2840123370591, DrawStart=2840425726851, FrameDeadline=2839705089872, FrameInterval=2840111982623, FrameStartTime=16666666, SyncQueued=2840442995364, SyncStart=2840691495757, IssueDrawCommandsStart=2840692960324, SwapBuffers=2840705760725, FrameCompleted=2840761970656, DequeueBufferDuration=5910, QueueBufferDuration=711154, GpuCompleted=2840761970656, SwapBuffersCompleted=2840752800968, DisplayPresentTime=4772768869943083009, CommandSubmissionCompleted=2840705760725, 
+12-26 12:53:09.827 19662 20932 I OpenGLRenderer: Davey! duration=905ms; Flags=0, FrameTimelineVsyncId=284996, IntendedVsync=2840138423188, Vsync=2840688423166, InputEventId=0, HandleInputStart=2840699457153, AnimationStart=2840699461235, PerformTraversalsStart=2840700122086, DrawStart=2840812914125, FrameDeadline=2840721756498, FrameInterval=2840697399377, FrameStartTime=16666666, SyncQueued=2840814246401, SyncStart=2840825525093, IssueDrawCommandsStart=2840825803671, SwapBuffers=2840910943447, FrameCompleted=2841055318953, DequeueBufferDuration=3734, QueueBufferDuration=314968, GpuCompleted=2841055318953, SwapBuffersCompleted=2841050661597, DisplayPresentTime=0, CommandSubmissionCompleted=2840910943447, 
+12-26 12:53:10.371 19662 19677 D EGL_emulation: app_time_stats: avg=213.34ms min=121.88ms max=359.57ms count=5
+12-26 12:53:11.465 19662 19677 D EGL_emulation: app_time_stats: avg=135.49ms min=116.62ms max=172.26ms count=8
+12-26 12:53:12.488 19662 19677 D EGL_emulation: app_time_stats: avg=127.90ms min=117.31ms max=142.70ms count=8
+12-26 12:53:13.607 19662 19677 D EGL_emulation: app_time_stats: avg=139.62ms min=111.68ms max=240.71ms count=8
+12-26 12:53:14.748 19662 19677 D EGL_emulation: app_time_stats: avg=190.03ms min=163.96ms max=246.35ms count=6
+12-26 12:53:14.808 19662 19677 D EGL_emulation: app_time_stats: avg=1810.50ms min=58.40ms max=5104.98ms count=3
+12-26 12:53:15.893 19662 19677 D EGL_emulation: app_time_stats: avg=228.41ms min=164.76ms max=262.80ms count=5
+12-26 12:53:15.948 19662 19677 D EGL_emulation: app_time_stats: avg=284.88ms min=222.43ms max=431.46ms count=4
+12-26 12:53:16.222 19662 19677 D OpenGLRenderer: endAllActiveAnimators on 0x7a9fb0f8d230 (RippleDrawable) with handle 0x7a9f808a7870
+12-26 12:53:16.404 19662 19662 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c682751
+12-26 12:53:17.079 19662 19677 D EGL_emulation: app_time_stats: avg=197.56ms min=129.10ms max=291.22ms count=6
+12-26 12:53:18.123 19662 19677 D EGL_emulation: app_time_stats: avg=104.32ms min=91.19ms max=113.85ms count=10
+12-26 12:53:19.235 19662 19677 D EGL_emulation: app_time_stats: avg=138.02ms min=111.72ms max=159.95ms count=8
+12-26 12:53:20.322 19662 19677 D EGL_emulation: app_time_stats: avg=120.79ms min=95.77ms max=163.98ms count=9
+12-26 12:53:21.369 19662 19677 D EGL_emulation: app_time_stats: avg=104.54ms min=97.74ms max=111.02ms count=10
+12-26 12:53:22.424 19662 19677 D EGL_emulation: app_time_stats: avg=105.42ms min=93.98ms max=114.50ms count=10
+12-26 12:53:23.531 19662 19677 D EGL_emulation: app_time_stats: avg=109.71ms min=96.52ms max=155.68ms count=10
+12-26 12:53:24.555 19662 19662 I ImeTracker: com.jk.store.test:d97fc2e5: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 12:53:24.591 19662 19677 D EGL_emulation: app_time_stats: avg=151.43ms min=100.80ms max=173.44ms count=7
+12-26 12:53:25.708 19662 19677 D EGL_emulation: app_time_stats: avg=133.27ms min=60.94ms max=360.55ms count=8
+12-26 12:53:27.366 19662 19677 D EGL_emulation: app_time_stats: avg=412.38ms min=101.79ms max=1322.96ms count=4
+12-26 12:53:28.386 19662 19677 D EGL_emulation: app_time_stats: avg=197.74ms min=32.38ms max=781.26ms count=5
+12-26 12:53:28.398 19662 19662 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 12:53:28.836 19662 19662 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-26 12:53:29.211 19662 20932 I OpenGLRenderer: Davey! duration=814ms; Flags=1, FrameTimelineVsyncId=286940, IntendedVsync=2859721755738, Vsync=2860221755718, InputEventId=0, HandleInputStart=2860225196729, AnimationStart=2860225223386, PerformTraversalsStart=2860228286755, DrawStart=2860459327756, FrameDeadline=2859738422404, FrameInterval=2860223562814, FrameStartTime=16666666, SyncQueued=2860500836209, SyncStart=2860506756338, IssueDrawCommandsStart=2860506932454, SwapBuffers=2860516906585, FrameCompleted=2860542541967, DequeueBufferDuration=4861, QueueBufferDuration=7700782, GpuCompleted=2860542452734, SwapBuffersCompleted=2860542541967, DisplayPresentTime=134831908323329, CommandSubmissionCompleted=2860516906585, 
+12-26 12:53:29.440 19662 19677 D EGL_emulation: app_time_stats: avg=65.98ms min=21.25ms max=186.49ms count=15
+12-26 12:53:30.549 19662 19677 D EGL_emulation: app_time_stats: avg=221.78ms min=114.48ms max=447.60ms count=5
+12-26 12:53:30.628 19662 19677 D EGL_emulation: app_time_stats: avg=294.11ms min=160.07ms max=387.99ms count=5
+12-26 12:53:32.477 19662 19677 D EGL_emulation: app_time_stats: avg=642.52ms min=234.48ms max=1202.03ms count=3
+12-26 12:53:33.095 19662 19677 D EGL_emulation: app_time_stats: avg=488.34ms min=63.31ms max=1981.07ms count=5
+12-26 12:53:33.742 19662 19677 D EGL_emulation: app_time_stats: avg=1264.07ms min=1264.07ms max=1264.07ms count=1
+12-26 12:53:34.332 19662 19677 D EGL_emulation: app_time_stats: avg=119.48ms min=34.01ms max=214.62ms count=10
+12-26 12:53:34.745 19662 19677 D EGL_emulation: app_time_stats: avg=250.79ms min=193.31ms max=328.56ms count=4
+12-26 12:53:37.143 19662 19677 D EGL_emulation: app_time_stats: avg=462.39ms min=101.16ms max=1741.20ms count=5
+12-26 12:53:37.776 19662 19677 D EGL_emulation: app_time_stats: avg=1721.73ms min=244.96ms max=3198.49ms count=2
+12-26 12:53:38.415 19662 19677 D EGL_emulation: app_time_stats: avg=1271.74ms min=1271.74ms max=1271.74ms count=1
+12-26 12:53:38.782 19662 19677 D EGL_emulation: app_time_stats: avg=105.21ms min=35.19ms max=254.37ms count=9
+12-26 12:53:39.493 19662 19677 D EGL_emulation: app_time_stats: avg=215.58ms min=133.72ms max=363.32ms count=5
+12-26 12:53:40.550 19662 19677 D EGL_emulation: app_time_stats: avg=147.76ms min=127.75ms max=180.72ms count=7
+12-26 12:53:41.821 19662 19677 D EGL_emulation: app_time_stats: avg=1005.21ms min=41.51ms max=2752.07ms count=3
+12-26 12:53:42.335 19662 19677 D EGL_emulation: app_time_stats: avg=594.71ms min=102.98ms max=1198.49ms count=3
+12-26 12:53:42.699 19662 19662 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4df43c7
+12-26 12:53:42.708 19662 19677 D OpenGLRenderer: endAllActiveAnimators on 0x7a9fb0bf4fa0 (RippleDrawable) with handle 0x7a9f808bc540
+12-26 12:53:43.382 19662 19677 D EGL_emulation: app_time_stats: avg=171.40ms min=63.49ms max=355.67ms count=6
+12-26 12:53:44.468 19662 19677 D EGL_emulation: app_time_stats: avg=359.81ms min=70.65ms max=896.52ms count=3
+12-26 12:53:45.476 19662 19677 D EGL_emulation: app_time_stats: avg=87.84ms min=59.16ms max=116.26ms count=11
+12-26 12:53:46.830 19662 19662 I ImeTracker: com.jk.store.test:730589cf: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 12:53:46.975 19662 19677 D EGL_emulation: app_time_stats: avg=294.85ms min=91.53ms max=900.22ms count=5
+12-26 12:53:49.480 19662 19677 D EGL_emulation: app_time_stats: avg=826.56ms min=62.71ms max=2308.51ms count=3
+12-26 12:53:50.533 19662 19677 D EGL_emulation: app_time_stats: avg=91.91ms min=60.65ms max=113.43ms count=11
+12-26 12:53:51.315 19662 19662 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 12:53:51.568 19662 19677 D EGL_emulation: app_time_stats: avg=73.31ms min=21.29ms max=124.92ms count=13
+12-26 12:53:51.948 19662 19662 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+12-26 12:53:52.503 19662 20932 I OpenGLRenderer: Davey! duration=1280ms; Flags=1, FrameTimelineVsyncId=289093, IntendedVsync=2882555088158, Vsync=2883321754794, InputEventId=0, HandleInputStart=2883343488639, AnimationStart=2883343494193, PerformTraversalsStart=2883343632846, DrawStart=2883711812090, FrameDeadline=2882571754824, FrameInterval=2883334873323, FrameStartTime=16666666, SyncQueued=2883791682889, SyncStart=2883795953679, IssueDrawCommandsStart=2883800354437, SwapBuffers=2883802702407, FrameCompleted=2883840241538, DequeueBufferDuration=7063, QueueBufferDuration=284953, GpuCompleted=2883840241538, SwapBuffersCompleted=2883835196797, DisplayPresentTime=4864844645122703361, CommandSubmissionCompleted=2883802702407, 
+12-26 12:53:52.704 19662 19677 D EGL_emulation: app_time_stats: avg=62.58ms min=32.31ms max=215.45ms count=16
+12-26 12:53:52.720 19662 19662 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-26 12:53:52.757 19662 19702 I OpenGLRenderer: Davey! duration=1492ms; Flags=1, FrameTimelineVsyncId=289093, IntendedVsync=2882555088158, Vsync=2883321754794, InputEventId=0, HandleInputStart=2883343488639, AnimationStart=2883343494193, PerformTraversalsStart=2883343632846, DrawStart=2883890968865, FrameDeadline=2883921754770, FrameInterval=2883334873323, FrameStartTime=16666666, SyncQueued=2883901615714, SyncStart=2883948044438, IssueDrawCommandsStart=2883949187943, SwapBuffers=2883963800950, FrameCompleted=2884093856161, DequeueBufferDuration=7622, QueueBufferDuration=599053, GpuCompleted=2884093856161, SwapBuffersCompleted=2884091774477, DisplayPresentTime=0, CommandSubmissionCompleted=2883963800950, 
+12-26 12:53:52.824 19662 19674 I OpenGLRenderer: Davey! duration=800ms; Flags=0, FrameTimelineVsyncId=289227, IntendedVsync=2883355088126, Vsync=2884105088096, InputEventId=0, HandleInputStart=2884107504639, AnimationStart=2884107508044, PerformTraversalsStart=2884108803887, DrawStart=2884109017976, FrameDeadline=2883871754772, FrameInterval=2884107042027, FrameStartTime=16666666, SyncQueued=2884118182629, SyncStart=2884138747604, IssueDrawCommandsStart=2884140810956, SwapBuffers=2884146597728, FrameCompleted=2884176436509, DequeueBufferDuration=3479, QueueBufferDuration=149814, GpuCompleted=2884176436509, SwapBuffersCompleted=2884158142803, DisplayPresentTime=134835781879799, CommandSubmissionCompleted=2884146597728, 
+12-26 12:53:53.088 19662 19674 I OpenGLRenderer: Davey! duration=1013ms; Flags=0, FrameTimelineVsyncId=289227, IntendedVsync=2883355088126, Vsync=2884105088096, InputEventId=0, HandleInputStart=2884107504639, AnimationStart=2884107508044, PerformTraversalsStart=2884108803887, DrawStart=2884139516006, FrameDeadline=2884238421424, FrameInterval=2884107042027, FrameStartTime=16666666, SyncQueued=2884140715420, SyncStart=2884194276427, IssueDrawCommandsStart=2884222503352, SwapBuffers=2884350031704, FrameCompleted=2884421946263, DequeueBufferDuration=5101, QueueBufferDuration=475893, GpuCompleted=2884421946263, SwapBuffersCompleted=2884421504426, DisplayPresentTime=0, CommandSubmissionCompleted=2884350031704, 
+12-26 12:53:53.834 19662 19677 D EGL_emulation: app_time_stats: avg=277.20ms min=85.13ms max=393.34ms count=5
+12-26 12:53:54.066 19662 19677 D EGL_emulation: app_time_stats: avg=272.24ms min=102.27ms max=388.42ms count=5
+12-26 12:53:55.115 19662 19677 D EGL_emulation: app_time_stats: avg=173.25ms min=65.11ms max=309.61ms count=6
+12-26 12:53:56.173 19662 19677 D EGL_emulation: app_time_stats: avg=130.73ms min=100.65ms max=169.52ms count=8
+12-26 12:53:57.470 19662 19677 D EGL_emulation: app_time_stats: avg=1289.67ms min=1289.67ms max=1289.67ms count=1
+12-26 12:53:58.092 19662 19677 D EGL_emulation: app_time_stats: avg=1058.29ms min=51.42ms max=3877.84ms count=4
