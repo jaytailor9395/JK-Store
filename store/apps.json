@@ -681,13 +681,14 @@
     "video"
    ],
    "icon": "store/com.jk.player/icon.png?v=eec0a09f",
-   "video": "store/com.jk.player/trailer.mp4?v=99323c1a",
+   "video": "store/com.jk.player/trailer.mp4?v=0bc62e4a",
    "screenshots": [
-    "store/com.jk.player/screenshots/1.png?v=4cf81192",
-    "store/com.jk.player/screenshots/2.png?v=1af6b24f",
-    "store/com.jk.player/screenshots/3.png?v=de0ae47a",
-    "store/com.jk.player/screenshots/4.png?v=f8748549",
-    "store/com.jk.player/screenshots/5.png?v=a0c702b1"
+    "store/com.jk.player/screenshots/1.png?v=e33124b7",
+    "store/com.jk.player/screenshots/2.png?v=bb6a0a32",
+    "store/com.jk.player/screenshots/3.png?v=c071e5e0",
+    "store/com.jk.player/screenshots/4.png?v=d0614e62",
+    "store/com.jk.player/screenshots/5.png?v=b30662ae",
+    "store/com.jk.player/screenshots/6.png?v=34f1aff8"
    ],
    "deltaKey": "f1e0979e0352-72526b87324f"
   },
