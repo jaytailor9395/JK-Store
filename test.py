@@ -15,7 +15,7 @@ def tap(name,scroll=9):
     for _ in range(scroll):
         for m in re.finditer(r'<node[^>]*?(?:text|content-desc)="'+re.escape(name)+r'[^"]*"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',dump()):
             a,b,c,d=map(int,m.groups())
-            if c>a and d>b and b>H*.12 and d<H*.88: sh(f'input tap {(a+c)//2} {(b+d)//2}'); time.sleep(1); print('TAP',name,flush=True); return True
+            if c>a and d>b and b>H*.12 and d<H*.985: sh(f'input tap {(a+c)//2} {(b+d)//2}'); time.sleep(1); print('TAP',name,flush=True); return True
         sh(f'input swipe {W//2} {int(H*.75)} {W//2} {int(H*.5)} 400'); time.sleep(1)
     print('NOT FOUND',name,flush=True); return False
 def net(on): sh('svc wifi %s; svc data %s'%(('enable',)*2 if on else ('disable',)*2)); time.sleep(8 if on else 4)
@@ -28,7 +28,9 @@ shot('2-old-game'); sh('input keyevent 3'); time.sleep(2); net(True); sh(f'am fo
 print('C updated',inst('-r','-i','com.jk.store','ludo.apk')); start(10); shot('4-home-after-update'); at('cont',4); shot('5-old-game-continues'); sh('input keyevent 4'); time.sleep(2); at('leave',3)
 at('comp',2); tap('Custom'); sh(f'input swipe {W//2} {int(H*.7)} {W//2} {int(H*.45)} 400'); time.sleep(1); shot('6-custom')
 for r in ('Start with one token out','Two dice','Capture backwards','Magic squares','5 min'): tap(r)
-shot('7-rules-on'); at('go',5); shot('8-new-game'); t0=time.time(); n=0; end=False
+shot('7-rules-on')
+for _ in range(6): sh(f'input swipe {W//2} {int(H*.8)} {W//2} {int(H*.25)} 200')
+time.sleep(1); tap('Start',2); time.sleep(5); shot('8-new-game'); t0=time.time(); n=0; end=False
 pts=[f'input tap {int(x*W)} {int(y*H)}' for x,y in J['path']]
 while time.time()-t0<460 and not end:
     at('dice2',2.4); sh('; '.join(random.sample(pts,19))); n+=1
