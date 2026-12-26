@@ -113,14 +113,15 @@ shot("s14-khaali")
 want("File chuno", "file chunne ka page")
 sh("cmd connectivity airplane-mode disable")
 sh("svc wifi enable; svc data enable")
-# 6. link ki jaanch aur card
+# 6. link ki jaanch aur card. Naye Android ka emulator har akshar par 2-3 second leta hai aur adb 90 second me band: wahan chhote link.
+NEW = int(sh("getprop ro.build.version.sdk")) >= 31
 def link(u, why, ok):
     m = re.search(r'class="android.widget.EditText"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())
     if not m:
         bad.append("link ka dabba nahi")
         return
     a, b, c, d = map(int, m.groups())
-    sh(f"input tap {(a + c) // 2} {(b + d) // 2}; input keyevent KEYCODE_MOVE_END; input keyevent " + " ".join(["67"] * 110))
+    sh(f"input tap {(a + c) // 2} {(b + d) // 2}; " + ("input keycombination 113 29; input keyevent 67" if NEW else "input keyevent KEYCODE_MOVE_END; input keyevent " + " ".join(["67"] * 110)))
     sh(f"input text '{u}'")
     for _ in range(25):  # emulator dheere type karta hai: poora link aane do
         if u in xml():
@@ -132,11 +133,12 @@ def link(u, why, ok):
     want("Ye link JK Store ka hai. Download ke baad file bhi jaancho." if ok else "Ye JK Store ka link nahi hai. Isse app install mat karo.", why)
 
 
-link("https://github.com/jaytailor9395/JK-Store/releases/download/x/JK-Store.apk", "asli link", True)
+link("jaytailor9395.github.io" if NEW else "https://github.com/jaytailor9395/JK-Store/releases/download/x/JK-Store.apk", "asli link", True)
 shot("s15-link-asli")
-link("https://github.com/jaytailor9395/JK-Store-x/releases/a.apk", "milta-julta link", False)
+link("github.com/x/a.apk" if NEW else "https://github.com/jaytailor9395/JK-Store-x/releases/a.apk", "milta-julta link", False)
 shot("s16-link-nakli")
-link("https://jaytailor9395.github.io.evil.com/a.apk", "nakli website", False)
+if not NEW:
+    link("https://jaytailor9395.github.io.evil.com/a.apk", "nakli website", False)
 sh("input keyevent 111")
 home()
 time.sleep(3)
