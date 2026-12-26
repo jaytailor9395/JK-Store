@@ -490,7 +490,7 @@
    "developer": "JK",
    "category": "Games",
    "summary": "Classic Ludo with friends or a smart computer",
-   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level, slow or fast. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nCaptures come alive: tokens smash, push and spin, with slow motion when one is caught close to home. Winners stand on a podium with a summary of the match.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat.\n\nCreate a room, send the 6 digit code and play on your own phones. Chat with ready messages or write your own, and mute anyone. Room messages pass through public servers, so do not share private details.\n\nLearn by watching: every rule has its own moving demo. Custom mode has 24 rules you can turn on: two dice, teams of two, timed games, magic squares, capturing backwards and more.\n\nPause and resume any game. Press and hold a token to see where it will land. 24 pictures, 4 board designs, a big board view and shapes on the tokens.\n\nEvery game saves by itself after each move. 22 festival themes through the year, own music and sounds.\n\nEnglish, Gujarati and Hindi. No ads, no login. Only rooms need internet.",
+   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level, slow or fast. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nCaptures come alive: tokens smash, push and spin, with slow motion when one is caught close to home. Winners stand on a podium with a summary of the match.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat.\n\nCreate a room, send the 6 digit code and play on your own phones. Chat with ready messages or write your own. The host can keep chat on, ready messages only, or off, and you can mute, block and unblock players. Room messages pass through public servers, so do not share private details.\n\nLearn by watching: every rule has its own moving demo. Custom mode has 24 rules you can turn on: two dice, teams of two, timed games, magic squares, capturing backwards and more.\n\nPause and resume any game. Press and hold a token to see where it will land. 24 pictures, 4 board designs, a big board view and shapes on the tokens.\n\nEvery game saves by itself after each move. 22 festival themes through the year by India's date, with an on and off switch, own music and sounds.\n\nEnglish, Gujarati and Hindi. No ads, no login. Only rooms need internet.",
    "tags": [
     "quick",
     "friends",
@@ -539,7 +539,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
    "updated": "2026-12-26T16:36:05Z",
    "whatsNew": "JK Store 1.0.7\r\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\r\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\r\n- Home aur My apps par alag card, icon dabaye rakhne par bhi",
-   "downloads": 107,
+   "downloads": 127,
    "history": [
     {
      "package": "com.jk.store",
