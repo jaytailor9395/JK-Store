@@ -396,7 +396,7 @@
   },
   {
    "package": "com.jk.cricket",
-   "name": "JK Cricket",
+   "label": "JK Cricket",
    "versionCode": 1,
    "versionName": "1.0.0",
    "minSdk": 24,
@@ -408,12 +408,12 @@
    ],
    "size": 3119664,
    "sha256": "142fbfdce13a4a773c84b6ae3862d8059699aa8004a9b64efb59719a839f5643",
-   "label": "JK Cricket",
+   "name": "JK Cricket",
    "assetId": 947835608,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.0/JK-Cricket.apk",
    "updated": "2026-12-26T17:57:22Z",
    "whatsNew": "JK Cricket 1.0.0, first version\r\n\r\n- 3 streets: Govind Park Utran, Maroli and Sunrise\r\n- Cheater Jay, Asli Don and Alarm Alpesh\r\n- Swipe to bat, and bowl fast, slow or spin\r\n- Try ball fights, broken windows, kaka and the dog\r\n- Win before it gets dark\r\n- 3 levels, 1, 2 or 5 overs, and practice\r\n- Challenge Code for friends\r\n- Gujarati voices with words on screen",
-   "downloads": 0,
+   "downloads": 3,
    "history": [
     {
      "package": "com.jk.cricket",
@@ -478,7 +478,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.4/JK-Ludo.apk",
    "updated": "2026-12-26T17:39:33Z",
    "whatsNew": "New in JK Ludo 1.0.4\r\n\r\n- Festival theme goes by India's date from a server, and can be turned on or off\r\n- Block and unblock players\r\n- Room chat: all, ready messages only, or off\r\n- Small fixes now come inside the game as a patch\r\n- The new version page shows what is new\r\n- Check for updates in Settings\r\n\r\nSaved games stay.",
-   "downloads": 65,
+   "downloads": 66,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -574,7 +574,7 @@
    "developer": "JK",
    "category": "Games",
    "summary": "Classic Ludo with friends or a smart computer",
-   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level, slow or fast. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nCaptures come alive: tokens smash, push and spin, with slow motion when one is caught close to home. Winners stand on a podium with a summary of the match.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat.\n\nCreate a room, send the 6 digit code and play on your own phones. Chat with ready messages or write your own. The host can keep chat on, ready messages only, or off, and you can mute, block and unblock players. Room messages pass through public servers, so do not share private details.\n\nLearn by watching: every rule has its own moving demo. Custom mode has 24 rules you can turn on: two dice, teams of two, timed games, magic squares, capturing backwards and more.\n\nPause and resume any game. Press and hold a token to see where it will land. 24 pictures, 4 board designs, a big board view and shapes on the tokens.\n\nEvery game saves by itself after each move. 22 festival themes through the year by India's date, with an on and off switch, own music and sounds.\n\nEnglish, Gujarati and Hindi. No ads, no login. Only rooms need internet.",
+   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level, slow or fast. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nCaptures come alive: tokens smash, push and spin, with slow motion when one is caught close to home. Winners stand on a podium with a summary of the match.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat.\n\nCreate a room, send the 6 digit code and play on your own phones. Chat with ready messages or write your own. The host can keep chat on, ready messages only, or off, and you can mute, block and unblock players. Room messages pass through public servers, so do not share private details.\n\nLearn every rule step by step: first without the rule, then with it, and then you try it yourself. Custom mode has 24 rules you can turn on: two dice, teams of two, timed games, magic squares, capturing backwards and more.\n\nPause and resume any game. Press and hold any token to see its shining path, square by square. See when the game started, when it finished and how long you played. 24 pictures, 4 board designs, 4 dice designs, a big board view and shapes on the tokens.\n\nEvery game saves by itself after each move. 22 festival themes through the year by India's date, with an on and off switch, own music and sounds.\n\nEnglish, Gujarati and Hindi. No ads, no login. Only rooms need internet.",
    "tags": [
     "quick",
     "friends",
@@ -582,17 +582,17 @@
     "offline"
    ],
    "icon": "store/com.jk.ludo/icon.png?v=2d017a60",
-   "video": "store/com.jk.ludo/trailer.mp4?v=c835dfd6",
+   "video": "store/com.jk.ludo/trailer.mp4?v=17d8fa1b",
    "screenshots": [
     "store/com.jk.ludo/screenshots/1.jpg?v=509c1c28",
     "store/com.jk.ludo/screenshots/2.jpg?v=e2ff7a52",
-    "store/com.jk.ludo/screenshots/3.jpg?v=95d261b9",
-    "store/com.jk.ludo/screenshots/4.jpg?v=347e8553",
+    "store/com.jk.ludo/screenshots/3.jpg?v=6b6f8bf4",
+    "store/com.jk.ludo/screenshots/4.jpg?v=d3c38348",
     "store/com.jk.ludo/screenshots/5.jpg?v=41d36453",
-    "store/com.jk.ludo/screenshots/6.jpg?v=de14db43",
-    "store/com.jk.ludo/screenshots/7.jpg?v=3af29f0d",
-    "store/com.jk.ludo/screenshots/8.jpg?v=ae995e5c",
-    "store/com.jk.ludo/screenshots/9.jpg?v=24c0bba6"
+    "store/com.jk.ludo/screenshots/6.jpg?v=6dd2c786",
+    "store/com.jk.ludo/screenshots/7.jpg?v=96beb02d",
+    "store/com.jk.ludo/screenshots/8.jpg?v=985c7e7e",
+    "store/com.jk.ludo/screenshots/9.jpg?v=f1856e24"
    ],
    "deltaKey": "821f031b1ecf-b478c033d66a",
    "deltas": [
@@ -631,7 +631,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
    "updated": "2026-12-26T16:36:05Z",
    "whatsNew": "JK Store 1.0.7\r\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\r\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\r\n- Home aur My apps par alag card, icon dabaye rakhne par bhi",
-   "downloads": 130,
+   "downloads": 133,
    "history": [
     {
      "package": "com.jk.store",
