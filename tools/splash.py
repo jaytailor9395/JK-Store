@@ -252,7 +252,8 @@ home()
 time.sleep(2)
 shot("s59-home-sab-on")
 want("Mood", "Settings se on")
-want("Namaste", "Settings se on")
+if not re.search("Namaste|Suprabhat|Shubh|Raat ho gayi", xml()):  # samay ke hisaab se
+    bad.append("Namaste card on nahi hua")
 
 # --- 6. baaki JK apps ka kit
 kit = f"am start -n {PKG}/com.jk.store.KitActivity"

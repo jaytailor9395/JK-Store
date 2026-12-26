@@ -60,7 +60,8 @@ final class Compat {
     static int buttons(android.view.WindowInsets i) {
         if (Build.VERSION.SDK_INT >= 30) return i.getInsets(android.view.WindowInsets.Type.tappableElement()).bottom == 0 ? 0 : i.getInsets(android.view.WindowInsets.Type.navigationBars()).bottom;
         if (Build.VERSION.SDK_INT == 29 && i.getTappableElementInsets().bottom == 0) return 0;
-        return i.getStableInsetBottom();
+        int b = i.getStableInsetBottom(), now = i.getSystemWindowInsetBottom();
+        return b > 0 ? b : now < 90 * android.content.res.Resources.getSystem().getDisplayMetrics().density ? now : 0; // zyada = keyboard
     }
 
     /** Android 12+ ka system splash hatte hi, uske icon ke size ke saath. */
