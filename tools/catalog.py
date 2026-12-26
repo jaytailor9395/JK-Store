@@ -40,7 +40,10 @@ def inspect(apk):
         "versionName": one(r"versionName='([^']*)'", t),
         "minSdk": int(one(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", t, "1")),
         "abis": re.findall(r"'([^']+)'", one(r"^native-code:(.*)$", t)) + re.findall(r"'([^']+)'", one(r"^alt-native-code:(.*)$", t)),
-        "permissions": sorted(set(re.findall(r"^uses-permission(?:-sdk-23)?: name='([^']+)'", t, re.M))),
+        "permissions": sorted(
+            p for p in set(re.findall(r"^uses-permission(?:-sdk-23)?: name='([^']+)'", t, re.M))
+            if not p.endswith(".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")  # AGP khud banave che, user ne batavva jevu nathi
+        ),
         "size": os.path.getsize(apk),
         "sha256": digest,
     }, t
