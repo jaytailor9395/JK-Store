@@ -399,7 +399,7 @@
   },
   {
    "package": "com.jk.player",
-   "name": "JK Player",
+   "label": "JK Player",
    "versionCode": 3,
    "versionName": "1.1.0",
    "minSdk": 24,
@@ -411,7 +411,7 @@
    ],
    "size": 3805754,
    "sha256": "422ef992051cf5f9fe8be88ceec10f38577cf793c07b86394cbfb5d01d7c0c33",
-   "label": "JK Player",
+   "name": "JK Player",
    "assetId": 944971485,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.1.0/JK-Player.apk",
    "updated": "2026-12-26T06:52:50Z",
@@ -479,7 +479,7 @@
    "developer": "JK",
    "category": "Entertainment",
    "summary": "Play your own m3u / m3u8 playlists",
-   "description": "Add your own playlist with a name and a link, then watch its channels.\n\nCategories, search, favourites and recently watched.\n\nFull screen player with next and previous.\n\nWorks on mobile data only, with VPN turned off. Rooted phones are not supported.\n\nJK Player has no channels of its own. Add only links that you have the right to watch.",
+   "description": "Add your own playlist with a name and a link, or log in with Xtream Codes (server, username, password).\n\nTV guide (EPG) shows what's on now and next for each channel.\n\nCategories, search, favourites and recently watched.\n\nFull screen player with next/previous, audio and subtitle track picker, and picture-in-picture.\n\nCustom User-Agent setting for services that need it.\n\nParental lock: PIN-protect a playlist or any channel. Android TV supported.\n\nWorks on mobile data only, with VPN turned off. Rooted phones are not supported.\n\nJK Player has no channels of its own. Add only links that you have the right to watch.",
    "tags": [
     "video"
    ],
