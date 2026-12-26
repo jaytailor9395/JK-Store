@@ -18,7 +18,7 @@ SDK=sh('getprop ro.build.version.sdk').strip(); time.sleep(75); sh('settings put
 print('SDK',SDK,'store',inst('store.apk'))
 print('A outside',inst('ludo.apk')); start(9); shot('01-outside'); adb('uninstall',P)
 print('B old build number from store',inst('-i','com.jk.store','low.apk')); start(4); shot('02-low-splash'); time.sleep(8); at('go',3); shot('03-update-required'); stop(); start(8); shot('03b-update-required-again'); adb('uninstall',P)
-print('C 1.0.2 from store',inst('-i','com.jk.store','old.apk')); start(9); at('comp',3); at('start',4)
+print('C 1.0.2 from store',inst('-i','com.jk.store','old.apk')); start(9); at('go',4); at('comp',3); at('start',4)
 for _ in range(3): at('dice1',4)
 shot('04-old-game'); sh('input keyevent 3'); time.sleep(3); stop()
 print('D updated over it',inst('-r','-i','com.jk.store','ludo.apk')); start(8); shot('05-first-launch'); at('terms',2); shot('06-terms'); sh('input keyevent 4'); time.sleep(2); shot('07-back-on-splash'); at('privacy',2); shot('08-privacy'); at('dback',2); at('go',.2); shot('09-morph'); time.sleep(3); shot('10-home'); at('cont',4); shot('11-old-game-continues'); sh('input keyevent 3'); time.sleep(2); stop()
