@@ -2,7 +2,7 @@
  "apps": [
   {
    "package": "com.jk.cargame",
-   "name": "JK Car Game",
+   "label": "JK Car Game",
    "versionCode": 9,
    "versionName": "1.0.8",
    "minSdk": 24,
@@ -17,12 +17,12 @@
    ],
    "size": 119168839,
    "sha256": "18f074c1f777fe4cf93ee2bfcafb109b7fb02fac4ba41c3cdc98b63c97b502ab",
-   "label": "JK Car Game",
+   "name": "JK Car Game",
    "assetId": 944304780,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.8/JK-Car-Game.apk",
    "updated": "2026-12-26T03:51:58Z",
    "whatsNew": "What is new in 1.0.8\r\n\r\n- JK Pass: 30 days, 30 levels, free for everybody\r\n- First season: Uttarayan\r\n- 3 tasks every day and 1 big task every week\r\n- Store: colours, stickers, wheels, neon light, horns, clothes, caps, glasses and dances\r\n- See everything in 3D before you buy\r\n- New things for your home and your pet\r\n- 4 offers every day and a free gift every day\r\n- Send gifts to a friend on the same Wi-Fi\r\n- New vehicle at level 30: JK Maidan 4x4\r\n- Only coins of the game, never real money",
-   "downloads": 63,
+   "downloads": 68,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -234,7 +234,7 @@
     "offline"
    ],
    "icon": "store/com.jk.cargame/icon.png?v=b42b2234",
-   "video": "store/com.jk.cargame/trailer.mp4?v=143ba6f6",
+   "video": "store/com.jk.cargame/trailer.mp4?v=dbd30e44",
    "screenshots": [
     "store/com.jk.cargame/screenshots/1.jpg?v=0cb048bd",
     "store/com.jk.cargame/screenshots/2.jpg?v=d60f203d",
@@ -273,7 +273,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.0/JK-Ludo.apk",
    "updated": "2026-12-25T19:03:35Z",
    "whatsNew": "First release of JK Ludo.\r\n- Original Ludo rules, and a Custom mode with 8 rules to turn on or off\r\n- Computer at Easy, Hard and Master level\r\n- 2 to 4 on one phone: choose a player, a computer or an empty seat for each colour\r\n- Rooms: send a 6 digit code and play on your own phones\r\n- Every game saves by itself, with backup and restore\r\n- 22 festival themes, own music and sounds\r\n- English and Gujarati",
-   "downloads": 2,
+   "downloads": 3,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -305,7 +305,7 @@
     "offline"
    ],
    "icon": "store/com.jk.ludo/icon.png?v=f29ebdbf",
-   "video": "store/com.jk.ludo/trailer.mp4?v=89afcac8",
+   "video": "store/com.jk.ludo/trailer.mp4?v=80f94e45",
    "screenshots": [
     "store/com.jk.ludo/screenshots/1.jpg?v=e2ff7a52",
     "store/com.jk.ludo/screenshots/2.jpg?v=1777e655",
@@ -431,6 +431,7 @@
    "summary": "JK ki saari apps ek jagah",
    "description": "JK ki saari apps aur games ek jagah se install aur update karo.\n\nDownload roko aur wahin se aage badhao, raat ko lagao, ya sirf badla hua hissa laao. Har file install se pehle jaanchi jaati hai.\n\nTahevar par app khud sajti hai. Roz ki streak, scratch card, JK Catch khel aur JK Rewind bhi hai.\n\nHinglish, English, Hindi aur Gujarati. Koi ad nahi, login nahi.",
    "icon": "store/com.jk.store/icon.png?v=a8b10747",
+   "video": "store/com.jk.store/trailer.mp4?v=852f4f8b",
    "screenshots": [
     "store/com.jk.store/screenshots/1.jpg?v=392fbb09",
     "store/com.jk.store/screenshots/2.jpg?v=52baa65f",
