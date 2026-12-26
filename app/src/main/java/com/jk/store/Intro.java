@@ -35,7 +35,7 @@ final class Intro extends FrameLayout {
     private static final int GO = 880, STILL = 1400; // home tak; bina animation ke rukna
     private static final int DEEP = 0xFF5A1A0C, BLUE = 0xFF2F8DF5;
     private static final int[] LIGHT = {0xFFFBE6E0, 0xFFF6C5B6, 0xFFF9D5CA, 0xFFFFF6F2, 0xFFFFFFFF}, DARK = {0xFF1F1411, 0xFF2A1A15, 0xFF33201A, 0xFF40261E, 0xFF4C2A20};
-    private static final int[] PACKED = {R.drawable.p_player, R.drawable.p_ludo, R.drawable.p_calculator, R.drawable.p_cargame};
+    private static final int[] PACKED = {R.drawable.p_ludo, R.drawable.p_calculator, R.drawable.p_cargame};
     private static final PathInterpolator MOVE = new PathInterpolator(.5f, 0, .1f, 1), OUT = new PathInterpolator(.15f, .8f, .2f, 1), POP = new PathInterpolator(.3f, 1.35f, .5f, 1);
 
     interface Host {

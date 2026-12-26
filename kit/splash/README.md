@@ -9,7 +9,7 @@ Har app nu splash **alag drishya** rakhe che, pan niche no bhag badha ma **ek sa
 | `colors.json` | Pakka rang |
 | `icons/` | Final icon. Navi app nu final icon ahi `<app>.png` (512) ane `<app>.svg` tarike mukvu |
 
-Atyare `icons/` ma: JK Store, JK Car Game, JK Ludo, JK Calculator. JK Player no final icon enu navu version ave tyare umervo.
+Atyare `icons/` ma: JK Store, JK Car Game, JK Ludo, JK Calculator.
 
 ## Android app ma lagavo
 1. `JKSplash.java` package folder ma, paheli line ma potanu package. `jk_store_logo.png` ne `res/drawable-nodpi/` ma.
@@ -37,7 +37,7 @@ class MyScene implements JKSplash.Scene {
     }
 }
 ```
-- Game: gaadi road par ave, paasa pade. Calculator: ank screen par lakhay. Player: play button mathi lahar nikle.
+- Game: gaadi road par ave, paasa pade. Calculator: ank screen par lakhay. Music: button mathi lahar nikle.
 - `box` ni bahar na doro. 0.4 thi 1.8 second ma vaat puri karo. Badhu code thi doro, video nahi.
 - Har frame ma navo `Paint` / `Bitmap` na banavo.
 

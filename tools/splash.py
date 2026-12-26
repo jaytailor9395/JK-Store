@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Naya splash har haal me, aur JK Store ka khud purane version (1.0.4) se naye par jaana."""
+"""Naya splash har haal me, aur JK Store ka khud purane version (1.0.5) se naye par jaana."""
 import hashlib, json, os, re, subprocess, sys, time
 from phone import *
 
@@ -52,10 +52,10 @@ if "again" in sys.argv:
     adb("uninstall", PKG)
 sh("settings put secure install_non_market_apps 1")
 
-# --- 1. JK Store khud ko update kare: 1.0.4 ka asli code -> naya version, usi key se
+# --- 1. JK Store khud ko update kare: 1.0.5 ka asli code -> naya version, usi key se
 old = "/tmp/old"
 if not os.path.exists(old):
-    subprocess.run("git fetch -q --depth 60 origin main && git worktree add -f /tmp/old 27b4f14 && cd /tmp/old && gradle :app:assembleDebug --no-daemon -q", shell=True, check=True)
+    subprocess.run("git fetch -q --depth 1 origin tag jk-store-1.0.5 && git worktree add -f /tmp/old jk-store-1.0.5 && cd /tmp/old && gradle :app:assembleDebug --no-daemon -q", shell=True, check=True)
 print(adb("install", "-r", old + "/" + NEW).stdout.decode())
 adb("logcat", "-G", "16M")
 adb("logcat", "-c")
@@ -74,8 +74,8 @@ sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
 start()
 sh(f"am start -a android.intent.action.VIEW -d 'jkstore://app?id={PKG}' {PKG}")
 time.sleep(5)
-shot("s01-purana-1.0.4")
-tap_text("Update") or bad.append("1.0.4 me JK Store ka Update button nahi")
+shot("s01-purana")
+tap_text("Update") or bad.append("1.0.5 me JK Store ka Update button nahi")
 for i in range(25):
     time.sleep(2)
     if has(PKG) >= CODE:
