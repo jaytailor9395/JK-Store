@@ -34,6 +34,8 @@ public final class ReelsActivity extends BaseActivity {
         return film;
     }
 
+    @Override int floorTone() { return 0; }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         if (b != null) { at = b.getInt("at"); loud = b.getBoolean("loud"); }

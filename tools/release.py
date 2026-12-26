@@ -26,19 +26,14 @@ start()
 shot("01-splash")
 tap_text("Continue") or bad.append("Continue nahi mila")
 time.sleep(3)
-for i in range(3):
-    shot(f"01-welcome{i}")
-    tap_text("Next") if i < 2 else tap_text("Shuru karo") or bad.append("Shuru karo nahi mila")
-    time.sleep(2.2)
-time.sleep(5)
-for i in range(9):
-    if not (tap_text("Next") or tap_text("Done")):
-        break
-    time.sleep(1.5)
+time.sleep(1)
 tap_text("Allow")
 time.sleep(5)
 shot("02-home")
 x = xml()
+for t in ("Next", "Skip", "Shuru karo", "Reels", "Game Zone", "Mood"):
+    if f'text="{t}"' in x:
+        bad.append("home par nahi hona chahiye: " + t)
 for t in ("Namoona", "Test ke liye"):
     if t in x:
         bad.append("namoona cheez dikhi: " + t)

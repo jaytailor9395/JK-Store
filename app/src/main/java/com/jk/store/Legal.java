@@ -2,9 +2,10 @@ package com.jk.store;
 
 /**
  * Terms aur Privacy ka poora text, app ke andar hi: bina internet bhi khulta hai.
- * Sirf wahi likho jo app sach me karti hai. TERMS badlo to Welcome.TERMS_VERSION 1 badhao, tab sabse ek baar phir Continue poocha jayega.
+ * Sirf wahi likho jo app sach me karti hai. TERMS badlo to VERSION 1 badhao, tab sabse ek baar phir Continue poocha jayega.
  */
 final class Legal {
+    static final int VERSION = 3;
     static final String UPDATED = "2026-12-26", DEVELOPER = "JK", EMAIL = "inoxticjaytailor@gmail.com";
     static final String[][] TERMS = {
         {"Sevaa kya hai", "JK Store se tum JK ki apps dekh, download, install aur update kar sakte ho. Istemal muft hai aur account ki zaroorat nahi."},

@@ -27,7 +27,7 @@ public final class SettingsActivity extends PageActivity {
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
             "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast",
-            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode"};
+            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode", "stories", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon"};
 
     private final SettingsActivity a = this;
     private LinearLayout group;
@@ -165,8 +165,16 @@ public final class SettingsActivity extends PageActivity {
         choice("Font", "font", 0, this::relook, "Normal", "Patla", "Kitab jaisa", "Khel jaisa", "Computer jaisa", "Haath ka likha");
         choice("Bol kar search ki bhasha", "voice", 0, null, "English", "हिन्दी", "ગુજરાતી");
         toggle("Aasan mode", "Bade akshar aur bade button, buzurgon ke liye", "easy", false, this::relook);
+        group("Home par kya dikhe");
+        toggle("Namaste card", "Naam, aasman aur aaj ka inaam", "mood", false, this::home);
+        toggle("Upar ke gol nishan", "Apps ki nayi khabar, story jaise", "stories", false, this::home);
+        toggle("Reels", "Har app ka trailer poori screen par", "z_reels", false, this::home);
+        toggle("Game Zone", "Khelne ka samay aur phone ki haalat", "z_game", false, this::home);
+        toggle("Mood", "Mood se app dhoondho", "z_mood", false, this::home);
+        toggle("App pack", "Kai apps ek link me dost ko", "z_pack", false, this::home);
+        toggle("Meri top 5", "Status par lagane wala poster", "z_top", false, this::home);
+        toggle("Aane wali", "Jaldi aane wali apps aur vote", "z_soon", false, this::home);
         group("Mahaul");
-        toggle("Aasman", "Home par subah, dopahar, shaam aur raat", "mood", true, this::home);
         toggle("Mausam", "Mahine ke hisaab se baarish, kohra aur dhoop", "weather", true, this::home);
         toggle("Sheeshe jaisa header", "Peeche ki list dhundhli dikhegi. Android 12 se.", "glass", true, this::home);
         toggle("Jhukane par 3D banner", "Phone hilao, banner ghoomega", "tilt", true, this::home);

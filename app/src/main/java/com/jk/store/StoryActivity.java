@@ -30,6 +30,8 @@ public final class StoryActivity extends BaseActivity {
     @Override LinearLayout sheet() { return foot; }
 
     @SuppressLint("ClickableViewAccessibility")
+    @Override int floorTone() { return 0; }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         list = Story.live(this);

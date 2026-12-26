@@ -11,8 +11,8 @@ android {
         applicationId "com.jk.store"
         minSdk 24
         targetSdk 35
-        versionCode 6
-        versionName "1.0.5"
+        versionCode 7
+        versionName "1.0.6"
         buildConfigField "String", "BASE_URL", "\"https://raw.githubusercontent.com/${repo}/main/\""
         buildConfigField "String", "LIST", "\"store/apps.json\""
     }

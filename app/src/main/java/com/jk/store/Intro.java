@@ -25,14 +25,14 @@ import java.util.List;
 /**
  * Splash se home tak ek hi lagataar drishya:
  * safed tile khulti hai -> bag beech me aata hai -> store ki apps ek-ek karke bag me girti hain ->
- * bag wapas tile me jaakar header ka logo banta hai. Pehli baar (ya terms badalne par) Continue tak rukta hai.
+ * bag wapas tile me jaakar header ka logo banta hai. Pehli baar (ya terms badalne par) Continue tak rukta hai, phir seedha home.
  */
 @SuppressLint("ViewConstructor")
 final class Intro extends FrameLayout {
     static final float CORNER = .24f;
     static final int LENGTH = 2000;                              // roz ka splash
     private static final int DROP = 420, EACH = 270, FALL = 360; // apps ka girna
-    private static final int GO = 880, FOLD = 460, STILL = 1400; // home tak; onboarding tak; bina animation ke rukna
+    private static final int GO = 880, STILL = 1400; // home tak; bina animation ke rukna
     private static final int DEEP = 0xFF5A1A0C, BLUE = 0xFF2F8DF5;
     private static final int[] LIGHT = {0xFFFBE6E0, 0xFFF6C5B6, 0xFFF9D5CA, 0xFFFFF6F2, 0xFFFFFFFF}, DARK = {0xFF1F1411, 0xFF2A1A15, 0xFF33201A, 0xFF40261E, 0xFF4C2A20};
     private static final int[] PACKED = {R.drawable.p_player, R.drawable.p_ludo, R.drawable.p_calculator, R.drawable.p_cargame};
@@ -48,7 +48,7 @@ final class Intro extends FrameLayout {
     private final BaseActivity a;
     private final Host host;
     private final int length; // test build me lamba ho sakta hai, taaki dheema emulator beech me tap kar sake
-    private final boolean ask, fold, plain; // Continue chahiye; aage onboarding; onboarding ke baad ka aakhri hissa
+    private final boolean ask; // Continue chahiye
     private final Bag bag = new Bag();
     private final Scenery art;
     private final int fest;
@@ -68,19 +68,17 @@ final class Intro extends FrameLayout {
     private List<View> content = new ArrayList<>();
     private float lx, ly, ls;
 
-    Intro(BaseActivity a, boolean ask, boolean fold, boolean plain, Host host) {
+    Intro(BaseActivity a, boolean ask, Host host) {
         super(a);
         this.a = a;
         this.host = host;
         length = BuildConfig.DEBUG ? a.prefs().getInt("splash_ms", LENGTH) : LENGTH;
         this.ask = ask;
-        this.fold = fold;
-        this.plain = plain;
         fest = a.fest;
         d = getResources().getDisplayMetrics().density;
         sp = Math.min(getResources().getDisplayMetrics().scaledDensity, 1.2f * d);
         dkTo = night(a) ? 1 : 0;
-        dkFrom = plain ? dkTo : night(a.getApplicationContext()) ? 1 : 0; // system splash phone ki theme me hota hai, app apni me
+        dkFrom = night(a.getApplicationContext()) ? 1 : 0; // system splash phone ki theme me hota hai, app apni me
         art = new Scenery(d);
         icon = 240 * d;
         setWillNotDraw(false);
@@ -110,10 +108,9 @@ final class Intro extends FrameLayout {
             host.agreed();
             leave();
         });
-        if (plain) for (View v : new View[] {terms, privacy, line1, go}) v.setVisibility(GONE);
-        else if (!ask) { line1.setVisibility(GONE); go.setVisibility(GONE); } else { line1.setVisibility(INVISIBLE); go.setVisibility(INVISIBLE); }
+        if (!ask) { line1.setVisibility(GONE); go.setVisibility(GONE); } else { line1.setVisibility(INVISIBLE); go.setVisibility(INVISIBLE); }
         clock.setTimeListener((x, total, dt) -> tick(Math.min(dt, 48))); // atka hua frame kahani na kudaye
-        if (!plain) icons();
+        icons();
     }
 
     static boolean night(Context c) {
@@ -174,9 +171,8 @@ final class Intro extends FrameLayout {
         still = !Compat.animationsOn();
         logo.setAlpha(0);
         for (View v : content) v.setAlpha(0);
-        host.bars(!plain);
+        host.bars(true);
         if (ready || still) t = LENGTH;
-        if (plain) leave();
         if (still) { step(); if (!ask) again(); } else clock.start();
     }
 
@@ -217,7 +213,7 @@ final class Intro extends FrameLayout {
     }
 
     private void step() {
-        if (gone >= 0 && !fold) {
+        if (gone >= 0) {
             for (int i = 0; i < content.size(); i++) {
                 float q = OUT.getInterpolation(part(gone, 260 + i * 60, 520));
                 content.get(i).setAlpha(q);
@@ -227,17 +223,15 @@ final class Intro extends FrameLayout {
         }
         place();
         invalidate();
-        if (gone >= (fold ? FOLD : GO)) finish();
+        if (gone >= GO) finish();
     }
 
     private void finish() {
         if (ended) return;
         ended = true;
         clock.end();
-        if (!fold) {
-            for (View v : content) { v.setAlpha(1); v.setTranslationY(0); }
-            logo.setAlpha(1);
-        }
+        for (View v : content) { v.setAlpha(1); v.setTranslationY(0); }
+        logo.setAlpha(1);
         host.bars(false);
         host.end();
     }
@@ -320,7 +314,7 @@ final class Intro extends FrameLayout {
 
     /** Neeche ke asli button apni jagah: TalkBack aur keyboard bhi inhe chala sakte hain. */
     private void place() {
-        if (getWidth() == 0 || plain) return;
+        if (getWidth() == 0) return;
         measureAll();
         float bye = part(gone, 0, 260);
         footShow = OUT.getInterpolation(part(t, 120, 480));
@@ -341,16 +335,15 @@ final class Intro extends FrameLayout {
 
     @Override protected void dispatchDraw(Canvas c) {
         measureAll();
-        float open = plain ? 1 : OUT.getInterpolation(part(t, 20, 520)), bye = part(gone, 0, 260);
-        float m = fold ? 0 : MOVE.getInterpolation(part(gone, 40, GO - 60)), f = fold ? MOVE.getInterpolation(part(gone, 40, FOLD - 40)) : 0;
-        float z = plain ? icon : mix(icon, size, POP.getInterpolation(part(t, 20, 520))), y = plain ? h / 2 : mix(h / 2, by, open);
-        if (f > 0) { z = mix(z, 240 * d, f); y = mix(y, h / 2, f); } // onboarding yahin se shuru hoti hai
-        float mid = plain ? w / 2 : mix(cx, w / 2, f), lift = 0;
-        for (int i = 0; i < apps.length && !plain; i++) { // har app padte hi bag halka sa dabta hai
+        float open = OUT.getInterpolation(part(t, 20, 520)), bye = part(gone, 0, 260);
+        float m = MOVE.getInterpolation(part(gone, 40, GO - 60));
+        float z = mix(icon, size, POP.getInterpolation(part(t, 20, 520))), y = mix(h / 2, by, open);
+        float lift = 0;
+        for (int i = 0; i < apps.length; i++) { // har app padte hi bag halka sa dabta hai
             float q = (t - DROP - i * EACH - FALL) / 1000;
             if (q > 0 && q < .8f) lift += (float) (Math.sin(q * 26) * Math.exp(-q * 11));
         }
-        float bx = mix(mid, lx + ls / 2, m), yy = mix(y, ly + ls / 2, m), zz = mix(z, ls * 1.5f, m), tile = zz / 1.5f;
+        float bx = mix(cx, lx + ls / 2, m), yy = mix(y, ly + ls / 2, m), zz = mix(z, ls * 1.5f, m), tile = zz / 1.5f;
 
         int keep = c.save();
         if (m > 0) { // drishya simat kar header ka logo
@@ -360,39 +353,37 @@ final class Intro extends FrameLayout {
             c.clipPath(clip);
         }
         c.drawColor(tone(0));
-        if (!plain) {
-            float reach = Math.min(w, (wide ? .8f : .72f) * h), grow = 1 + .05f * Math.min(t, 6000) / 1000;
-            for (int i = 1; i < 5; i++) {
-                float q = OUT.getInterpolation(part(t, 30 + (4 - i) * 50, 700 + (4 - i) * 80)) * (1 - f);
-                if (q <= 0) continue;
-                p.setColor(tone(i));
-                c.drawCircle(mid, y, mix(icon / 3, reach * (1.2f - i * .2f) * grow, q), p);
-            }
-            float in = open * (1 - bye), sec = t / 1000;
-            if (fest >= 0 && in > 0) { // tahevar ki sajawat: bag ke peeche aur neeche ke hisse se upar
-                art.fly(fest, c, w, footTop, sec + 20, 14, 22 * d, in * .8f);
-                c.save();
-                c.translate(0, a.edge[1] - (1 - in) * 50 * d);
-                art.garland(fest, c, w, 32 * d, sec);
-                c.restore();
-            }
-            if (open < 1) { // system splash wali tile khul kar gol ghera banti hai
-                float s = mix(icon / 3, z * .5f, open);
-                fit.setScale(s / 50, s / 50);
-                fit.postTranslate(cx - s, y - s);
-                shape.transform(fit, mask);
-                p.setColor(ActionButton.blend(0xFFFFFFFF, tone(4), open));
-                p.setAlpha((int) (255 * (1 - open * open)));
-                c.drawPath(mask, p);
-            }
-            title(c, in, open);
+        float reach = Math.min(w, (wide ? .8f : .72f) * h), grow = 1 + .05f * Math.min(t, 6000) / 1000;
+        for (int i = 1; i < 5; i++) {
+            float q = OUT.getInterpolation(part(t, 30 + (4 - i) * 50, 700 + (4 - i) * 80));
+            if (q <= 0) continue;
+            p.setColor(tone(i));
+            c.drawCircle(cx, y, mix(icon / 3, reach * (1.2f - i * .2f) * grow, q), p);
         }
+        float in = open * (1 - bye), sec = t / 1000;
+        if (fest >= 0 && in > 0) { // tahevar ki sajawat: bag ke peeche aur neeche ke hisse se upar
+            art.fly(fest, c, w, footTop, sec + 20, 14, 22 * d, in * .8f);
+            c.save();
+            c.translate(0, a.edge[1] - (1 - in) * 50 * d);
+            art.garland(fest, c, w, 32 * d, sec);
+            c.restore();
+        }
+        if (open < 1) { // system splash wali tile khul kar gol ghera banti hai
+            float s = mix(icon / 3, z * .5f, open);
+            fit.setScale(s / 50, s / 50);
+            fit.postTranslate(cx - s, y - s);
+            shape.transform(fit, mask);
+            p.setColor(ActionButton.blend(0xFFFFFFFF, tone(4), open));
+            p.setAlpha((int) (255 * (1 - open * open)));
+            c.drawPath(mask, p);
+        }
+        title(c, in, open);
         if (m > 0) tile(c, bx, yy, tile, Math.min(1, m * 4), 0);
         float sx = 1 + .05f * lift, sy = 1 - .07f * lift;
         bag.draw(c, bx, yy, zz, sx, sy, 0, Bag.BACK);
-        if (!plain && bye < 1) for (int i = 0; i < apps.length; i++) fall(c, i, y, z, 1 - bye);
+        if (bye < 1) for (int i = 0; i < apps.length; i++) fall(c, i, y, z, 1 - bye);
         bag.draw(c, bx, yy, zz, sx, sy, 0, Bag.FRONT);
-        if (!plain) foot(c, bye);
+        foot(c, bye);
         c.restoreToCount(keep);
 
         if (m > .5f) { // aakhri pal: hubahu header wala logo

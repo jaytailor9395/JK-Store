@@ -36,6 +36,7 @@ public final class InfoActivity extends PageActivity {
     };
     /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
     private static final String[][] CHANGES = {
+        {"1.0.6", "Pehli baar: Continue ke baad seedha home, koi onboarding ya tour nahi", "Neeche ke phone button aur app ke tab ab alag aur saaf", "Home saaf: Namaste, gol nishan, Reels, Game Zone, Mood sab Settings se on karo"},
         {"1.0.5", "Naya icon: safed tile par laal bag", "Naya splash: store ki apps bag me girti hain, bag home ka logo ban jaata hai", "Terms aur Privacy ke poore page, bina internet bhi", "Android 13+ par icon tumhare phone ke rang me"},
         {"1.0.4", "Install popup ab ek hi baar aata hai, 'parse package' ki gadbad theek", "Badi apps ka download ab ek saath 4 raaston se, zyada tez", "Install cancel karne par dobara download nahi"},
         {"1.0.3", "Reels: har app ka trailer poori screen par", "Home ke banner par trailer aur kone wala chhota player", "Update se pehle dekho kya naya hai, photo me", "Game Zone: hafte ka samay, phone ki haalat aur aaram ki yaad", "Mood se app dhoondho", "Pehle se pata: app tumhare phone par chalegi ya nahi", "Kai apps ek saath hatao, jagah khali karo", "App pack: kai apps ek link me dost ko", "Meri top 5 ka card, status ke liye", "Story, aane wali apps aur vote", "Bronze se Diamond tak level"},

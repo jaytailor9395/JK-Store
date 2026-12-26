@@ -1,3 +1,8 @@
+JK Store 1.0.6
+- Pehli baar: Continue ke baad seedha home, koi onboarding ya tour nahi
+- Neeche ke phone button aur app ke tab ab alag aur saaf
+- Home saaf: Namaste, gol nishan, Reels, Game Zone, Mood sab Settings se on karo
+
 JK Store 1.0.5
 - Naya icon: safed tile par laal bag
 - Naya splash: store ki apps bag me girti hain, bag home ka logo ban jaata hai

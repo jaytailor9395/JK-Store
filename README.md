@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/img/banner.png" alt="JK Store: apna khud ka Android app store" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.5-C8321A" alt="Version 1.0.5">
+  <img src="https://img.shields.io/badge/version-1.0.6-C8321A" alt="Version 1.0.6">
   <img src="https://img.shields.io/badge/Android-7%2B-1B7447" alt="Android 7+">
   <img src="https://img.shields.io/badge/bhasha-4-1F5FBF" alt="4 bhasha">
   <img src="https://img.shields.io/badge/size-~300%20KB-7A3B9E" alt="Size lagbhag 300 KB">

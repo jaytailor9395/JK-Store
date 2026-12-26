@@ -4,15 +4,26 @@ import os, re, subprocess, sys, time
 from phone import *
 
 
-def onboarding(tag):
+def first(tag):
+    """Pehli baar: Continue, phir seedha home. Onboarding ya tour nahi."""
     shot(f"{tag}-splash")
     tap_text("Continue") or bad.append(tag + ": Continue nahi mila")
-    time.sleep(3)
-    for i in range(1, 4):
-        shot(f"{tag}-page{i}")
-        if i < 3:
-            tap_text("Next")
-            time.sleep(2.2)
+    time.sleep(4)
+    tap_text("Allow")
+    time.sleep(1)
+    popup()
+    x = xml()
+    if 'text="My apps"' not in x:
+        bad.append(tag + ": Continue ke baad home nahi")
+    for t in ("Next", "Skip", "Shuru karo"):
+        if f'text="{t}"' in x:
+            bad.append(tag + ": onboarding ya tour dikha: " + t)
+    for t in ("Reels", "Game Zone", "Mood", "App pack"):
+        if f'text="{t}"' in x:
+            bad.append(tag + ": shuru me band hona chahiye: " + t)
+    if "Namaste" in x:
+        bad.append(tag + ": Namaste card shuru me band hona chahiye")
+    shot(f"{tag}-home")
 
 
 print("screen", W, H, "dp", dp)
@@ -27,33 +38,10 @@ adb("logcat", "-c")
 adb("logcat", "-b", "crash", "-c")
 
 start()
-onboarding("1")
-# ghuma kar: isi jagah se chalna chahiye
-rotate(True)
-shot("2-rotated-page")
-sh(f"pm clear {PKG}")
-time.sleep(4)
-start()
-onboarding("3-rotated")
+rotate(True)  # Continue ke intezaar me ghumao: wahin rahe
+shot("2-rotated-splash")
 rotate(False)
-
-if 'name="tour"' in sh(f"run-as {PKG} cat shared_prefs/jk.xml"):
-    bad.append("onboarding ke bina hi tour ho gaya")
-if "Terms &amp; Conditions" in xml():
-    bad.append("onboarding me terms dobara")
-tap_text("Shuru karo") or bad.append("Shuru karo nahi mila")
-time.sleep(5)
-for i in range(9):
-    shot(f"5-tour{i}")
-    if not (tap_text("Next") or tap_text("Done")):
-        break
-    time.sleep(1.5)
-tap_text("Allow")
-for _ in range(4):
-    time.sleep(2)
-    popup()
-    if popped[0]:
-        break
+first("1")
 shot("6-home")
 tap_text("My apps")
 time.sleep(1)
@@ -62,6 +50,10 @@ rotate(True)
 shot("8-rotated-home")
 rotate(False)
 
+for k in ("mood", "stories", "z_reels", "z_game", "z_mood", "z_pack"):  # aage ke test ke liye sab hisse on
+    setp("boolean", k, "true")
+start()
+want("Mood", "on karne par home")
 prefs = sh(f"run-as {PKG} cat shared_prefs/jk.xml")
 for k in ('name="terms"', 'name="tour"'):
     if k not in prefs:

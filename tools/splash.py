@@ -36,19 +36,14 @@ def until(text, n=12):
     return False
 
 
-def pages():
-    for i in range(3):
-        time.sleep(2.2)
-        tap_text("Next" if i < 2 else "Shuru karo") or bad.append("onboarding ruki")
-
-
-def tour():
+def straight(why):
+    """Continue ke baad seedha home."""
     time.sleep(4)
-    for _ in range(9):
-        if not (tap_text("Next") or tap_text("Done")):
-            break
-        time.sleep(1.2)
+    tap_text("Allow")
     popup()
+    until("My apps") or bad.append(why + ": Continue ke baad home nahi")
+    if re.search('text="(Next|Skip|Shuru karo)"', xml()):
+        bad.append(why + ": onboarding ya tour dikha")
 
 
 if "again" in sys.argv:
@@ -139,11 +134,10 @@ until("Continue") or bad.append("ghumane par Continue gaya")
 shot("s12-aada")
 rotate(False)
 until("Continue")
-film("aage", 9, lambda: (tap_text("Continue"), pages()))
+film("aage", 6, lambda: tap_text("Continue"))
 if 'name="terms"' not in pref("jk"):
     bad.append("terms save nahi")
-tour()
-time.sleep(2)
+straight("pehli baar")
 shot("s13-home-bina-internet")
 
 # --- 3. dobara: Continue nahi, 2 second, phir home
@@ -213,8 +207,7 @@ launch()
 until("Continue") or bad.append("bina animation Continue nahi")
 shot("s50-bina-animation")
 tap_text("Continue")
-pages()
-tour()
+straight("bina animation")
 sh(f"am force-stop {PKG}")
 start()
 want("My apps", "bina animation dobara")
@@ -233,6 +226,36 @@ time.sleep(2)
 q = sh(f"cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}") if SDK >= 26 else "IconFlag"
 if "IconFlag" not in q or "IconRed" in q:
     bad.append("chuna hua icon badal gaya: " + q[:200])
+
+# --- 5b. teen button wala phone: button ki patti alag, uske upar tab bar
+if SDK >= 29:
+    sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton")
+    time.sleep(4)
+    home()
+    swipe(.5, .7, .5, .4)
+    shot("s55-teen-button")
+    tap_text("Settings")
+    time.sleep(2)
+    shot("s56-teen-button-settings")
+    part("Dikhawat")
+    shot("s57-teen-button-page")
+    sh("cmd uimode night yes")
+    time.sleep(4)
+    home()
+    shot("s58-teen-button-dark")
+    sh("cmd uimode night no")
+    sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural")
+    time.sleep(3)
+home()
+for k in ("Namaste card", "Reels", "Game Zone", "Mood"):  # Settings se on, home par dikhe
+    part("Dikhawat")
+    find_tap(k)
+    time.sleep(1)
+home()
+time.sleep(2)
+shot("s59-home-sab-on")
+want("Mood", "Settings se on")
+want("Namaste", "Settings se on")
 
 # --- 6. baaki JK apps ka kit
 kit = f"am start -n {PKG}/com.jk.store.KitActivity"

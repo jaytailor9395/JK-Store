@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Store ke page ki asli photo: sabko dene wali APK, asli list, aam din ki design. Shots branch test-android15-photo me milti hain."""
-import glob, os, subprocess, time
+import glob, os, subprocess, sys, time
 import phone
 phone.PKG = "com.jk.store"
 from phone import *
@@ -27,16 +27,10 @@ start()
 time.sleep(4)
 shot("p01-pehli-baar")
 tap_text("Continue")
-for i in range(3):
-    time.sleep(2.5)
-    tap_text("Next" if i < 2 else "Shuru karo")
-time.sleep(5)
-for _ in range(9):
-    if not (tap_text("Next") or tap_text("Done")):
-        break
-    time.sleep(1.5)
+time.sleep(6)
+shot("p02-home-fest")
 part("Festival")
-shot("p02-festival")
+shot("p03-festival")
 find_tap("Tahevar ki design")
 time.sleep(5)
 sh(f"am force-stop {PKG}")
@@ -94,6 +88,15 @@ sh(f"am force-stop {PKG}")
 start()
 time.sleep(6)
 shot("p40-home-installed")
+part("Dikhawat")
+for k in ("Reels", "Game Zone", "Mood"):
+    find_tap(k)
+    time.sleep(1)
+shot("p40b-home-settings")
+sh(f"am force-stop {PKG}")
+start()
+time.sleep(5)
+shot("p40c-home-on")
 if tap_text("Reels"):
     time.sleep(7)
     for i in range(4):

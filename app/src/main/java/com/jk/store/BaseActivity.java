@@ -3,6 +3,7 @@ package com.jk.store;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
@@ -148,11 +149,41 @@ abstract class BaseActivity extends Activity {
     void edgeToEdge(View root, Runnable onEdge) {
         Compat.noNavScrim(getWindow());
         bars(false, false);
+        Floor floor = new Floor(floorTone(), col(R.color.line), dp(1) / 2f);
+        root.setForeground(floor);
         root.setOnApplyWindowInsetsListener((v, i) -> {
             edge = Compat.insets(i);
+            floor.high = floorTone() == 0 ? 0 : Compat.buttons(i);
+            root.invalidate();
             onEdge.run();
             return i;
         });
+    }
+
+    /** Phone ke back/home/recent button ke peeche ki pakki patti; 0 = is page par nahi (poori screen wale). */
+    int floorTone() { return Build.VERSION.SDK_INT < 27 ? 0xFF1D1917 : col(R.color.bg); }
+
+    /** Teen button wale phone me list aur tab bar button ke peeche nahi dikhte: dono alag, saaf. */
+    private static final class Floor extends android.graphics.drawable.Drawable {
+        private final android.graphics.Paint p = new android.graphics.Paint();
+        private final int tone, edge;
+        private final float thin;
+        int high;
+
+        Floor(int tone, int edge, float thin) { this.tone = tone; this.edge = edge; this.thin = Math.max(1, thin); }
+
+        @Override public void draw(android.graphics.Canvas c) {
+            if (high == 0) return;
+            android.graphics.Rect b = getBounds();
+            p.setColor(tone);
+            c.drawRect(b.left, b.bottom - high, b.right, b.bottom, p);
+            p.setColor(edge);
+            c.drawRect(b.left, b.bottom - high, b.right, b.bottom - high + thin, p);
+        }
+
+        @Override public void setAlpha(int a) {}
+        @Override public void setColorFilter(android.graphics.ColorFilter f) {}
+        @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
     }
 
     /** Laal ke upar safed icon, baaki jagah theme ke hisaab se. */

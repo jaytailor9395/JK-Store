@@ -55,9 +55,8 @@ public final class MainActivity extends BaseActivity {
     private View logo;
     private Pull body;
     private List<View> heads;
-    private Welcome welcome;
     private Intro intro;
-    private boolean launched;
+    private boolean launched, guide;
     private Tour tour;
     private boolean busy;         // animation ke dauraan list nahi badalti
     private boolean renderLater;
@@ -199,7 +198,6 @@ public final class MainActivity extends BaseActivity {
             nav.setVisibility(keyboard ? View.GONE : View.VISIBLE); // keyboard ke waqt results ko jagah
             if (keyboard) root.setPadding(edge[0], 0, edge[2], edge[3]);
             nav.setPadding(0, 0, 0, edge[3]); // tab bar ka rang nav bar ke neeche tak
-            if (welcome != null) welcome.place();
         });
         if (b != null) {
             tab = b.getInt("tab");
@@ -212,29 +210,23 @@ public final class MainActivity extends BaseActivity {
         body = sc;
         if (Catalog.apps.isEmpty()) Catalog.loadSaved(this);
         boolean fresh = b == null && !locked(this);
-        boolean ask = prefs().getInt("terms", 0) < Welcome.TERMS_VERSION, pages = prefs().getBoolean("pages", prefs().getInt("terms", 0) == 0);
-        if (ask || fresh) splash(ask, pages, fresh);
-        else if (pages) showWelcome(b == null ? 1 : Math.max(1, b.getFloat("page", 1)), 0);
-        else body.post(this::startTour);
+        boolean ask = prefs().getInt("terms", 0) < Legal.VERSION;
+        if (ask || fresh) splash(ask, fresh); else body.post(this::startTour);
     }
 
-    /** ask: terms par Continue chahiye; pages: aage onboarding; fresh: poora drishya, warna seedha ruka hua. */
-    private void splash(boolean ask, boolean pages, boolean fresh) {
+    /** ask: terms par Continue chahiye; fresh: poora drishya, warna seedha ruka hua. Continue ke baad seedha home. */
+    private void splash(boolean ask, boolean fresh) {
         render(); // neeche ka home pehle se taiyar
         busy = true;
-        intro = new Intro(this, ask, pages, false, new Intro.Host() {
-            @Override public void agreed() {
-                android.content.SharedPreferences.Editor e = prefs().edit().putInt("terms", Welcome.TERMS_VERSION).putLong("terms_at", System.currentTimeMillis());
-                if (pages) e.putBoolean("pages", true); // beech me band ho jaaye to agli baar onboarding yahin se
-                e.apply();
-            }
+        intro = new Intro(this, ask, new Intro.Host() {
+            @Override public void agreed() { prefs().edit().putInt("terms", Legal.VERSION).putLong("terms_at", System.currentTimeMillis()).apply(); }
             @Override public void calm() { settle(); }
             @Override public void bars(boolean bottomDark) { MainActivity.this.bars(false, bottomDark); }
             @Override public void end() {
                 Intro old = intro;
                 intro = null;
-                if (pages) showWelcome(0, 1); else ready();
-                if (pages) body.postDelayed(() -> drop(old), 60); else drop(old);
+                drop(old);
+                ready();
             }
         });
         Intro in = intro;
@@ -275,42 +267,13 @@ public final class MainActivity extends BaseActivity {
         body.postDelayed(() -> { if (!started.getAsBoolean()) go.accept(0); }, Build.VERSION.SDK_INT >= 31 ? 700 : 120);
     }
 
-    /** Pehli baar: onboarding. Poora hone ke baad kabhi dobara nahi. */
-    private void showWelcome(float page, int how) {
-        busy = false;
-        welcome = new Welcome(this, iconPx -> {
-            prefs().edit().putBoolean("pages", false).apply();
-            Welcome w = welcome;
-            welcome = null;
-            render(); // onboarding ke dauraan list aa chuki hoti hai
-            home(iconPx, () -> drop(w));
-        });
-        Welcome w = welcome;
-        if (how == 0) { overlay(w); w.jump(page); }
-        else overlay(w, () -> w.enter(0));
-    }
-
-    /** Khaali splash aur bag se header ke logo tak. */
-    private void home(int iconPx, Runnable covered) {
-        busy = true;
-        Intro[] in = {null};
-        in[0] = new Intro(this, false, false, true, new Intro.Host() {
-            @Override public void agreed() {}
-            @Override public void calm() {}
-            @Override public void bars(boolean bottomDark) { MainActivity.this.bars(false, bottomDark); }
-            @Override public void end() { drop(in[0]); ready(); }
-        });
-        overlay(in[0], () -> { in[0].start(iconPx, false, logo, under()); covered.run(); });
-    }
-
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt("tab", tab);
         out.putInt("scroll", body.getScrollY());
-        if (welcome != null) out.putFloat("page", welcome.position());
     }
 
-    @Override boolean covered() { return super.covered() || busy || tour != null || welcome != null; }
+    @Override boolean covered() { return super.covered() || busy || tour != null; }
 
     private void ready() {
         busy = false;
@@ -322,11 +285,17 @@ public final class MainActivity extends BaseActivity {
     private void startTour() {
         if (busy || tour != null || isDestroyed()) return;
         UpdateJob.schedule(getApplicationContext()); // terms maanne ke baad hi
-        if (prefs().getBoolean("tour", false)) { askNotifications(); jump(); popup(); return; }
+        if (!guide) { // pehli baar bhi seedha home; tour sirf Settings > App ka tour se
+            if (!prefs().getBoolean("tour", false)) prefs().edit().putBoolean("tour", true).apply();
+            askNotifications();
+            jump();
+            popup();
+            return;
+        }
+        guide = false;
         busy = true;
         testBar();
         Tour t = new Tour(this, () -> {
-            prefs().edit().putBoolean("tour", true).apply();
             Tour old = tour;
             tour = null;
             busy = false;
@@ -362,13 +331,12 @@ public final class MainActivity extends BaseActivity {
         if (festMoved()) return;
         if (wantSplash) { wantSplash = false; body.post(this::replaySplash); }
         if (wantTour) { wantTour = false; replayTour(); }
-        if (welcome == null) Compat.shortcuts(this);
+        Compat.shortcuts(this);
         jump();
     }
 
     @Override public void onBackPressed() {
         if (shielded()) super.onBackPressed();
-        else if (welcome != null) { if (!welcome.back()) super.onBackPressed(); }
         else if (tour != null) tour.end();
         else if (cover != null) cover.close();
         else if (tab == SEARCH && search.length() > 0) search.setText("");
@@ -399,7 +367,7 @@ public final class MainActivity extends BaseActivity {
     /** Server se tareekh aayi aur tahevar shuru ya khatam hua: app naye roop me. Animation ke beech me nahi. */
     private boolean festMoved() {
         if (isDestroyed() || Fest.now(this) == fest) return false;
-        if (busy || tour != null || cover != null || welcome != null && (welcome.position() < 1 || !welcome.entered())) {
+        if (busy || tour != null || cover != null) {
             body.postDelayed(this::festMoved, 1500);
             return false;
         }
@@ -409,7 +377,7 @@ public final class MainActivity extends BaseActivity {
 
     /** Broadcast ka khaas popup, ek hi baar. */
     private void popup() {
-        if (busy || welcome != null || tour != null || cover != null || jump != null || locked(this) || !hasWindowFocus() || !prefs().getBoolean("tour", false)) return;
+        if (busy || tour != null || cover != null || jump != null || locked(this) || !hasWindowFocus() || !prefs().getBoolean("tour", false)) return;
         List<Cast> l = Cast.live(this, Cast.POPUP);
         if (!l.isEmpty()) CastView.popup(this, l.get(0), bell);
     }
@@ -418,12 +386,12 @@ public final class MainActivity extends BaseActivity {
     private void replaySplash() {
         pick(HOME);
         testBar();
-        splash(false, false, true);
+        splash(false, true);
     }
 
     /** Widget, icon ke shortcut ya QR link se aaye to seedha wahin. */
     private void jump() {
-        if (jump == null || busy || welcome != null || tour != null || locked(this) || !prefs().getBoolean("tour", false)) return;
+        if (jump == null || busy || tour != null || locked(this) || !prefs().getBoolean("tour", false)) return;
         String to = jump;
         if (to.startsWith("pack:") && Catalog.apps.isEmpty() && loading) return; // list aane do, phir
         if (to.startsWith("app:")) {
@@ -770,18 +738,22 @@ public final class MainActivity extends BaseActivity {
         list.addView(hs);
     }
 
+    /** Home ke upar ke hisse shuru me band: Settings > Dikhawat > Home par kya dikhe. */
+    private boolean shows(String key) { return prefs().getBoolean(key, false); }
+
     /** Reels, Game Zone, mood… ek line me. */
     private void zones() {
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout r = row();
         r.setPadding(dp(20), 0, dp(10), 0);
-        if (!ReelsActivity.list(this).isEmpty()) zone(r, "Reels", R.drawable.ic_reels, 0, ReelsActivity.class);
-        if (!Play.games(this, false).isEmpty()) zone(r, "Game Zone", R.drawable.ic_c_game, 3, GameZoneActivity.class);
-        zone(r, "Mood", R.drawable.ic_mood, 1, MoodActivity.class);
-        if (ComingActivity.any() && !Kids.on(this)) zone(r, "Aane wali", R.drawable.ic_soon, 4, ComingActivity.class);
-        zone(r, "App pack", R.drawable.ic_pack, 2, PackActivity.class);
-        zone(r, "Meri top 5", R.drawable.ic_poster, 5, PosterActivity.class);
+        if (shows("z_reels") && !ReelsActivity.list(this).isEmpty()) zone(r, "Reels", R.drawable.ic_reels, 0, ReelsActivity.class);
+        if (shows("z_game") && !Play.games(this, false).isEmpty()) zone(r, "Game Zone", R.drawable.ic_c_game, 3, GameZoneActivity.class);
+        if (shows("z_mood")) zone(r, "Mood", R.drawable.ic_mood, 1, MoodActivity.class);
+        if (shows("z_soon") && ComingActivity.any() && !Kids.on(this)) zone(r, "Aane wali", R.drawable.ic_soon, 4, ComingActivity.class);
+        if (shows("z_pack")) zone(r, "App pack", R.drawable.ic_pack, 2, PackActivity.class);
+        if (shows("z_top")) zone(r, "Meri top 5", R.drawable.ic_poster, 5, PosterActivity.class);
+        if (r.getChildCount() == 0) return;
         hs.addView(r);
         list.addView(hs, lp(MATCH, WRAP, 0, 0, 0, 0, 12));
     }
@@ -798,12 +770,12 @@ public final class MainActivity extends BaseActivity {
 
     private void renderHome() {
         if (prefs().getBoolean("easy", false)) { easyHome(); return; }
-        if (prefs().getBoolean("mood", true)) {
+        if (shows("mood")) {
             Sky s = new Sky(this);
             s.setOnClickListener(v -> { buzz(v); go(new Intent(this, PrizeActivity.class), v, null, 22, col(R.color.accent_soft), 0); });
             list.addView(s, lp(MATCH, WRAP, 0, 20, 2, 20, 12));
         }
-        List<Story> news = Kids.on(this) ? Collections.<Story>emptyList() : Story.live(this);
+        List<Story> news = Kids.on(this) || !shows("stories") ? Collections.<Story>emptyList() : Story.live(this);
         if (!news.isEmpty()) list.addView(Story.row(this, news), lp(MATCH, WRAP, 0, 0, 0, 0, 12));
         for (Cast x : Cast.live(this, Cast.PATTI)) { list.addView(new CastView.Patti(this, x.text.isEmpty() ? x.title : x.title.isEmpty() ? x.text : x.title + "  •  " + x.text), lp(MATCH, WRAP, 0, 20, 2, 20, 12)); break; }
         updateStrip();
@@ -851,7 +823,7 @@ public final class MainActivity extends BaseActivity {
     // ---------------------------------------------------------------- settings
 
     void replayTour() {
-        prefs().edit().putBoolean("tour", false).apply();
+        guide = true;
         category = ALL;
         pick(HOME);
         body.postDelayed(this::startTour, 320);

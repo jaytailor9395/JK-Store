@@ -26,6 +26,8 @@ public final class RewindActivity extends BaseActivity {
     @Override LinearLayout sheet() { return null; }
     @Override void render() {}
 
+    @Override int floorTone() { return 0; }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         FrameLayout f = new FrameLayout(this);
