@@ -10,7 +10,8 @@ import java.security.MessageDigest;
 /** App kahan se lagi hai, aur haath me aayi APK file asli hai ya nahi. */
 final class Origin {
     /** JK ki signing key ke fingerprint. Nayi key se bani app yahan jodo, tab wo bina internet bhi pehchani jayegi. */
-    private static final String[] KEYS = {Tests.CERT, "c26a4e7653e0cba91874250a8a8cb79d253ec3010a6cbba4f3cc779dabf29211"};
+    private static final String[] KEYS = {Tests.CERT, "c26a4e7653e0cba91874250a8a8cb79d253ec3010a6cbba4f3cc779dabf29211",
+        "d370664d814bb3709e3697f66425d5c8c2313cdabb9b8e62595e42f9af98456c" /* JK Ludo */};
 
     static final int OK = 0, BROKEN = 1, FOREIGN = 2, FAKE = 3, UNKNOWN = 4;
 

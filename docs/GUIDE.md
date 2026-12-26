@@ -96,7 +96,7 @@ Settings > Pages > Source: **Deploy from a branch**, Branch: `main`, folder: `/d
 QR aur share link tab is page par khulte hain: JK Store ho to app ka page, na ho to download. Page band ho to link sirf un phone me khulta hai jinme JK Store hai.
 
 ## Sirf JK Store se install (check)
-Apni app me check lagane ka taiyar code aur tareeka: [`kit/`](../kit/README.md). Bahar se lagi app 7 din chalti hai, phir JK Store me "Verify" dabane par.
+Apni app me check lagane ka taiyar code aur tareeka: [`kit/`](../kit/README.md). Bahar se lagi app nahi chalti, JK Store me "Verify" dabane par hi khulti hai. Naya version aane par update zaroori.
 
 ## Bina internet bhejna
 App ka page > Share > **Bina internet bhejo**. Dost file JK Store se kholta hai, ya Settings > Madad > **Dost se aayi app lagao**. JK Store list ke SHA-256 ya JK ki signing key se asli file pehchanta hai. Nayi signing key ho to `Origin.java` ke `KEYS` me jodo.
