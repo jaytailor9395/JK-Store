@@ -20,10 +20,11 @@ Manifest me `<uses-permission android:name="android.permission.INTERNET"/>` chah
 3. `VERSION_CODE` ko har release par export wale version code ke barabar rakho. Android export me INTERNET permission chalu karo.
 
 ## JK Store splash (start par branding)
-Badhi app start thatani j vaar "JK Store" logo + naam ek second batave, pachi khud ni asli pehli
-screen khole - jem badi company ni app ma potani branding start ma aave chhe, e rite.
+Badhi app start thatani j vaar batave: center ma app nu potanu icon + naam, niche "JK Store"
+(logo + naam) ane tena niche "Verified" (checkmark sathe) - pachi khud ni asli pehli screen khole.
 
-1. `splash/jk_store_logo.png` apni app ke `res/drawable-nodpi/jk_store_logo.png` ma copy karo.
+1. `splash/jk_store_logo.png` apni app ke `res/drawable-nodpi/jk_store_logo.png` ma, ane
+   `splash/ic_verified.xml` apni app ke `res/drawable/ic_verified.xml` ma copy karo.
 2. `splash/SplashActivity.kt` apna package folder ma daalo, pehli line (`package`) badlo, ane
    `MainActivity::class.java` jagya e apni asli pehli activity nu naam lakho (jem hoy e).
 3. Manifest ma LAUNCHER (ane hoy to LEANBACK_LAUNCHER) intent-filter `MainActivity` parthi hatavi ne
@@ -37,7 +38,7 @@ screen khole - jem badi company ni app ma potani branding start ma aave chhe, e 
    </activity>
    <activity android:name=".MainActivity" android:exported="false" />
    ```
-4. Background color (`#121212` default) apni app ni theme sathe match karo jethi flash na dekhay.
+4. Background color (`#121212` default) ane "Verified" text color apni app ni theme sathe match karo.
 
 Nayi banti har app ma have thi shruaat ma j SplashActivity (JK Store branding) ane JKCheck.java
 (upar) banne lagavi devu - pachi thi alag add karvani jarur na pade.
