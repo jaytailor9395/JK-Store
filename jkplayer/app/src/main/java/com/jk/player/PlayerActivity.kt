@@ -7,7 +7,6 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
-import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.media3.common.C
@@ -36,13 +35,14 @@ class PlayerActivity : GuardedActivity() {
         view = PlayerView(this)
         view.setShowNextButton(true)
         view.setShowPreviousButton(true)
-        val tracksBtn = Button(this).apply {
-            text = "Audio/Subtitle"
+        val tracksBtn = Ui.pill(this, "Audio/Subtitle", outline = true).apply {
             setOnClickListener { showTrackPicker() }
         }
         setContentView(FrameLayout(this).apply {
             addView(view, FrameLayout.LayoutParams(-1, -1))
-            addView(tracksBtn, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.END).apply { topMargin = 24; rightMargin = 24 })
+            addView(tracksBtn, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.END).apply {
+                topMargin = Ui.dp(this@PlayerActivity, 20); rightMargin = Ui.dp(this@PlayerActivity, 20)
+            })
         })
     }
 

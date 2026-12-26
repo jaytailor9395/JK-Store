@@ -1,10 +1,10 @@
 package com.jk.player
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
-import android.view.LayoutInflater
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
@@ -30,10 +30,12 @@ class ChannelsActivity : GuardedActivity() {
         super.onCreate(savedInstanceState)
         val url = intent.getStringExtra("url") ?: return finish()
         val epgUrl = intent.getStringExtra("epg")
-        status = TextView(this).apply { textSize = 16f; setPadding(32, 24, 32, 24) }
-        val refresh = Button(this).apply { text = "Refresh"; setOnClickListener { load(url, epgUrl) } }
-        groups = Spinner(this)
-        search = EditText(this).apply { hint = "Channel shodho"; setSingleLine() }
+        val name = intent.getStringExtra("name") ?: "Channels"
+
+        status = TextView(this).apply { textSize = 14f; setTextColor(Color.parseColor("#B3ACAA")) }
+        val refresh = Ui.iconButton(this, "\u21BB", "Refresh").apply { setOnClickListener { load(url, epgUrl) } }
+        groups = Spinner(this).apply { setBackgroundResource(R.drawable.bg_input) }
+        search = Ui.field(this, "Channel shodho")
         search.addTextChangedListener(object : android.text.TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) = refilter()
@@ -41,6 +43,8 @@ class ChannelsActivity : GuardedActivity() {
         })
         listAdapter = ChannelAdapter()
         list = ListView(this)
+        list.divider = null
+        list.dividerHeight = Ui.dp(this, 8)
         list.adapter = listAdapter
         list.setOnItemClickListener { _, _, i, _ ->
             val ch = shown[i]
@@ -64,11 +68,20 @@ class ChannelsActivity : GuardedActivity() {
             override fun onItemSelected(p: AdapterView<*>?, v: View?, i: Int, id: Long) = show(groups.selectedItem as String)
             override fun onNothingSelected(p: AdapterView<*>?) {}
         }
+        val pad = Ui.dp(this, 16)
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
-            addView(refresh); addView(status); addView(search); addView(groups)
-            addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
+            setBackgroundColor(Color.parseColor("#121212"))
+            addView(Ui.header(this@ChannelsActivity, name, refresh))
+            addView(LinearLayout(this@ChannelsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(pad, Ui.dp(this@ChannelsActivity, 12), pad, 0)
+                addView(status)
+                addView(search)
+                addView(groups, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Ui.dp(this@ChannelsActivity, 8) })
+            })
+            addView(list, LinearLayout.LayoutParams(-1, 0, 1f).apply { setMargins(pad, Ui.dp(this@ChannelsActivity, 8), pad, pad) })
         })
         load(url, epgUrl)
     }
@@ -159,27 +172,36 @@ class ChannelsActivity : GuardedActivity() {
         override fun getItem(i: Int) = shown[i]
         override fun getItemId(i: Int) = i.toLong()
         override fun getView(i: Int, convertView: View?, parent: ViewGroup?): View {
-            val v = convertView ?: LayoutInflater.from(this@ChannelsActivity)
-                .inflate(android.R.layout.simple_list_item_2, parent, false)
             val ch = shown[i]
             val fav = favorites(); val lock = locked()
             val mark = (if (ch.url in lock) "\uD83D\uDD12 " else "") + (if (ch.url in fav) "\u2605 " else "")
-            v.findViewById<TextView>(android.R.id.text1).text = mark + ch.name
-            val sub = v.findViewById<TextView>(android.R.id.text2)
+            val row = LinearLayout(this@ChannelsActivity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setBackgroundResource(R.drawable.bg_card_ripple)
+                val p = Ui.dp(this@ChannelsActivity, 14)
+                setPadding(p, p, p, p)
+            }
+            row.addView(TextView(this@ChannelsActivity).apply {
+                text = "\u25B6"; textSize = 16f; setTextColor(Color.parseColor("#FF6B4A"))
+                setPadding(0, 0, Ui.dp(this@ChannelsActivity, 14), 0)
+            })
+            val texts = LinearLayout(this@ChannelsActivity).apply { orientation = LinearLayout.VERTICAL }
+            texts.addView(TextView(this@ChannelsActivity).apply {
+                text = mark + ch.name; textSize = 16f; setTextColor(Color.WHITE)
+            })
             val now = epg[ch.tvgId]
-            if (now == null) {
-                sub.visibility = View.GONE
-            } else {
+            val sub = TextView(this@ChannelsActivity).apply { textSize = 13f; setTextColor(Color.parseColor("#B3ACAA")) }
+            if (now != null) {
                 val (cur, next) = Epg.nowNext(now, System.currentTimeMillis())
                 val parts = mutableListOf<String>()
                 if (cur != null) parts.add(cur.title)
                 if (next != null) parts.add("have pachi: " + next.title)
-                if (parts.isEmpty()) { sub.visibility = View.GONE } else {
-                    sub.visibility = View.VISIBLE
-                    sub.text = parts.joinToString(" • ")
-                }
-            }
-            return v
+                if (parts.isNotEmpty()) sub.text = parts.joinToString(" \u2022 ") else sub.visibility = View.GONE
+            } else sub.visibility = View.GONE
+            texts.addView(sub)
+            row.addView(texts, LinearLayout.LayoutParams(0, -2, 1f))
+            return row
         }
     }
 }
