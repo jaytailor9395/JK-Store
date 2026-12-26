@@ -480,7 +480,7 @@
   },
   {
    "package": "com.jk.player",
-   "name": "JK Player",
+   "label": "JK Player",
    "versionCode": 9,
    "versionName": "1.0.7",
    "minSdk": 24,
@@ -492,7 +492,7 @@
    ],
    "size": 3865009,
    "sha256": "72526b87324f370cac1663aa755d7ff57151a04bc6fa676fabcb865cce487050",
-   "label": "JK Player",
+   "name": "JK Player",
    "assetId": 945965238,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.7/JK-Player.apk",
    "updated": "2026-12-26T11:02:13Z",
@@ -678,7 +678,7 @@
    "tags": [
     "video"
    ],
-   "icon": "store/com.jk.player/icon.png?v=493ba7ce",
+   "icon": "store/com.jk.player/icon.png?v=eec0a09f",
    "video": "store/com.jk.player/trailer.mp4?v=99323c1a",
    "screenshots": [
     "store/com.jk.player/screenshots/1.png?v=4cf81192",
