@@ -1,0 +1,10 @@
+<!-- JK Store mark for the splash footer only: white rounded tile, red bag, amber handle, white letters -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="512" android:viewportHeight="512">
+    <path android:fillColor="#FFFFFF" android:pathData="M110,0H402A110,110 0,0 1 512,110V402A110,110 0,0 1 402,512H110A110,110 0,0 1 0,402V110A110,110 0,0 1 110,0Z"/>
+    <path android:strokeColor="#F5A524" android:strokeWidth="28" android:pathData="M183,170a73,73 0,0 1 146,0"/>
+    <path android:fillColor="#C8321A" android:pathData="M148,178h216l-20,228a30,30 0,0 1 -30,26h-116a30,30 0,0 1 -30,-26z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="26" android:strokeLineCap="round" android:pathData="M222,222v96a26,26 0,0 1 -50,6"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="26" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M258,222v120M258,282l64,-60M258,282l64,62"/>
+</vector>

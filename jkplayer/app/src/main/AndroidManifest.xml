@@ -4,10 +4,10 @@
     <queries><package android:name="com.jk.store" /></queries>
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
-    <application android:label="JK Player" android:icon="@drawable/icon" android:banner="@drawable/banner" android:allowBackup="false"
+    <application android:label="JK Player" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:banner="@drawable/banner" android:allowBackup="false"
         android:usesCleartextTraffic="true"
         android:theme="@style/JK">
-        <activity android:name=".SplashActivity" android:exported="true" android:theme="@style/JK">
+        <activity android:name=".SplashActivity" android:exported="true" android:theme="@style/JK.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
