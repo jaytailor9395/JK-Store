@@ -18,9 +18,10 @@ SDK=sh('getprop ro.build.version.sdk').strip(); time.sleep(75); sh('settings put
 print('SDK',SDK,'store',inst('store.apk'))
 def hold(k,ms,n):
     p=S.Popen(['adb','shell',f'input swipe {int(J[k][0]*W)} {int(J[k][1]*H)} {int(J[k][0]*W)} {int(J[k][1]*H)} {ms}']); time.sleep(1.4); shot(n); p.wait(); time.sleep(1)
-print('C 1.0.4',inst('-i','com.jk.store','old.apk')); start(12); at('go',4); at('comp',3); at('start',4)
-for _ in range(3): at('dice',5)
-shot('01-old'); sh('input keyevent 3'); time.sleep(3); stop()
-print('D updated',inst('-r','-i','com.jk.store','ludo.apk')); start(9); shot('02-home'); at('cont',5); shot('03-old-game'); hold('tok',2600,'04-hold'); at('dice',1.0); shot('05-throw'); time.sleep(4); shot('06-after'); hold('dice',1500,'07-shake'); time.sleep(4); shot('08-more'); at('pause',2); shot('09-pause'); stop()
-start(8); at('learn',3); shot('10-list'); at('l1',3); shot('11-lesson'); time.sleep(4); shot('12-lesson'); time.sleep(5); shot('13-lesson'); time.sleep(6); shot('14-lesson'); sh('input keyevent 4'); time.sleep(2); shot('15-list'); stop()
+def drag(n):
+    for _ in range(n): sh(f'input swipe {W//2} {int(H*.8)} {W//2} {int(H*.3)} 350'); time.sleep(.5)
+print('A 1.0.5',inst('-i','com.jk.store','ludo.apk')); start(14); shot('01-first'); at('go',4); shot('02-home'); time.sleep(8); shot('03-home')
+stop(); start(12); shot('04-second-start'); at('learn',3); drag(12); time.sleep(2); shot('05-list-end'); stop()
+start(12); shot('06-third'); at('learn',3); drag(12); time.sleep(2); shot('07-list-end'); stop()
+print('PATCH',sh(f'run-as {P} ls files')[:200])
 log=adb('logcat','-d').stdout.decode(errors='replace'); L=log.splitlines(); print('LINE',[l[-160:] for l in L if 'JKLudo' in l][:12]); print('CRASH',[l for l in L if ('VerifyError' in l or 'ANR in com.jk' in l or ('Process: com.jk.ludo' in l))][:5]); print('JS',sorted({l.split('CONSOLE')[1][-190:] for l in L if 'CONSOLE' in l and 'android_asset' in l})[:10])
