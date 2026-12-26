@@ -95,9 +95,9 @@
   },
   {
    "package": "com.jk.cargame",
-   "label": "JK Car Game",
-   "versionCode": 10,
-   "versionName": "1.0.9",
+   "name": "JK Car Game",
+   "versionCode": 11,
+   "versionName": "1.0.10",
    "minSdk": 24,
    "abis": [
     "arm64-v8a",
@@ -108,15 +108,37 @@
     "android.permission.INTERNET",
     "android.permission.VIBRATE"
    ],
-   "size": 117629232,
-   "sha256": "96f5ccfcf6994a8401149161576604260154cb5f4933bb3bb443753f85ccdf52",
-   "name": "JK Car Game",
-   "assetId": 945826618,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.9/JK-Car-Game.apk",
-   "updated": "2026-12-26T10:29:07Z",
-   "whatsNew": "New start screen, new icon and clear pages.\r\n\r\n- New icon in the final JK Store style\r\n- Start screen: sunset over Utran, the road and the car, then straight into the menu\r\n- The city now loads behind the start screen\r\n- Terms & Conditions, Privacy Policy and Credits, in English and Gujarati, also without internet\r\n- The same pages are in Settings and About\r\n- The what is new message no longer disappears by itself\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are. No real money anywhere in the game.",
+   "size": 121263281,
+   "sha256": "8b76e7592b2c99c7f65e83ccacc7ea5787d943639b0f1022355b56d8554e10af",
+   "label": "JK Car Game",
+   "assetId": 947264120,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.10/JK-Car-Game.apk",
+   "updated": "2026-12-26T15:52:17Z",
+   "whatsNew": "All new sound.\r\n\r\n- Horns, trains, rain, thunder, animals, footsteps and many engines now come from real recordings\r\n- Each kind of vehicle has its own engine sound\r\n- Four new songs: Drive, Garba, Night and Tapi. Choose one in Settings, or keep All\r\n- Birds by day, crickets at night, cows and dogs near you\r\n- Rain on the roof when you are inside a vehicle\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are.",
    "downloads": 126,
    "history": [
+    {
+     "package": "com.jk.cargame",
+     "label": "JK Car Game",
+     "whatsNew": "All new sound.\r\n\r\n- Horns, trains, rain, thunder, animals, footsteps and many engines now come from real recordings\r\n- Each kind of vehicle has its own engine sound\r\n- Four new songs: Drive, Garba, Night and Tapi. Choose one in Settings, or keep All\r\n- Birds by day, crickets at night, cows and dogs near you\r\n- Rain on the roof when you are inside a vehicle\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are.",
+     "updated": "2026-12-26T15:52:17Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.10/JK-Car-Game.apk",
+     "assetId": 947264120,
+     "versionCode": 11,
+     "versionName": "1.0.10",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 121263281,
+     "sha256": "8b76e7592b2c99c7f65e83ccacc7ea5787d943639b0f1022355b56d8554e10af"
+    },
     {
      "package": "com.jk.cargame",
      "label": "JK Car Game",
@@ -362,19 +384,19 @@
     "store/com.jk.cargame/screenshots/09.jpg?v=f07ebdd4",
     "store/com.jk.cargame/screenshots/10.jpg?v=43050ac7"
    ],
-   "deltaKey": "18f074c1f777-96f5ccfcf699",
+   "deltaKey": "96f5ccfcf699-8b76e7592b2c",
    "deltas": [
     {
-     "from": 9,
-     "fromSha": "18f074c1f777fe4cf93ee2bfcafb109b7fb02fac4ba41c3cdc98b63c97b502ab",
-     "size": 2290083,
-     "url": "store/com.jk.cargame/delta/18f074c1f777-96f5ccfcf699.jkp"
+     "from": 10,
+     "fromSha": "96f5ccfcf6994a8401149161576604260154cb5f4933bb3bb443753f85ccdf52",
+     "size": 6388243,
+     "url": "store/com.jk.cargame/delta/96f5ccfcf699-8b76e7592b2c.jkp"
     }
    ]
   },
   {
    "package": "com.jk.ludo",
-   "name": "JK Ludo",
+   "label": "JK Ludo",
    "versionCode": 4,
    "versionName": "1.0.3",
    "minSdk": 24,
@@ -385,7 +407,7 @@
    ],
    "size": 1842068,
    "sha256": "821f031b1ecf34dcbe3fa6486b7684483ecbf0b1660c49fbcf949b9665f6e996",
-   "label": "JK Ludo",
+   "name": "JK Ludo",
    "assetId": 947252978,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.3/JK-Ludo.apk",
    "updated": "2026-12-26T15:49:33Z",
