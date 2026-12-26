@@ -396,7 +396,7 @@
   },
   {
    "package": "com.jk.ludo",
-   "name": "JK Ludo",
+   "label": "JK Ludo",
    "versionCode": 5,
    "versionName": "1.0.4",
    "minSdk": 24,
@@ -407,7 +407,7 @@
    ],
    "size": 1854356,
    "sha256": "b478c033d66a45995f1a9b01c56a0f429618e5d57bf85675bdb290912124e475",
-   "label": "JK Ludo",
+   "name": "JK Ludo",
    "assetId": 947758128,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.4/JK-Ludo.apk",
    "updated": "2026-12-26T17:39:33Z",
@@ -565,7 +565,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
    "updated": "2026-12-26T16:36:05Z",
    "whatsNew": "JK Store 1.0.7\r\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\r\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\r\n- Home aur My apps par alag card, icon dabaye rakhne par bhi",
-   "downloads": 127,
+   "downloads": 130,
    "history": [
     {
      "package": "com.jk.store",
