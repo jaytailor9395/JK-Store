@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 45,
+   "downloads": 49,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -115,7 +115,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.10/JK-Car-Game.apk",
    "updated": "2026-12-26T15:52:17Z",
    "whatsNew": "All new sound.\r\n\r\n- Horns, trains, rain, thunder, animals, footsteps and many engines now come from real recordings\r\n- Each kind of vehicle has its own engine sound\r\n- Four new songs: Drive, Garba, Night and Tapi. Choose one in Settings, or keep All\r\n- Birds by day, crickets at night, cows and dogs near you\r\n- Rain on the roof when you are inside a vehicle\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are.",
-   "downloads": 133,
+   "downloads": 139,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -412,7 +412,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.3/JK-Ludo.apk",
    "updated": "2026-12-26T15:49:33Z",
    "whatsNew": "New in JK Ludo 1.0.3\r\n\r\n- New capture animations: smash, push and spin, with slow motion close to home\r\n- 3D dice, stars at home, winners' podium and match summary\r\n- Pause and resume, and custom pause limits\r\n- Room chat with ready messages, and mute\r\n- 24 pictures with colours and frames\r\n- A moving demo of every rule\r\n- Rules of the running game on one button\r\n- 4 board designs, bigger board view, shapes on tokens\r\n- Press and hold a token to see where it lands\r\n- Computer speed: slow, normal, fast\r\n- Now in Hindi too\r\n\r\nSaved games stay.",
-   "downloads": 57,
+   "downloads": 62,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -514,9 +514,9 @@
   },
   {
    "package": "com.jk.store",
-   "label": "JK Store",
-   "versionCode": 7,
-   "versionName": "1.0.6",
+   "name": "JK Store",
+   "versionCode": 8,
+   "versionName": "1.0.7",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -532,15 +532,42 @@
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
    ],
-   "size": 586593,
-   "sha256": "dd48d29c60b29237274e14ce8984ff0c9c13169e0a0dbf50324d1ca81746f5fc",
-   "name": "JK Store",
-   "assetId": 946595096,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.6/JK-Store.apk",
-   "updated": "2026-12-26T13:25:36Z",
-   "whatsNew": "- Continue ke baad seedha home, onboarding aur tour nahi\r\n- Phone ke button aur app ke tab ab alag aur saaf\r\n- Namaste, gol nishan, Reels, Game Zone, Mood ab Settings se on karo",
+   "size": 580732,
+   "sha256": "d4f77b317d60fec91212896e45075d2a04a76bea55ce25dffee960d0f9ba4252",
+   "label": "JK Store",
+   "assetId": 947465443,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
+   "updated": "2026-12-26T16:36:05Z",
+   "whatsNew": "JK Store 1.0.7\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\n- Home aur My apps par alag card, icon dabaye rakhne par bhi\n\nJK Store 1.0.6\n- Pehli baar: Continue ke baad seedha home, koi onboarding ya tour nahi\n- Neeche ke phone button aur app ke tab ab alag aur saaf\n- Home saaf: Namaste, gol nishan, Reels, Game Zone, Mood sab Settings se on karo\n\nJK Store 1.0.5\n- Naya icon: safed tile par laal bag\n- Naya splash: store ki apps bag me girti hain, bag home ka logo ban jaata hai\n- Terms aur Privacy ke poore page, bina internet bhi\n- Android 13+ par icon tumhare phone ke rang me\n\nJK Store 1.0.4\n- Install popup ab ek hi baar aata hai, 'parse package' ki gadbad theek\n- Badi apps ka download ab ek saath 4 raaston se, zyada tez\n- Install cancel karne par dobara download nahi\n\nJK Store 1.0.3\n- Reels: har app ka trailer poori screen par\n- Home ke banner par trailer aur kone wala chhota player\n- Update se pehle dekho kya naya hai, photo me\n- Game Zone: hafte ka samay, phone ki haalat aur aaram ki yaad\n- Mood se app dhoondho\n- Pehle se pata: app tumhare phone par chalegi ya nahi\n- Kai apps ek saath hatao, jagah khali karo\n- App pack: kai apps ek link me dost ko\n- Meri top 5 ka card, status ke liye\n- Story, aane wali apps aur vote\n- Bronze se Diamond tak level\n\nJK Store 1.0.2\n- Trailer ab app ke page par hi chalta hai: Wi-Fi par khud, bina awaaz. Awaaz, aage-peeche aur poori screen ka button\n- Scroll karne par trailer rukta hai, wapas aane par wahin se\n- Settings me naya: Trailer khud chale\n\nJK Store 1.0.1\n- Version history: app ke page par ab ek chhoti patti. Poori list apne alag page par, har version dabane par khulta hai\n- Bina internet bhejo: naya page, teen kadam. App phone me na ho to wahin se install\n- Dost se aayi app: file JK Store me kholo, asli hone ki jaanch hogi, phir install. Internet nahi chahiye. Badli hui file nahi lagti\n- Bahar se lagi app: \"JK Store se verify karo\", data nahi mitta, dobara download nahi\n- Purana version lagane ke baad ab Update button dikhta hai (pehle naya version chhup jaata tha)\n- Download upar notification me: kitna hua, speed, Roko aur Hatao. App se bahar jaane par bhi chalta rehta hai\n- Auto update: Wi-Fi milte hi naya version apne aap download, screen chalu ho tab bhi\n\nJK Store 1.0.0\n- Security aur App Health: 11 scan, do alag score, live naap, crash aur atakne ka record, history, PDF report, safe auto-fix\n- Suraksha theek ki: share hone wale log me ab PIN ka hash aur list nahi jaati, PIN ki galti ki ginti app band karne par bhi yaad, store list ki har cheez ki jaanch, share se sirf JK apps, naye phone me copy band\n- Look: kaala (AMOLED) theme, wallpaper ka rang, 6 font, sheeshe jaisa header aur nav bar, 3D banner, app ke rang ka page, aasman aur mausam, awaazein, neeche ke icon ki harkat\n- App page: screenshot poori screen me zoom, trailer, pehle aur baad me, permission saaf bhasha me, do app ki tulna, size ka farak\n- Download: roko aur wahin se aage badhao, line aur kram, speed aur bacha samay, raat ka download, chhota update (sirf badla hissa)\n- Update: ek app ka auto update band, version chhodna, purana version wapas, beta tester club\n- Bina internet dost ko app bhejna, tumhare liye sujhaav, na chali apps, meri list, Hindi aur Gujarati me bol kar search\n- Khel: roz ki streak, points aur level, scratch card, JK Catch, mahine ki report, JK Rewind\n- Install se pehle fingerprint, bachchon ka mode, chhupi apps, aasan mode, data saver\n- Jaldi aayega: review, sawal-jawab, app maango, chat, follow, leaderboard, dost ka inaam, turant notification, login\n- Tahevar: saal bhar 14 design, 5 din pehle se 5 din baad tak apne aap, server ke India time se, 2031 tak\n- JK Channel broadcast: notification, suchna card, popup, chalti patti, countdown. Reaction aur poll jaldi\n- Home: scroll par simatti search patti, khinch kar refresh (JK bag ke saath), Aaj ki app, Top 10, update ki patti, app dabaye rakhne par menu\n- Category: apna icon aur rang, palatti apps, top app, chhantne ki patti, \"Naya\" nishan, khiska kar agli category\n- Settings me ID card jaisa profile, Made in India par lehrata tiranga\n- JK Verified jaanch, version history, aisi hi aur apps, QR se share, save ki hui apps\n- Bol kar search, sujhaav, pichli search, galat spelling par bhi sahi app\n- My apps: kitni jagah, update history, backup aur restore\n- Phone par widget, icon ke shortcut, teen icon (laal, kaala, tiranga)\n- Install par khushi, badge, halka vibration\n- Morph motion: jo card dabao wahi page banta hai, back par wapas card\n- Category tab, vibhag wali Settings, My apps me version ka animation aur chuni hui update\n- App log: poore app ka log banao, dekho, share ya save karo\n- Install button ka morph: gola, ring, tick, Open\n- About, Help aur documentation, Community, Problem batao, Kya naya hai, Rate us\n- Screenshot allow / band karne ka option\n- Splash se home tak ek lagataar morph: bag se apps nikal kar apni jagah baithti hain, laal screen header ka logo ban jaati hai\n- Edge-to-edge screen, Android 7 se 15 tak, chhote phone se tablet tak, seedha aur aada dono\n- Android 7 par purane certificate ki wajah se list na khulne ki dikkat theek\n- Pehli baar: onboarding, Terms & Conditions (sirf ek baar) aur home ka tour, sab morph hote hue\n- Naye version ki notification (app band ho tab bhi) aur Wi-Fi par auto update\n- Home par bada banner, khud aage badhta hai\n- Har app ke download ki ginti\n- Rating aur review (Firebase jodne ke baad chalu)\n- Splash par version aur Made in India\n- Neeche Home, My apps, Settings, Search; upar ghanti aur profile\n- Settings: updates, notifications, theme, bhasha, rang, akshar, app lock, share, sampark, privacy, reset\n- Home, search aur categories\n- App page: screenshots, jaankari, Install / Update / Open / Uninstall\n- My apps: installed apps aur \"Update all\"\n- Download ke baad file ki jaanch, light aur dark theme",
    "downloads": 107,
    "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "JK Store 1.0.7\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\n- Home aur My apps par alag card, icon dabaye rakhne par bhi\n\nJK Store 1.0.6\n- Pehli baar: Continue ke baad seedha home, koi onboarding ya tour nahi\n- Neeche ke phone button aur app ke tab ab alag aur saaf\n- Home saaf: Namaste, gol nishan, Reels, Game Zone, Mood sab Settings se on karo\n\nJK Store 1.0.5\n- Naya icon: safed tile par laal bag\n- Naya splash: store ki apps bag me girti hain, bag home ka logo ban jaata hai\n- Terms aur Privacy ke poore page, bina internet bhi\n- Android 13+ par icon tumhare phone ke rang me\n\nJK Store 1.0.4\n- Install popup ab ek hi baar aata hai, 'parse package' ki gadbad theek\n- Badi apps ka download ab ek saath 4 raaston se, zyada tez\n- Install cancel karne par dobara download nahi\n\nJK Store 1.0.3\n- Reels: har app ka trailer poori screen par\n- Home ke banner par trailer aur kone wala chhota player\n- Update se pehle dekho kya naya hai, photo me\n- Game Zone: hafte ka samay, phone ki haalat aur aaram ki yaad\n- Mood se app dhoondho\n- Pehle se pata: app tumhare phone par chalegi ya nahi\n- Kai apps ek saath hatao, jagah khali karo\n- App pack: kai apps ek link me dost ko\n- Meri top 5 ka card, status ke liye\n- Story, aane wali apps aur vote\n- Bronze se Diamond tak level\n\nJK Store 1.0.2\n- Trailer ab app ke page par hi chalta hai: Wi-Fi par khud, bina awaaz. Awaaz, aage-peeche aur poori screen ka button\n- Scroll karne par trailer rukta hai, wapas aane par wahin se\n- Settings me naya: Trailer khud chale\n\nJK Store 1.0.1\n- Version history: app ke page par ab ek chhoti patti. Poori list apne alag page par, har version dabane par khulta hai\n- Bina internet bhejo: naya page, teen kadam. App phone me na ho to wahin se install\n- Dost se aayi app: file JK Store me kholo, asli hone ki jaanch hogi, phir install. Internet nahi chahiye. Badli hui file nahi lagti\n- Bahar se lagi app: \"JK Store se verify karo\", data nahi mitta, dobara download nahi\n- Purana version lagane ke baad ab Update button dikhta hai (pehle naya version chhup jaata tha)\n- Download upar notification me: kitna hua, speed, Roko aur Hatao. App se bahar jaane par bhi chalta rehta hai\n- Auto update: Wi-Fi milte hi naya version apne aap download, screen chalu ho tab bhi\n\nJK Store 1.0.0\n- Security aur App Health: 11 scan, do alag score, live naap, crash aur atakne ka record, history, PDF report, safe auto-fix\n- Suraksha theek ki: share hone wale log me ab PIN ka hash aur list nahi jaati, PIN ki galti ki ginti app band karne par bhi yaad, store list ki har cheez ki jaanch, share se sirf JK apps, naye phone me copy band\n- Look: kaala (AMOLED) theme, wallpaper ka rang, 6 font, sheeshe jaisa header aur nav bar, 3D banner, app ke rang ka page, aasman aur mausam, awaazein, neeche ke icon ki harkat\n- App page: screenshot poori screen me zoom, trailer, pehle aur baad me, permission saaf bhasha me, do app ki tulna, size ka farak\n- Download: roko aur wahin se aage badhao, line aur kram, speed aur bacha samay, raat ka download, chhota update (sirf badla hissa)\n- Update: ek app ka auto update band, version chhodna, purana version wapas, beta tester club\n- Bina internet dost ko app bhejna, tumhare liye sujhaav, na chali apps, meri list, Hindi aur Gujarati me bol kar search\n- Khel: roz ki streak, points aur level, scratch card, JK Catch, mahine ki report, JK Rewind\n- Install se pehle fingerprint, bachchon ka mode, chhupi apps, aasan mode, data saver\n- Jaldi aayega: review, sawal-jawab, app maango, chat, follow, leaderboard, dost ka inaam, turant notification, login\n- Tahevar: saal bhar 14 design, 5 din pehle se 5 din baad tak apne aap, server ke India time se, 2031 tak\n- JK Channel broadcast: notification, suchna card, popup, chalti patti, countdown. Reaction aur poll jaldi\n- Home: scroll par simatti search patti, khinch kar refresh (JK bag ke saath), Aaj ki app, Top 10, update ki patti, app dabaye rakhne par menu\n- Category: apna icon aur rang, palatti apps, top app, chhantne ki patti, \"Naya\" nishan, khiska kar agli category\n- Settings me ID card jaisa profile, Made in India par lehrata tiranga\n- JK Verified jaanch, version history, aisi hi aur apps, QR se share, save ki hui apps\n- Bol kar search, sujhaav, pichli search, galat spelling par bhi sahi app\n- My apps: kitni jagah, update history, backup aur restore\n- Phone par widget, icon ke shortcut, teen icon (laal, kaala, tiranga)\n- Install par khushi, badge, halka vibration\n- Morph motion: jo card dabao wahi page banta hai, back par wapas card\n- Category tab, vibhag wali Settings, My apps me version ka animation aur chuni hui update\n- App log: poore app ka log banao, dekho, share ya save karo\n- Install button ka morph: gola, ring, tick, Open\n- About, Help aur documentation, Community, Problem batao, Kya naya hai, Rate us\n- Screenshot allow / band karne ka option\n- Splash se home tak ek lagataar morph: bag se apps nikal kar apni jagah baithti hain, laal screen header ka logo ban jaati hai\n- Edge-to-edge screen, Android 7 se 15 tak, chhote phone se tablet tak, seedha aur aada dono\n- Android 7 par purane certificate ki wajah se list na khulne ki dikkat theek\n- Pehli baar: onboarding, Terms & Conditions (sirf ek baar) aur home ka tour, sab morph hote hue\n- Naye version ki notification (app band ho tab bhi) aur Wi-Fi par auto update\n- Home par bada banner, khud aage badhta hai\n- Har app ke download ki ginti\n- Rating aur review (Firebase jodne ke baad chalu)\n- Splash par version aur Made in India\n- Neeche Home, My apps, Settings, Search; upar ghanti aur profile\n- Settings: updates, notifications, theme, bhasha, rang, akshar, app lock, share, sampark, privacy, reset\n- Home, search aur categories\n- App page: screenshots, jaankari, Install / Update / Open / Uninstall\n- My apps: installed apps aur \"Update all\"\n- Download ke baad file ki jaanch, light aur dark theme",
+     "updated": "2026-12-26T16:36:05Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
+     "assetId": 947465443,
+     "versionCode": 8,
+     "versionName": "1.0.7",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 580732,
+     "sha256": "d4f77b317d60fec91212896e45075d2a04a76bea55ce25dffee960d0f9ba4252"
+    },
     {
      "package": "com.jk.store",
      "label": "JK Store",
@@ -746,7 +773,7 @@
     "store/com.jk.store/screenshots/8.jpg?v=9e282a7c",
     "store/com.jk.store/screenshots/9.jpg?v=071a5158"
    ],
-   "deltaKey": "2b9c513c8c0d-dd48d29c60b2"
+   "deltaKey": "dd48d29c60b2-d4f77b317d60"
   }
  ],
  "banners": [],
