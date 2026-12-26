@@ -68,7 +68,7 @@ adb("logcat", "-b", "crash", "-c")
 sh("svc wifi disable; svc data disable; cmd connectivity airplane-mode enable")  # list badle nahi, file phone me hi hai
 sh(f"run-as {PKG} mkdir -p shared_prefs cache/dl files")
 sh(f"run-as {PKG} chmod 771 shared_prefs cache files")
-adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=b'<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n<int name="terms" value="2" />\n<boolean name="tour" value="true" />\n<boolean name="asked" value="true" />\n<string name="name">Jay</string>\n<int name="color" value="2" />\n</map>\n')
+adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=b'<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n<int name="terms" value="2" />\n<boolean name="tour" value="true" />\n<boolean name="asked" value="true" />\n<string name="name">Jay</string>\n<int name="color" value="2" />\n<string name="test_list">tools/testdata/nahi-hai.json</string>\n</map>\n')
 apk = open(NEW, "rb").read()
 me = {"package": PKG, "name": "JK Store", "versionCode": CODE, "versionName": "naya", "minSdk": 24, "size": len(apk), "sha256": hashlib.sha256(apk).hexdigest(), "apk": "https://example.invalid/x.apk"}
 where = re.search(r'File file\(Context c\).*?"([^"]+)"', open("app/src/main/java/com/jk/store/Catalog.java").read(), re.S).group(1)
@@ -155,11 +155,8 @@ if 'text="Continue"' in x or 'text="My apps"' not in x:
     bad.append("dobara khulne par home nahi")
 shot("s20-dobara")
 sh(f"am force-stop {PKG}")  # splash ke beech link: jagah pehle dekhi hui hai
-launch()
-for _ in range(30):
-    if PKG not in sh("dumpsys window | grep mCurrentFocus"):
-        continue  # abhi launcher hai: wahan mat dabao
-    sh(f"input tap {spot[0]} {spot[1]}")
+sh(f"am start -W -n {PKG}/com.jk.store.MainActivity; i=0; while [ $i -lt 12 ]; do input tap {spot[0]} {spot[1]} & sleep 0.2; i=$((i+1)); done; wait")  # phone ke andar se hi, warna 2 second nikal jaate hain
+for _ in range(1):
     if "InfoActivity" in sh("dumpsys activity activities | grep -m3 -i resumed"):
         time.sleep(3)
         shot("s21-link-beech-me")
