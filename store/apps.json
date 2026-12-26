@@ -591,7 +591,7 @@
   },
   {
    "package": "com.jk.store",
-   "name": "JK Store",
+   "label": "JK Store",
    "versionCode": 5,
    "versionName": "1.0.4",
    "minSdk": 24,
@@ -611,12 +611,12 @@
    ],
    "size": 507926,
    "sha256": "00a263446c4b2fd2ebfa48dec1974328c87bf2b277903ab77000593262d77145",
-   "label": "JK Store",
+   "name": "JK Store",
    "assetId": 945538279,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.4/JK-Store.apk",
    "updated": "2026-12-26T09:21:02Z",
    "whatsNew": "- Install popup ab ek hi baar\r\n- Parse package ki gadbad theek\r\n- Badi apps ka download zyada tez\r\n- Cancel karne par dobara download nahi",
-   "downloads": 62,
+   "downloads": 70,
    "history": [
     {
      "package": "com.jk.store",
