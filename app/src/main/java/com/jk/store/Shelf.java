@@ -195,9 +195,9 @@ final class Shelf {
 
     // ---------------------------------------------------------------- badge
 
-    static final String[] BADGES = {"Pehli app", "Update hero", "5 apps", "JK Fan"};
-    static final String[] HOW = {"JK Store se ek app install karo", "Ek app update karo", "5 apps install karo", "10 apps install karo"};
-    static final int[] GOAL = {1, 1, 5, 10};
+    static final String[] BADGES = {"Pehli app", "Update hero", "5 apps", "JK Fan", "7 din lagataar", "Pack bhejne wala"};
+    static final String[] HOW = {"JK Store se ek app install karo", "Ek app update karo", "5 apps install karo", "10 apps install karo", "7 din roz JK Store kholo", "Dost ko ek app pack bhejo"};
+    static final int[] GOAL = {1, 1, 5, 10, 7, 1};
 
     /** Kitna hua; mila hua badge app hataane par bhi rehta hai. */
     static int[] progress(Context c) {
@@ -206,7 +206,7 @@ final class Shelf {
         Set<String> ever = new HashSet<>();
         for (Entry e : log(c)) { ever.add(e.pkg); if (!e.from.isEmpty()) updates++; }
         int n = Math.max(have, ever.size()), won = p(c).getInt("badges", 0);
-        int[] v = {n, updates, n, n};
+        int[] v = {n, updates, n, n, Ledger.p(c).getInt("best", 0), Ledger.p(c).getInt("packs", 0)};
         for (int i = 0; i < v.length; i++) {
             if (v[i] >= GOAL[i]) won |= 1 << i;
             v[i] = (won >> i & 1) != 0 ? GOAL[i] : v[i];
@@ -270,6 +270,8 @@ final class Shelf {
         for (int i = 0; i < KINDS.length; i++) for (String k : KINDS[i]) if (s.contains(k)) return i;
         return -1;
     }
+
+    static boolean game(App a) { return kind(a.category) == 2; }
 
     static int icon(String category) { int k = kind(category); return k < 0 ? R.drawable.ic_cats : ICONS[k]; }
     static int tone(String category) { int k = kind(category); return k < 0 ? (low(category).hashCode() & 0x7fffffff) % 6 : TONES[k]; }

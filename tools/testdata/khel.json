@@ -1,0 +1,247 @@
+{
+ "apps": [
+  {
+   "package": "com.jk.sample.a",
+   "name": "Namoona A",
+   "versionCode": 1,
+   "versionName": "1.0",
+   "minSdk": 24,
+   "abis": [],
+   "size": 8596,
+   "sha256": "351cdadc1789a735d4c6268cc293e6c8a39182f1ec7e796587803a63bf0b7b4c",
+   "apk": "tools/testdata/a1.apk",
+   "icon": "tools/testdata/icon-a.png",
+   "updated": "2026-12-24T00:00:00Z",
+   "whatsNew": "Test",
+   "developer": "JK Test",
+   "category": "Tools",
+   "summary": "Sirf test ke liye",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [
+    "tools/testdata/shot1.png",
+    "tools/testdata/shot2.png"
+   ],
+   "downloads": 1240,
+   "rating": 4.5,
+   "ratings": 12,
+   "video": "tools/testdata/trailer.mp4",
+   "before": "",
+   "after": "",
+   "kids": true,
+   "permissions": [
+    "android.permission.CAMERA",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.INTERNET",
+    "android.permission.VIBRATE",
+    "android.permission.WAKE_LOCK",
+    "com.x.CUSTOM"
+   ],
+   "tags": [
+    "quick",
+    "kids"
+   ]
+  },
+  {
+   "package": "com.jk.sample.b",
+   "name": "Namoona B",
+   "versionCode": 2,
+   "versionName": "2.0",
+   "minSdk": 24,
+   "abis": [],
+   "size": 8596,
+   "sha256": "ec21950432271b45c702ac20b2b3d0d1a08004a5f6254e64b77349b6a2f22da7",
+   "apk": "tools/testdata/b2.apk",
+   "icon": "tools/testdata/icon-b.png",
+   "updated": "2026-12-24T00:00:00Z",
+   "whatsNew": "Test",
+   "developer": "JK Test",
+   "category": "Sports",
+   "summary": "Sirf test ke liye",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [
+    "tools/testdata/shot1.png",
+    "tools/testdata/shot2.png"
+   ],
+   "downloads": 37,
+   "rating": 0,
+   "ratings": 0,
+   "history": [
+    {
+     "versionName": "2.0",
+     "versionCode": 2,
+     "updated": "2026-12-24T00:00:00Z",
+     "whatsNew": "Naya version",
+     "apk": "tools/testdata/b2.apk",
+     "size": 8596,
+     "sha256": "ec21950432271b45c702ac20b2b3d0d1a08004a5f6254e64b77349b6a2f22da7",
+     "minSdk": 24,
+     "abis": []
+    },
+    {
+     "versionName": "1.0",
+     "versionCode": 1,
+     "updated": "2026-11-01T00:00:00Z",
+     "whatsNew": "Pehla version",
+     "apk": "tools/testdata/b1.apk",
+     "size": 8596,
+     "sha256": "bc2d427cf7dd772d4e6154779492931a7459e827a23aaab5ae5b654a977d4e37",
+     "minSdk": 24,
+     "abis": []
+    }
+   ],
+   "news": [
+    "tools/testdata/before.png",
+    "tools/testdata/after.png"
+   ],
+   "tags": [
+    "friends"
+   ],
+   "ram": 64
+  },
+  {
+   "package": "com.jk.sample.c",
+   "name": "Namoona C",
+   "versionCode": 2,
+   "versionName": "2.0",
+   "minSdk": 24,
+   "abis": [],
+   "size": 8596,
+   "sha256": "a41d9b8594d0551752de342e9de9e0d29a29fd6bcd4a109cf35feef51090fb8a",
+   "apk": "tools/testdata/c2.apk",
+   "icon": "tools/testdata/icon-c.png",
+   "updated": "2026-12-24T00:00:00Z",
+   "whatsNew": "Naya design aur tez speed",
+   "developer": "JK Test",
+   "category": "Tools",
+   "summary": "Sirf test ke liye",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [],
+   "downloads": 512,
+   "rating": 4.1,
+   "ratings": 7,
+   "history": [
+    {
+     "versionName": "2.0",
+     "updated": "2026-12-24T00:00:00Z",
+     "whatsNew": "Naya design aur tez speed"
+    },
+    {
+     "versionName": "1.2",
+     "updated": "2026-12-10T00:00:00Z",
+     "whatsNew": "Chhoti dikkatein theek"
+    },
+    {
+     "versionName": "1.1",
+     "updated": "2026-11-28T00:00:00Z",
+     "whatsNew": "Dark theme"
+    },
+    {
+     "versionName": "1.0",
+     "updated": "2026-11-15T00:00:00Z",
+     "whatsNew": "Pehla version"
+    }
+   ],
+   "deltas": [
+    {
+     "from": 1,
+     "fromSha": "bbe579ae6610aab94a6e2b62e7397685c143d96ce06a8c25f73b127c725dae60",
+     "size": 3838,
+     "url": "tools/testdata/c.jkp"
+    }
+   ]
+  },
+  {
+   "package": "com.jk.sample.d",
+   "name": "Namoona Cricket",
+   "versionCode": 1,
+   "versionName": "1.0",
+   "minSdk": 24,
+   "abis": [],
+   "size": 80000,
+   "sha256": "28df575b5e2478d2aa91130a88010a6372e5694673bed29eb87c8daf26bfae92",
+   "apk": "tools/testdata/pad.bin",
+   "icon": "tools/testdata/icon-d.png",
+   "updated": "2026-12-20T00:00:00Z",
+   "whatsNew": "Test",
+   "developer": "JK Test",
+   "category": "Games",
+   "summary": "Gali cricket ka maza",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [],
+   "downloads": 8420,
+   "rating": 4.7,
+   "ratings": 31
+  },
+  {
+   "package": "com.jk.sample.f",
+   "name": "Namoona Daud",
+   "versionCode": 1,
+   "versionName": "1.0",
+   "minSdk": 24,
+   "abis": [],
+   "size": 8464,
+   "sha256": "4b566ec5ecf4729714f6894fd327b7c65b1680fd375599cdd09e121ef7a9a420",
+   "apk": "tools/testdata/f1.apk",
+   "icon": "tools/testdata/icon-d.png",
+   "updated": "2026-12-24T00:00:00Z",
+   "whatsNew": "Naya design aur tez speed",
+   "developer": "JK Test",
+   "category": "Games",
+   "summary": "Sirf test ke liye",
+   "description": "Ye namoona app sirf emulator test ke liye hai.",
+   "screenshots": [
+    "tools/testdata/shot1.png",
+    "tools/testdata/shot2.png"
+   ],
+   "downloads": 512,
+   "rating": 4.1,
+   "ratings": 7,
+   "tags": [
+    "quick",
+    "friends",
+    "offline"
+   ],
+   "permissions": []
+  }
+ ],
+ "banners": [],
+ "reviews": {},
+ "festivals": [],
+ "broadcast": [],
+ "stories": [
+  {
+   "id": "t1",
+   "title": "Nayi khabar",
+   "text": "Story ka namoona",
+   "image": "tools/testdata/banner.png",
+   "app": "com.jk.sample.f",
+   "from": "2026-01-01",
+   "to": "2035-01-01"
+  },
+  {
+   "id": "t2",
+   "title": "Doosri khabar",
+   "text": "",
+   "image": "",
+   "from": "2026-01-01",
+   "to": "2035-01-01"
+  }
+ ],
+ "soon": [
+  {
+   "id": "cricket",
+   "name": "Namoona Hockey",
+   "text": "Jaldi",
+   "date": "2035-01-26 10:00"
+  }
+ ],
+ "vote": {
+  "id": "v1",
+  "ask": "Agli game kaunsi?",
+  "choices": [
+   "Patang",
+   "Train"
+  ],
+  "to": "2035-01-01"
+ }
+}

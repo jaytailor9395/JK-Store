@@ -18,8 +18,30 @@ final class Notify {
         show(c, "notify_new", a.pkg, Lang.f("Nayi app: %s", a.name), a.summary.isEmpty() ? Lang.t("Dekhne ke liye dabao.") : a.summary, "");
     }
 
+    /** Raat ke update ki khabar alag-alag nahi: subah ek hi. */
     static void updated(Context c, String pkg, String name) {
+        int h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        if (UpdateJob.prefs(c).getBoolean("dawn", true) && (h >= 23 || h < 7)) {
+            java.util.Set<String> s = new java.util.TreeSet<>(UpdateJob.prefs(c).getStringSet("dawn_list", java.util.Collections.<String>emptySet()));
+            s.add(name);
+            UpdateJob.prefs(c).edit().putStringSet("dawn_list", s).apply();
+            History.add(c, pkg, Lang.f("%s update ho gayi", name), Lang.t("Naya version lag gaya. Dekhne ke liye dabao."));
+            return;
+        }
         show(c, "notify_done", pkg, Lang.f("%s update ho gayi", name), Lang.t("Naya version lag gaya. Dekhne ke liye dabao."), "");
+    }
+
+    /** Subah 7 ke baad: raat bhar me jo naya hua, ek line me. */
+    static void dawn(Context c) {
+        java.util.Set<String> s = UpdateJob.prefs(c).getStringSet("dawn_list", java.util.Collections.<String>emptySet());
+        int h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        if (s.isEmpty() || h < 7 || h >= 23) return;
+        UpdateJob.prefs(c).edit().remove("dawn_list").apply();
+        post(c, "notify_done", "dawn", Lang.f(s.size() == 1 ? "%d app raat me nayi ho gayi" : "%d apps raat me nayi ho gayi", s.size()), android.text.TextUtils.join(", ", s), "", new Intent(c, MainActivity.class));
+    }
+
+    static void rest(Context c, long run) {
+        post(c, "rest", "rest", Lang.f("%s se khel rahe ho", Play.span(run)), Lang.t("Thoda aaram karo, paani piyo, phir khelna."), "", new Intent(c, GameZoneActivity.class));
     }
 
     /** Raat ko download ho chuki, ab ek tap. */

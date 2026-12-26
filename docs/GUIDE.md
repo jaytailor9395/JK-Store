@@ -147,3 +147,42 @@ Settings > **Security aur App Health**. Phone ke andar ki jaanch app khud karti 
 Jo naapa nahi ja sakta wo NOT TESTED rehta hai aur score me nahi judta. Score ke niyam app me "Score ke niyam" me likhe hain.
 
 Tumhare karne ke kaam: GitHub par 2-step login on rakho.
+
+## Story, aane wali apps, vote
+
+Naya version ya nayi app daalte hi home par uski story khud ban jaati hai, 24 ghante ke liye. Apni likhni ho to `store/stories.json`:
+
+```json
+[
+  {"id": "diwali-1", "title": "Diwali par nayi game", "text": "Kal shaam 6 baje", "image": "store/img/diwali.jpg", "app": "com.jk.cargame", "from": "2027-10-28 18:00"}
+]
+```
+
+`to` na likho to 24 ghante. `app` ki jagah `url` bhi de sakte ho.
+
+Aane wali apps, countdown ke saath, `store/soon.json`. `date` na ho to countdown nahi dikhega. `app` me package likha ho to wo app store me aate hi card khud hat jaata hai:
+
+```json
+[
+  {"id": "cricket", "name": "JK Cricket", "text": "Gali cricket, apne dosto ke saath", "date": "2027-01-26 10:00", "image": "", "app": "com.jk.cricket"}
+]
+```
+
+Vote, `store/vote.json`. Vote WhatsApp par tumhare number par aata hai:
+
+```json
+[
+  {"id": "agli-game", "ask": "Agli game kaunsi banau?", "choices": ["Cricket", "Patang", "Train"], "to": "2027-01-15"}
+]
+```
+
+Teeno file me `[]` ho to app me wo hissa dikhta hi nahi.
+
+## App ki aur jaankari
+
+`store/<package>/info.json` me:
+
+- `tags`: Mood wali khoj ke liye. `quick`, `long`, `friends`, `solo`, `offline`, `kids`
+- `ram`: kam se kam RAM GB me, jaise `3`. "Mere phone par chalegi?" me kaam aata hai
+
+`store/<package>/new/1.jpg`, `2.jpg`… naye version ki photo; update se pehle dikhti hain.

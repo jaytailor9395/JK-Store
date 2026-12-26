@@ -161,6 +161,9 @@ public final class UpdateJob extends JobService {
         if (!quiet) Cast.deliver(this, BaseActivity.visible());
         if (!quiet) Habit.remind(this);
         if (!quiet) Guard.watch(this);
+        Notify.dawn(this);
+        Play.check(this);
+        if (!quiet) ComingActivity.tell(this);
         for (App a : apps) {
             if (stopped) return;
             if (a.hasUpdate(this) && a.supported()) {

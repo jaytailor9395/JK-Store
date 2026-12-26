@@ -48,6 +48,9 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
     private Surface surface;
     private boolean want, ready, loud, ended, front, dragging, opening, held;
     private int seek;
+    private boolean mini;
+    private final TextView shut;
+    Runnable big1 = () -> {}, gone = () -> {}; // chhote player par dabav, aur band karna
 
     Film(BaseActivity a, App app) {
         super(a);
@@ -118,7 +121,19 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
         tools.setVisibility(GONE);
         addView(tools, -1, -1);
 
+        shut = a.text("✕", 16, R.color.on_brand, true);
+        shut.setTextColor(0xFFFFFFFF);
+        shut.setGravity(Gravity.CENTER);
+        shut.setBackground(a.circle(0x99000000));
+        shut.setContentDescription(Lang.t("Chhota player band karo"));
+        shut.setOnClickListener(v -> { a.buzz(v); stop(); gone.run(); });
+        shut.setVisibility(GONE);
+        LayoutParams sp = new LayoutParams(a.dp(36), a.dp(36), Gravity.TOP | Gravity.END);
+        sp.setMargins(0, a.dp(4), a.dp(4), 0);
+        addView(shut, sp);
+
         setOnClickListener(v -> {
+            if (mini) { a.buzz(v); big1.run(); return; }
             if (!want && idle.getVisibility() == VISIBLE) {
                 a.buzz(v);
                 Runnable r = () -> go(true);
@@ -186,7 +201,7 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
                 settle();
             });
             mine.setOnErrorListener((p, x, y) -> { if (player == mine) fail(); return true; });
-            mine.setDataSource(app.video);
+            mine.setDataSource(Clip.source(a, app.video));
             mine.prepareAsync();
         } catch (java.io.IOException | RuntimeException e) {
             Diary.fail("film", e);
@@ -286,6 +301,17 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
         settle();
     }
 
+    boolean wanted() { return want; }
+
+    /** Kone wala chhota roop: bas video aur band karne ka nishan. */
+    void mini(boolean on) {
+        mini = on;
+        controls(false);
+        shut.setVisibility(on ? VISIBLE : GONE);
+        a.round(this, on ? 14 : 18);
+        setElevation(on ? a.dp(10) : 0);
+    }
+
     void close(boolean keep) {
         if (keep) { keptUrl = app.video; keptAt = ready ? player.getCurrentPosition() : seek; }
         focus(false);
@@ -300,7 +326,7 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
         player = null;
     }
 
-    @Override public void onScrollChanged() { if (ready && want && seen() != player.isPlaying()) settle(); }
+    @Override public void onScrollChanged() { if (!mini && ready && want && seen() != player.isPlaying()) settle(); }
     @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); getViewTreeObserver().addOnScrollChangedListener(this); }
     @Override protected void onDetachedFromWindow() { getViewTreeObserver().removeOnScrollChangedListener(this); super.onDetachedFromWindow(); }
 

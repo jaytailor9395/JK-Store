@@ -6,7 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 
 /**
- * Bahar se aaya link (QR, website ya app): jkstore://app?id=package. Sirf us app ka page khulta hai.
+ * Bahar se aaya link (QR, website ya app): jkstore://app?id=package. Sirf us app ka page khulta hai. ?pack=a,b ho to dost ka pack.
  * Ya dost se aayi APK file: jaanch wala page khulta hai. Install dono me user ke dabane par hi.
  */
 public final class LinkActivity extends Activity {
@@ -22,6 +22,8 @@ public final class LinkActivity extends Activity {
             }
             JumpActivity.go(this, "file");
         } else {
+            String pack = u != null && "jkstore".equals(u.getScheme()) ? PackActivity.read(u) : null;
+            if (pack != null) { JumpActivity.go(this, "pack:" + pack); finish(); return; }
             String id = u != null && u.isHierarchical() && "jkstore".equals(u.getScheme()) ? u.getQueryParameter("id") : null;
             JumpActivity.go(this, id != null && id.matches("[A-Za-z0-9_.]{1,200}") ? "app:" + id : "home");
         }

@@ -391,6 +391,7 @@ public final class MainActivity extends BaseActivity {
     private void jump() {
         if (jump == null || busy || welcome != null || tour != null || locked(this) || !prefs().getBoolean("tour", false)) return;
         String to = jump;
+        if (to.startsWith("pack:") && Catalog.apps.isEmpty() && loading) return; // list aane do, phir
         if (to.startsWith("app:")) {
             App a = Catalog.find(to.substring(4));
             if (a == null && loading) return; // list aane do, phir
@@ -401,6 +402,7 @@ public final class MainActivity extends BaseActivity {
             return;
         }
         jump = null;
+        if (to.startsWith("pack:")) { PackActivity.show(this, to.substring(5)); return; }
         if (to.equals("file")) { startActivity(new Intent(this, ReceiveActivity.class)); return; }
         if (to.equals("home")) pick(HOME);
         if (to.equals("cats")) pick(CATS);
@@ -734,6 +736,32 @@ public final class MainActivity extends BaseActivity {
         list.addView(hs);
     }
 
+    /** Reels, Game Zone, mood… ek line me. */
+    private void zones() {
+        HorizontalScrollView hs = new HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout r = row();
+        r.setPadding(dp(20), 0, dp(10), 0);
+        if (!ReelsActivity.list(this).isEmpty()) zone(r, "Reels", R.drawable.ic_reels, 0, ReelsActivity.class);
+        if (!Play.games(this, false).isEmpty()) zone(r, "Game Zone", R.drawable.ic_c_game, 3, GameZoneActivity.class);
+        zone(r, "Mood", R.drawable.ic_mood, 1, MoodActivity.class);
+        if (ComingActivity.any() && !Kids.on(this)) zone(r, "Aane wali", R.drawable.ic_soon, 4, ComingActivity.class);
+        zone(r, "App pack", R.drawable.ic_pack, 2, PackActivity.class);
+        zone(r, "Meri top 5", R.drawable.ic_poster, 5, PosterActivity.class);
+        hs.addView(r);
+        list.addView(hs, lp(MATCH, WRAP, 0, 0, 0, 0, 12));
+    }
+
+    private void zone(LinearLayout r, String name, int icon, int tone, Class<?> page) {
+        LinearLayout c = row();
+        c.setBackground(box(R.color.surface, 24));
+        c.setPadding(dp(6), dp(6), dp(16), dp(6));
+        c.addView(bubble(icon, tone, 36), dp(36), dp(36));
+        c.addView(text(name, 14, R.color.ink, true), lp(WRAP, WRAP, 0, 9, 0, 0, 0));
+        c.setOnClickListener(v -> { buzz(v); go(new Intent(this, page), c, null, 24, page == ReelsActivity.class ? 0xFF000000 : col(R.color.surface), 0); });
+        r.addView(c, lp(WRAP, WRAP, 0, 0, 0, 8, 0));
+    }
+
     private void renderHome() {
         if (prefs().getBoolean("easy", false)) { easyHome(); return; }
         if (prefs().getBoolean("mood", true)) {
@@ -741,9 +769,12 @@ public final class MainActivity extends BaseActivity {
             s.setOnClickListener(v -> { buzz(v); go(new Intent(this, PrizeActivity.class), v, null, 22, col(R.color.accent_soft), 0); });
             list.addView(s, lp(MATCH, WRAP, 0, 20, 2, 20, 12));
         }
+        List<Story> news = Kids.on(this) ? Collections.<Story>emptyList() : Story.live(this);
+        if (!news.isEmpty()) list.addView(Story.row(this, news), lp(MATCH, WRAP, 0, 0, 0, 0, 12));
         for (Cast x : Cast.live(this, Cast.PATTI)) { list.addView(new CastView.Patti(this, x.text.isEmpty() ? x.title : x.title.isEmpty() ? x.text : x.title + "  •  " + x.text), lp(MATCH, WRAP, 0, 20, 2, 20, 12)); break; }
         updateStrip();
         for (Cast x : Cast.live(this, Cast.CARD)) { list.addView(CastView.card(this, x, this::render), lp(MATCH, WRAP, 0, 20, 2, 20, 12)); break; }
+        if (!Catalog.apps.isEmpty()) zones();
         if (chipBar.getParent() != null) ((ViewGroup) chipBar.getParent()).removeView(chipBar);
         list.addView(chipBar);
         List<App> show = new ArrayList<>();
@@ -997,8 +1028,8 @@ public final class MainActivity extends BaseActivity {
 
     private void extras() {
         heading("Aur bhi");
-        String[] pages = {"Downloads", MineActivity.LISTS, "Meri report", "Inaam", MineActivity.HISTORY, MineActivity.BACKUP}, about = {"Roko, aage badhao, kram badlo", "Apps ko apne hisaab se jodo", "Mahine ka hisaab aur JK Rewind", "Streak, points, scratch card aur khel", "Kaunsi app kab badli", "Naye phone me saari apps ek tap me"};
-        Class<?>[] to = {DownloadsActivity.class, MineActivity.class, ReportActivity.class, PrizeActivity.class, MineActivity.class, MineActivity.class};
+        String[] pages = {"Jagah khali karo", "Game Zone", "App pack", "Meri top 5", "Downloads", MineActivity.LISTS, "Meri report", "Inaam", MineActivity.HISTORY, MineActivity.BACKUP}, about = {"Kai apps ek saath hatao, cache saaf karo", "Khelne ka samay aur phone ki haalat", "Kai apps ek link me dost ko", "Status par lagane wala card", "Roko, aage badhao, kram badlo", "Apps ko apne hisaab se jodo", "Mahine ka hisaab aur JK Rewind", "Streak, points, scratch card aur khel", "Kaunsi app kab badli", "Naye phone me saari apps ek tap me"};
+        Class<?>[] to = {CleanActivity.class, GameZoneActivity.class, PackActivity.class, PosterActivity.class, DownloadsActivity.class, MineActivity.class, ReportActivity.class, PrizeActivity.class, MineActivity.class, MineActivity.class};
         for (int i = 0; i < pages.length; i++) {
             Class<?> k = to[i];
             String p = pages[i];
@@ -1084,6 +1115,13 @@ public final class MainActivity extends BaseActivity {
         size.setGravity(Gravity.END);
         low.addView(size, new LinearLayout.LayoutParams(0, WRAP, 1));
         c.addView(low, lp(MATCH, WRAP, 0, 4, 12, 4, 0));
+        if (!picking) {
+            TextView n = text("Kya naya hai, photo me dekho  ›", 14, R.color.accent, true);
+            n.setGravity(Gravity.CENTER_VERTICAL);
+            n.setMinHeight(dp(44));
+            n.setOnClickListener(v -> { buzz(v); Fresh.sheet(this, a); });
+            c.addView(n, lp(MATCH, WRAP, 0, 4, 4, 4, 0));
+        }
         c.setContentDescription(picking ? a.name : null);
         c.setOnClickListener(v -> {
             if (!picking) { openDetail(a, c, ic); return; }

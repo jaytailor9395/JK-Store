@@ -18,6 +18,9 @@ final class App {
     String video, before, after;       // trailer aur "pehle aur baad me" ki do photo
     boolean kids, trial;               // trial = beta tester club ka version
     App beta;                          // isi app ka aane wala version, ho to
+    double ram;                        // kam se kam RAM (GB), pata ho to
+    final List<String> tags = new ArrayList<>(); // mood wali khoj: quick, friends, offline…
+    final List<String> news = new ArrayList<>(); // naye version ki photo
     final List<String> perms = new ArrayList<>();
     final List<Delta> deltas = new ArrayList<>();
     final List<String> shots = new ArrayList<>();
@@ -75,6 +78,11 @@ final class App {
         a.before = abs(o.optString("before"), base);
         a.after = abs(o.optString("after"), base);
         a.kids = o.optBoolean("kids");
+        a.ram = o.optDouble("ram", 0);
+        JSONArray t = o.optJSONArray("tags");
+        for (int i = 0; t != null && i < t.length(); i++) a.tags.add(t.getString(i));
+        JSONArray w = o.optJSONArray("news");
+        for (int i = 0; w != null && i < w.length(); i++) a.news.add(abs(w.getString(i), base));
         JSONArray m = o.optJSONArray("permissions");
         for (int i = 0; m != null && i < m.length(); i++) a.perms.add(m.getString(i));
         JSONArray d = o.optJSONArray("deltas");
@@ -110,7 +118,7 @@ final class App {
         o.size = x.optLong("size");
         o.sha256 = x.getString("sha256");
         o.apk = abs(x.getString("apk"), base);
-        o.shots.addAll(shots);
+        o.shots.addAll(shots); o.tags.addAll(tags); o.news.addAll(news); o.ram = ram;
         JSONArray n = x.optJSONArray("abis");
         for (int i = 0; n != null && i < n.length(); i++) o.abis.add(n.getString(i));
         JSONArray m = x.optJSONArray("permissions");

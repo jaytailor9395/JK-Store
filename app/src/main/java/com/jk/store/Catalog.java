@@ -89,7 +89,7 @@ final class Catalog {
 
     /** Network se nayi list; background thread par hi chalao. */
     static synchronized List<App> fetch(Context c) throws Exception {
-        byte[] b = get(BuildConfig.BASE_URL + BuildConfig.LIST);
+        byte[] b = get(BuildConfig.BASE_URL + (BuildConfig.DEBUG ? UpdateJob.prefs(c).getString("test_list", BuildConfig.LIST) : BuildConfig.LIST));
         List<App> raw = parse(b), list = sift(c, raw);
         all = raw;
         Diary.note("LIST", list.size() + " apps aayi");
@@ -113,6 +113,8 @@ final class Catalog {
         banners = top;
         Fest.fix(o.optJSONArray("festivals"));
         Cast.parse(o.optJSONArray("broadcast"), BuildConfig.BASE_URL);
+        Story.parse(o.optJSONArray("stories"), BuildConfig.BASE_URL);
+        ComingActivity.parse(o.optJSONArray("soon"), o.optJSONObject("vote"), BuildConfig.BASE_URL);
         JSONObject r = o.optJSONObject("reviews");
         Reviews.project = r == null ? "" : r.optString("project");
         Reviews.key = r == null ? "" : r.optString("apiKey");

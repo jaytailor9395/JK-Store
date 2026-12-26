@@ -1,3 +1,16 @@
+JK Store 1.0.3
+- Reels: har app ka trailer poori screen par
+- Home ke banner par trailer aur kone wala chhota player
+- Update se pehle dekho kya naya hai, photo me
+- Game Zone: hafte ka samay, phone ki haalat aur aaram ki yaad
+- Mood se app dhoondho
+- Pehle se pata: app tumhare phone par chalegi ya nahi
+- Kai apps ek saath hatao, jagah khali karo
+- App pack: kai apps ek link me dost ko
+- Meri top 5 ka card, status ke liye
+- Story, aane wali apps aur vote
+- Bronze se Diamond tak level
+
 JK Store 1.0.2
 - Trailer ab app ke page par hi chalta hai: Wi-Fi par khud, bina awaaz. Awaaz, aage-peeche aur poori screen ka button
 - Scroll karne par trailer rukta hai, wapas aane par wahin se

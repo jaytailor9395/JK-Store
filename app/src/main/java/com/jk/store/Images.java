@@ -44,6 +44,36 @@ final class Images {
         });
     }
 
+    /** Peeche ka dhundhla rang: photo bahut chhoti karke phaili hui. */
+    static void mist(ImageView v, String url) {
+        Context c = v.getContext().getApplicationContext();
+        BG.execute(() -> {
+            try {
+                byte[] b = bytes(c, url);
+                BitmapFactory.Options o = new BitmapFactory.Options();
+                o.inSampleSize = 8;
+                Bitmap raw = BitmapFactory.decodeByteArray(b, 0, b.length, o);
+                if (raw == null) return;
+                Bitmap tiny = Bitmap.createScaledBitmap(Bitmap.createScaledBitmap(raw, 12, 12, true), 96, 96, true);
+                Catalog.UI.post(() -> v.setImageBitmap(tiny));
+            } catch (IOException e) {
+                Diary.fail("mist", e);
+            }
+        });
+    }
+
+    /** Gol kinare wali photo, kisi bhi drawing ke liye; UI thread par. */
+    static void art(Context c, String url, int px, java.util.function.Consumer<Bitmap> got) {
+        BG.execute(() -> {
+            try {
+                Bitmap b = load(c, url, px);
+                Catalog.UI.post(() -> got.accept(b));
+            } catch (IOException e) {
+                Diary.fail("art", e);
+            }
+        });
+    }
+
     /** Widget ke liye; background thread par hi. */
     static Bitmap load(Context c, String url, int px) throws IOException {
         byte[] b = bytes(c, url);
@@ -130,6 +160,8 @@ final class Images {
         long n = 0;
         File[] all = dir(c).listFiles();
         if (all != null) for (File f : all) n += f.length();
+        File[] clips = Clip.dir(c).listFiles();
+        if (clips != null) for (File f : clips) n += f.length();
         return n < 1048576 ? (n + 1023) / 1024 + " KB" : String.format(java.util.Locale.US, "%.1f MB", n / 1048576.0);
     }
 
@@ -140,6 +172,8 @@ final class Images {
         CACHE.evictAll();
         File[] all = dir(c).listFiles();
         if (all != null) for (File f : all) f.delete();
+        File[] clips = Clip.dir(c).listFiles();
+        if (clips != null) for (File f : clips) f.delete();
     }
 
     private static void show(ImageView v, Bitmap b, Runnable r) {

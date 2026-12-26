@@ -83,6 +83,14 @@
         <activity android:name=".JumpActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:taskAffinity="" />
         <activity android:name=".DownloadsActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".VersionsActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
+        <activity android:name=".ReelsActivity" android:theme="@style/AppTheme.Page" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name=".StoryActivity" android:theme="@style/AppTheme.Page" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name=".GameZoneActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
+        <activity android:name=".MoodActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
+        <activity android:name=".CleanActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
+        <activity android:name=".PackActivity" android:theme="@style/AppTheme.Page" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".PosterActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
+        <activity android:name=".ComingActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".SendActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".ReceiveActivity" android:theme="@style/AppTheme.Page" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
         <activity android:name=".CompareActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
@@ -107,6 +115,7 @@
         <service android:name=".Loads" android:exported="false" android:foregroundServiceType="dataSync" />
         <provider android:name=".ApkProvider" android:authorities="${applicationId}.share"
             android:exported="false" android:grantUriPermissions="true" />
+        <receiver android:name=".Play" android:exported="false" />
         <receiver android:name=".InstallReceiver" android:exported="false" />
         <receiver android:name=".HomeWidget" android:exported="false">
             <intent-filter>

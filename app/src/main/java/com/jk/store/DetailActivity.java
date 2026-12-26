@@ -22,6 +22,33 @@ public final class DetailActivity extends BaseActivity {
     private int tone;       // app ke icon ka rang
     private View page0;
     private Film film;
+    private android.widget.FrameLayout seat; // page par trailer ki jagah
+    private boolean mini;
+    private ScrollView page1;
+    private final android.view.ViewTreeObserver.OnScrollChangedListener slid = this::float_;
+
+    /** Trailer screen se upar nikla aur chal raha hai: kone me chhota. Wapas aao to apni jagah. */
+    private void float_() {
+        if (film == null || seat == null || !seat.isAttachedToWindow() || seat.getHeight() == 0) return;
+        android.graphics.Rect r = new android.graphics.Rect();
+        boolean see = seat.getGlobalVisibleRect(r) && r.height() > 0;
+        if (!mini && !see && film.wanted() && prefs().getBoolean("mini", true)) dock(true);
+        else if (mini && see && r.height() * 2 > seat.getHeight()) dock(false);
+    }
+
+    private void dock(boolean small) {
+        if (mini == small) return;
+        mini = small;
+        seat.setMinimumHeight(seat.getHeight());
+        ((ViewGroup) film.getParent()).removeView(film);
+        film.mini(small);
+        if (!small) { seat.addView(film, MATCH, WRAP); seat.setMinimumHeight(0); return; }
+        android.widget.FrameLayout.LayoutParams p = new android.widget.FrameLayout.LayoutParams(dp(190), WRAP, Gravity.BOTTOM | Gravity.END);
+        p.setMargins(0, 0, edge[2] + dp(14), edge[3] + dp(14));
+        ((ViewGroup) findViewById(android.R.id.content)).addView(film, p);
+        if (Compat.animationsOn()) { film.setScaleX(.6f); film.setScaleY(.6f); film.setAlpha(0); film.animate().scaleX(1).scaleY(1).alpha(1).setDuration(260).start(); }
+    }
+
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -40,6 +67,8 @@ public final class DetailActivity extends BaseActivity {
         sc.addView(body);
         root.addView(sc, new LinearLayout.LayoutParams(MATCH, 0, 1));
         page0 = root;
+        page1 = sc;
+        sc.getViewTreeObserver().addOnScrollChangedListener(slid);
         setMorph(root, b);
         sc.setClipToPadding(false);
         edgeToEdge(root, () -> {
@@ -154,6 +183,8 @@ public final class DetailActivity extends BaseActivity {
             size.setGravity(Gravity.CENTER);
             body.addView(size, lp(MATCH, WRAP, 0, 20, 10, 20, 0));
         }
+        if (a.hasUpdate(this)) line("Is update me kya naya hai", v -> Fresh.sheet(this, a));
+        else if (a.installed(this) < 0) line((Fit.all(Fit.rows(this, a)) == Fit.YES ? "✓  " : "!  ") + Lang.t(Fit.say(Fit.all(Fit.rows(this, a)))), v -> Fit.sheet(this, a));
         outside = Origin.needs(this, a);
         if (outside) { // bahar se lagi hai: ek tap me JK Store ki ho jaaye
             LinearLayout c = column();
@@ -227,11 +258,24 @@ public final class DetailActivity extends BaseActivity {
         bar.addView(s, dp(48), dp(48));
     }
 
+    private void line(String s, View.OnClickListener go) {
+        TextView t = text(Lang.t(s) + "  ›", 14, R.color.accent, true);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(dp(44));
+        t.setOnClickListener(v -> { buzz(v); go.onClick(v); });
+        body.addView(t, lp(MATCH, WRAP, 0, 20, 4, 20, -8));
+    }
+
     private void trailer(App a) {
         if (!a.video.contains("youtu")) { // page dobara bane to bhi trailer beech me na toote
             if (film == null) { film = new Film(this, a); film.front(top == this); }
-            if (film.getParent() != null) ((ViewGroup) film.getParent()).removeView(film);
-            body.addView(film, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
+            film.big1 = () -> page1.smoothScrollTo(0, Math.max(0, seat.getTop() - dp(90)));
+            film.gone = () -> dock(false);
+            int tall = seat == null ? 0 : seat.getHeight();
+            seat = new android.widget.FrameLayout(this);
+            if (mini) seat.setMinimumHeight(tall);
+            else { if (film.getParent() != null) ((ViewGroup) film.getParent()).removeView(film); seat.addView(film, MATCH, WRAP); }
+            body.addView(seat, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
             return;
         }
         android.widget.FrameLayout f = new android.widget.FrameLayout(this);

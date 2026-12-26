@@ -27,7 +27,7 @@ public final class SettingsActivity extends PageActivity {
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
             "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast",
-            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film"};
+            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode"};
     private static final String[][] PRIVACY = {
         Welcome.TERMS[1], Welcome.TERMS[2],
         {"Permissions", "Installed apps dekhne ki permission sirf Install, Update ya Open button dikhane ke liye hai. Notification ki permission kabhi bhi band kar sakte ho."},
@@ -127,6 +127,7 @@ public final class SettingsActivity extends PageActivity {
         group("Download");
         setting("Saare download", "Roko, aage badhao, kram badlo", arrow(), v -> downloads(v));
         choice("Ek saath kitne download", "together", 1, null, "1", "2", "3");
+        toggle("Game mode ki jaanch", "Khelne se pehle battery, garmi aur RAM dekhe", "gamemode", true, null);
         toggle("Data saver", "Mobile data par photo aur trailer apne aap nahi aayenge", "saver", false, null);
         toggle("Download sirf Wi-Fi par", "Mobile data par pehle poochega", "wifi_only", false, null);
         setting("Cache saaf karo", Lang.f("%s jagah gheri hai", Images.size(this)), arrow(), v -> {
@@ -156,6 +157,8 @@ public final class SettingsActivity extends PageActivity {
         toggle("Update ho jaane par", null, "notify_done", true, null);
         toggle("JK Channel ka message", null, "notify_cast", true, null);
         toggle("Na chali apps ki yaad", "30 din se band apps, hafte me ek baar", "remind", true, null);
+        toggle("Aaram ki yaad", "1 ghanta lagataar khelne par", "rest", true, null);
+        toggle("Subah ek hi khabar", "Raat ke update alag-alag nahi, subah ek saath", "dawn", true, null);
         group("Aaram ka samay");
         toggle("Shaant samay", "Raat 10 se subah 7 tak notification nahi", "quiet", false, null);
     }
@@ -177,6 +180,7 @@ public final class SettingsActivity extends PageActivity {
         toggle("Sheeshe jaisa header", "Peeche ki list dhundhli dikhegi. Android 12 se.", "glass", true, this::home);
         toggle("Jhukane par 3D banner", "Phone hilao, banner ghoomega", "tilt", true, this::home);
         toggle("Trailer khud chale", "Wi-Fi par, bina awaaz. Mobile data par dabane se hi.", "film", true, null);
+        toggle("Chhota player", "Trailer chalte page neeche karo to kone me chalta rahe", "mini", true, null);
         toggle("App ke rang ka page", "Icon ke rang se page rangeen", "tone", true, null);
         toggle("Awaazein", "Install, update aur badge par. Silent me chup.", "sound", true, () -> { if (p().getBoolean("sound", true)) Sound.play(this, Sound.DONE); });
         toggle("Tumhare liye", "Home par tumhari pasand ki apps", "suggest", true, this::home);

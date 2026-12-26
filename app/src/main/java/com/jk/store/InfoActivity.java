@@ -29,10 +29,13 @@ public final class InfoActivity extends PageActivity {
         {"Download ruk jaye to?", "Internet check karo aur Install dobara dabao. Phir bhi na ho to Settings me Cache saaf karo."},
         {"\"Alag key\" wali galti kya hai?", "Phone me us app ki purani copy kisi aur jagah ki hai. Use uninstall karke JK Store se install karo. Uninstall se us app ka data hat jaata hai."},
         {"Notification nahi aa rahi?", "Settings me Notifications on karo aur Shaant samay dekho. Battery saver me khabar der se aa sakti hai."},
+        {"Khelne ka samay kaise dikhega?", "Game Zone me Permission kholo dabao aur JK Store ko App usage ki permission do. Hisaab sirf phone me rehta hai."},
+        {"App pack kya hai?", "Kai apps chuno aur ek link bhejo. Dost link khole ya message copy karke App pack me paste kare, phir Sab install karo dabaye."},
         {"Kya JK Store surakshit hai?", "Har file download ke baad jaanchi jaati hai. File zara bhi badli ho to install nahi hoti."},
     };
     /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
     private static final String[][] CHANGES = {
+        {"1.0.3", "Reels: har app ka trailer poori screen par", "Home ke banner par trailer aur kone wala chhota player", "Update se pehle dekho kya naya hai, photo me", "Game Zone: hafte ka samay, phone ki haalat aur aaram ki yaad", "Mood se app dhoondho", "Pehle se pata: app tumhare phone par chalegi ya nahi", "Kai apps ek saath hatao, jagah khali karo", "App pack: kai apps ek link me dost ko", "Meri top 5 ka card, status ke liye", "Story, aane wali apps aur vote", "Bronze se Diamond tak level"},
         {"1.0.2", "Trailer app ke page par hi chalta hai, poori screen ka button bhi", "Trailer khud chale ya nahi: Settings me chuno"},
         {"1.0.1", "Version history ab apne alag page par", "Bina internet dost ko app bhejo, teen kadam me", "Dost se aayi app jaanch kar JK Store se lagao", "Bahar se lagi app ek tap me verify karo", "Purana version lagane ke baad bhi Update button", "Download upar notification me, app band hone par bhi chalta hai", "Wi-Fi milte hi naya version apne aap download"},
         {"1.0.0", "Apps install, update aur uninstall", "Search, categories aur bada banner", "Download ka naya morph animation", "Notifications aur auto update",

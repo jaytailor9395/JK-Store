@@ -59,6 +59,8 @@ def film(play=True):
     return int(t.group(1)) * 60 + int(t.group(2)) if t else -1
 
 
+setp("boolean", "mini", "false")  # kone wala player alag test me (khel.py)
+app("Namoona A")
 for _ in range(8):
     if "Trailer chal raha hai" in xml():
         break

@@ -81,7 +81,7 @@ def details(pkg):
     if os.path.exists(info):
         with open(info, encoding="utf-8") as f:
             raw = json.load(f)
-        out = {k: raw[k] for k in ("name", "developer", "category", "summary", "description", "video", "kids") if raw.get(k)}
+        out = {k: raw[k] for k in ("name", "developer", "category", "summary", "description", "video", "kids", "tags", "ram") if raw.get(k)}
     for n in ("icon.png", "auto-icon.png", "auto-icon.webp"):
         if os.path.exists(os.path.join(d, n)):
             out["icon"] = fresh(f"store/{pkg}/{n}")
@@ -91,8 +91,11 @@ def details(pkg):
         if hit:
             out[n] = fresh(os.path.relpath(hit[0], ROOT).replace(os.sep, "/"))
     if "video" not in out and os.path.exists(os.path.join(d, "trailer.mp4")):
-        out["video"] = f"store/{pkg}/trailer.mp4"
+        out["video"] = fresh(f"store/{pkg}/trailer.mp4")  # trailer badle to phone me rakha purana na chale
     shots = sorted(s for e in ("png", "jpg", "jpeg", "webp") for s in glob.glob(os.path.join(d, "screenshots", "*." + e)))
+    news = sorted(s for e in ("png", "jpg", "jpeg", "webp") for s in glob.glob(os.path.join(d, "new", "*." + e)))
+    if news:  # naye version ki photo, update se pehle dikhti hain
+        out["news"] = [fresh(os.path.relpath(s, ROOT).replace(os.sep, "/")) for s in news]
     out["screenshots"] = [fresh(os.path.relpath(s, ROOT).replace(os.sep, "/")) for s in shots]
     return out
 
@@ -244,7 +247,7 @@ def news(name, need, old, failed):
                     raise ValueError(f"{i} number me '{k}' theek nahi: {v!r}")
                 for m in re.findall(r"\d{4}-\d\d-\d\d(?: \d\d:\d\d)?", v if k in ("from", "to", "countdown", "date", "end") else ""):
                     datetime.datetime.strptime(m, "%Y-%m-%d %H:%M" if " " in m else "%Y-%m-%d")
-            if "id" in need and name == "broadcast.json":
+            if "id" in need and name != "festivals.json":
                 if x["id"] in seen:
                     raise ValueError(f"id {x['id']!r} do baar hai")
                 seen.add(x["id"])
@@ -256,6 +259,9 @@ def news(name, need, old, failed):
 
 WHEN = r"\d{4}-\d\d-\d\d( \d\d:\d\d)?"
 CAST = {"id": r"[\w-]{1,40}", "from": WHEN, "to": f"({WHEN})?", "countdown": f"({WHEN})?"}
+STORY = {"id": r"[\w-]{1,40}", "title": r".{1,80}", "from": WHEN, "to": f"({WHEN})?"}
+SOON = {"id": r"[\w-]{1,40}", "name": r".{1,60}", "date": f"({WHEN})?"}
+VOTE = {"id": r"[\w-]{1,40}", "ask": r".{1,120}", "to": f"({WHEN})?"}
 FEST = {"id": r"[a-z]+", "date": r"\d{4}-\d\d-\d\d", "end": r"(\d{4}-\d\d-\d\d)?"}
 
 
@@ -274,9 +280,12 @@ if __name__ == "__main__":
     contact = load("contact.json", {})
     contact["site"] = contact.get("site") or site()
     casts, fests = news("broadcast.json", CAST, was.get("broadcast", []), failed), news("festivals.json", FEST, was.get("festivals", []), failed)
+    stories, soon = news("stories.json", STORY, was.get("stories", []), failed), news("soon.json", SOON, was.get("soon", []), failed)
+    votes = news("vote.json", VOTE, [was["vote"]] if was.get("vote") else [], failed)
+    stories, soon = ([{**x, "image": fresh(x["image"])} if x.get("image") else x for x in l] for l in (stories, soon))
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"apps": apps, "banners": [{**b, "image": fresh(b["image"])} if isinstance(b, dict) and b.get("image") else b for b in load("banners.json", [])], "reviews": conf, "contact": contact,
-                   "festivals": fests, "broadcast": casts}, f, ensure_ascii=False, indent=1)
+                   "festivals": fests, "broadcast": casts, "stories": stories, "soon": soon, "vote": votes[0] if votes else {}}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"{len(apps)} apps store me hain")
     for x in failed:

@@ -8,7 +8,7 @@ import org.json.JSONObject;
 /** Mahine ka hisaab, streak, points. Sab isi phone me; kahin nahi jaata. */
 final class Ledger {
     static final int[] LEVEL = {0, 100, 300, 700, 1500, 3000};
-    static final String[] NAMES = {"Naya dost", "Saathi", "Star", "Hero", "Champion", "JK Legend"};
+    static final String[] NAMES = {"Bronze", "Silver", "Gold", "Platinum", "Diamond", "JK Legend"};
     static final String[] KEYS = {"install", "update", "open", "bytes", "saved"};
 
     static SharedPreferences p(Context c) { return c.getSharedPreferences("ledger", Context.MODE_PRIVATE); }
@@ -84,6 +84,8 @@ final class Ledger {
         points(c, 10 + 2 * Math.min(run, 7));
         return true;
     }
+
+    static void pack(Context c) { p(c).edit().putInt("packs", p(c).getInt("packs", 0) + 1).apply(); points(c, 10); }
 
     static int streak(Context c) { return day() <= p(c).getInt("last", 0) + 1 ? p(c).getInt("streak", 0) : 0; }
     static int points(Context c) { return p(c).getInt("points", 0); }

@@ -4513,5 +4513,740 @@
 "Choose in Settings whether trailers play by themselves",
 "ट्रेलर अपने आप चले या नहीं: सेटिंग में चुनें",
 "ટ્રેલર જાતે ચાલે કે નહીં: સેટિંગમાં પસંદ કરો"
+],
+"Jagah khali karo": [
+"Free up space",
+"जगह खाली करें",
+"જગ્યા ખાલી કરો"
+],
+"Phone me abhi khali": [
+"Free on this phone",
+"फ़ोन में अभी खाली",
+"ફોનમાં અત્યારે ખાલી"
+],
+"Photo aur trailer ka cache": [
+"Photo and trailer cache",
+"फ़ोटो और ट्रेलर का कैश",
+"ફોટો અને ટ્રેલરની કૅશ"
+],
+"Saaf karo": [
+"Clear",
+"साफ़ करें",
+"સાફ કરો"
+],
+"Kaunsi hatani hai?": [
+"Which ones to remove?",
+"कौन-सी हटानी है?",
+"કઈ હટાવવી છે?"
+],
+"Jo hatani ho us par tick karo": [
+"Tick the apps to remove",
+"जो हटानी हो उस पर टिक करें",
+"જે હટાવવી હોય તેના પર ટિક કરો"
+],
+"%d app hatao, %s khali hoga": [
+"Remove %d, free up %s",
+"%d ऐप हटाएँ, %s खाली होगा",
+"%d એપ હટાવો, %s ખાલી થશે"
+],
+"App hatane se us app ka data bhi hat jaata hai. Har app par Android ek baar poochega.": [
+"Removing an app also deletes its data. Android will ask once for each app.",
+"ऐप हटाने से उसका डेटा भी हट जाता है। हर ऐप पर Android एक बार पूछेगा।",
+"એપ હટાવવાથી તેનો ડેટા પણ જતો રહે છે. દરેક એપ માટે Android એક વાર પૂછશે."
+],
+"Aaye tab batana": [
+"Tell me when it's here",
+"आए तब बताना",
+"આવે ત્યારે કહેજો"
+],
+"✓ Aate hi batayenge": [
+"✓ We'll tell you",
+"✓ आते ही बताएँगे",
+"✓ આવતાં જ કહીશું"
+],
+"%s aa gayi!": [
+"%s is here!",
+"%s आ गई!",
+"%s આવી ગઈ!"
+],
+"Aage kya aayega": [
+"What's coming",
+"आगे क्या आएगा",
+"આગળ શું આવશે"
+],
+"Abhi kuch nahi. Nayi khabar yahin aayegi.": [
+"Nothing yet. News will show up here.",
+"अभी कुछ नहीं। नई ख़बर यहीं आएगी।",
+"હમણાં કંઈ નથી. નવી ખબર અહીં જ આવશે."
+],
+"WhatsApp par vote bhejo": [
+"Send vote on WhatsApp",
+"WhatsApp पर वोट भेजें",
+"WhatsApp પર વોટ મોકલો"
+],
+"Vote WhatsApp par jaata hai. Kul ginti server judne ke baad yahan dikhegi.": [
+"Votes go to JK on WhatsApp. Totals will show here once the server is connected.",
+"वोट WhatsApp पर जाता है। कुल गिनती सर्वर जुड़ने के बाद यहाँ दिखेगी।",
+"વોટ WhatsApp પર જાય છે. કુલ ગણતરી સર્વર જોડાયા પછી અહીં દેખાશે."
+],
+"din": [
+"days",
+"दिन",
+"દિવસ"
+],
+"ghante": [
+"hours",
+"घंटे",
+"કલાક"
+],
+"minute": [
+"minutes",
+"मिनट",
+"મિનિટ"
+],
+"second": [
+"seconds",
+"सेकंड",
+"સેકંડ"
+],
+"Is update me kya naya hai": [
+"What's new in this update",
+"इस अपडेट में क्या नया है",
+"આ અપડેટમાં શું નવું છે"
+],
+"Chhota player band karo": [
+"Close mini player",
+"छोटा प्लेयर बंद करें",
+"નાનું પ્લેયર બંધ કરો"
+],
+"Tumhara Android %s chalega": [
+"Your Android %s works",
+"आपका Android %s चलेगा",
+"તમારું Android %s ચાલશે"
+],
+"Tumhara Android %s purana hai": [
+"Your Android %s is too old",
+"आपका Android %s पुराना है",
+"તમારું Android %s જૂનું છે"
+],
+"Processor": [
+"Processor",
+"प्रोसेसर",
+"પ્રોસેસર"
+],
+"Is app ka version tumhare processor ke liye nahi hai": [
+"This app has no version for your processor",
+"इस ऐप का वर्शन आपके प्रोसेसर के लिए नहीं है",
+"આ એપનું વર્ઝન તમારા પ્રોસેસર માટે નથી"
+],
+"Chahiye %s GB, tumhare paas %s GB": [
+"Needs %s GB, you have %s GB",
+"चाहिए %s GB, आपके पास %s GB",
+"જોઈએ %s GB, તમારી પાસે %s GB"
+],
+"Jagah": [
+"Storage",
+"जगह",
+"જગ્યા"
+],
+"Chahiye %s, khali %s": [
+"Needs %s, %s free",
+"चाहिए %s, खाली %s",
+"જોઈએ %s, ખાલી %s"
+],
+"Tumhare phone par achhi chalegi": [
+"Works well on your phone",
+"आपके फ़ोन पर अच्छी चलेगी",
+"તમારા ફોન પર સારી ચાલશે"
+],
+"Chalegi, par thodi dheemi ho sakti hai": [
+"Works, but may be a little slow",
+"चलेगी, पर थोड़ी धीमी हो सकती है",
+"ચાલશે, પણ થોડી ધીમી થઈ શકે"
+],
+"Abhi is phone par nahi chalegi": [
+"Won't run on this phone right now",
+"अभी इस फ़ोन पर नहीं चलेगी",
+"હમણાં આ ફોન પર નહીં ચાલે"
+],
+"Photo %d": [
+"Photo %d",
+"फ़ोटो %d",
+"ફોટો %d"
+],
+"Chhote sudhaar": [
+"Small improvements",
+"छोटे सुधार",
+"નાના સુધારા"
+],
+"Update karo": [
+"Update",
+"अपडेट करें",
+"અપડેટ કરો"
+],
+"Game Zone": [
+"Game Zone",
+"गेम ज़ोन",
+"ગેમ ઝોન"
+],
+"Abhi store me koi game nahi hai.": [
+"There are no games in the store yet.",
+"अभी स्टोर में कोई गेम नहीं है।",
+"હમણાં સ્ટોરમાં કોઈ ગેમ નથી."
+],
+"Aage khelo": [
+"Keep playing",
+"आगे खेलें",
+"આગળ રમો"
+],
+"Trailer dekho Reels me": [
+"Watch trailers in Reels",
+"रील्स में ट्रेलर देखें",
+"રીલ્સમાં ટ્રેલર જુઓ"
+],
+"Nayi games": [
+"New games",
+"नए गेम",
+"નવી ગેમ"
+],
+"Phone khelne ke liye taiyar hai": [
+"Your phone is ready to play",
+"फ़ोन खेलने के लिए तैयार है",
+"ફોન રમવા માટે તૈયાર છે"
+],
+"Khelne se pehle dhyan do": [
+"Check this before you play",
+"खेलने से पहले ध्यान दें",
+"રમતા પહેલાં ધ્યાન આપો"
+],
+"Charge ho raha": [
+"Charging",
+"चार्ज हो रहा",
+"ચાર્જ થાય છે"
+],
+"Battery": [
+"Battery",
+"बैटरी",
+"બૅટરી"
+],
+"Garmi": [
+"Heat",
+"गर्मी",
+"ગરમી"
+],
+"RAM khali": [
+"Free RAM",
+"RAM खाली",
+"RAM ખાલી"
+],
+"Is hafte %s": [
+"%s this week",
+"इस हफ़्ते %s",
+"આ અઠવાડિયે %s"
+],
+"Naya version aaya hai": [
+"New version available",
+"नया वर्शन आया है",
+"નવું વર્ઝન આવ્યું છે"
+],
+"Khelne ka samay": [
+"Play time",
+"खेलने का समय",
+"રમવાનો સમય"
+],
+"Samay dekhne aur aaram ki yaad ke liye phone ki Settings me JK Store ko App usage ki permission do. Hisaab phone me hi rehta hai.": [
+"To see play time and get break reminders, allow App usage for JK Store in phone Settings. It all stays on your phone.",
+"समय देखने और आराम की याद के लिए फ़ोन की सेटिंग में JK Store को App usage की अनुमति दें। हिसाब फ़ोन में ही रहता है।",
+"સમય જોવા અને આરામની યાદ માટે ફોનના સેટિંગમાં JK Store ને App usage ની મંજૂરી આપો. હિસાબ ફોનમાં જ રહે છે."
+],
+"Is hafte kul": [
+"This week in total",
+"इस हफ़्ते कुल",
+"આ અઠવાડિયે કુલ"
+],
+"%d baar": [
+"%d times",
+"%d बार",
+"%d વાર"
+],
+"Aaram ki yaad": [
+"Break reminder",
+"आराम की याद",
+"આરામની યાદ"
+],
+"1 ghanta lagataar khelne par": [
+"After playing 1 hour non-stop",
+"1 घंटा लगातार खेलने पर",
+"1 કલાક સતત રમવા પર"
+],
+"Khelne ka samay kaise dikhega?": [
+"How do I see my play time?",
+"खेलने का समय कैसे दिखेगा?",
+"રમવાનો સમય કેવી રીતે દેખાશે?"
+],
+"Game Zone me Permission kholo dabao aur JK Store ko App usage ki permission do. Hisaab sirf phone me rehta hai.": [
+"In Game Zone, tap Open permission and allow App usage for JK Store. It stays on your phone.",
+"गेम ज़ोन में 'अनुमति खोलें' दबाएँ और JK Store को App usage की अनुमति दें। हिसाब सिर्फ़ फ़ोन में रहता है।",
+"ગેમ ઝોનમાં 'મંજૂરી ખોલો' દબાવો અને JK Store ને App usage ની મંજૂરી આપો. હિસાબ ફક્ત ફોનમાં રહે છે."
+],
+"App pack kya hai?": [
+"What is an app pack?",
+"ऐप पैक क्या है?",
+"એપ પૅક શું છે?"
+],
+"Kai apps chuno aur ek link bhejo. Dost link khole ya message copy karke App pack me paste kare, phir Sab install karo dabaye.": [
+"Pick several apps and send one link. Your friend opens it, or copies the message and pastes it in App pack, then taps Install all.",
+"कई ऐप चुनें और एक लिंक भेजें। दोस्त लिंक खोले या मैसेज कॉपी करके ऐप पैक में पेस्ट करे, फिर 'सब इंस्टॉल करें' दबाए।",
+"ઘણી એપ પસંદ કરો અને એક લિંક મોકલો. દોસ્ત લિંક ખોલે અથવા મેસેજ કૉપી કરી એપ પૅકમાં પેસ્ટ કરે, પછી 'બધી ઇન્સ્ટોલ કરો' દબાવે."
+],
+"Reels: har app ka trailer poori screen par": [
+"Reels: every app's trailer, full screen",
+"रील्स: हर ऐप का ट्रेलर पूरी स्क्रीन पर",
+"રીલ્સ: દરેક એપનું ટ્રેલર પૂરી સ્ક્રીન પર"
+],
+"Home ke banner par trailer aur kone wala chhota player": [
+"Trailers on the Home banner, and a mini player",
+"होम के बैनर पर ट्रेलर और कोने वाला छोटा प्लेयर",
+"હોમના બૅનર પર ટ્રેલર અને ખૂણાનું નાનું પ્લેયર"
+],
+"Update se pehle dekho kya naya hai, photo me": [
+"See what's new in photos before you update",
+"अपडेट से पहले देखें क्या नया है, फ़ोटो में",
+"અપડેટ પહેલાં જુઓ શું નવું છે, ફોટામાં"
+],
+"Game Zone: hafte ka samay, phone ki haalat aur aaram ki yaad": [
+"Game Zone: weekly play time, phone check and break reminder",
+"गेम ज़ोन: हफ़्ते का समय, फ़ोन की हालत और आराम की याद",
+"ગેમ ઝોન: અઠવાડિયાનો સમય, ફોનની હાલત અને આરામની યાદ"
+],
+"Mood se app dhoondho": [
+"Find apps by mood",
+"मूड से ऐप ढूँढें",
+"મૂડથી એપ શોધો"
+],
+"Pehle se pata: app tumhare phone par chalegi ya nahi": [
+"Know before installing if an app will run on your phone",
+"पहले से पता: ऐप आपके फ़ोन पर चलेगी या नहीं",
+"પહેલેથી ખબર: એપ તમારા ફોન પર ચાલશે કે નહીં"
+],
+"Kai apps ek saath hatao, jagah khali karo": [
+"Remove several apps at once and free up space",
+"कई ऐप एक साथ हटाएँ, जगह खाली करें",
+"ઘણી એપ એકસાથે હટાવો, જગ્યા ખાલી કરો"
+],
+"App pack: kai apps ek link me dost ko": [
+"App pack: send several apps in one link",
+"ऐप पैक: कई ऐप एक लिंक में दोस्त को",
+"એપ પૅક: ઘણી એપ એક લિંકમાં દોસ્તને"
+],
+"Meri top 5 ka card, status ke liye": [
+"My top 5 card for your status",
+"मेरी टॉप 5 का कार्ड, स्टेटस के लिए",
+"મારી ટોપ 5 નું કાર્ડ, સ્ટેટસ માટે"
+],
+"Story, aane wali apps aur vote": [
+"Stories, coming soon and votes",
+"स्टोरी, आने वाली ऐप और वोट",
+"સ્ટોરી, આવનારી એપ અને વોટ"
+],
+"Bronze se Diamond tak level": [
+"Levels from Bronze to Diamond",
+"ब्रॉन्ज़ से डायमंड तक लेवल",
+"બ્રોન્ઝથી ડાયમંડ સુધી લેવલ"
+],
+"Bronze": [
+"Bronze",
+"ब्रॉन्ज़",
+"બ્રોન્ઝ"
+],
+"Silver": [
+"Silver",
+"सिल्वर",
+"સિલ્વર"
+],
+"Gold": [
+"Gold",
+"गोल्ड",
+"ગોલ્ડ"
+],
+"Platinum": [
+"Platinum",
+"प्लैटिनम",
+"પ્લૅટિનમ"
+],
+"Diamond": [
+"Diamond",
+"डायमंड",
+"ડાયમંડ"
+],
+"Reels": [
+"Reels",
+"रील्स",
+"રીલ્સ"
+],
+"Mood": [
+"Mood",
+"मूड",
+"મૂડ"
+],
+"Aane wali": [
+"Coming soon",
+"आने वाली",
+"આવનારી"
+],
+"App pack": [
+"App pack",
+"ऐप पैक",
+"એપ પૅક"
+],
+"Meri top 5": [
+"My top 5",
+"मेरी टॉप 5",
+"મારી ટોપ 5"
+],
+"Meri": [
+"My",
+"मेरी",
+"મારી"
+],
+"Kai apps ek saath hatao, cache saaf karo": [
+"Remove several apps, clear the cache",
+"कई ऐप एक साथ हटाएँ, कैश साफ़ करें",
+"ઘણી એપ એકસાથે હટાવો, કૅશ સાફ કરો"
+],
+"Khelne ka samay aur phone ki haalat": [
+"Play time and phone check",
+"खेलने का समय और फ़ोन की हालत",
+"રમવાનો સમય અને ફોનની હાલત"
+],
+"Kai apps ek link me dost ko": [
+"Send several apps in one link",
+"कई ऐप एक लिंक में दोस्त को",
+"ઘણી એપ એક લિંકમાં દોસ્તને"
+],
+"Status par lagane wala card": [
+"A card for your status",
+"स्टेटस पर लगाने वाला कार्ड",
+"સ્ટેટસ પર મૂકવાનું કાર્ડ"
+],
+"Kya naya hai, photo me dekho  ›": [
+"See what's new in photos  ›",
+"क्या नया है, फ़ोटो में देखें  ›",
+"શું નવું છે, ફોટામાં જુઓ  ›"
+],
+"5 minute hain": [
+"I have 5 minutes",
+"5 मिनट हैं",
+"5 મિનિટ છે"
+],
+"Lamba khelna hai": [
+"A long game",
+"लंबा खेलना है",
+"લાંબું રમવું છે"
+],
+"Dosto ke saath": [
+"With friends",
+"दोस्तों के साथ",
+"દોસ્તો સાથે"
+],
+"Akele hoon": [
+"On my own",
+"अकेले हूँ",
+"એકલો છું"
+],
+"Internet nahi hai": [
+"No internet",
+"इंटरनेट नहीं है",
+"ઇન્ટરનેટ નથી"
+],
+"Data kam hai": [
+"Low on data",
+"डेटा कम है",
+"ડેટા ઓછો છે"
+],
+"Bachchon ke liye": [
+"For kids",
+"बच्चों के लिए",
+"બાળકો માટે"
+],
+"Kuch naya chahiye": [
+"Something new",
+"कुछ नया चाहिए",
+"કંઈક નવું જોઈએ"
+],
+"Mood se dhoondho": [
+"Find by mood",
+"मूड से ढूँढें",
+"મૂડથી શોધો"
+],
+"Abhi kaisa mann hai?": [
+"What are you in the mood for?",
+"अभी कैसा मन है?",
+"અત્યારે કેવું મન છે?"
+],
+"Ek ya zyada chuno": [
+"Pick one or more",
+"एक या ज़्यादा चुनें",
+"એક કે વધુ પસંદ કરો"
+],
+"Tumhare mood ki": [
+"For your mood",
+"आपके मूड की",
+"તમારા મૂડની"
+],
+"Poori tarah koi nahi, par ye paas hai": [
+"No exact match, but these are close",
+"पूरी तरह कोई नहीं, पर ये पास है",
+"પૂરેપૂરી કોઈ નહીં, પણ આ નજીક છે"
+],
+"Ye bhi dekho": [
+"Also see",
+"ये भी देखें",
+"આ પણ જુઓ"
+],
+"Is mood ki koi app abhi nahi hai.": [
+"No app for this mood yet.",
+"इस मूड की कोई ऐप अभी नहीं है।",
+"આ મૂડની કોઈ એપ હમણાં નથી."
+],
+"%d app raat me nayi ho gayi": [
+"%d app updated overnight",
+"%d ऐप रात में नई हो गई",
+"%d એપ રાત્રે નવી થઈ ગઈ"
+],
+"%d apps raat me nayi ho gayi": [
+"%d apps updated overnight",
+"%d ऐप रात में नई हो गईं",
+"%d એપ રાત્રે નવી થઈ ગઈ"
+],
+"%s se khel rahe ho": [
+"You've been playing for %s",
+"%s से खेल रहे हैं",
+"%s થી રમો છો"
+],
+"Thoda aaram karo, paani piyo, phir khelna.": [
+"Take a short break, drink some water, then play on.",
+"थोड़ा आराम करें, पानी पिएँ, फिर खेलें।",
+"થોડો આરામ કરો, પાણી પીઓ, પછી રમજો."
+],
+"Dost ka pack": [
+"Pack from a friend",
+"दोस्त का पैक",
+"દોસ્તનું પૅક"
+],
+"Tumhare liye apps": [
+"Apps for you",
+"आपके लिए ऐप",
+"તમારા માટે એપ"
+],
+"Is pack ki koi app abhi store me nahi hai.": [
+"None of the apps in this pack are in the store right now.",
+"इस पैक की कोई ऐप अभी स्टोर में नहीं है।",
+"આ પૅકની કોઈ એપ હમણાં સ્ટોરમાં નથી."
+],
+"Sab tumhare phone me hain": [
+"You already have them all",
+"सब आपके फ़ोन में हैं",
+"બધી તમારા ફોનમાં છે"
+],
+"%d app baaki, %s download": [
+"%d left, %s to download",
+"%d ऐप बाकी, %s डाउनलोड",
+"%d એપ બાકી, %s ડાઉનલોડ"
+],
+"Sab install karo": [
+"Install all",
+"सब इंस्टॉल करें",
+"બધી ઇન્સ્ટોલ કરો"
+],
+"Apps chuno, ek link se dost ko bhejo. Wo ek baar me sab laga lega.": [
+"Pick apps and send them in one link. Your friend can install them all at once.",
+"ऐप चुनें, एक लिंक से दोस्त को भेजें। वह एक बार में सब लगा लेगा।",
+"એપ પસંદ કરો, એક લિંકથી દોસ્તને મોકલો. તે એક જ વારમાં બધી લગાવી લેશે."
+],
+"Pack ka naam, jaise: Holiday games": [
+"Pack name, like: Holiday games",
+"पैक का नाम, जैसे: Holiday games",
+"પૅકનું નામ, જેમ કે: Holiday games"
+],
+"Kam se kam 2 apps chuno": [
+"Pick at least 2 apps",
+"कम से कम 2 ऐप चुनें",
+"ઓછામાં ઓછી 2 એપ પસંદ કરો"
+],
+"%d apps ka pack bhejo": [
+"Send a pack of %d apps",
+"%d ऐप का पैक भेजें",
+"%d એપનું પૅક મોકલો"
+],
+"Ek pack me %d tak apps": [
+"Up to %d apps in a pack",
+"एक पैक में %d तक ऐप",
+"એક પૅકમાં %d સુધી એપ"
+],
+"Dost ka message paste karke kholo": [
+"Paste a friend's message",
+"दोस्त का मैसेज पेस्ट करके खोलें",
+"દોસ્તનો મેસેજ પેસ્ટ કરીને ખોલો"
+],
+"JK Store par ye apps dekho": [
+"See these apps on JK Store",
+"JK Store पर ये ऐप देखें",
+"JK Store પર આ એપ જુઓ"
+],
+"Link na khule to: message copy karo, JK Store > App pack > paste karo.": [
+"If the link doesn't open: copy this message, then JK Store > App pack > paste.",
+"लिंक न खुले तो: मैसेज कॉपी करें, JK Store > ऐप पैक > पेस्ट करें।",
+"લિંક ન ખુલે તો: મેસેજ કૉપી કરો, JK Store > એપ પૅક > પેસ્ટ કરો."
+],
+"Copy kiye hue message me koi pack nahi mila.": [
+"No pack found in the copied message.",
+"कॉपी किए हुए मैसेज में कोई पैक नहीं मिला।",
+"કૉપી કરેલા મેસેજમાં કોઈ પૅક ન મળ્યું."
+],
+"%d min": [
+"%d min",
+"%d मिनट",
+"%d મિનિટ"
+],
+"%d ghante": [
+"%d h",
+"%d घंटे",
+"%d કલાક"
+],
+"%d ghante %d min": [
+"%d h %d min",
+"%d घंटे %d मिनट",
+"%d કલાક %d મિનિટ"
+],
+"Battery kam hai. Charger laga lo.": [
+"Battery is low. Plug in a charger.",
+"बैटरी कम है। चार्जर लगा लें।",
+"બૅટરી ઓછી છે. ચાર્જર લગાવો."
+],
+"Phone garam hai. Thodi der rukna behtar hai.": [
+"Your phone is hot. Better to wait a little.",
+"फ़ोन गर्म है। थोड़ी देर रुकना बेहतर है।",
+"ફોન ગરમ છે. થોડી વાર રોકાવું સારું."
+],
+"RAM kam bachi hai. Baaki apps band kar do.": [
+"Not much RAM left. Close other apps.",
+"RAM कम बची है। बाकी ऐप बंद कर दें।",
+"RAM ઓછી બચી છે. બીજી એપ બંધ કરો."
+],
+"Khelne se pehle": [
+"Before you play",
+"खेलने से पहले",
+"રમતા પહેલાં"
+],
+"Phir bhi khelo": [
+"Play anyway",
+"फिर भी खेलें",
+"તોય રમો"
+],
+"Pehle JK Store se kuch apps install karo ya save karo, phir yahan tumhara card banega.": [
+"Install or save some apps from JK Store first, then your card will appear here.",
+"पहले JK Store से कुछ ऐप इंस्टॉल या सेव करें, फिर यहाँ आपका कार्ड बनेगा।",
+"પહેલાં JK Store થી થોડી એપ ઇન્સ્ટોલ કે સેવ કરો, પછી અહીં તમારું કાર્ડ બનશે."
+],
+"Rang %d": [
+"Colour %d",
+"रंग %d",
+"રંગ %d"
+],
+"Status par lagao ya bhejo": [
+"Share or set as status",
+"स्टेटस पर लगाएँ या भेजें",
+"સ્ટેટસ પર મૂકો કે મોકલો"
+],
+"Nahi ho paya. Phone me jagah dekho.": [
+"That didn't work. Check your storage.",
+"नहीं हो पाया। फ़ोन में जगह देखें।",
+"ન થઈ શક્યું. ફોનમાં જગ્યા જુઓ."
+],
+"Abhi koi trailer nahi hai.": [
+"No trailers yet.",
+"अभी कोई ट्रेलर नहीं है।",
+"હમણાં કોઈ ટ્રેલર નથી."
+],
+"Awaaz band karo": [
+"Turn sound off",
+"आवाज़ बंद करें",
+"અવાજ બંધ કરો"
+],
+"Awaaz chalu karo": [
+"Turn sound on",
+"आवाज़ चालू करें",
+"અવાજ ચાલુ કરો"
+],
+"App ka page": [
+"App page",
+"ऐप का पेज",
+"એપનું પેજ"
+],
+"Game mode ki jaanch": [
+"Game mode check",
+"गेम मोड की जाँच",
+"ગેમ મોડની તપાસ"
+],
+"Khelne se pehle battery, garmi aur RAM dekhe": [
+"Checks battery, heat and RAM before you play",
+"खेलने से पहले बैटरी, गर्मी और RAM देखे",
+"રમતા પહેલાં બૅટરી, ગરમી અને RAM જુએ"
+],
+"Subah ek hi khabar": [
+"One morning message",
+"सुबह एक ही ख़बर",
+"સવારે એક જ ખબર"
+],
+"Raat ke update alag-alag nahi, subah ek saath": [
+"Overnight updates in one message in the morning",
+"रात के अपडेट अलग-अलग नहीं, सुबह एक साथ",
+"રાતના અપડેટ અલગ-અલગ નહીં, સવારે એકસાથે"
+],
+"Chhota player": [
+"Mini player",
+"छोटा प्लेयर",
+"નાનું પ્લેયર"
+],
+"Trailer chalte page neeche karo to kone me chalta rahe": [
+"The trailer keeps playing in the corner when you scroll down",
+"ट्रेलर चलते पेज नीचे करें तो कोने में चलता रहे",
+"ટ્રેલર ચાલતું હોય ને પેજ નીચે કરો તો ખૂણામાં ચાલતું રહે"
+],
+"7 din lagataar": [
+"7 days in a row",
+"7 दिन लगातार",
+"7 દિવસ સતત"
+],
+"Pack bhejne wala": [
+"Pack sender",
+"पैक भेजने वाला",
+"પૅક મોકલનાર"
+],
+"7 din roz JK Store kholo": [
+"Open JK Store 7 days in a row",
+"7 दिन रोज़ JK Store खोलें",
+"7 દિવસ રોજ JK Store ખોલો"
+],
+"Dost ko ek app pack bhejo": [
+"Send a friend an app pack",
+"दोस्त को एक ऐप पैक भेजें",
+"દોસ્તને એક એપ પૅક મોકલો"
+],
+"Story: %s": [
+"Story: %s",
+"स्टोरी: %s",
+"સ્ટોરી: %s"
+],
+"Agli story": [
+"Next story",
+"अगली स्टोरी",
+"આગળની સ્ટોરી"
+],
+"Dekho": [
+"View",
+"देखें",
+"જુઓ"
 ]
 }
