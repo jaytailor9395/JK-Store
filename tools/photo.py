@@ -49,7 +49,7 @@ def link(p):
 
 
 # sab chhoti apps lagao, taaki My apps bhara dikhe
-for p in ("com.jk.calculator", "com.jk.ludo", "com.jk.player"):
+for p in ("com.jk.calculator", "com.jk.ludo"):
     link(p)
     shot("p20-" + p.split(".")[-1])
     tap_text("Install")

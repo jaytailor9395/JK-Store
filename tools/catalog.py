@@ -109,10 +109,14 @@ def details(pkg, code=0):
     return out
 
 
+RETIRED_TAG_PREFIXES = ("jk-player-",)  # app hati nakhi pan GitHub release delete nathi thai sakta; e tags future build me kabhi count na thay
+
+
 def releases():
     r = subprocess.run(["gh", "api", "--paginate", "--slurp", f"repos/{os.environ['GITHUB_REPOSITORY']}/releases?per_page=100"],
                        check=True, capture_output=True, text=True).stdout
-    return [x for page in json.loads(r) for x in page if not x["draft"]]
+    return [x for page in json.loads(r) for x in page
+            if not x["draft"] and not x["tag_name"].startswith(RETIRED_TAG_PREFIXES)]
 
 
 FACTS = ("versionCode", "versionName", "minSdk", "abis", "permissions", "size", "sha256")
