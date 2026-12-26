@@ -1,18 +1,39 @@
-import subprocess as S, re, time, os
-P='com.jk.ludo'; os.makedirs('shots',exist_ok=True)
-def adb(*a): return S.run(['adb',*a],capture_output=True,timeout=120)
+import subprocess as S, re, time, os, json, random
+P='com.jk.ludo'; os.makedirs('shots',exist_ok=True); J=json.load(open('spots.json'))
+def adb(*a):
+    try: return S.run(['adb',*a],capture_output=True,timeout=150)
+    except S.TimeoutExpired: print('ADB STUCK',a[:3],flush=True); return S.CompletedProcess(a,1,b'',b'')
 def sh(c): return adb('shell',c).stdout.decode(errors='replace')
 W,H=map(int,re.search(r'(\d+)x(\d+)',sh('wm size')).groups())
 def shot(n): open(f'shots/{n}.png','wb').write(adb('exec-out','screencap','-p').stdout)
-def start(t=7): sh(f'am start -W -n {P}/.MainActivity'); time.sleep(t)
-def top(): return re.findall(r'(?:topResumedActivity|mResumedActivity)[^\n]*? (\S+/\S+)',sh('dumpsys activity activities'))[:1]
+def start(t=8): sh(f'am start -W -n {P}/.MainActivity'); time.sleep(t)
 def inst(*a): return adb('install',*a).stdout.decode().split()[-1:]
-sh('settings put secure immersive_mode_confirmations confirmed; logcat -G 16M; logcat -c'); print('SDK',sh('getprop ro.build.version.sdk').strip())
+def at(k,t=2.5): sh(f'input tap {int(J[k][0]*W)} {int(J[k][1]*H)}'); time.sleep(t)
+def dump(): sh('uiautomator dump /sdcard/u.xml'); return sh('cat /sdcard/u.xml')
+def texts(): return [t for t in re.findall(r'(?:text|content-desc)="([^"]+)"',dump())]
+def tap(name,scroll=9):
+    for _ in range(scroll):
+        for m in re.finditer(r'<node[^>]*?(?:text|content-desc)="'+re.escape(name)+r'[^"]*"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',dump()):
+            a,b,c,d=map(int,m.groups())
+            if c>a and d>b and b>H*.12 and d<H*.88: sh(f'input tap {(a+c)//2} {(b+d)//2}'); time.sleep(1); print('TAP',name,flush=True); return True
+        sh(f'input swipe {W//2} {int(H*.75)} {W//2} {int(H*.5)} 400'); time.sleep(1)
+    print('NOT FOUND',name,flush=True); return False
+def net(on): sh('svc wifi %s; svc data %s'%(('enable',)*2 if on else ('disable',)*2)); time.sleep(8 if on else 4)
+sh('settings put secure immersive_mode_confirmations confirmed; logcat -G 16M; logcat -c'); print('SDK',sh('getprop ro.build.version.sdk').strip(),'WEBVIEW',re.findall(r'versionName=(\S+)',sh('dumpsys package com.google.android.webview'))[:1])
 print('store',inst('store.apk'))
-adb('uninstall',P); print('C older build from store',inst('-i','com.jk.store','old.apk')); start(14); shot('6-update')
-# in a game when the update turns up: the game goes on, the gate comes when it is left
-sh(f'am force-stop {P}'); adb('uninstall',P); sh('svc wifi disable; svc data disable'); time.sleep(4); inst('-i','com.jk.store','old.apk'); start(6); shot('6b-offline-old-plays')
-sh(f'input tap {W//2} {int(H*.688)}'); time.sleep(3); sh(f'input tap {W//2} {int(H*.957)}'); time.sleep(3); sh('svc wifi enable; svc data enable'); time.sleep(12); sh('input keyevent 3'); time.sleep(65); start(12); shot('6c-in-game'); sh('input keyevent 4'); time.sleep(2); sh(f'input tap {W//2} {int(H*.944)}'); time.sleep(4); shot('6d-left-game')
-sh(f'am force-stop {P}; svc wifi disable; svc data disable'); time.sleep(3); start(); shot('7-update-offline'); sh('svc wifi enable; svc data enable'); time.sleep(6)
-print('D updated by store',inst('-r','-i','com.jk.store','ludo.apk')); start(9); shot('8-after-update'); sh(f'am force-stop {P}; svc wifi disable; svc data disable'); start(); shot('9-offline-play'); sh('svc wifi enable; svc data enable')
-log=adb('logcat','-d').stdout.decode(errors='replace'); print('CRASH',[l for l in log.splitlines() if 'FATAL EXCEPTION' in l or 'VerifyError' in l][:5]); print('JS',[l[-160:] for l in log.splitlines() if 'CONSOLE' in l and 'android_asset' in l][:8])
+print('A outside',inst('ludo.apk')); start(); shot('1-outside-blocked'); print('A',texts()[:6])
+adb('uninstall',P); net(False); print('B 1.0.0 from store',inst('-i','com.jk.store','old.apk')); start(); at('comp'); at('start',4)
+for _ in range(3): at('dice',4)
+shot('2-old-game'); sh('input keyevent 3'); time.sleep(2); net(True); sh(f'am force-stop {P}'); start(15); shot('3-update-required'); print('B',texts()[:6])
+print('C updated',inst('-r','-i','com.jk.store','ludo.apk')); start(10); shot('4-home-after-update'); at('cont',4); shot('5-old-game-continues'); sh('input keyevent 4'); time.sleep(2); at('leave',3)
+at('comp',2); tap('Custom'); sh(f'input swipe {W//2} {int(H*.7)} {W//2} {int(H*.45)} 400'); time.sleep(1); shot('6-custom')
+for r in ('Start with one token out','Two dice','Capture backwards','Magic squares','5 min'): tap(r)
+shot('7-rules-on'); at('go',5); shot('8-new-game'); t0=time.time(); n=0; end=False
+pts=[f'input tap {int(x*W)} {int(y*H)}' for x,y in J['path']]
+while time.time()-t0<460 and not end:
+    at('dice2',2.4); sh('; '.join(random.sample(pts,19))); n+=1
+    if n%6==0: shot(f'9-play-{n:02d}'); end='Home' in ' '.join(texts()) and time.time()-t0>200
+print('D rounds',n,'seconds',int(time.time()-t0)); time.sleep(3); shot('9z-finish'); print('D',texts()[:25])
+sh(f'am force-stop {P}'); start(9); at('room2',3); x=dump(); shot('10-room'); at('name',2); sh('input text EmuJay'); sh('input keyevent 111'); time.sleep(1); at('make',2); j=S.Popen(['node','join.js'],stdout=S.PIPE,text=True); time.sleep(18); shot('11-room-joined'); print('E',texts()[:20]); print(j.communicate()[0])
+sh(f'am force-stop {P}'); net(False); start(); shot('12-offline'); print('F offline',texts()[:6]); print('ALIVE',sh(f'pidof {P}').strip()); net(True)
+log=adb('logcat','-d').stdout.decode(errors='replace'); print('CRASH',[l for l in log.splitlines() if ('FATAL EXCEPTION' in l or 'VerifyError' in l or 'ANR in com.jk' in l)][:5]); print('JS',sorted({l.split('CONSOLE')[1][-190:] for l in log.splitlines() if 'CONSOLE' in l and 'android_asset' in l})[:10])
