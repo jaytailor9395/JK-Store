@@ -19,6 +19,29 @@ Manifest me `<uses-permission android:name="android.permission.INTERNET"/>` chah
 2. Project Settings > Globals > Autoload me jodo, naam `JKCheck`.
 3. `VERSION_CODE` ko har release par export wale version code ke barabar rakho. Android export me INTERNET permission chalu karo.
 
+## JK Store splash (start par branding)
+Badhi app start thatani j vaar "JK Store" logo + naam ek second batave, pachi khud ni asli pehli
+screen khole - jem badi company ni app ma potani branding start ma aave chhe, e rite.
+
+1. `splash/jk_store_logo.png` apni app ke `res/drawable-nodpi/jk_store_logo.png` ma copy karo.
+2. `splash/SplashActivity.kt` apna package folder ma daalo, pehli line (`package`) badlo, ane
+   `MainActivity::class.java` jagya e apni asli pehli activity nu naam lakho (jem hoy e).
+3. Manifest ma LAUNCHER (ane hoy to LEANBACK_LAUNCHER) intent-filter `MainActivity` parthi hatavi ne
+   `SplashActivity` ma lagavo; `MainActivity` ne `android:exported="false"` karo:
+   ```xml
+   <activity android:name=".SplashActivity" android:exported="true" android:theme="@style/JK">
+       <intent-filter>
+           <action android:name="android.intent.action.MAIN" />
+           <category android:name="android.intent.category.LAUNCHER" />
+       </intent-filter>
+   </activity>
+   <activity android:name=".MainActivity" android:exported="false" />
+   ```
+4. Background color (`#121212` default) apni app ni theme sathe match karo jethi flash na dekhay.
+
+Nayi banti har app ma have thi shruaat ma j SplashActivity (JK Store branding) ane JKCheck.java
+(upar) banne lagavi devu - pachi thi alag add karvani jarur na pade.
+
 ## Dhyan rakho
 - Android Studio / Godot se seedha chalao to (debug build) check nahi hota.
 - Pehle app ko JK Store me daalo, phir check wala version do. Warna user ke paas verify karne ki jagah nahi hogi.
