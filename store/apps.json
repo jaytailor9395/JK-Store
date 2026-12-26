@@ -205,8 +205,14 @@
    "category": "Games",
    "summary": "Drive, walk and work in the real streets of Surat",
    "description": "A 3D game on the real map of Utran, Amroli and Mota Varachha.\n\nGet out of the car and walk. Drive the train from the cab, the BRTS and city bus, a tractor, a JCB or the fire engine. Row a boat on the Tapi and catch fish.\n\nWork where Surat works: polish diamonds, match and deliver sarees, sow and harvest your own farm, put out fires, bring hot food for five stars, sell tickets at Utran station, run your own shop, stitch clothes at JAY TAILOR.\n\nGo inside the mall with its lift and escalator, the cinema, hospital, bank, gym and your own house. Keep a dog or a cat. Dance in a wedding procession. Play gilli danda, marbles, kabaddi, cricket and kites.\n\nPlay with a friend on the same Wi-Fi or hotspot, and compare scores in the Top 10.\n\n15 vehicles, your own number plate, a 20 chapter story with Bhavin and Mahesh Kaka, races, police chase and parking. Buy old vehicles, repair them and sell them.\n\nEnglish and Gujarati. No ads. Plays without internet.",
+   "tags": [
+    "long",
+    "solo",
+    "friends",
+    "offline"
+   ],
    "icon": "store/com.jk.cargame/icon.png?v=b42b2234",
-   "video": "store/com.jk.cargame/trailer.mp4",
+   "video": "store/com.jk.cargame/trailer.mp4?v=143ba6f6",
    "screenshots": [
     "store/com.jk.cargame/screenshots/1.jpg?v=0cb048bd",
     "store/com.jk.cargame/screenshots/2.jpg?v=8487503c",
@@ -245,7 +251,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.0/JK-Ludo.apk",
    "updated": "2026-12-25T19:03:35Z",
    "whatsNew": "First release of JK Ludo.\r\n- Original Ludo rules, and a Custom mode with 8 rules to turn on or off\r\n- Computer at Easy, Hard and Master level\r\n- 2 to 4 on one phone: choose a player, a computer or an empty seat for each colour\r\n- Rooms: send a 6 digit code and play on your own phones\r\n- Every game saves by itself, with backup and restore\r\n- 22 festival themes, own music and sounds\r\n- English and Gujarati",
-   "downloads": 1,
+   "downloads": 2,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -270,6 +276,12 @@
    "category": "Games",
    "summary": "Classic Ludo with friends or a smart computer",
    "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat. You can change it in the middle of a game.\n\nCreate a room, send the 6 digit code and play with friends on their own phones.\n\nCustom mode has 8 rules you can turn on, like must capture, no entry home without a capture, and blocks.\n\nEvery game saves by itself after each move, so you can come back to it later.\n\n22 festival themes through the year, own music and sounds.\n\nEnglish and Gujarati. No ads, no login. Only rooms need internet.",
+   "tags": [
+    "quick",
+    "friends",
+    "solo",
+    "offline"
+   ],
    "icon": "store/com.jk.ludo/icon.png?v=f29ebdbf",
    "screenshots": [
     "store/com.jk.ludo/screenshots/1.jpg?v=e2ff7a52",
@@ -308,7 +320,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.2/JK-Store.apk",
    "updated": "2026-12-25T18:34:40Z",
    "whatsNew": "- Trailer have app na page par j chale\r\n- Wi-Fi par jate chalu, awaaz vagar\r\n- Awaaz, aagal-pachhal ane full screen button\r\n- Settings ma trailer jate chalu ke bandh",
-   "downloads": 33,
+   "downloads": 34,
    "history": [
     {
      "package": "com.jk.store",
@@ -428,5 +440,8 @@
   "site": ""
  },
  "festivals": [],
- "broadcast": []
+ "broadcast": [],
+ "stories": [],
+ "soon": [],
+ "vote": {}
 }
