@@ -482,7 +482,7 @@
   },
   {
    "package": "com.jk.player",
-   "name": "JK Player",
+   "label": "JK Player",
    "versionCode": 9,
    "versionName": "1.0.7",
    "minSdk": 24,
@@ -493,7 +493,7 @@
    ],
    "size": 3865009,
    "sha256": "72526b87324f370cac1663aa755d7ff57151a04bc6fa676fabcb865cce487050",
-   "label": "JK Player",
+   "name": "JK Player",
    "assetId": 945965238,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-player-1.0.7/JK-Player.apk",
    "updated": "2026-12-26T11:02:13Z",
@@ -684,9 +684,9 @@
   },
   {
    "package": "com.jk.store",
-   "label": "JK Store",
-   "versionCode": 5,
-   "versionName": "1.0.4",
+   "name": "JK Store",
+   "versionCode": 6,
+   "versionName": "1.0.5",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -702,15 +702,42 @@
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
    ],
-   "size": 507926,
-   "sha256": "00a263446c4b2fd2ebfa48dec1974328c87bf2b277903ab77000593262d77145",
-   "name": "JK Store",
-   "assetId": 945538279,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.4/JK-Store.apk",
-   "updated": "2026-12-26T09:21:02Z",
-   "whatsNew": "- Install popup ab ek hi baar\r\n- Parse package ki gadbad theek\r\n- Badi apps ka download zyada tez\r\n- Cancel karne par dobara download nahi",
+   "size": 594842,
+   "sha256": "2b9c513c8c0dd9a818990b121feda30fb00a2fda842da8f60a15fd391c34220d",
+   "label": "JK Store",
+   "assetId": 946018190,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.5/JK-Store.apk",
+   "updated": "2026-12-26T11:14:43Z",
+   "whatsNew": "- Naya icon\r\n- Naya splash: apps bag me girti hain\r\n- Terms aur Privacy ke poore page, bina internet bhi\r\n- Android 13+ par themed icon",
    "downloads": 85,
    "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "- Naya icon\r\n- Naya splash: apps bag me girti hain\r\n- Terms aur Privacy ke poore page, bina internet bhi\r\n- Android 13+ par themed icon",
+     "updated": "2026-12-26T11:14:43Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.5/JK-Store.apk",
+     "assetId": 946018190,
+     "versionCode": 6,
+     "versionName": "1.0.5",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 594842,
+     "sha256": "2b9c513c8c0dd9a818990b121feda30fb00a2fda842da8f60a15fd391c34220d"
+    },
     {
      "package": "com.jk.store",
      "label": "JK Store",
@@ -849,7 +876,7 @@
    "category": "Tools",
    "summary": "JK ki saari apps ek jagah",
    "description": "JK ki saari apps aur games ek jagah se install aur update karo.\n\nDownload roko aur wahin se aage badhao, raat ko lagao, ya sirf badla hua hissa laao. Har file install se pehle jaanchi jaati hai.\n\nTahevar par app khud sajti hai. Roz ki streak, scratch card, JK Catch khel aur JK Rewind bhi hai.\n\nHinglish, English, Hindi aur Gujarati. Koi ad nahi, login nahi.",
-   "icon": "store/com.jk.store/icon.png?v=a8b10747",
+   "icon": "store/com.jk.store/icon-from-6.png?v=471ea047",
    "video": "store/com.jk.store/trailer.mp4?v=852f4f8b",
    "screenshots": [
     "store/com.jk.store/screenshots/1.jpg?v=392fbb09",
@@ -860,7 +887,7 @@
     "store/com.jk.store/screenshots/6.jpg?v=8179ccf5",
     "store/com.jk.store/screenshots/7.jpg?v=cfd159d6"
    ],
-   "deltaKey": "29789a570563-00a263446c4b"
+   "deltaKey": "00a263446c4b-2b9c513c8c0d"
   }
  ],
  "banners": [],
