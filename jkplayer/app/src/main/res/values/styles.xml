@@ -1,0 +1,9 @@
+<resources>
+    <style name="JK" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#FF6B4A</item>
+        <item name="android:colorPrimaryDark">#14100F</item>
+        <item name="android:windowBackground">#14100F</item>
+        <item name="android:colorButtonNormal">#C8321A</item>
+        <item name="android:navigationBarColor">#14100F</item>
+    </style>
+</resources>

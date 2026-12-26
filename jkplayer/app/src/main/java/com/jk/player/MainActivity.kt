@@ -36,8 +36,16 @@ class MainActivity : GuardedActivity() {
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
+            setPadding(32, 32, 32, 0)
+            addView(TextView(this@MainActivity).apply { text = "JK Player"; textSize = 30f; setTextColor(0xFFFFFFFF.toInt()); setPadding(16, 24, 16, 24) })
             addView(add)
+            val empty = TextView(this@MainActivity).apply {
+                text = "Haju koi playlist nathi.\nUpar nu button dabavi ne naam ane link umero."
+                textSize = 16f; gravity = android.view.Gravity.CENTER; alpha = 0.7f
+            }
+            addView(empty, LinearLayout.LayoutParams(-1, 0, 1f))
             addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
+            list.emptyView = empty
         })
     }
 
