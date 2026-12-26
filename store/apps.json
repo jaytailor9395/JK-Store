@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 24,
+   "downloads": 26,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -349,16 +349,18 @@
     "offline"
    ],
    "icon": "store/com.jk.cargame/icon.png?v=ec3d8694",
-   "video": "store/com.jk.cargame/trailer.mp4?v=dbd30e44",
+   "video": "store/com.jk.cargame/trailer.mp4?v=0cd51db6",
    "screenshots": [
-    "store/com.jk.cargame/screenshots/1.jpg?v=0cb048bd",
-    "store/com.jk.cargame/screenshots/2.jpg?v=d60f203d",
-    "store/com.jk.cargame/screenshots/3.jpg?v=42130fd2",
-    "store/com.jk.cargame/screenshots/4.jpg?v=8487503c",
-    "store/com.jk.cargame/screenshots/5.jpg?v=a70c6383",
-    "store/com.jk.cargame/screenshots/6.jpg?v=52c58a0f",
-    "store/com.jk.cargame/screenshots/7.jpg?v=b88b326b",
-    "store/com.jk.cargame/screenshots/8.jpg?v=010d277d"
+    "store/com.jk.cargame/screenshots/01.jpg?v=8abb8187",
+    "store/com.jk.cargame/screenshots/02.jpg?v=aad7322a",
+    "store/com.jk.cargame/screenshots/03.jpg?v=b8aaf8ba",
+    "store/com.jk.cargame/screenshots/04.jpg?v=3244eaed",
+    "store/com.jk.cargame/screenshots/05.jpg?v=a1f90feb",
+    "store/com.jk.cargame/screenshots/06.jpg?v=1a12644d",
+    "store/com.jk.cargame/screenshots/07.jpg?v=c11fe05d",
+    "store/com.jk.cargame/screenshots/08.jpg?v=d1799fb2",
+    "store/com.jk.cargame/screenshots/09.jpg?v=f07ebdd4",
+    "store/com.jk.cargame/screenshots/10.jpg?v=43050ac7"
    ],
    "deltaKey": "18f074c1f777-96f5ccfcf699",
    "deltas": [
@@ -388,7 +390,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
    "updated": "2026-12-26T10:17:18Z",
    "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
-   "downloads": 29,
+   "downloads": 31,
    "history": [
     {
      "package": "com.jk.ludo",
