@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 39,
+   "downloads": 43,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -115,7 +115,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.9/JK-Car-Game.apk",
    "updated": "2026-12-26T10:29:07Z",
    "whatsNew": "New start screen, new icon and clear pages.\r\n\r\n- New icon in the final JK Store style\r\n- Start screen: sunset over Utran, the road and the car, then straight into the menu\r\n- The city now loads behind the start screen\r\n- Terms & Conditions, Privacy Policy and Credits, in English and Gujarati, also without internet\r\n- The same pages are in Settings and About\r\n- The what is new message no longer disappears by itself\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are. No real money anywhere in the game.",
-   "downloads": 120,
+   "downloads": 126,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -390,7 +390,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.2/JK-Ludo-1.0.2.apk",
    "updated": "2026-12-26T10:17:18Z",
    "whatsNew": "What is new in 1.0.2\r\n\r\n- New icon\r\n- New opening scene: the icon opens into the Ludo board\r\n- Terms & Conditions and Privacy Policy inside the game, also without internet\r\n- Better home screen on small phones\r\n- Your saved games stay",
-   "downloads": 45,
+   "downloads": 49,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -450,7 +450,7 @@
    "developer": "JK",
    "category": "Games",
    "summary": "Classic Ludo with friends or a smart computer",
-   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat. You can change it in the middle of a game.\n\nCreate a room, send the 6 digit code and play with friends on their own phones.\n\nCustom mode has 24 rules you can turn on: two dice, teams of two, timed games, magic squares, capturing backwards, tokens that walk in pairs and more.\n\nEvery game saves by itself after each move, so you can come back to it later.\n\n22 festival themes through the year, own music and sounds.\n\nEnglish and Gujarati. No ads, no login. Only rooms need internet.",
+   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level, slow or fast. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nCaptures come alive: tokens smash, push and spin, with slow motion when one is caught close to home. Winners stand on a podium with a summary of the match.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat.\n\nCreate a room, send the 6 digit code and play on your own phones. Chat with ready messages or write your own, and mute anyone. Room messages pass through public servers, so do not share private details.\n\nLearn by watching: every rule has its own moving demo. Custom mode has 24 rules you can turn on: two dice, teams of two, timed games, magic squares, capturing backwards and more.\n\nPause and resume any game. Press and hold a token to see where it will land. 24 pictures, 4 board designs, a big board view and shapes on the tokens.\n\nEvery game saves by itself after each move. 22 festival themes through the year, own music and sounds.\n\nEnglish, Gujarati and Hindi. No ads, no login. Only rooms need internet.",
    "tags": [
     "quick",
     "friends",
@@ -458,17 +458,17 @@
     "offline"
    ],
    "icon": "store/com.jk.ludo/icon.png?v=2d017a60",
-   "video": "store/com.jk.ludo/trailer.mp4?v=63133eba",
+   "video": "store/com.jk.ludo/trailer.mp4?v=3aefa3e5",
    "screenshots": [
     "store/com.jk.ludo/screenshots/1.jpg?v=509c1c28",
     "store/com.jk.ludo/screenshots/2.jpg?v=e2ff7a52",
-    "store/com.jk.ludo/screenshots/3.jpg?v=8383133a",
-    "store/com.jk.ludo/screenshots/4.jpg?v=18c2f230",
-    "store/com.jk.ludo/screenshots/5.jpg?v=17498781",
-    "store/com.jk.ludo/screenshots/6.jpg?v=e743b0b4",
-    "store/com.jk.ludo/screenshots/7.jpg?v=0d6a7b33",
+    "store/com.jk.ludo/screenshots/3.jpg?v=95d261b9",
+    "store/com.jk.ludo/screenshots/4.jpg?v=347e8553",
+    "store/com.jk.ludo/screenshots/5.jpg?v=41d36453",
+    "store/com.jk.ludo/screenshots/6.jpg?v=de14db43",
+    "store/com.jk.ludo/screenshots/7.jpg?v=3af29f0d",
     "store/com.jk.ludo/screenshots/8.jpg?v=ae995e5c",
-    "store/com.jk.ludo/screenshots/9.jpg?v=42e97b07"
+    "store/com.jk.ludo/screenshots/9.jpg?v=24c0bba6"
    ],
    "deltaKey": "4d467c83a544-18b0f5632dd3",
    "deltas": [
@@ -507,7 +507,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.6/JK-Store.apk",
    "updated": "2026-12-26T13:25:36Z",
    "whatsNew": "- Continue ke baad seedha home, onboarding aur tour nahi\r\n- Phone ke button aur app ke tab ab alag aur saaf\r\n- Namaste, gol nishan, Reels, Game Zone, Mood ab Settings se on karo",
-   "downloads": 98,
+   "downloads": 107,
    "history": [
     {
      "package": "com.jk.store",
