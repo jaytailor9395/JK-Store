@@ -220,6 +220,10 @@ abstract class BaseActivity extends Activity {
             if (id == R.color.surface) return 0xFF14110F;
             if (id == R.color.line) return 0xFF2A2522;
         }
+        if (look == 0 || id != R.color.accent && id != R.color.accent_soft && id != R.color.on_accent && id != R.color.brand) { // chuna hua rang patch se nahi badalta
+            int was = getColor(id);
+            return Patch.color(this, id, was);
+        }
         if (id == R.color.accent) id = ACCENTS[look];
         else if (id == R.color.accent_soft) id = SOFTS[look];
         else if (id == R.color.on_accent) id = ONS[look];
@@ -503,7 +507,7 @@ abstract class BaseActivity extends Activity {
 
     /** Halka sa vibration; Settings se band ho sakta hai. */
     void buzz(View v) {
-        if (prefs().getBoolean("buzz", true)) v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+        if (Patch.on(this, "buzz", true)) v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
     }
 
     /** Install ya update poora: button ki jagah se khushi. */

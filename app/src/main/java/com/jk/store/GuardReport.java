@@ -69,7 +69,7 @@ final class GuardReport {
         Guard.Past p = past.get(0);
         int sec = Guard.security(all), health = Guard.health(all);
         r.text("Security & App Health Report", 22, 0xFF1D1917, true, 0, 4);
-        r.text("JK Store " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")   " + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + "\nScan: " + p.name + "   " + when(p.time), 10.5f, 0xFF6B625D, false, 0, 12);
+        r.text("JK Store " + Patch.version() + " (" + BuildConfig.VERSION_CODE + ")   " + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + "\nScan: " + p.name + "   " + when(p.time), 10.5f, 0xFF6B625D, false, 0, 12);
         r.text("Security Score: " + score(sec) + "        App Health Score: " + score(health) + (health < 0 ? "" : "  " + Guard.grade(health)), 14, 0xFF1D1917, true, 0, 6);
         StringBuilder h = new StringBuilder();
         for (String g : Guard.HEALTHS) { int s = Guard.health(all, g); h.append(g).append(": ").append(s < 0 ? Guard.SKIP : s + " " + Guard.grade(s)).append("     "); }

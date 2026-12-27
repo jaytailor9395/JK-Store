@@ -22,7 +22,7 @@ final class Glass extends Drawable {
         this.me = me;
         this.behind = behind;
         this.top = top;
-        on = a.prefs().getBoolean("glass", true);
+        on = Patch.on(a, "glass", true);
         bg = a.col(R.color.bg);
         line = a.col(R.color.line);
         d = a.getResources().getDisplayMetrics().density;

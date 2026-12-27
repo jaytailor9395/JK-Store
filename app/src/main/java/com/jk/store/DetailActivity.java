@@ -32,7 +32,7 @@ public final class DetailActivity extends BaseActivity {
         if (film == null || seat == null || !seat.isAttachedToWindow() || seat.getHeight() == 0) return;
         android.graphics.Rect r = new android.graphics.Rect();
         boolean see = seat.getGlobalVisibleRect(r) && r.height() > 0;
-        if (!mini && !see && film.wanted() && prefs().getBoolean("mini", true)) dock(true);
+        if (!mini && !see && film.wanted() && Patch.on(this, "mini", true)) dock(true);
         else if (mini && see && r.height() * 2 > seat.getHeight()) dock(false);
     }
 
@@ -87,7 +87,7 @@ public final class DetailActivity extends BaseActivity {
 
     /** Page upar se app ke icon ke rang me halka rangeen. */
     private void paint(App a) {
-        if (tone != 0 || !prefs().getBoolean("tone", true)) return;
+        if (tone != 0 || !Patch.on(this, "tone", true)) return;
         Images.tone(this, a.icon, t -> {
             if (isDestroyed()) return;
             tone = t;

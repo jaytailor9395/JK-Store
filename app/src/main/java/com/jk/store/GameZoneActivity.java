@@ -143,7 +143,7 @@ public final class GameZoneActivity extends PageActivity {
             c.addView(r, lp(MATCH, WRAP, 0, 0, 5, 0, 5));
         }
         Switch s = new Switch(this);
-        s.setChecked(prefs().getBoolean("rest", true));
+        s.setChecked(Patch.on(this, "rest", true));
         tint(s);
         s.setOnCheckedChangeListener((v, on) -> prefs().edit().putBoolean("rest", on).apply());
         setting("Aaram ki yaad", "1 ghanta lagataar khelne par", s, null);

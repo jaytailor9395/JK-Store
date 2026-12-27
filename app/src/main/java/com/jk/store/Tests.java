@@ -112,6 +112,15 @@ final class Tests {
             need(x.toString().equals(CERT), "Ye APK JK ki key se nahi bani");
             return "Asli hai";
         });
+        auto("patch", g, "Patch ki suraksha", c -> {
+            JSONObject d = new JSONObject("{\"app\":\"com.jk.store\",\"code\":1,\"patch\":1,\"off\":[\"z_mood\",\"lock\"]}");
+            Patch p = Patch.parse(d, 1);
+            need(p.n == 1 && p.off.contains("z_mood") && !p.off.contains("lock"), "Patch galat padha");
+            boolean fake = false;
+            try { Patch.read(c, new JSONObject().put("data", d.toString()).put("sig", android.util.Base64.encodeToString(new byte[256], android.util.Base64.NO_WRAP)), 1); fake = true; } catch (Exception ok) { /* yahi chahiye */ }
+            need(!fake, "Bina sign wala patch lag gaya");
+            return Patch.now.n > 0 ? "Patch " + Patch.now.n + " laga hai" : "Nakli patch ruka";
+        });
         auto("fest", g, "Tahevar ki tareekhein 2031 tak", c -> {
             for (int y = 2027; y <= 2031; y++) for (int id = 0; id < Fest.ID.length; id++) {
                 boolean ok = false;
@@ -317,7 +326,7 @@ final class Tests {
             if (!note(c, t.id).isEmpty()) b.append(" (").append(note(c, t.id)).append(')');
             b.append("\n");
         }
-        return "JK Store " + BuildConfig.VERSION_NAME + " ki test report\n" + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL + ", Android " + android.os.Build.VERSION.RELEASE
+        return "JK Store " + Patch.version() + " ki test report\n" + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL + ", Android " + android.os.Build.VERSION.RELEASE
                 + String.format(Locale.US, "\nPass %d, Fail %d, Chhoda %d, Baaki %d\n", n[PASS], n[FAIL], n[SKIP], n[NEW]) + b;
     }
 

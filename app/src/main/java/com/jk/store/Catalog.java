@@ -92,6 +92,8 @@ final class Catalog {
         byte[] b = get(BuildConfig.BASE_URL + (BuildConfig.DEBUG ? UpdateJob.prefs(c).getString("test_list", BuildConfig.LIST) : BuildConfig.LIST));
         List<App> raw = parse(b), list = sift(c, raw);
         all = raw;
+        String test = BuildConfig.DEBUG ? UpdateJob.prefs(c).getString("test_patch", "") : "";
+        Patch.take(c, test.isEmpty() ? new JSONObject(new String(b, "UTF-8")).optJSONArray("patches") : new JSONArray(test));
         Diary.note("LIST", list.size() + " apps aayi");
         try (FileOutputStream out = new FileOutputStream(file(c))) { out.write(b); }
         return list;

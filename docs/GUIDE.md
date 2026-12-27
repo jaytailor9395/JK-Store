@@ -31,6 +31,9 @@ Permission, size aur version history APK se khud aati hai.
 ## Beta version
 Release banate waqt **Set as a pre-release** par tick karo. Wo version sirf unhe dikhega jinhone Settings > Updates me "Beta tester club" on kiya hai. Baad me tick hata doge to sabko milega.
 
+## JK Store ka patch
+Chhota sudhar bina naye APK ke: `docs/PATCH.md` dekho.
+
 ## Chhota update
 Naya version aate hi store khud dekhta hai ki purane se kitna badla. Kam badla ho to `store/<package>/delta/` me chhoti file banti hai aur users ka data bachta hai. Tumhe kuch nahi karna.
 

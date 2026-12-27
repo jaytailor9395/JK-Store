@@ -139,7 +139,7 @@ public final class InfoActivity extends PageActivity {
 
         LinearLayout app = card();
         head(app, "App ki jaankari");
-        pair(app, "Version", BuildConfig.VERSION_NAME);
+        pair(app, "Version", Patch.version());
         pair(app, "Build", String.valueOf(BuildConfig.VERSION_CODE));
         pair(app, "Package", getPackageName());
         pair(app, "Chalti hai", "Android 7+");
@@ -270,6 +270,11 @@ public final class InfoActivity extends PageActivity {
     // ---------------------------------------------------------------- what's new
 
     private void news() {
+        if (!Patch.news().isEmpty()) {
+            LinearLayout c = card();
+            c.addView(text("Patch " + Patch.now.n, 20, R.color.ink, true));
+            for (String[] v : Patch.news()) dot(c, v[Lang.now()].isEmpty() ? v[0] : v[Lang.now()]);
+        }
         for (String[] v : CHANGES) {
             LinearLayout c = card();
             LinearLayout top = row();
@@ -281,15 +286,17 @@ public final class InfoActivity extends PageActivity {
                 top.addView(t);
             }
             c.addView(top);
-            for (int i = 1; i < v.length; i++) {
-                LinearLayout r = row();
-                View dot = new View(this);
-                dot.setBackground(circle(col(R.color.accent)));
-                r.addView(dot, dp(7), dp(7));
-                r.addView(text(v[i], 15, R.color.ink, false), lp(0, WRAP, 1, 12, 0, 0, 0));
-                c.addView(r, lp(MATCH, WRAP, 0, 0, 11, 0, 0));
-            }
+            for (int i = 1; i < v.length; i++) dot(c, v[i]);
         }
+    }
+
+    private void dot(LinearLayout c, String s) {
+        LinearLayout r = row();
+        View dot = new View(this);
+        dot.setBackground(circle(col(R.color.accent)));
+        r.addView(dot, dp(7), dp(7));
+        r.addView(text(s, 15, R.color.ink, false), lp(0, WRAP, 1, 12, 0, 0, 0));
+        c.addView(r, lp(MATCH, WRAP, 0, 0, 11, 0, 0));
     }
 
     // ---------------------------------------------------------------- report
@@ -357,7 +364,7 @@ public final class InfoActivity extends PageActivity {
     }
 
     private String device() {
-        return "JK Store " + BuildConfig.VERSION_NAME + ", Android " + Build.VERSION.RELEASE + ", " + Build.MANUFACTURER + " " + Build.MODEL;
+        return "JK Store " + Patch.version() + ", Android " + Build.VERSION.RELEASE + ", " + Build.MANUFACTURER + " " + Build.MODEL;
     }
 
     private void send(String t) {

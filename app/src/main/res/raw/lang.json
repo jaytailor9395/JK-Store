@@ -5558,5 +5558,40 @@
 "Its own card on Home and My apps, and when you hold the icon",
 "Home और My apps पर अलग कार्ड, आइकन दबाए रखने पर भी",
 "Home અને My apps પર અલગ કાર્ડ, આઇકન દબાવી રાખો ત્યારે પણ"
+],
+"Patch": [
+"Patch",
+"पैच",
+"પેચ"
+],
+"JK Store khud": [
+"JK Store itself",
+"JK Store खुद",
+"JK Store પોતે"
+],
+"Laga hua hai. Chhote sudhar bina install ke aate hain.": [
+"Applied. Small fixes arrive without installing.",
+"लगा हुआ है। छोटे सुधार बिना इंस्टॉल के आते हैं।",
+"લાગેલો છે. નાના સુધારા ઇન્સ્ટોલ વગર આવે છે."
+],
+"Abhi koi nahi. Chhote sudhar bina install ke aate hain.": [
+"None yet. Small fixes arrive without installing.",
+"अभी कोई नहीं। छोटे सुधार बिना इंस्टॉल के आते हैं।",
+"હમણાં કોઈ નથી. નાના સુધારા ઇન્સ્ટોલ વગર આવે છે."
+],
+"Sudhar chal raha hai, thode din band": [
+"Being fixed, off for a few days",
+"सुधार चल रहा है, कुछ दिन बंद",
+"સુધારો ચાલે છે, થોડા દિવસ બંધ"
+],
+"Patch %d lag gaya": [
+"Patch %d applied",
+"पैच %d लग गया",
+"પેચ %d લાગી ગયો"
+],
+"Patch ki suraksha": [
+"Patch safety",
+"पैच की सुरक्षा",
+"પેચની સુરક્ષા"
 ]
 }

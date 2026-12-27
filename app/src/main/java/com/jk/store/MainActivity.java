@@ -68,6 +68,8 @@ public final class MainActivity extends BaseActivity {
     private Festive.Air air;
     private Tilt tilt;
     private int taps;
+    private final int patch = Patch.now.n; // jis patch ke saath ye page bana
+    private boolean waiting;
 
     @Override protected void onPause() { super.onPause(); tilt.off(); }
 
@@ -325,10 +327,10 @@ public final class MainActivity extends BaseActivity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (prefs().getBoolean("tilt", true) && Compat.animationsOn()) tilt.on();
+        if (Patch.on(this, "tilt", true) && Compat.animationsOn()) tilt.on();
         if (System.currentTimeMillis() - lastRefresh > 60000) refresh();
         if (intro != null) { intro.resume(); return; } // Terms ya Privacy padh kar wapas
-        if (festMoved()) return;
+        if (festMoved() || patched()) return;
         if (wantSplash) { wantSplash = false; body.post(this::replaySplash); }
         if (wantTour) { wantTour = false; replayTour(); }
         Compat.shortcuts(this);
@@ -357,7 +359,7 @@ public final class MainActivity extends BaseActivity {
             if (!ok && Catalog.apps.isEmpty()) body.postDelayed(() -> { if (!isDestroyed() && visible() && !loading && Catalog.apps.isEmpty()) refresh(); }, 8000); // pehli baar internet der se aaya
             body.done();
             Ledger.visit(this);
-            if (festMoved()) return;
+            if (festMoved() || patched()) return;
             render();
             jump();
             popup();
@@ -371,6 +373,18 @@ public final class MainActivity extends BaseActivity {
             body.postDelayed(this::festMoved, 1500);
             return false;
         }
+        recreate();
+        return true;
+    }
+
+    /** Naya patch aaya: home naye shabd aur rang me. Animation ya kisi khule page ke beech me nahi. */
+    private boolean patched() {
+        if (isDestroyed() || Patch.now.n == patch) return false;
+        if (busy || tour != null || cover != null || !hasWindowFocus() || search.length() > 0) {
+            if (!waiting) { waiting = true; body.postDelayed(() -> { waiting = false; if (visible()) patched(); }, 1500); }
+            return false;
+        }
+        Installer.toast(getApplicationContext(), Lang.f("Patch %d lag gaya", Patch.now.n));
         recreate();
         return true;
     }
@@ -715,7 +729,7 @@ public final class MainActivity extends BaseActivity {
     }
 
     private void forYou() {
-        if (!prefs().getBoolean("suggest", true)) return;
+        if (!Patch.on(this, "suggest", true)) return;
         List<App> l = Habit.forYou(this);
         if (l.isEmpty()) return;
         heading("Tumhare liye");
@@ -739,7 +753,7 @@ public final class MainActivity extends BaseActivity {
     }
 
     /** Home ke upar ke hisse shuru me band: Settings > Dikhawat > Home par kya dikhe. */
-    private boolean shows(String key) { return prefs().getBoolean(key, false); }
+    private boolean shows(String key) { return Patch.on(this, key, false); }
 
     /** Reels, Game Zone, mood… ek line me. */
     private void zones() {
@@ -835,7 +849,7 @@ public final class MainActivity extends BaseActivity {
             }
             hs.addView(r);
             list.addView(hs);
-            if (prefs().getBoolean("z_check", true)) checkCard(22, 0);
+            if (Patch.on(this, "z_check", true)) checkCard(22, 0);
             App day = Shelf.today();
             if (day != null) list.addView(spotlight(day, "Aaj ki app", Shelf.tone(day.category)), lp(MATCH, WRAP, 0, 20, 24, 20, 0));
             topTen();
