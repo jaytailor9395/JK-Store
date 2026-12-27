@@ -396,9 +396,9 @@
   },
   {
    "package": "com.jk.cricket",
-   "label": "JK Cricket",
-   "versionCode": 1,
-   "versionName": "1.0.0",
+   "name": "JK Cricket",
+   "versionCode": 2,
+   "versionName": "1.0.1",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -407,14 +407,33 @@
     "android.permission.VIBRATE"
    ],
    "size": 3119664,
-   "sha256": "142fbfdce13a4a773c84b6ae3862d8059699aa8004a9b64efb59719a839f5643",
-   "name": "JK Cricket",
-   "assetId": 947835608,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.0/JK-Cricket.apk",
-   "updated": "2026-12-26T17:57:22Z",
-   "whatsNew": "JK Cricket 1.0.0, first version\r\n\r\n- 3 streets: Govind Park Utran, Maroli and Sunrise\r\n- Cheater Jay, Asli Don and Alarm Alpesh\r\n- Swipe to bat, and bowl fast, slow or spin\r\n- Try ball fights, broken windows, kaka and the dog\r\n- Win before it gets dark\r\n- 3 levels, 1, 2 or 5 overs, and practice\r\n- Challenge Code for friends\r\n- Gujarati voices with words on screen",
+   "sha256": "228247700adae06c7a52d708783f2ec2e3e8aeb72d38d20cbee59a09573dc614",
+   "label": "JK Cricket",
+   "assetId": 950297495,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.1/JK-Cricket.apk",
+   "updated": "2026-12-27T04:30:20Z",
+   "whatsNew": "JK Cricket 1.0.1\r\n\r\n- New patches go on by themselves when you open the game\r\n- A match is never cut by a patch\r\n- A bad patch is removed by itself",
    "downloads": 4,
    "history": [
+    {
+     "package": "com.jk.cricket",
+     "label": "JK Cricket",
+     "whatsNew": "JK Cricket 1.0.1\r\n\r\n- New patches go on by themselves when you open the game\r\n- A match is never cut by a patch\r\n- A bad patch is removed by itself",
+     "updated": "2026-12-27T04:30:20Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.1/JK-Cricket.apk",
+     "assetId": 950297495,
+     "versionCode": 2,
+     "versionName": "1.0.1",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.INTERNET",
+      "android.permission.VIBRATE"
+     ],
+     "size": 3119664,
+     "sha256": "228247700adae06c7a52d708783f2ec2e3e8aeb72d38d20cbee59a09573dc614"
+    },
     {
      "package": "com.jk.cricket",
      "label": "JK Cricket",
@@ -458,6 +477,15 @@
     "store/com.jk.cricket/screenshots/08.jpg?v=110c8130",
     "store/com.jk.cricket/screenshots/09.jpg?v=b7164068",
     "store/com.jk.cricket/screenshots/10.jpg?v=5bbf3572"
+   ],
+   "deltaKey": "142fbfdce13a-228247700ada",
+   "deltas": [
+    {
+     "from": 1,
+     "fromSha": "142fbfdce13a4a773c84b6ae3862d8059699aa8004a9b64efb59719a839f5643",
+     "size": 255940,
+     "url": "store/com.jk.cricket/delta/142fbfdce13a-228247700ada.jkp"
+    }
    ]
   },
   {
