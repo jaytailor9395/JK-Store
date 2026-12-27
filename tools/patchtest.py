@@ -12,7 +12,9 @@ if "again" in sys.argv:
     adb("wait-for-device")
     adb("uninstall", PKG)
 if not os.path.exists("/tmp/debug.p12"):  # test APK jis key se bani, patch bhi usi se
-    subprocess.run(["keytool", "-importkeystore", "-srckeystore", os.path.expanduser("~/.android/debug.keystore"), "-srcstorepass", "android",
+    home_ = os.path.expanduser("~")
+    where = next(p for p in (f"{os.environ.get('ANDROID_USER_HOME', '')}/debug.keystore", f"{os.environ.get('XDG_CONFIG_HOME', home_ + '/.config')}/.android/debug.keystore", f"{home_}/.android/debug.keystore") if os.path.exists(p))
+    subprocess.run(["keytool", "-importkeystore", "-srckeystore", where, "-srcstorepass", "android",
                     "-destkeystore", "/tmp/debug.p12", "-deststoretype", "PKCS12", "-deststorepass", "android"], check=True)
 print(adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk").stdout.decode())
 adb("logcat", "-c")
