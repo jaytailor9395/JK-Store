@@ -396,7 +396,7 @@
   },
   {
    "package": "com.jk.cricket",
-   "name": "JK Cricket",
+   "label": "JK Cricket",
    "versionCode": 2,
    "versionName": "1.0.1",
    "minSdk": 24,
@@ -408,12 +408,12 @@
    ],
    "size": 3119664,
    "sha256": "228247700adae06c7a52d708783f2ec2e3e8aeb72d38d20cbee59a09573dc614",
-   "label": "JK Cricket",
+   "name": "JK Cricket",
    "assetId": 950297495,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.1/JK-Cricket.apk",
    "updated": "2026-12-27T04:30:20Z",
    "whatsNew": "JK Cricket 1.0.1\r\n\r\n- New patches go on by themselves when you open the game\r\n- A match is never cut by a patch\r\n- A bad patch is removed by itself",
-   "downloads": 4,
+   "downloads": 8,
    "history": [
     {
      "package": "com.jk.cricket",
@@ -457,7 +457,7 @@
    "developer": "JK",
    "category": "Games",
    "summary": "Street cricket in the lanes of Surat, before it gets dark",
-   "description": "Gully cricket the way it is played in Surat. Win before it gets dark.\n\nYour swipe is the bat: its direction and timing decide the shot. Play it off the wall, over the roofs or straight for six. Bowl too: fast, slow or spin.\n\nThree streets, three rivals. Govind Park, Utran has Cheater Jay, who calls your six a try ball. Argue and get your runs back. Maroli has Asli Don and his direct balls. Sunrise has Alarm Alpesh, who yawns, bowls slow and then suddenly fast.\n\nBreak a window and kaka comes running, so run. A dog can steal the ball. One bounce one hand is out. The sun goes down with every ball and the last one is played at dusk.\n\n3 levels, matches of 1, 2 or 5 overs, and a practice mode. Send a Challenge Code to a friend and see who scores more. Share your score as a photo.\n\nGujarati voices with the words on screen, own music and sounds, and Low, Medium and High graphics.\n\nThe game is in Gujarati. No ads, no login. Plays without internet. Online rooms with friends are not on yet and will come later.",
+   "description": "Gully cricket the way it is played in Surat. Win before it gets dark.\n\nYour swipe is the bat: its direction and timing decide the shot. Play it off the wall, over the roofs or straight for six. Bowl too: fast, slow or spin.\n\nThree streets, three rivals. Govind Park, Utran has Cheater Jay, who calls your six a try ball. Argue and get your runs back. Maroli has Asli Don and his direct balls. Sunrise has Alarm Alpesh, who yawns, bowls slow and then suddenly fast.\n\nBreak a window and kaka comes running, so run. A dog can steal the ball. One bounce one hand is out. The sun goes down with every ball and the last one is played at dusk.\n\n3 levels, matches of 1, 2 or 5 overs, and a practice mode. Send a Challenge Code to a friend and see who scores more. Share your score as a photo.\n\nGujarati, Hindi and English, with voices in all three and the words on screen. Own music and sounds, and Low, Medium and High graphics. No ads, no login. Plays without internet. Online rooms with friends are not on yet and will come later.",
    "tags": [
     "quick",
     "solo",
@@ -506,7 +506,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.5/JK-Ludo.apk",
    "updated": "2026-12-26T18:17:12Z",
    "whatsNew": "New in JK Ludo 1.0.5\r\n\r\n- Learn every rule step by step: without it, with it, then you try\r\n- Hold any token to see its shining path and what will happen there\r\n- New dice: 4 designs, glow, big number, shake them in your hand\r\n- Highlights: where tokens can stop, whom they can capture, the last move\r\n- Game time: when it started, when it finished, how long you played\r\n- A list of finished games\r\n\r\nSaved games stay.",
-   "downloads": 72,
+   "downloads": 74,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -677,7 +677,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
    "updated": "2026-12-26T16:36:05Z",
    "whatsNew": "JK Store 1.0.7\r\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\r\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\r\n- Home aur My apps par alag card, icon dabaye rakhne par bhi",
-   "downloads": 138,
+   "downloads": 139,
    "history": [
     {
      "package": "com.jk.store",
