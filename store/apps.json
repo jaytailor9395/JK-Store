@@ -413,7 +413,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.1/JK-Cricket.apk",
    "updated": "2026-12-27T04:30:20Z",
    "whatsNew": "JK Cricket 1.0.1\r\n\r\n- New patches go on by themselves when you open the game\r\n- A match is never cut by a patch\r\n- A bad patch is removed by itself",
-   "downloads": 9,
+   "downloads": 10,
    "history": [
     {
      "package": "com.jk.cricket",
@@ -506,7 +506,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.5/JK-Ludo.apk",
    "updated": "2026-12-26T18:17:12Z",
    "whatsNew": "New in JK Ludo 1.0.5\r\n\r\n- Learn every rule step by step: without it, with it, then you try\r\n- Hold any token to see its shining path and what will happen there\r\n- New dice: 4 designs, glow, big number, shake them in your hand\r\n- Highlights: where tokens can stop, whom they can capture, the last move\r\n- Game time: when it started, when it finished, how long you played\r\n- A list of finished games\r\n\r\nSaved games stay.",
-   "downloads": 80,
+   "downloads": 81,
    "history": [
     {
      "package": "com.jk.ludo",
