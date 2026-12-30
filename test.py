@@ -20,10 +20,7 @@ def hold(k,ms,n):
     p=S.Popen(['adb','shell',f'input swipe {int(J[k][0]*W)} {int(J[k][1]*H)} {int(J[k][0]*W)} {int(J[k][1]*H)} {ms}']); time.sleep(1.4); shot(n); p.wait(); time.sleep(1)
 def drag(n):
     for _ in range(n): sh(f'input swipe {W//2} {int(H*.8)} {W//2} {int(H*.3)} 350'); time.sleep(.5)
-print('M',inst('-i','com.jk.store','ludo.apk')); start(14); at('go',6); shot('01-on'); stop(); start(12); shot('02-on-again')
-t0=time.time()
-for i in range(16):
-    time.sleep(55); shot('w%02d'%i); print('WAIT',i,time.strftime('%H:%M:%S',time.gmtime()),flush=True)
-at('comp',3); shot('03-play'); stop(); start(12); shot('04-open')
+print('L',inst('-i','com.jk.store','ludo.apk')); start(14); at('go',12); shot('01-offer'); stop(); start(9); shot('02-on'); time.sleep(5); shot('03-home'); at('learn',3); drag(12); time.sleep(2); shot('04-list'); stop()
+start(12); at('comp',3); at('start',5); shot('05-game'); at('dice',4); shot('06-dice'); stop()
 print('PATCH',sh(f'run-as {P} ls files')[:200])
 log=adb('logcat','-d').stdout.decode(errors='replace'); L=log.splitlines(); print('LINE',[l[-160:] for l in L if 'JKLudo' in l][:12]); print('CRASH',[l for l in L if ('VerifyError' in l or 'ANR in com.jk' in l or ('Process: com.jk.ludo' in l))][:5]); print('JS',sorted({l.split('CONSOLE')[1][-190:] for l in L if 'CONSOLE' in l and 'android_asset' in l})[:10])
