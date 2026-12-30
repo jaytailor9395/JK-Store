@@ -19,15 +19,17 @@ Status: Step 1 real playable prototype is live and in active development
 - [x] MOVE button now real 3-touch volleyball sequence: BUMP → SET → SMASH (auto-advances per touch, resets on side change), both for JAY and the bot
 - [x] Point-stage freeze (movement locked on point/net-fault), score pop animation, match rules — first to 15 wins the set, WINS banner + tap-to-restart flow
 
+- [x] Slow-motion replay camera on point/net-fault — ball bounces in slow-mo with a close-up camera cut before score registers
+- [x] AI difficulty levels — Easy/Normal/Hard, toggle via ⚙ Settings panel (changes bot reaction speed + reach)
+
 ## 🔄 In Progress
 
-- [ ] DIVE button full animation+effect, AI difficulty levels, point-stage slow-motion replay (currently freeze only, no replay camera yet), Best of 3 sets, Lobby → player-select → Result screen, Settings menu
+- [ ] DIVE button full animation+effect, Best of 3 sets, Lobby → player-select → Result screen, more Settings toggles (controls on/off, camera, sensitivity)
 
 ## ⬜ Pending — Step 1 Core
 
-- [ ] Slow-motion replay camera on point (currently freeze+banner only)
-- [ ] AI difficulty levels, Best of 3 sets, custom point target
-- [ ] Lobby → Match → Result screen flow, player select, Settings menu (on/off toggles)
+- [ ] Best of 3 sets, custom point target
+- [ ] Lobby → Match → Result screen flow, player select
 
 ## ⬜ Pending — Step 2 (Local Room) / Step 3 (Online)
 
