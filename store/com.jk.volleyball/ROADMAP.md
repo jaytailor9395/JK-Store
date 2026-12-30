@@ -1,7 +1,7 @@
 # JK Volleyball — Roadmap & Feature List
 
 Govind Park Society, Utran | Gujarati + Hindi only
-Status: Step 1 real playable prototype is live and in active development
+Status: Step 1 core gameplay is COMPLETE and live — real playable prototype, full control/match loop
 
 ---
 
@@ -28,14 +28,13 @@ Status: Step 1 real playable prototype is live and in active development
 - [x] Lobby screen on load (JK VOLLEYBALL title, match format, PLAY button) and a proper Result screen on match end (winner, final sets + set score, PLAY AGAIN button) — replaces the old inline-banner-only flow
 
 - [x] Player select screen — choose any of the 14 roster players before PLAY; correct jersey color/number/name-tag reflects live in-game
+- [x] Settings panel complete: AI difficulty (Easy/Normal/Hard), camera distance (Near/Normal/Far), joystick sensitivity slider, DIVE button on/off toggle
+
+**Step 1 core is now feature-complete**: Lobby → Player Select → Play (joystick, real BUMP/SET/SMASH, SERVE, DIVE, bot AI with difficulty, slow-mo replay, Best-of-3 match rules, Settings) → Result screen → Play Again.
 
 ## 🔄 In Progress
 
-- [ ] Settings: joystick sensitivity, camera distance, DIVE button on/off toggles
-
-## ⬜ Pending — Step 1 Core
-
-- [ ] Settings: controls on/off, camera, sensitivity toggles
+- [ ] Playtesting / feel polish on the current Step 1 build before moving to Step 2
 
 ## ⬜ Pending — Step 2 (Local Room) / Step 3 (Online)
 
