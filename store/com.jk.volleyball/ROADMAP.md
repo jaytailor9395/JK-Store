@@ -2,8 +2,8 @@
 
 Govind Park Society, Utran | Gujarati + Hindi
 
-**Status, 31 Dec 2026:** test build 0.2.1, a native Android game (Godot 4.6, no WebView), about 90 MB. Full project: branch `jk-volleyball`.
-Out of 100 features: **17 done, 12 partly done, 71 not started.** Only Step 1 is playable, and it is not finished.
+**Status, 31 Dec 2026:** test build 0.3.0, a native Android game (Godot 4.6, no WebView), about 90 MB. Full project: branch `jk-volleyball`.
+Out of 100 features: **29 done, 5 partly done, 66 not started.** Only Step 1 is playable, and it is not finished.
 
 | Step | What | Status |
 |---|---|---|
@@ -26,14 +26,11 @@ The earlier WebView version is dropped: it was 1 vs 1, in English, and its SMASH
 ## 1️⃣ Finish Step 1 (next, in this order)
 
 - [ ] Fixes from the owner's phone test
-- [ ] Opposing team's supporters with flags
 - [ ] Road outside the gate, and real buildings once photos or video come
-- [ ] Triple block, roll shot, pancake
-- [ ] Custom points per set, joystick sensitivity
-- [ ] Match-point camera
-- [ ] Skippable first-time tutorial
 - [ ] Stamina, timeout, substitution
 - [ ] New APK in JK Store in place of the old one, with automatic patches kept separate from new versions
+
+Done in 0.3.0: supporters' flags, triple block, roll shot, pancake and sprawl, custom points, joystick and control options, match-point camera, new replay angles, weather, tutorial, ratings and votes. Also fixed: fast balls often slipped past a dive because of a one-frame timing error.
 
 ## 2️⃣ Same-WiFi room
 
@@ -54,7 +51,7 @@ The earlier WebView version is dropped: it was 1 vs 1, in English, and its SMASH
 
 ## 📋 100-Feature Master List
 
-✅ done: 17 | 🟡 partly: 12 | ⬜ not started: 71 (checked against test build 0.2.1, 31 Dec 2026)
+✅ done: 29 | 🟡 partly: 5 | ⬜ not started: 66 (checked against test build 0.3.0, 31 Dec 2026)
 
 ### 🎮 Core Game (1–25)
 1. ✅ Gujarati + Hindi only (player names stay in English letters, as given)
@@ -69,19 +66,19 @@ The earlier WebView version is dropped: it was 1 vs 1, in English, and its SMASH
 10. ⬜ Host controls who/how many play
 11. ✅ Joystick — momentum-based movement
 12. ✅ MOVE button — context Serve/Bump/Set/Smash
-13. 🟡 DIVE button — Dive/Pancake/Sprawl (dive only, no pancake or sprawl)
-14. 🟡 Settings — control on/off, camera, sensitivity (graphics, camera, sound, replay, vibration; no joystick sensitivity)
+13. ✅ DIVE button — Dive/Pancake/Sprawl (dive, one-hand pancake, sprawl)
+14. ✅ Settings — control on/off, camera, sensitivity (joystick on/off, speed and side, small button on/off, button size, timing ring, hints, camera, replay camera)
 15. ✅ Manual + Random position select
 16. ✅ Serve hold-charge + release
-17. 🟡 Timing-based hit (Perfect/Good/Miss) + shot variants (Tip, Roll shot, Power spike, Wipe) (timing, smash, tip and off-the-hands points work; no roll shot)
+17. ✅ Timing-based hit (Perfect/Good/Miss) + shot variants (Tip, Roll shot, Power spike, Wipe) (perfect/good/miss, smash, tip, roll shot, points off the block's hands)
 18. ✅ Real ball physics (gravity/arc, net collision)
 19. ✅ Automatic footwork/positioning (split-step, shuffle, approach-run)
-20. 🟡 Automatic blocking (single/double/triple) + rotation rules (rotation and 1 or 2 player blocks; no triple block)
+20. ✅ Automatic blocking (single/double/triple) + rotation rules (rotation; 1, 2 or 3 player blocks)
 21. ✅ AI difficulty: Easy/Medium/Hard
 22. ⬜ Stamina system
 23. ✅ Point-stage: freeze→slow-mo replay→banner→score count-up
-24. 🟡 Multi-angle replay + cinematic match-point camera (3 replay cameras; no special match-point camera)
-25. 🟡 Match rules: 25pts/set (win by 2), Best of 3, custom override (15 or 25 points, 1/3/5 sets, win by 2; no custom points)
+24. ✅ Multi-angle replay + cinematic match-point camera (7 replay angles, match-point close-up)
+25. ✅ Match rules: 25pts/set (win by 2), Best of 3, custom override (any number of points from 3 to 50, 1/3/5 sets, win by 2)
 
 ### 🌐 Modes & Atmosphere (26–35)
 26. ⬜ 2v2 Mini mode
@@ -91,8 +88,8 @@ The earlier WebView version is dropped: it was 1 vs 1, in English, and its SMASH
 30. ⬜ Weekend Bonus XP
 31. ⬜ Beat-Your-Best
 32. ⬜ Society League/Tournament bracket
-33. 🟡 Crowd/bhid — shout, flags, random name-call (crowd shouts and calls players by name; no flags)
-34. 🟡 Day/night + weather variation + dynamic crowd scaling (day, evening, night; no weather)
+33. ✅ Crowd/bhid — shout, flags, random name-call (crowd shouts and calls players by name; both teams' supporters wave flags)
+34. ✅ Day/night + weather variation + dynamic crowd scaling (day, evening, night; clear, cloud, rain, fog, wind; crowd grows during the match)
 35. ⬜ Voice chat (mic) multiplayer
 
 ### ✨ Premium / Customization (36–45)
@@ -117,9 +114,9 @@ The earlier WebView version is dropped: it was 1 vs 1, in English, and its SMASH
 ### 🧩 Quality of Life (51–57)
 51. ⬜ Training/Practice Drills (serve accuracy, smash target)
 52. ⬜ Spectator Mode
-53. ⬜ Accessibility (button size, left/right joystick swap, colorblind mode)
+53. 🟡 Accessibility (button size, left/right joystick swap, colorblind mode) (button size and joystick side; no colour-blind mode)
 54. ✅ Offline Support (practice vs computer works without internet)
-55. 🟡 First-time Tutorial (skippable) (short hints during play only)
+55. ✅ First-time Tutorial (skippable) (8 lessons, can be skipped or repeated)
 56. ⬜ Push Notifications (friend challenge, tournament reminder)
 57. ✅ Quick Language Toggle (Gujarati ↔ Hindi) (in Settings)
 
@@ -154,12 +151,12 @@ The earlier WebView version is dropped: it was 1 vs 1, in English, and its SMASH
 
 ### 📺 DRS / Broadcast System (83–90)
 83. ⬜ DRS/Review System (in/out, net-touch, foot-fault review)
-84. 🟡 Multi-Camera Replay Angles (Hero-cam, Spider-cam, 360°, Line-cam) (3 replay angles only)
-85. ⬜ Slow-motion Line-Call Replay (frame-by-frame zoom)
+84. ✅ Multi-Camera Replay Angles (Hero-cam, Spider-cam, 360°, Line-cam) (corner, top, circling, line, player, net, back; can be changed during a replay)
+85. 🟡 Slow-motion Line-Call Replay (frame-by-frame zoom) (slow line camera on close balls; no frame-by-frame zoom)
 86. ⬜ Ball-Tracking Graphic (Hawk-Eye style, trajectory + landing marker)
 87. ⬜ Limited Reviews (per team, per set)
-88. ⬜ "IN"/"OUT"/"Umpire's Call" Verdict Banner
-89. ⬜ Custom Camera Style (default replay cam in Settings)
+88. 🟡 "IN"/"OUT"/"Umpire's Call" Verdict Banner (IN/OUT shown in the line replay only)
+89. ✅ Custom Camera Style (default replay cam in Settings) (in Settings)
 90. ⬜ Timeout Screen Display (huddle visual, countdown, coach tip, resume button)
 
 ### 🎁 Final Extras (91–100)
@@ -167,8 +164,8 @@ The earlier WebView version is dropped: it was 1 vs 1, in English, and its SMASH
 92. ⬜ Dynamic Difficulty Adjustment (bot self-balances to keep it fun)
 93. ⬜ Match of the Week (community highlight on JK Store)
 94. ⬜ Custom Team Logo/Emblem Creator
-95. ⬜ Wind Effect Toggle (outdoor realism)
-96. 🟡 Post-Match Player Rating / MVP vote (match hero shown at the end; no rating or vote)
+95. 🟡 Wind Effect Toggle (outdoor realism) (wind moves trees, flags and dust; it does not move the ball)
+96. ✅ Post-Match Player Rating / MVP vote (rating out of 10 for all 12 players, match hero, your vote is saved)
 97. ⬜ Birthday Surprise (confetti on player's real birthday)
 98. ⬜ In-app Feedback/Bug Report
 99. ⬜ Match Export as GIF
