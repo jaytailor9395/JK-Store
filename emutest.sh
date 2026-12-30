@@ -2,7 +2,7 @@
 # Installs the test APK, opens it, plays a little, keeps screenshots and the log
 mkdir -p emu; P=com.jk.volleyball.test
 adb install -r jkvb_x86.apk | tee emu/install.txt
-adb logcat -c
+adb logcat -G 16M; adb logcat -c; adb logcat -v time godot:V AndroidRuntime:E DEBUG:F libc:F ActivityManager:W '*:S' > emu/log.txt &
 adb shell am start -W -n $P/com.godot.game.GodotAppLauncher | tee emu/start.txt || true
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 | tee -a emu/start.txt
 shot(){ adb exec-out screencap -p > emu/$1.png; }
@@ -18,7 +18,6 @@ BX=$(python3 -c "print($W/$U-128)")
 for i in $(seq 1 14); do t $BX 602; sleep 3; shot $(printf %02d $((i+5))); done
 adb shell dumpsys gfxinfo $P > emu/gfx.txt || true
 adb shell dumpsys meminfo $P | head -40 > emu/mem.txt || true
-adb logcat -d > emu/log.txt
 adb shell pidof $P > emu/pid.txt || echo "NOT RUNNING" > emu/pid.txt
-grep -iE "godot|FATAL|AndroidRuntime|SCRIPT ERROR" emu/log.txt | tail -80
+sort -u -k5 emu/log.txt | cut -c1-220 | head -60
 cat emu/pid.txt
