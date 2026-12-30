@@ -1,27 +1,40 @@
 name: JK Volleyball emulator test
-# Haath se: Actions > JK Volleyball emulator test. Test APK (x86_64) ne emulator ma chalavi ne screenshot le che
+# Haath se: Actions > JK Volleyball emulator test. Game banave, Android emulator ma chalave, screenshot artifact ma muke. Release nathi banavtu.
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: Release tag jema test APK che
-        default: jk-volleyball-test
 permissions:
   contents: read
 jobs:
   emu:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     env:
-      GH_TOKEN: ${{ github.token }}
+      V: 4.6.1
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: jk-volleyball
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Godot
+        run: |
+          B=https://github.com/godotengine/godot/releases/download/$V-stable
+          curl -sL -o g.zip $B/Godot_v$V-stable_linux.x86_64.zip && unzip -q g.zip && sudo mv Godot_v$V-stable_linux.x86_64 /usr/local/bin/godot
+          curl -sL -o t.tpz $B/Godot_v$V-stable_export_templates.tpz && T=~/.local/share/godot/export_templates/$V.stable && mkdir -p $T && unzip -qj t.tpz templates/version.txt templates/android_debug.apk templates/android_release.apk -d $T && rm t.tpz g.zip
       - name: APK
-        run: gh release download "${{ inputs.tag }}" -p 'jkvb_x86.apk' -R "$GITHUB_REPOSITORY"
+        run: |
+          keytool -genkeypair -keystore ~/t.keystore -storepass android -keypass android -alias t -keyalg RSA -validity 1000 -dname "CN=emulator"
+          mkdir -p ~/.config/godot && printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "t"\nexport/android/debug_keystore_pass = "android"\n' "$JAVA_HOME" "$ANDROID_HOME" "$HOME/t.keystore" > ~/.config/godot/editor_settings-4.6.tres
+          mkdir -p out && godot --headless --path game --import > import.log 2>&1 || true
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/t.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=t GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=android
+          godot --headless --path game --export-release AndroidX86 ../out/jkvb_x86.apk 2>&1 | tail -20
+          cp out/jkvb_x86.apk . && ls -la jkvb_x86.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -31,7 +44,7 @@ jobs:
           ram-size: 4096M
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash android/jk-volleyball/emutest.sh
+          script: bash emutest.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
