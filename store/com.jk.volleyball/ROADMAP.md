@@ -34,6 +34,7 @@ Status: Step 1 core gameplay is COMPLETE and live — real playable prototype, f
 **Step 1 core is now feature-complete**: Lobby → Player Select → Play (joystick, real BUMP/SET/SMASH, SERVE, DIVE, bot AI with difficulty, slow-mo replay, Best-of-3 match rules, Settings) → Result screen → Play Again.
 
 - [x] Real installable Android APK — `android/jk-volleyball/` is a native WebView-wrapper project (fullscreen, landscape-locked, bundled game assets, no internet needed); `.github/workflows/android-volleyball.yml` auto-builds a debug APK and publishes it as a GitHub Release on every push to that folder (or manual run). First build delivered and installed for playtesting. Note: this wraps the same Three.js/WebGL Step 1 build used in the browser artifact — not yet a from-scratch native engine port.
+- [x] Fixed fake/flat ball physics — was using arbitrary fixed vertical velocity per shot (ignored real distance/time), causing unrealistic near-straight-line ball movement. Rewrote as proper ballistic projectile math (velocity solved from start/target/flight-time under gravity) for SERVE, BUMP, SET and SMASH, each with its own realistic arc height + speed. Increased gravity for a snappier, more game-like arc. Added ball spin rotation and a motion trail (reusing existing glow-sprite trail asset) for visual readability.
 
 ## 🔄 In Progress
 
