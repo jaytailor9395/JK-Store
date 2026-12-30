@@ -69,6 +69,16 @@ let jayP = {x:-5, z:0}, jayVel = {x:0, z:0};
 let botP = {x:5, z:0}, botVel = {x:0, z:0};
 const MAX_SPEED = 4.0, ACCEL = 14, FRICTION = 10;
 let jayWalkPhase = 0, botWalkPhase = 0, idleBreathT = 0;
+// jump-timed hits: t is pre-seeded to the apex so the character reads as already airborne at contact,
+// then falls through the back half — a real spike jump, not a flat-footed poke.
+let jayJump = {t:999, dur:0.46, h:0}, botJump = {t:999, dur:0.46, h:0};
+function triggerJump(jump, height){ jump.t = jump.dur*0.5; jump.h = height; }
+function jumpY(jump, dt){
+  if(jump.t < jump.dur){ jump.t += dt; return Math.max(0, Math.sin(PI*Math.min(1,jump.t/jump.dur)))*jump.h; }
+  return 0;
+}
+let camShakeT = 0, camShakeMag = 0;
+function triggerShake(mag, dur){ camShakeT = dur; camShakeMag = mag; }
 // procedural run/idle cycle so legs/arms actually swing while moving instead of gliding like a statue on rails
 function cyclePose(basePose, phase, speedFrac, idleT){
   const a = basePose.slice();
@@ -85,7 +95,8 @@ function cyclePose(basePose, phase, speedFrac, idleT){
   }
   return a;
 }
-const DIFF = { easy:{speed:2.2,reach:1.9}, normal:{speed:3.1,reach:1.7}, hard:{speed:4.0,reach:1.55} };
+const DIFF = { easy:{speed:2.2,reach:1.9,anticip:0.15,err:0.9}, normal:{speed:3.1,reach:1.7,anticip:0.55,err:0.45}, hard:{speed:4.0,reach:1.55,anticip:0.9,err:0.15} };
+let botAimErr = 0, botAimErrT = 0;
 let difficulty = 'normal';
 let sensitivity = 1.0;
 const CAM_DIST = { near:3.9, normal:5.4, far:7.4 };
@@ -185,6 +196,25 @@ const SFX = (()=>{
     src.connect(filt); filt.connect(g); g.connect(c.destination);
     src.start(t0);
   }
+  let ambientStarted = false, ambientGain = null;
+  function startAmbient(){
+    const c = get(); if(!c || ambientStarted) return;
+    ambientStarted = true;
+    const dur = 4; // loop buffer of soft crowd-murmur noise
+    const n = Math.floor(c.sampleRate*dur);
+    const buf = c.createBuffer(1, n, c.sampleRate);
+    const d = buf.getChannelData(0);
+    let v=0;
+    for(let i=0;i<n;i++){ v += (Math.random()*2-1-v)*0.02; d[i]=v; } // brown-noise-ish murmur, not harsh static
+    const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+    const filt = c.createBiquadFilter(); filt.type='bandpass'; filt.frequency.value=900; filt.Q.value=0.6;
+    ambientGain = c.createGain(); ambientGain.gain.value = 0.05;
+    const lfo = c.createOscillator(); lfo.frequency.value = 0.13;
+    const lfoGain = c.createGain(); lfoGain.gain.value = 0.018;
+    lfo.connect(lfoGain); lfoGain.connect(ambientGain.gain);
+    src.connect(filt); filt.connect(ambientGain); ambientGain.connect(c.destination);
+    src.start(); lfo.start();
+  }
   return {
     hit(kind){
       if(kind==='SMASH') { tone(180,0.09,'square',0.3,70); noiseBurst(0.07,0.18,2200); }
@@ -195,9 +225,14 @@ const SFX = (()=>{
     bounce(){ noiseBurst(0.12,0.22,900); },
     net(){ tone(140,0.22,'sawtooth',0.2,90); },
     whistle(){ tone(1200,0.3,'sine',0.18,1500); },
-    cheer(){ noiseBurst(0.5,0.22,500); tone(300,0.4,'sine',0.12,500); },
+    cheer(){
+      noiseBurst(0.5,0.22,500);
+      tone(300,0.4,'sine',0.12,500);
+      if(ambientGain){ const c=get(), t0=c.currentTime; ambientGain.gain.setTargetAtTime(0.16,t0,0.05); ambientGain.gain.setTargetAtTime(0.05,t0+0.9,0.4); }
+    },
     fanfare(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,0.3,'triangle',0.2),i*110)); },
-    click(){ tone(700,0.05,'square',0.08); }
+    click(){ tone(700,0.05,'square',0.08); },
+    startAmbient
   };
 })();
 
@@ -286,7 +321,7 @@ function showRosterSelect(){
     b.classList.add('sel');
   }));
   document.getElementById('startBtn').addEventListener('pointerdown', e=>{
-    e.preventDefault(); SFX.click(); selectPlayer(pick); overlay.classList.add('hidden'); resetServe();
+    e.preventDefault(); SFX.click(); selectPlayer(pick); overlay.classList.add('hidden'); resetServe(); SFX.startAmbient();
   });
 }
 
@@ -441,6 +476,12 @@ function tryHit(who, extended){
   if(who==='jay') setBanner(kind, 0.7);
   SFX.hit(kind);
   setPose(char, pose, 0, performance.now(), 280, 0.05);
+  if(kind==='SMASH'){
+    triggerJump(who==='jay'?jayJump:botJump, 0.62);
+    triggerShake(0.08, 0.18);
+  } else if(kind==='SET'){
+    triggerJump(who==='jay'?jayJump:botJump, 0.22);
+  }
   return true;
 }
 
@@ -462,6 +503,12 @@ function updateCamera(dt){
   if(!camSmooth){ camSmooth = desired.clone(); }
   camSmooth.lerp(desired, Math.min(1, dt*4));
   cam.position.copy(camSmooth);
+  if(camShakeT>0){
+    camShakeT -= dt;
+    const f = camShakeT>0 ? camShakeMag*(camShakeT) : 0;
+    cam.position.x += (Math.random()*2-1)*f;
+    cam.position.y += (Math.random()*2-1)*f;
+  }
   cam.lookAt(_jv.x+4, 1.3, _jv.z);
 }
 
@@ -491,7 +538,7 @@ function animate(now){
     jayP.x = Math.max(-HALF_X+0.4, Math.min(-0.4, jayP.x));
     jayP.z = Math.max(-HALF_Z+0.4, Math.min(HALF_Z-0.4, jayP.z));
   }
-  jay.position.set(jayP.x, 0, jayP.z);
+  jay.position.set(jayP.x, jumpY(jayJump, dt), jayP.z);
   const nowMs = performance.now();
   idleBreathT += dt;
   const jaySpeedFrac = Math.min(1, Math.hypot(jayVel.x,jayVel.z)/MAX_SPEED);
@@ -508,15 +555,25 @@ function animate(now){
   if(diving>0) diving-=dt;
   if(diveCooldown>0){ diveCooldown-=dt; diveBtn.style.opacity = diveCooldown>0?0.5:1; }
 
-  // bot AI
-  const botSpeed = DIFF[difficulty].speed;
+  // bot AI — anticipates where the ball will land instead of just chasing its current spot,
+  // with a per-difficulty reaction/aim error so it doesn't feel like a perfect tracking robot
+  const diffCfg = DIFF[difficulty];
+  const botSpeed = diffCfg.speed;
+  botAimErrT -= dt;
+  if(botAimErrT<=0){ botAimErrT = 0.35+Math.random()*0.4; botAimErr = (Math.random()*2-1)*diffCfg.err*HALF_Z*0.6; }
   if(!frozen && ballPos.x > 0.5){
-    const targetZ = Math.max(-HALF_Z+0.4, Math.min(HALF_Z-0.4, ballPos.z));
+    let predictedZ = ballPos.z;
+    if(ballVel.x > 0.1){
+      const timeToLine = (botP.x - ballPos.x) / ballVel.x;
+      if(timeToLine > 0 && timeToLine < 1.6) predictedZ = ballPos.z + ballVel.z*timeToLine;
+    }
+    const blendedZ = ballPos.z + (predictedZ-ballPos.z)*diffCfg.anticip + botAimErr*(1-diffCfg.anticip*0.6);
+    const targetZ = Math.max(-HALF_Z+0.4, Math.min(HALF_Z-0.4, blendedZ));
     const dz = targetZ-botP.z;
     botVel.z += (Math.sign(dz)*botSpeed*Math.min(1,Math.abs(dz)) - botVel.z)*Math.min(1,10*dt);
     botP.z += botVel.z*dt; botP.z = Math.max(-HALF_Z+0.4, Math.min(HALF_Z-0.4, botP.z));
   } else { botVel.z *= (1-Math.min(1,8*dt)); if(!frozen) botP.z += botVel.z*dt; }
-  botChar.position.set(botP.x, 0, botP.z);
+  botChar.position.set(botP.x, jumpY(botJump, dt), botP.z);
   botChar.rotation.y = -PI/2;
   const botSpeedFrac = Math.min(1, Math.abs(botVel.z)/botSpeed);
   if(nowMs < poseFor(botChar).holdUntil){
