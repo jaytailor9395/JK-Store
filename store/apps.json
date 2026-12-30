@@ -413,7 +413,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.1/JK-Cricket.apk",
    "updated": "2026-12-27T04:30:20Z",
    "whatsNew": "JK Cricket 1.0.1\r\n\r\n- New patches go on by themselves when you open the game\r\n- A match is never cut by a patch\r\n- A bad patch is removed by itself",
-   "downloads": 10,
+   "downloads": 11,
    "history": [
     {
      "package": "com.jk.cricket",
