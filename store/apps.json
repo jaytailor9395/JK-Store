@@ -942,7 +942,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-step1-6/JK-Volleyball-Step1.apk",
    "updated": "2026-12-30T18:20:44Z",
    "whatsNew": "Debug build for playtesting (vs computer). Joystick + BUMP/SET/SMASH + SERVE + DIVE + Settings. Not signed for release — enable 'Install unknown apps' to install.",
-   "downloads": 22,
+   "downloads": 26,
    "history": [
     {
      "package": "com.jk.volleyball",
