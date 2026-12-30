@@ -149,7 +149,7 @@ func start_replay():
 	for i in range(buf.size()-1,-1,-1):
 		if buf[i].ph==Sim.RALLY: last=i; break
 	if last<60: return
-	rep=buf.slice(maxi(0,last-105),mini(buf.size(),last+40)); rep_i=0.0; rep_cam=randi()%3; rep_hit=105.0; event.emit({"e":"replay","on":true}); var b=rep[0].b; cam_p=Vector3(b.x+8,3,b.z)
+	rep=buf.slice(maxi(0,last-105),mini(buf.size(),last+40)); rep_i=0.0; rep_cam=randi()%3; rep_hit=105.0; event.emit({"e":"replay","on":true}); var b=rep[0].b; cam_p=Vector3(-signf(b.x+.01)*7.5,2.6,signf(b.z+.01)*6.5); cam_t=Vector3(b.x,1.6,b.z)
 	for an in anims: an.c="_"
 func stop_replay():
 	if rep.is_empty(): return
@@ -160,9 +160,9 @@ func do_replay(dt:float):
 	var sp=0.42 if rep_i>40 else 0.7; rep_i+=dt*sp*60.0
 	if rep_i>=rep.size()-2: stop_replay(); return
 	var i=int(rep_i); draw(rep[i],rep[i+1],rep_i-i,dt*sp); var b=court.ballp.position; var fp=ath[rep_focus].position if rep_focus>=0 else b
-	var want:Vector3; var c=b.lerp(Vector3(fp.x,1.6+fp.y,fp.z),0.45)
+	var want:Vector3; var c=b.lerp(Vector3(fp.x,1.5+fp.y,fp.z),0.55); c.y=clampf(c.y,1.1,2.35); var sd=signf(fp.x+0.01); var sz=signf(fp.z+0.01)
 	match rep_cam:
-		0: want=Vector3(signf(c.x+0.01)*7.2,1.5,c.z*0.6+signf(c.z)*1.5)
-		1: want=Vector3(c.x*0.5+3.0,3.4,-signf(c.z)*5.8)
-		_: want=Vector3(c.x+2.6,1.0,c.z+signf(c.z)*4.2)
-	cam_p=cam_p.lerp(want,1.0-exp(-3.0*dt)); cam_t=cam_t.lerp(c,1.0-exp(-7.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,40.0,1.0-exp(-3*dt)); court.mark.visible=false; court.tick(dt*sp,cam,rep[i].v.length())
+		0: want=Vector3(-sd*7.6,2.3,sz*6.2)
+		1: want=Vector3(-sd*3.2,3.1,-sz*7.6)
+		_: want=Vector3(sd*2.0,2.0,sz*8.6)
+	cam_p=cam_p.lerp(want,1.0-exp(-3.0*dt)); cam_t=cam_t.lerp(c,1.0-exp(-7.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,42.0,1.0-exp(-3*dt)); court.mark.visible=false; court.tick(dt*sp,cam,rep[i].v.length())

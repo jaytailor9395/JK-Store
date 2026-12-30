@@ -53,10 +53,11 @@ func tx(p:Vector2,s:String,sz:int,c:Color,f:Font,al:=1,ol:=0): # al 0 left 1 cen
 func rr(r:Rect2,c:Color,rad:=14,bw:=0,bc:=Color.WHITE): draw_style_box(UI.sb(c,rad,0,bw,bc),r)
 func _draw():
 	if not sim: return
+	if intro: tx(Vector2(size.x-30,size.y-34),Txt.t("skip"),22,Color(1,1,1,.8),fm,2,6); return
+	if replay: draw_rect(Rect2(0,0,size.x,20),Color(0,0,0,.85)); draw_rect(Rect2(0,size.y-14,size.x,14),Color(0,0,0,.85))
 	score_bar()
 	if replay:
-		rr(Rect2(28,size.y-74,150,46),UI.RED,12); draw_circle(Vector2(52,size.y-51),7,Color.WHITE); tx(Vector2(112,size.y-41),Txt.t("replay"),26,Color.WHITE,fb); tx(Vector2(size.x-30,size.y-42),Txt.t("skip"),22,Color(1,1,1,.8),fm,2,6); draw_rect(Rect2(0,0,size.x,26),Color(0,0,0,.8)) ; draw_rect(Rect2(0,size.y-14,size.x,14),Color(0,0,0,.8)); return
-	if intro: tx(Vector2(size.x-30,size.y-34),Txt.t("skip"),22,Color(1,1,1,.8),fm,2,6); return
+		rr(Rect2(28,size.y-74,150,46),UI.RED,12); draw_circle(Vector2(52,size.y-51),7,Color.WHITE); tx(Vector2(112,size.y-41),Txt.t("replay"),26,Color.WHITE,fb); tx(Vector2(size.x-30,size.y-42),Txt.t("skip"),22,Color(1,1,1,.8),fm,2,6); return
 	markers(); controls(); popups()
 	if ban.has("a"): draw_ban()
 	if hint_t>0.0 and hint!="": var a=clampf(hint_t*2,0,1); var s=Txt.t(hint); var w=fm.get_string_size(s,0,-1,24).x+44; rr(Rect2(size.x/2-w/2,104,w,44),Color(.03,.07,.10,.78*a),14); tx(Vector2(size.x/2,134),s,24,Color(1,1,1,a),fm)
