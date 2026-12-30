@@ -1,56 +1,40 @@
-# JK Volleyball — Roadmap & Feature List
+# JK Volleyball: Roadmap & Feature List
 
-Govind Park Society, Utran | Gujarati + Hindi only
-Status: Step 1 core gameplay is COMPLETE and live — real playable prototype, full control/match loop
+Govind Park Society, Utran | Gujarati + Hindi
+Status (31 Dec 2026): the game was rebuilt from zero as a native Android game (Godot 4.6, no WebView). Full project: branch `jk-volleyball`. Test APK 0.2.1 (`com.jk.volleyball.test`, about 90 MB), waiting for the owner's check on his phone.
+
+The earlier WebView/Three.js version is dropped. It was 1 vs 1, in English, and its SMASH was aimed at the player's own court, so it could hardly be won. JK Store still lists that old APK until the new one is approved.
 
 ---
 
-## ✅ Done
+## ✅ In the new game
 
-- [x] Real location research (Govind Park gate/road/plot — Google Maps/OSM)
-- [x] 14-player roster finalized (names + jersey numbers), JAY (26) as main character
-- [x] Cinematic trailer (`JK_Volleyball_Trailer.mp4`)
-- [x] Gameplay-idea video (`JK_Volleyball_vs_Computer.mp4`) — PBR realistic materials, glassy joystick/button HUD
-- [x] Control layout finalized: Joystick + MOVE/SERVE + DIVE + ⚙ Settings
-- [x] Full 100-feature list finalized (below)
-- [x] Build order agreed: Step 1 (vs computer) → Step 2 (local room) → Step 3 (online)
-- [x] Step 1 real playable prototype — live, interactive (not a video): real momentum-based joystick movement, hold-to-charge SERVE, context HIT button, real ball gravity physics, net-fault detection, point scoring/reset, basic computer bot opponent
-- [x] Prototype visuals upgraded to full trailer-quality: real Govind Park court/buildings/net/floodlights/umpire stand, JAY's real textured jersey character and the computer squad, proper day lighting/sky/shadows (first pass used placeholder capsule characters — replaced after feedback)
-- [x] MOVE button now real 3-touch volleyball sequence: BUMP → SET → SMASH (auto-advances per touch, resets on side change), both for JAY and the bot
-- [x] Point-stage freeze (movement locked on point/net-fault), score pop animation, match rules — first to 15 wins the set, WINS banner + tap-to-restart flow
+- [x] 6 vs 6 with real positions, rotation and match rules: three touches, net and out calls, win by 2; 1 set to 15, best of 3 to 15, or best of 5 to 25
+- [x] Play against the computer: easy, normal, hard; 6 opponent teams (Amroli, Mota Varachha, Katargam, Adajan, Rander, Dabholi)
+- [x] Timing controls: hold and release for the serve; tap when the ring closes for receive, set, smash and block; second button for dive, tip, dump and serve type; joystick to aim, choose the hitter and move
+- [x] Control the whole team, or only one player
+- [x] 14 Govind Park players, team picker, JAY 26 as captain
+- [x] Realistic people with motion-captured movement; hands meet the ball
+- [x] Govind Park plot: gate, buildings, trees, crowd, umpire; morning, noon, evening and floodlit night, or the current Surat time
+- [x] Slow motion and replay cameras
+- [x] Crowd, claps, dhol, whistle, ball sounds and Hindi umpire voice
+- [x] Gujarati and Hindi, hints during play, pause menu, settings (graphics, camera, sound, replay, vibration)
+- [x] Graphics chosen from the phone's graphics chip, and lowered by itself if the phone is slow
 
-- [x] Slow-motion replay camera on point/net-fault — ball bounces in slow-mo with a close-up camera cut before score registers
-- [x] AI difficulty levels — Easy/Normal/Hard, toggle via ⚙ Settings panel (changes bot reaction speed + reach)
+## 🔎 Checked
 
-- [x] DIVE button now functional: lunges JAY toward the ball (or joystick direction) with extended reach, can save balls just out of normal range; on cooldown between dives
-- [x] Best of 3 sets — first to 15 wins a set, first to 2 sets wins the match; live "Sets X-Y" line under the scoreboard
+- Rules and computer play: full matches run by simulation, none got stuck
+- Android 14 emulator: opens, menus, gate, serve, receive, set, smash, point, Home and back
+- Not yet checked: a real phone (speed, heat, touch feel, sound level)
 
-- [x] Lobby screen on load (JK VOLLEYBALL title, match format, PLAY button) and a proper Result screen on match end (winner, final sets + set score, PLAY AGAIN button) — replaces the old inline-banner-only flow
+## ⬜ Next
 
-- [x] Player select screen — choose any of the 14 roster players before PLAY; correct jersey color/number/name-tag reflects live in-game
-- [x] Settings panel complete: AI difficulty (Easy/Normal/Hard), camera distance (Near/Normal/Far), joystick sensitivity slider, DIVE button on/off toggle
-- [x] Random opponent team name each match (Amroli Warriors, Mota Varachha Kings, Utran Tigers, Surat Smashers, Rander Raiders, Katargam Champions) — shown in lobby, scoreboard, banners, result screen
-
-**Step 1 core is now feature-complete**: Lobby → Player Select → Play (joystick, real BUMP/SET/SMASH, SERVE, DIVE, bot AI with difficulty, slow-mo replay, Best-of-3 match rules, Settings) → Result screen → Play Again.
-
-- [x] Real installable Android APK — `android/jk-volleyball/` is a native WebView-wrapper project (fullscreen, landscape-locked, bundled game assets, no internet needed); `.github/workflows/android-volleyball.yml` auto-builds a debug APK and publishes it as a GitHub Release on every push to that folder (or manual run). First build delivered and installed for playtesting. Note: this wraps the same Three.js/WebGL Step 1 build used in the browser artifact — not yet a from-scratch native engine port.
-- [x] Fixed fake/flat ball physics — was using arbitrary fixed vertical velocity per shot (ignored real distance/time), causing unrealistic near-straight-line ball movement. Rewrote as proper ballistic projectile math (velocity solved from start/target/flight-time under gravity) for SERVE, BUMP, SET and SMASH, each with its own realistic arc height + speed. Increased gravity for a snappier, more game-like arc. Added ball spin rotation and a motion trail (reusing existing glow-sprite trail asset) for visual readability.
-- [x] Fixed "feels fake/dead" complaint — game had **zero sound** and a hidden animation bug: the idle pose was being re-applied every single frame, so action poses (wind-up, bump, set, smash, dive) got stomped almost instantly and barely showed. Added: synthesized sound effects (serve whistle, per-shot-type hit sounds, ball bounce, net buzz, point cheer, match-win fanfare, UI clicks — all generated with WebAudio, no asset files, keeps APK tiny) + a real pose-blending system so action poses hold and smoothly ease in/out instead of snapping.
-
-## 🔄 In Progress
-
-- [ ] Playtesting / feel polish on the current Step 1 build before moving to Step 2
-
-## ⬜ Pending — Step 2 (Local Room) / Step 3 (Online)
-
-- [ ] Same-WiFi multiplayer, 1 phone = 1 player
-- [ ] Govind Park 1 vs Govind Park 2
-- [ ] Online rooms, ranks/seasons, voice chat (mic)
-
-## ⬜ Pending — Later Polish
-
-- [ ] Real environment (replace approximate 3D once real footage is provided)
-- [ ] JK Pass, Season System, customization, social features, DRS system (full list below)
+- [ ] Fixes from the owner's phone test
+- [ ] Put the new APK in JK Store in place of the old one
+- [ ] Real photos or video of the plot, to match the buildings and gate exactly
+- [ ] Same-WiFi room, 1 phone = 1 player, Govind Park 1 vs Govind Park 2
+- [ ] Online rooms, ranks, voice chat
+- [ ] The rest of the list below
 
 ---
 
@@ -178,5 +162,5 @@ Status: Step 1 core gameplay is COMPLETE and live — real playable prototype, f
 
 ## 📋 Pending Input From You
 
+- [ ] Phone test of the new APK
 - [ ] Real footage (video + photos) of Govind Park gate → road → plot
-- [ ] Go-ahead to start Step 1 real build
