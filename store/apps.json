@@ -490,24 +490,46 @@
   },
   {
    "package": "com.jk.ludo",
-   "label": "JK Ludo",
-   "versionCode": 6,
-   "versionName": "1.0.5",
+   "name": "JK Ludo",
+   "versionCode": 7,
+   "versionName": "1.0.6",
    "minSdk": 24,
    "abis": [],
    "permissions": [
     "android.permission.INTERNET",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.RECORD_AUDIO",
     "android.permission.VIBRATE"
    ],
-   "size": 1874899,
-   "sha256": "f3ed37b6a3b40d524395ce660671fd9a89ab2dbf15021d09f7cfd51766fb2a65",
-   "name": "JK Ludo",
-   "assetId": 947921538,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.5/JK-Ludo.apk",
-   "updated": "2026-12-26T18:17:12Z",
-   "whatsNew": "New in JK Ludo 1.0.5\r\n\r\n- Learn every rule step by step: without it, with it, then you try\r\n- Hold any token to see its shining path and what will happen there\r\n- New dice: 4 designs, glow, big number, shake them in your hand\r\n- Highlights: where tokens can stop, whom they can capture, the last move\r\n- Game time: when it started, when it finished, how long you played\r\n- A list of finished games\r\n\r\nSaved games stay.",
+   "size": 2120659,
+   "sha256": "8fd86b8b0fdb81a4f378c6ddb9099ec94838911910fde2e624f9dfcce938efbb",
+   "label": "JK Ludo",
+   "assetId": 972632153,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.6/JK-Ludo.apk",
+   "updated": "2026-12-30T16:03:23Z",
+   "whatsNew": "New in JK Ludo 1.0.6\r\n\r\n- Trophy 1, 2, 3 for whoever finishes, shown during the game, and who is ahead right now\r\n- Whom you captured, counted by colour, and dice rolls for every player\r\n- New capture effects: the token slides all the way back, the whole table shakes\r\n- New home effect, new big board, moving tokens and dice on the home screen\r\n- Best moments replay in 3D after the game, can be skipped\r\n- Full match details and who captured whom\r\n- My profile and 60 pictures in 5 groups\r\n- 72 emojis with names and sounds, reactions on messages\r\n- Private message, emoji and voice message to one player or to all\r\n- New custom rule: Six at the start\r\n\r\nVoice messages ask for the microphone only when you hold the button. Saved games stay.",
    "downloads": 82,
    "history": [
+    {
+     "package": "com.jk.ludo",
+     "label": "JK Ludo",
+     "whatsNew": "New in JK Ludo 1.0.6\r\n\r\n- Trophy 1, 2, 3 for whoever finishes, shown during the game, and who is ahead right now\r\n- Whom you captured, counted by colour, and dice rolls for every player\r\n- New capture effects: the token slides all the way back, the whole table shakes\r\n- New home effect, new big board, moving tokens and dice on the home screen\r\n- Best moments replay in 3D after the game, can be skipped\r\n- Full match details and who captured whom\r\n- My profile and 60 pictures in 5 groups\r\n- 72 emojis with names and sounds, reactions on messages\r\n- Private message, emoji and voice message to one player or to all\r\n- New custom rule: Six at the start\r\n\r\nVoice messages ask for the microphone only when you hold the button. Saved games stay.",
+     "updated": "2026-12-30T16:03:23Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.6/JK-Ludo.apk",
+     "assetId": 972632153,
+     "versionCode": 7,
+     "versionName": "1.0.6",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.VIBRATE"
+     ],
+     "size": 2120659,
+     "sha256": "8fd86b8b0fdb81a4f378c6ddb9099ec94838911910fde2e624f9dfcce938efbb"
+    },
     {
      "package": "com.jk.ludo",
      "label": "JK Ludo",
@@ -640,15 +662,7 @@
     "store/com.jk.ludo/screenshots/8.jpg?v=985c7e7e",
     "store/com.jk.ludo/screenshots/9.jpg?v=f1856e24"
    ],
-   "deltaKey": "b478c033d66a-f3ed37b6a3b4",
-   "deltas": [
-    {
-     "from": 5,
-     "fromSha": "b478c033d66a45995f1a9b01c56a0f429618e5d57bf85675bdb290912124e475",
-     "size": 97565,
-     "url": "store/com.jk.ludo/delta/b478c033d66a-f3ed37b6a3b4.jkp"
-    }
-   ]
+   "deltaKey": "f3ed37b6a3b4-8fd86b8b0fdb"
   },
   {
    "package": "com.jk.store",
@@ -677,7 +691,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
    "updated": "2026-12-26T16:36:05Z",
    "whatsNew": "JK Store 1.0.7\r\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\r\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\r\n- Home aur My apps par alag card, icon dabaye rakhne par bhi",
-   "downloads": 157,
+   "downloads": 161,
    "history": [
     {
      "package": "com.jk.store",
