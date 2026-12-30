@@ -1,14 +1,14 @@
 {
- "time": "2026-12-30T17:51:45Z",
- "commit": "e037ffe",
- "files": 244,
+ "time": "2026-12-30T20:01:11Z",
+ "commit": "aec4b2b",
+ "files": 254,
  "checks": [
   {
    "id": "secret",
    "name": "Hardcoded secret aur key",
    "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "244 files dekhi, koi secret nahi",
+   "evidence": "254 files dekhi, koi secret nahi",
    "fix": ""
   },
   {
@@ -46,10 +46,10 @@
   {
    "id": "web",
    "name": "WebView aur XSS",
-   "status": "FAIL",
+   "status": "PASS",
    "severity": "HIGH",
-   "evidence": "MainActivity.java:9; MainActivity.java:10; MainActivity.java:11; MainActivity.java:25",
-   "fix": "JavaScript band rakho, sirf apni site kholo"
+   "evidence": "Koi WebView nahi, isliye JavaScript chal hi nahi sakta",
+   "fix": ""
   },
   {
    "id": "deser",
@@ -200,7 +200,7 @@
    "name": "GitHub Actions tay version par",
    "status": "FAIL",
    "severity": "MEDIUM",
-   "evidence": "actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4, gradle/actions/setup-gradle@v4",
+   "evidence": "actions/checkout@v4, actions/upload-artifact@v4, reactivecircus/android-emulator-runner@v2",
    "fix": "Tag ki jagah commit SHA likho"
   },
   {
