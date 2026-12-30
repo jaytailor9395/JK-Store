@@ -1,7 +1,7 @@
 # JK Volleyball — Roadmap & Feature List
 
 Govind Park Society, Utran | Gujarati + Hindi only
-Status: pre-build (Step 1 playable build not started yet)
+Status: Step 1 real playable prototype is live and in active development
 
 ---
 
@@ -11,21 +11,19 @@ Status: pre-build (Step 1 playable build not started yet)
 - [x] 14-player roster finalized (names + jersey numbers), JAY (26) as main character
 - [x] Cinematic trailer (`JK_Volleyball_Trailer.mp4`)
 - [x] Gameplay-idea video (`JK_Volleyball_vs_Computer.mp4`) — PBR realistic materials, glassy joystick/button HUD
-- [x] Control layout finalized: Joystick + MOVE + DIVE + ⚙ Settings
+- [x] Control layout finalized: Joystick + MOVE/SERVE + DIVE + ⚙ Settings
 - [x] Full 100-feature list finalized (below)
 - [x] Build order agreed: Step 1 (vs computer) → Step 2 (local room) → Step 3 (online)
+- [x] Step 1 real playable prototype — live, interactive (not a video): real momentum-based joystick movement, hold-to-charge SERVE, context HIT button, real ball gravity physics, net-fault detection, point scoring/reset, basic computer bot opponent
+- [x] Prototype visuals upgraded to full trailer-quality: real Govind Park court/buildings/net/floodlights/umpire stand, JAY's real textured jersey character and the computer squad, proper day lighting/sky/shadows (first pass used placeholder capsule characters — replaced after feedback)
 
 ## 🔄 In Progress
 
-- [ ] **Step 1 — Real playable build** (not started — waiting on go-ahead)
+- [ ] Polish Step 1 core: timing-based Bump/Set/Smash on MOVE button (currently single HIT action), DIVE button full animation+effect, AI difficulty levels, point-stage slow-motion replay, match rules (25pt/set, Best of 3), Lobby → Match → Result flow, Settings menu
 
 ## ⬜ Pending — Step 1 Core
 
-- [ ] Joystick real movement (momentum-based)
-- [ ] MOVE button — Serve/Bump/Set/Smash (timing-based)
-- [ ] DIVE button
-- [ ] Real ball physics (gravity/arc, net collision)
-- [ ] 1 computer bot opponent
+- [ ] MOVE button — split into Bump/Set/Smash (timing-based), beyond current single HIT
 - [ ] Point-stage (freeze → slow-motion replay → banner → score count-up)
 - [ ] AI difficulty levels, match rules (25pt/set, Best of 3, custom)
 - [ ] Lobby → Match → Result screen flow, player select, Settings menu
