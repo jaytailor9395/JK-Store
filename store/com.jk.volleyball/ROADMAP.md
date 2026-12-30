@@ -25,13 +25,16 @@ Status: Step 1 real playable prototype is live and in active development
 - [x] DIVE button now functional: lunges JAY toward the ball (or joystick direction) with extended reach, can save balls just out of normal range; on cooldown between dives
 - [x] Best of 3 sets — first to 15 wins a set, first to 2 sets wins the match; live "Sets X-Y" line under the scoreboard
 
+- [x] Lobby screen on load (JK VOLLEYBALL title, match format, PLAY button) and a proper Result screen on match end (winner, final sets + set score, PLAY AGAIN button) — replaces the old inline-banner-only flow
+
 ## 🔄 In Progress
 
-- [ ] Lobby → player-select → Result screen, more Settings toggles (controls on/off, camera, sensitivity)
+- [ ] Player select (multiple roster members, not just JAY fixed), more Settings toggles (controls on/off, camera, sensitivity)
 
 ## ⬜ Pending — Step 1 Core
 
-- [ ] Lobby → Match → Result screen flow, player select
+- [ ] Player select screen (pick from the 14-player roster before PLAY)
+- [ ] Settings: controls on/off, camera, sensitivity toggles
 
 ## ⬜ Pending — Step 2 (Local Room) / Step 3 (Online)
 
