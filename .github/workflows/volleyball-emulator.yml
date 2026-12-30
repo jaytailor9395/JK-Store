@@ -1,9 +1,9 @@
 name: JK Volleyball emulator test
-# Haath se: Actions > JK Volleyball emulator test. Game banave, Android emulator ma chalave, screenshot artifact ma muke. Release nathi banavtu.
+# Haath se: Actions > JK Volleyball emulator test. Game banave, Android emulator ma chalave, screenshot artifact ma muke. Screenshot branch jk-volleyball-shots par pan muke. Release nathi banavtu.
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   emu:
     runs-on: ubuntu-latest
@@ -50,3 +50,10 @@ jobs:
         with:
           name: emu
           path: emu/
+      - name: Screenshots on their own branch
+        if: always()
+        run: |
+          mkdir -p emu shots && for f in emu/*.png; do convert "$f" -resize 1280x -quality 80 "shots/$(basename "${f%.png}").jpg" || true; done
+          cp emu/*.txt shots/ 2>/dev/null || true; tail -c 400000 emu/log.txt > shots/log.txt 2>/dev/null || true
+          cd shots && git init -q -b jk-volleyball-shots && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Emulator run $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" jk-volleyball-shots
