@@ -490,7 +490,7 @@
   },
   {
    "package": "com.jk.ludo",
-   "name": "JK Ludo",
+   "label": "JK Ludo",
    "versionCode": 7,
    "versionName": "1.0.6",
    "minSdk": 24,
@@ -503,7 +503,7 @@
    ],
    "size": 2120659,
    "sha256": "8fd86b8b0fdb81a4f378c6ddb9099ec94838911910fde2e624f9dfcce938efbb",
-   "label": "JK Ludo",
+   "name": "JK Ludo",
    "assetId": 972632153,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.6/JK-Ludo.apk",
    "updated": "2026-12-30T16:03:23Z",
@@ -642,7 +642,7 @@
    "developer": "JK",
    "category": "Games",
    "summary": "Classic Ludo with friends or a smart computer",
-   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level, slow or fast. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nCaptures come alive: tokens smash, push and spin, with slow motion when one is caught close to home. Winners stand on a podium with a summary of the match.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat.\n\nCreate a room, send the 6 digit code and play on your own phones. Chat with ready messages or write your own. The host can keep chat on, ready messages only, or off, and you can mute, block and unblock players. Room messages pass through public servers, so do not share private details.\n\nLearn every rule step by step: first without the rule, then with it, and then you try it yourself. Custom mode has 24 rules you can turn on: two dice, teams of two, timed games, magic squares, capturing backwards and more.\n\nPause and resume any game. Press and hold any token to see its shining path, square by square. See when the game started, when it finished and how long you played. 24 pictures, 4 board designs, 4 dice designs, a big board view and shapes on the tokens.\n\nEvery game saves by itself after each move. 22 festival themes through the year by India's date, with an on and off switch, own music and sounds.\n\nEnglish, Gujarati and Hindi. No ads, no login. Only rooms need internet.",
+   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level, slow or fast. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nCaptures come alive: tokens break, spin and slide all the way back to their yard while the whole table shakes. A token that gets home takes a crown, and whoever finishes first gets a trophy on the board. You always see who is ahead, whom each player captured by colour, and how many times the dice were rolled.\n\nAfter the game, watch the best moments again in 3D, or skip them. Then see who captured whom, every player's rolls and sixes, and how long each one took.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat.\n\nCreate a room, send the 6 digit code and play on your own phones. Hold the microphone to send a voice message, write in the chat, react to messages, or choose from 72 emojis with their own sounds. Send to everyone or privately to one player. The host can limit the chat, and you can mute, block and unblock players. The microphone is used only while you hold the button.\n\nLearn every rule step by step: first without the rule, then with it, and then you try it yourself. Custom mode has 24 rules you can turn on, plus a choice that brings a six by the 6th or 10th roll when all your tokens are still in the yard.\n\nMake your profile with a name and one of 60 pictures. 4 board designs, 4 dice designs, a big board that leans back like a real table, and shapes on the tokens. Pause and resume any game, and hold any token to see its path.\n\nEvery game saves by itself after each move. 22 festival themes through the year by India's date, with an on and off switch, own music and sounds.\n\nEnglish, Gujarati and Hindi. No ads, no login. Only rooms need internet.",
    "tags": [
     "quick",
     "friends",
@@ -650,17 +650,17 @@
     "offline"
    ],
    "icon": "store/com.jk.ludo/icon.png?v=2d017a60",
-   "video": "store/com.jk.ludo/trailer.mp4?v=17d8fa1b",
+   "video": "store/com.jk.ludo/trailer.mp4?v=375c3bd6",
    "screenshots": [
     "store/com.jk.ludo/screenshots/1.jpg?v=509c1c28",
-    "store/com.jk.ludo/screenshots/2.jpg?v=e2ff7a52",
-    "store/com.jk.ludo/screenshots/3.jpg?v=6b6f8bf4",
-    "store/com.jk.ludo/screenshots/4.jpg?v=d3c38348",
-    "store/com.jk.ludo/screenshots/5.jpg?v=41d36453",
-    "store/com.jk.ludo/screenshots/6.jpg?v=6dd2c786",
-    "store/com.jk.ludo/screenshots/7.jpg?v=96beb02d",
-    "store/com.jk.ludo/screenshots/8.jpg?v=985c7e7e",
-    "store/com.jk.ludo/screenshots/9.jpg?v=f1856e24"
+    "store/com.jk.ludo/screenshots/2.jpg?v=41cc7e9e",
+    "store/com.jk.ludo/screenshots/3.jpg?v=f3c92b31",
+    "store/com.jk.ludo/screenshots/4.jpg?v=58bc0a87",
+    "store/com.jk.ludo/screenshots/5.jpg?v=42683167",
+    "store/com.jk.ludo/screenshots/6.jpg?v=c2593b32",
+    "store/com.jk.ludo/screenshots/7.jpg?v=f37e1ef9",
+    "store/com.jk.ludo/screenshots/8.jpg?v=afb25928",
+    "store/com.jk.ludo/screenshots/9.jpg?v=be9e2d84"
    ],
    "deltaKey": "f3ed37b6a3b4-8fd86b8b0fdb"
   },
