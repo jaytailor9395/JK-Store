@@ -76,8 +76,34 @@ let camDist = 'normal';
 
 // ---------- ball: reuse the already-textured volleyball mesh from world.js ----------
 let ballPos = V(-5, 1.3, 0), ballVel = V(0,0,0);
-const GRAVITY = -9.0;
-trail.forEach(s=>s.visible=false); // keep simple for v1, trail wiring can come later
+const GRAVITY = -15.5; // stronger-than-real gravity: snappy, readable arcs instead of a flat/floaty line
+const ballHistory = [];
+trail.forEach(s=>{ s.visible=false; s.scale.setScalar(0.22); });
+function updateTrail(active){
+  if(active){
+    ballHistory.unshift({x:ballPos.x,y:ballPos.y,z:ballPos.z});
+    if(ballHistory.length>trail.length) ballHistory.length = trail.length;
+  } else if(ballHistory.length){ ballHistory.length = 0; }
+  for(let i=0;i<trail.length;i++){
+    const h = ballHistory[i];
+    if(h){
+      trail[i].visible=true; trail[i].position.set(h.x,h.y,h.z);
+      const f = 1-i/trail.length;
+      trail[i].material.opacity = f*0.55;
+      trail[i].scale.setScalar(0.1+0.16*f);
+    } else trail[i].visible=false;
+  }
+}
+// projectile helper: given start/end points and a flight time, returns the initial
+// velocity that lands exactly on target at that time under GRAVITY (real parabolic arc).
+function ballisticVel(fromX,fromY,fromZ, toX,toY,toZ, t){
+  const g = -GRAVITY;
+  return {
+    x: (toX-fromX)/t,
+    y: (toY-fromY + 0.5*g*t*t)/t,
+    z: (toZ-fromZ)/t
+  };
+}
 
 // ---------- HUD refs ----------
 const state = { phase:'serve-ready', charging:false, chargeStart:0, lastHitBy:null, score:{a:0,b:0}, sets:{a:0,b:0}, bannerT:0 };
@@ -264,10 +290,15 @@ gearBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); settingsOpen=!s
 
 function doServe(){
   const power = Math.min(1, (performance.now()-state.chargeStart)/900);
-  const speed = 6 + power*7;
-  const aimZ = joyVec.x*2.2;
-  ballVel.set(speed, 3.2+power*2.0, aimZ*0.35);
-  ballPos.set(jayP.x+0.4, 1.3, jayP.z);
+  const fromX=jayP.x+0.4, fromY=1.3, fromZ=jayP.z;
+  const targetX = 3.0 + power*4.5 + Math.random()*1.5;
+  const targetZ = jayP.z + joyVec.x*3.0 + (Math.random()*2-1)*0.8;
+  const speed = 7.5 + power*5.5; // horizontal travel speed -> shorter/flatter at low power, deep/fast at full power
+  const horiz = Math.hypot(targetX-fromX, targetZ-fromZ);
+  const t = Math.max(0.35, horiz/speed);
+  const v = ballisticVel(fromX,fromY,fromZ, targetX,0.15,targetZ, t);
+  ballVel.set(v.x, v.y, v.z);
+  ballPos.set(fromX, fromY, fromZ);
   state.phase='rally'; state.lastHitBy='jay';
   actionBtn.textContent='HIT'; hint.style.opacity='0';
   jay.pose(P.wind,0); setTimeout(()=>jay.pose(P.ready,0),250);
@@ -286,24 +317,28 @@ function tryHit(who, extended){
   const touches = who==='jay'? state.jayTouches : state.botTouches;
   const kind = touchLabel(touches);
   const char = who==='jay'?jay:botChar;
-  let dx,dy,dz,t, pose;
+  const fromX=p.x, fromY=1.6, fromZ=p.z + Math.sign(ballPos.z-p.z || 1)*0.25;
+  let targetX,targetZ,targetY,speed,pose;
   if(kind==='BUMP'){
-    // controlled pass, stays on own side, goes up for a SET
-    const tx = p.x - towardSign*1.8, tz = p.z + (who==='jay'?joyVec.x*1.2:0);
-    dx=tx-p.x; dz=tz-p.z; t=0.95; dy=5.0; pose=P.bump;
+    // controlled pass, stays on own side, pops up for a SET
+    targetX = p.x - towardSign*2.0; targetZ = p.z + (who==='jay'?joyVec.x*1.4:0);
+    targetY = 2.4; speed = 4.6; pose=P.bump;
   } else if(kind==='SET'){
-    // high arc near the net, own side, ready for a SMASH
-    const tx = towardSign*0.9, tz = p.z + (who==='jay'?joyVec.x*1.0:0);
-    dx=tx-p.x; dz=tz-p.z; t=1.1; dy=6.2; pose=P.set;
+    // high floaty arc near the net, own side, ready for a SMASH
+    targetX = towardSign*0.9; targetZ = p.z + (who==='jay'?joyVec.x*1.0:0);
+    targetY = 2.0; speed = 3.6; pose=P.set;
   } else {
-    // SMASH — driven hard into opponent court, resets touch count
-    const targetX = -towardSign * (3.5 + Math.random()*4.5);
-    const targetZ = (Math.random()*2-1)*3.6 + (who==='jay'?joyVec.x*2.0:0);
-    dx=targetX-p.x; dz=targetZ-p.z; t=0.62; dy=4.6; pose=P.hit;
+    // SMASH — driven hard and low into opponent court, resets touch count
+    targetX = -towardSign * (3.5 + Math.random()*4.5);
+    targetZ = (Math.random()*2-1)*3.6 + (who==='jay'?joyVec.x*2.0:0);
+    targetY = 0.25; speed = 10.5; pose=P.hit;
     if(who==='jay') state.jayTouches=0; else state.botTouches=0;
   }
-  ballVel.set(dx/t, dy, dz/t);
-  ballPos.set(p.x, 1.6, p.z + Math.sign(dz||1)*0.3);
+  const horiz = Math.max(0.6, Math.hypot(targetX-fromX, targetZ-fromZ));
+  const t = Math.max(0.28, horiz/speed);
+  const v = ballisticVel(fromX,fromY,fromZ, targetX,targetY,targetZ, t);
+  ballVel.set(v.x, v.y, v.z);
+  ballPos.set(fromX, fromY, fromZ);
   state.lastHitBy = who;
   if(who==='jay') setBanner(kind, 0.7);
   char.pose(pose,0); setTimeout(()=>char.pose(P.ready,0),280);
@@ -403,6 +438,12 @@ function animate(now){
     ballPos.set(jayP.x+0.4, 1.3, jayP.z);
   }
   ball.position.copy(ballPos);
+  const ballMoving = (state.phase==='rally' || state.phase==='replay');
+  if(ballMoving){
+    const spin = Math.hypot(ballVel.x,ballVel.z)*dt*2.2;
+    ball.rotation.x += spin; ball.rotation.z -= ballVel.x*dt*1.6;
+  }
+  updateTrail(ballMoving);
 
   if(state.phase==='rally'){
     const dist = Math.hypot(ballPos.x-jayP.x, ballPos.z-jayP.z);
