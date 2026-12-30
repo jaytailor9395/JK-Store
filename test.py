@@ -26,6 +26,7 @@ def tapText(*w):
         if m: a=list(map(int,m.groups())); sh(f'input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}'); return t
     return ''
 def press(k,ms): sh(f'input swipe {int(J[k][0]*W)} {int(J[k][1]*H)} {int(J[k][0]*W)} {int(J[k][1]*H)} {ms}')
+J.update({'n_name':[.6,.275],'n_code':[.5,.538],'n_join':[.5,.62]} if int(SDK)<34 else {'n_name':[.6,.315],'n_code':[.5,.579],'n_join':[.5,.662]})
 print('OLD',inst('-i','com.jk.store','old.apk')); start(12); at('go',8); shot('00-patch'); at('pnow',14); at('comp',3); at('start',4)
 for _ in range(3): at('dice',5)
 sh('input keyevent 3'); time.sleep(3); stop()
