@@ -16,17 +16,18 @@ Status: Step 1 real playable prototype is live and in active development
 - [x] Build order agreed: Step 1 (vs computer) → Step 2 (local room) → Step 3 (online)
 - [x] Step 1 real playable prototype — live, interactive (not a video): real momentum-based joystick movement, hold-to-charge SERVE, context HIT button, real ball gravity physics, net-fault detection, point scoring/reset, basic computer bot opponent
 - [x] Prototype visuals upgraded to full trailer-quality: real Govind Park court/buildings/net/floodlights/umpire stand, JAY's real textured jersey character and the computer squad, proper day lighting/sky/shadows (first pass used placeholder capsule characters — replaced after feedback)
+- [x] MOVE button now real 3-touch volleyball sequence: BUMP → SET → SMASH (auto-advances per touch, resets on side change), both for JAY and the bot
+- [x] Point-stage freeze (movement locked on point/net-fault), score pop animation, match rules — first to 15 wins the set, WINS banner + tap-to-restart flow
 
 ## 🔄 In Progress
 
-- [ ] Polish Step 1 core: timing-based Bump/Set/Smash on MOVE button (currently single HIT action), DIVE button full animation+effect, AI difficulty levels, point-stage slow-motion replay, match rules (25pt/set, Best of 3), Lobby → Match → Result flow, Settings menu
+- [ ] DIVE button full animation+effect, AI difficulty levels, point-stage slow-motion replay (currently freeze only, no replay camera yet), Best of 3 sets, Lobby → player-select → Result screen, Settings menu
 
 ## ⬜ Pending — Step 1 Core
 
-- [ ] MOVE button — split into Bump/Set/Smash (timing-based), beyond current single HIT
-- [ ] Point-stage (freeze → slow-motion replay → banner → score count-up)
-- [ ] AI difficulty levels, match rules (25pt/set, Best of 3, custom)
-- [ ] Lobby → Match → Result screen flow, player select, Settings menu
+- [ ] Slow-motion replay camera on point (currently freeze+banner only)
+- [ ] AI difficulty levels, Best of 3 sets, custom point target
+- [ ] Lobby → Match → Result screen flow, player select, Settings menu (on/off toggles)
 
 ## ⬜ Pending — Step 2 (Local Room) / Step 3 (Online)
 
