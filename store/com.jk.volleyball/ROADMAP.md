@@ -29,6 +29,7 @@ Status: Step 1 core gameplay is COMPLETE and live — real playable prototype, f
 
 - [x] Player select screen — choose any of the 14 roster players before PLAY; correct jersey color/number/name-tag reflects live in-game
 - [x] Settings panel complete: AI difficulty (Easy/Normal/Hard), camera distance (Near/Normal/Far), joystick sensitivity slider, DIVE button on/off toggle
+- [x] Random opponent team name each match (Amroli Warriors, Mota Varachha Kings, Utran Tigers, Surat Smashers, Rander Raiders, Katargam Champions) — shown in lobby, scoreboard, banners, result screen
 
 **Step 1 core is now feature-complete**: Lobby → Player Select → Play (joystick, real BUMP/SET/SMASH, SERVE, DIVE, bot AI with difficulty, slow-mo replay, Best-of-3 match rules, Settings) → Result screen → Play Again.
 
