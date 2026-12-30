@@ -685,6 +685,7 @@ func move_players():
 		elif plays and plan.has("f") and not free: ty=atan2(plan.f.x,plan.f.y)
 		elif p.act in ["spike","block","serve","toss","dive"]: ty=p.yaw
 		elif p.vel.length()>3.0 and not is_back(p): ty=atan2(p.vel.x,p.vel.y)
+		elif p.team==serving and p.i!=server and (ph in [AIM,TOSS] or (ph==RALLY and bp.z*s>0.0 and last_team==p.team and rally_len<=1)): ty=atan2(fwd(p.team).x,fwd(p.team).y) # own serve: eyes on the net, not on the server
 		else: ty=atan2(bd.x,bd.y) if bd.length()>1.2 else atan2(fwd(p.team).x,fwd(p.team).y)
 		p.yaw=lerp_angle(p.yaw,ty,1.0-exp(-11.0*DT))
 		if p.t_jump>0 and t>=p.t_jump and not p.air() and p.vy<=0: p.vy=sqrt(2*G*jump_h(p)*(0.8 if p.act=="block" else 1.0))
