@@ -68,6 +68,23 @@ const HALF_X = 9.3, HALF_Z = 4.6, NET_H = 2.25;
 let jayP = {x:-5, z:0}, jayVel = {x:0, z:0};
 let botP = {x:5, z:0}, botVel = {x:0, z:0};
 const MAX_SPEED = 4.0, ACCEL = 14, FRICTION = 10;
+let jayWalkPhase = 0, botWalkPhase = 0, idleBreathT = 0;
+// procedural run/idle cycle so legs/arms actually swing while moving instead of gliding like a statue on rails
+function cyclePose(basePose, phase, speedFrac, idleT){
+  const a = basePose.slice();
+  if(speedFrac > 0.02){
+    const amt = 0.35 + speedFrac*0.55;
+    const s = Math.sin(phase), s2 = Math.sin(phase+Math.PI);
+    a[7]  += s*amt;      a[8]  += s2*amt;      // thighs swing opposite
+    a[9]  += Math.max(0, -s*amt*0.8);          // knee bend on forward swing (L)
+    a[10] += Math.max(0, -s2*amt*0.8);         // knee bend on forward swing (R)
+    a[5]  += s2*amt*0.5; a[6]  += s*amt*0.5;   // arms counter-swing
+    a[0]  += Math.sin(phase*2)*0.025;          // tiny torso bob
+  } else {
+    a[0] += Math.sin(idleT*1.6)*0.015;         // subtle idle breathing sway
+  }
+  return a;
+}
 const DIFF = { easy:{speed:2.2,reach:1.9}, normal:{speed:3.1,reach:1.7}, hard:{speed:4.0,reach:1.55} };
 let difficulty = 'normal';
 let sensitivity = 1.0;
@@ -476,11 +493,17 @@ function animate(now){
   }
   jay.position.set(jayP.x, 0, jayP.z);
   const nowMs = performance.now();
-  if(mag>0.05){
-    jay.rotation.y = Math.atan2(jayVel.z, jayVel.x) - PI/2;
-    if(nowMs >= poseFor(jay).holdUntil) setPose(jay, P.ready, .18, nowMs, 0, 0.1);
-  } else if(nowMs >= poseFor(jay).holdUntil) setPose(jay, P.ready, 0, nowMs, 0, 0.1);
-  tickPose(jay, dt);
+  idleBreathT += dt;
+  const jaySpeedFrac = Math.min(1, Math.hypot(jayVel.x,jayVel.z)/MAX_SPEED);
+  if(mag>0.05) jay.rotation.y = Math.atan2(jayVel.z, jayVel.x) - PI/2;
+  if(nowMs < poseFor(jay).holdUntil){
+    tickPose(jay, dt); // an action (serve/hit/dive) is mid-blend — let it play out
+  } else {
+    jayWalkPhase += jaySpeedFrac*dt*9;
+    const arr = cyclePose(P.ready, jayWalkPhase, jaySpeedFrac, idleBreathT);
+    jay.pose(arr, mag>0.05?.18:0);
+    const s = poseFor(jay); s.cur = arr; s.pitch = mag>0.05?.18:0; s.t = 1;
+  }
 
   if(diving>0) diving-=dt;
   if(diveCooldown>0){ diveCooldown-=dt; diveBtn.style.opacity = diveCooldown>0?0.5:1; }
@@ -495,8 +518,15 @@ function animate(now){
   } else { botVel.z *= (1-Math.min(1,8*dt)); if(!frozen) botP.z += botVel.z*dt; }
   botChar.position.set(botP.x, 0, botP.z);
   botChar.rotation.y = -PI/2;
-  if(nowMs >= poseFor(botChar).holdUntil) setPose(botChar, P.ready, 0, nowMs, 0, 0.1);
-  tickPose(botChar, dt);
+  const botSpeedFrac = Math.min(1, Math.abs(botVel.z)/botSpeed);
+  if(nowMs < poseFor(botChar).holdUntil){
+    tickPose(botChar, dt);
+  } else {
+    botWalkPhase += botSpeedFrac*dt*9;
+    const arrB = cyclePose(P.ready, botWalkPhase, botSpeedFrac, idleBreathT+1.7);
+    botChar.pose(arrB, 0);
+    const sb = poseFor(botChar); sb.cur = arrB; sb.pitch = 0; sb.t = 1;
+  }
 
   // ball physics
   if(state.phase==='rally'){
