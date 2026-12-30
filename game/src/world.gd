@@ -71,7 +71,7 @@ func apply_time(h:float):
 func crowd():
 	var J=JSON.parse_string(FileAccess.get_file_as_string("res://res/crowd.json")); var n=J.c.size(); var by=[]; by.resize(n)
 	for i in n: by[i]=[]
-	var r=RandomNumberGenerator.new(); r.seed=77; var keep=[.35,.7,1.0][clampi(quality,0,2)]
+	var r=RandomNumberGenerator.new(); r.seed=77; var keep=[.52,.78,1.0][clampi(quality,0,2)]
 	for s in spots:
 		if r.randf()>keep: continue
 		s=s.duplicate(); s.append(r.randf())
@@ -174,7 +174,7 @@ func crowd_set(k:float): # 0..1: more people come as the match heats up, fewer i
 	for s in blob_r:
 		if s[5]<crowd_k: n2+=1
 	blob_mm.visible_instance_count=n2
-static func crowd_base(h:float,k:int)->float: return clampf((.62 if h<9.5 else .52 if h<15.5 else .84 if h<18.8 else .78)*{1:1.0,2:1.0,3:.62,4:.72,5:.9}[k],.25,1.0)
+static func crowd_base(h:float,k:int)->float: return clampf((.62 if h<9.5 else .52 if h<15.5 else .84 if h<18.8 else .78)*{1:1.0,2:1.0,3:.74,4:.80,5:.95}[k],.25,1.0)
 func excite(home:float,away:float): ex_t=Vector3(maxf(ex_t.x,home),maxf(ex_t.y,away),maxf(ex_t.z,(home+away)*.5))
 func _process(dt:float):
 	tm+=dt; ex=ex.lerp(ex_t,1.0-exp(-5.0*dt)); ex_t=ex_t.lerp(Vector3(.16,.13,.05),1.0-exp(-.55*dt))
