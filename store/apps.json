@@ -508,7 +508,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.6/JK-Ludo.apk",
    "updated": "2026-12-30T16:03:23Z",
    "whatsNew": "New in JK Ludo 1.0.6\r\n\r\n- Trophy 1, 2, 3 for whoever finishes, shown during the game, and who is ahead right now\r\n- Whom you captured, counted by colour, and dice rolls for every player\r\n- New capture effects: the token slides all the way back, the whole table shakes\r\n- New home effect, new big board, moving tokens and dice on the home screen\r\n- Best moments replay in 3D after the game, can be skipped\r\n- Full match details and who captured whom\r\n- My profile and 60 pictures in 5 groups\r\n- 72 emojis with names and sounds, reactions on messages\r\n- Private message, emoji and voice message to one player or to all\r\n- New custom rule: Six at the start\r\n\r\nVoice messages ask for the microphone only when you hold the button. Saved games stay.",
-   "downloads": 82,
+   "downloads": 89,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -691,7 +691,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
    "updated": "2026-12-26T16:36:05Z",
    "whatsNew": "JK Store 1.0.7\r\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\r\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\r\n- Home aur My apps par alag card, icon dabaye rakhne par bhi",
-   "downloads": 161,
+   "downloads": 162,
    "history": [
     {
      "package": "com.jk.store",
