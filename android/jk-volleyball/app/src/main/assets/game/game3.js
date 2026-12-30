@@ -105,6 +105,85 @@ function ballisticVel(fromX,fromY,fromZ, toX,toY,toZ, t){
   };
 }
 
+// ---------- smooth pose blending + action-hold (so action poses actually show instead of
+// being stomped by the per-frame idle pose call) ----------
+const poseState = new Map();
+function poseFor(char){
+  let s = poseState.get(char);
+  if(!s) s = { cur:P.ready.slice(), pitch:0, from:P.ready.slice(), fromPitch:0, target:P.ready, targetPitch:0, t:1, dur:0.12, holdUntil:0 };
+  poseState.set(char, s);
+  return s;
+}
+// nowMs: current animate() clock; holdMs: how long this pose should resist being overridden by idle state
+function setPose(char, arr, pitch=0, nowMs=0, holdMs=0, dur=0.12){
+  const s = poseFor(char);
+  if(nowMs < s.holdUntil && arr!==P.ready) { /* let an in-progress emphatic pose finish naturally */ }
+  s.from = s.cur.slice(); s.fromPitch = s.pitch;
+  s.target = arr; s.targetPitch = pitch; s.dur = dur; s.t = 0;
+  s.holdUntil = nowMs + holdMs;
+}
+function tickPose(char, dt){
+  const s = poseState.get(char);
+  if(!s) return;
+  if(s.t < 1){
+    s.t = Math.min(1, s.t + dt/s.dur);
+    const e = s.t*s.t*(3-2*s.t);
+    for(let i=0;i<13;i++) s.cur[i] = s.from[i] + (s.target[i]-s.from[i])*e;
+    s.pitch = s.fromPitch + (s.targetPitch-s.fromPitch)*e;
+  }
+  char.pose(s.cur, s.pitch);
+}
+
+// ---------- synthesized sound effects (WebAudio, no asset files needed) ----------
+const SFX = (()=>{
+  let ctx = null;
+  function get(){
+    if(!ctx){ try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ctx=null; } }
+    return ctx;
+  }
+  function unlock(){ const c=get(); if(c && c.state==='suspended') c.resume(); }
+  window.addEventListener('pointerdown', unlock, {once:false});
+  function tone(freq, dur, type, vol, sweepTo){
+    const c = get(); if(!c) return;
+    const t0 = c.currentTime;
+    const osc = c.createOscillator(), g = c.createGain();
+    osc.type = type||'sine'; osc.frequency.setValueAtTime(freq, t0);
+    if(sweepTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20,sweepTo), t0+dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol||0.25, t0+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+    osc.connect(g); g.connect(c.destination);
+    osc.start(t0); osc.stop(t0+dur+0.02);
+  }
+  function noiseBurst(dur, vol, hp){
+    const c = get(); if(!c) return;
+    const t0 = c.currentTime;
+    const n = Math.floor(c.sampleRate*dur);
+    const buf = c.createBuffer(1, n, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i] = (Math.random()*2-1) * (1-i/n);
+    const src = c.createBufferSource(); src.buffer = buf;
+    const filt = c.createBiquadFilter(); filt.type = hp?'highpass':'lowpass'; filt.frequency.value = hp||1800;
+    const g = c.createGain(); g.gain.setValueAtTime(vol||0.2, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+    src.connect(filt); filt.connect(g); g.connect(c.destination);
+    src.start(t0);
+  }
+  return {
+    hit(kind){
+      if(kind==='SMASH') { tone(180,0.09,'square',0.3,70); noiseBurst(0.07,0.18,2200); }
+      else if(kind==='SET') { tone(520,0.1,'sine',0.16,620); }
+      else { tone(300,0.1,'triangle',0.18,250); }
+    },
+    serve(){ tone(440,0.18,'sine',0.14,880); },
+    bounce(){ noiseBurst(0.12,0.22,900); },
+    net(){ tone(140,0.22,'sawtooth',0.2,90); },
+    whistle(){ tone(1200,0.3,'sine',0.18,1500); },
+    cheer(){ noiseBurst(0.5,0.22,500); tone(300,0.4,'sine',0.12,500); },
+    fanfare(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,0.3,'triangle',0.2),i*110)); },
+    click(){ tone(700,0.05,'square',0.08); }
+  };
+})();
+
 // ---------- HUD refs ----------
 const state = { phase:'serve-ready', charging:false, chargeStart:0, lastHitBy:null, score:{a:0,b:0}, sets:{a:0,b:0}, bannerT:0 };
 const scoreA = document.querySelector('#scoreBar .a'), scoreB = document.querySelector('#scoreBar .b');
@@ -129,7 +208,7 @@ function showResult(side){
     <button id="playAgainBtn">PLAY AGAIN</button>`;
   overlay.classList.remove('hidden');
   document.getElementById('playAgainBtn').addEventListener('pointerdown', e=>{
-    e.preventDefault(); overlay.classList.add('hidden'); restartMatch();
+    e.preventDefault(); SFX.click(); overlay.classList.add('hidden'); restartMatch();
   });
 }
 const MATCH_POINTS = 15, SETS_TO_WIN = 2;
@@ -139,12 +218,14 @@ function awardPoint(side, label){
   const el = side==='a'?scoreA:scoreB;
   el.style.transition='none'; el.style.transform='scale(1.7)';
   requestAnimationFrame(()=>{ el.style.transition='transform .35s ease-out'; el.style.transform='scale(1)'; });
+  SFX.cheer();
   if(state.score[side] >= MATCH_POINTS){
     state.sets[side]++; refreshSetsLine();
     if(state.sets[side] >= SETS_TO_WIN){
       state.phase='matchover';
       setBanner((side==='a'?'GOVIND PARK':oppName)+' WINS THE MATCH!', 9999);
       actionBtn.textContent='RESTART'; hint.style.opacity='0';
+      SFX.fanfare();
       setTimeout(()=>showResult(side), 1300);
     } else {
       state.phase='point';
@@ -173,7 +254,7 @@ function restartMatch(){
 }
 refreshSetsLine();
 document.getElementById('playBtn').addEventListener('pointerdown', e=>{
-  e.preventDefault(); showRosterSelect();
+  e.preventDefault(); SFX.click(); showRosterSelect();
 });
 function showRosterSelect(){
   let pick = jayIdx;
@@ -183,12 +264,12 @@ function showRosterSelect(){
     <button id="startBtn">PLAY</button>`;
   const grid = document.getElementById('rosterGrid');
   grid.querySelectorAll('.rosterBtn').forEach(b=>b.addEventListener('pointerdown', e=>{
-    e.preventDefault(); pick = parseInt(b.dataset.i,10);
+    e.preventDefault(); SFX.click(); pick = parseInt(b.dataset.i,10);
     grid.querySelectorAll('.rosterBtn').forEach(x=>x.classList.remove('sel'));
     b.classList.add('sel');
   }));
   document.getElementById('startBtn').addEventListener('pointerdown', e=>{
-    e.preventDefault(); selectPlayer(pick); overlay.classList.add('hidden'); resetServe();
+    e.preventDefault(); SFX.click(); selectPlayer(pick); overlay.classList.add('hidden'); resetServe();
   });
 }
 
@@ -238,9 +319,8 @@ diveBtn.addEventListener('pointerdown', e=>{
   }
   jayP.x = Math.max(-HALF_X+0.4, Math.min(-0.4, jayP.x+lx));
   jayP.z = Math.max(-HALF_Z+0.4, Math.min(HALF_Z-0.4, jayP.z+lz));
-  jay.pose(P.dive,0);
+  setPose(jay, P.dive, 0, performance.now(), 350, 0.06);
   tryHit('jay', true);
-  setTimeout(()=>jay.pose(P.ready,0), 350);
 });
 
 // ---------- settings panel (difficulty) ----------
@@ -286,7 +366,7 @@ document.getElementById('sensSlider').addEventListener('input', e=>{ sensitivity
 document.getElementById('diveToggle').addEventListener('change', e=>{ diveBtn.style.display = e.target.checked ? 'flex' : 'none'; });
 refreshDiffButtons(); refreshCamButtons();
 let settingsOpen=false;
-gearBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); settingsOpen=!settingsOpen; settingsPanel.style.display = settingsOpen?'flex':'none'; });
+gearBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); SFX.click(); settingsOpen=!settingsOpen; settingsPanel.style.display = settingsOpen?'flex':'none'; });
 
 function doServe(){
   const power = Math.min(1, (performance.now()-state.chargeStart)/900);
@@ -301,7 +381,8 @@ function doServe(){
   ballPos.set(fromX, fromY, fromZ);
   state.phase='rally'; state.lastHitBy='jay';
   actionBtn.textContent='HIT'; hint.style.opacity='0';
-  jay.pose(P.wind,0); setTimeout(()=>jay.pose(P.ready,0),250);
+  SFX.whistle(); SFX.serve();
+  setPose(jay, P.wind, 0, performance.now(), 250, 0.05);
 }
 
 state.jayTouches = 0; state.botTouches = 0;
@@ -341,7 +422,8 @@ function tryHit(who, extended){
   ballPos.set(fromX, fromY, fromZ);
   state.lastHitBy = who;
   if(who==='jay') setBanner(kind, 0.7);
-  char.pose(pose,0); setTimeout(()=>char.pose(P.ready,0),280);
+  SFX.hit(kind);
+  setPose(char, pose, 0, performance.now(), 280, 0.05);
   return true;
 }
 
@@ -393,8 +475,12 @@ function animate(now){
     jayP.z = Math.max(-HALF_Z+0.4, Math.min(HALF_Z-0.4, jayP.z));
   }
   jay.position.set(jayP.x, 0, jayP.z);
-  if(mag>0.05){ jay.rotation.y = Math.atan2(jayVel.z, jayVel.x) - PI/2; jay.pose(P.ready, .18); }
-  else jay.pose(P.ready, 0);
+  const nowMs = performance.now();
+  if(mag>0.05){
+    jay.rotation.y = Math.atan2(jayVel.z, jayVel.x) - PI/2;
+    if(nowMs >= poseFor(jay).holdUntil) setPose(jay, P.ready, .18, nowMs, 0, 0.1);
+  } else if(nowMs >= poseFor(jay).holdUntil) setPose(jay, P.ready, 0, nowMs, 0, 0.1);
+  tickPose(jay, dt);
 
   if(diving>0) diving-=dt;
   if(diveCooldown>0){ diveCooldown-=dt; diveBtn.style.opacity = diveCooldown>0?0.5:1; }
@@ -409,7 +495,8 @@ function animate(now){
   } else { botVel.z *= (1-Math.min(1,8*dt)); if(!frozen) botP.z += botVel.z*dt; }
   botChar.position.set(botP.x, 0, botP.z);
   botChar.rotation.y = -PI/2;
-  botChar.pose(P.ready, 0);
+  if(nowMs >= poseFor(botChar).holdUntil) setPose(botChar, P.ready, 0, nowMs, 0, 0.1);
+  tickPose(botChar, dt);
 
   // ball physics
   if(state.phase==='rally'){
@@ -422,9 +509,11 @@ function animate(now){
     }
 
     if(ballPos.y<=0.12){
+      SFX.bounce();
       startReplay(ballPos.x<0?'b':'a', ballPos.x<0?('POINT! '+oppName):'POINT! GOVIND PARK');
     } else if(Math.abs(ballPos.x) < 0.15 && ballPos.y < NET_H){
       const wentToBotSide = ballVel.x>0;
+      SFX.net();
       startReplay(wentToBotSide?'b':'a', wentToBotSide?('NET! POINT '+oppName):'NET! POINT GOVIND PARK');
     }
   } else if(state.phase==='replay'){
