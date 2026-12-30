@@ -413,7 +413,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.1/JK-Cricket.apk",
    "updated": "2026-12-27T04:30:20Z",
    "whatsNew": "JK Cricket 1.0.1\r\n\r\n- New patches go on by themselves when you open the game\r\n- A match is never cut by a patch\r\n- A bad patch is removed by itself",
-   "downloads": 11,
+   "downloads": 12,
    "history": [
     {
      "package": "com.jk.cricket",
@@ -677,7 +677,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
    "updated": "2026-12-26T16:36:05Z",
    "whatsNew": "JK Store 1.0.7\r\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\r\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\r\n- Home aur My apps par alag card, icon dabaye rakhne par bhi",
-   "downloads": 145,
+   "downloads": 148,
    "history": [
     {
      "package": "com.jk.store",
