@@ -1,14 +1,14 @@
 {
- "time": "2026-12-30T20:01:11Z",
- "commit": "aec4b2b",
- "files": 254,
+ "time": "2026-12-30T20:02:54Z",
+ "commit": "b5808d9",
+ "files": 233,
  "checks": [
   {
    "id": "secret",
    "name": "Hardcoded secret aur key",
    "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "254 files dekhi, koi secret nahi",
+   "evidence": "233 files dekhi, koi secret nahi",
    "fix": ""
   },
   {
@@ -200,7 +200,7 @@
    "name": "GitHub Actions tay version par",
    "status": "FAIL",
    "severity": "MEDIUM",
-   "evidence": "actions/checkout@v4, actions/upload-artifact@v4, reactivecircus/android-emulator-runner@v2",
+   "evidence": "actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4, reactivecircus/android-emulator-runner@v2",
    "fix": "Tag ki jagah commit SHA likho"
   },
   {
