@@ -1,0 +1,22 @@
+shader_type spatial;
+render_mode diffuse_lambert, specular_schlick_ggx;
+uniform sampler2D tex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D nrm : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D lm : filter_linear;
+uniform vec3 lines : source_color = vec3(0.93,0.92,0.87);
+varying vec3 wp;
+void vertex(){ wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
+float seg(vec2 p, vec2 a, vec2 b, float w){ vec2 q=abs(p-(a+b)*0.5)-abs(b-a)*0.5; return max(q.x,q.y)-w; }
+void fragment(){
+	vec2 p=wp.xz; vec3 a=texture(tex,UV).rgb; vec3 b=texture(tex,UV*0.37+vec2(0.31,0.17)).rgb; vec3 c=mix(a,b,0.42);
+	// play wears the soil: smoother and a little lighter inside the court
+	float inn=smoothstep(1.2,-1.5,max(abs(p.x)-4.6,abs(p.y)-9.2)); c=mix(c,c*vec3(1.13,1.09,1.03)+vec3(0.018,0.012,0.0),inn*0.8);
+	float d=1e3; d=min(d,seg(p,vec2(-4.475,-9.0),vec2(-4.475,9.0),0.025)); d=min(d,seg(p,vec2(4.475,-9.0),vec2(4.475,9.0),0.025));
+	d=min(d,seg(p,vec2(-4.5,-8.975),vec2(4.5,-8.975),0.025)); d=min(d,seg(p,vec2(-4.5,8.975),vec2(4.5,8.975),0.025)); d=min(d,seg(p,vec2(-4.5,0.0),vec2(4.5,0.0),0.025));
+	d=min(d,seg(p,vec2(-4.5,3.0),vec2(4.5,3.0),0.025)); d=min(d,seg(p,vec2(-4.5,-3.0),vec2(4.5,-3.0),0.025));
+	float w=max(fwidth(d),0.004); float wear=smoothstep(0.18,0.62,texture(tex,p*0.9).g*1.35+texture(tex,p*0.13).g*0.25);
+	float ln=smoothstep(w,-w*0.4,d-0.012+0.02*(1.0-texture(tex,p*2.3).g))*mix(0.55,0.97,wear);
+	c=mix(c,lines*(0.72+0.4*a.g),ln);
+	vec3 l=texture(lm,UV2).rgb; ALBEDO=c; AO=clamp(l.g*1.04,0.0,1.0); AO_LIGHT_AFFECT=0.12; ROUGHNESS=0.95; SPECULAR=0.12;
+	NORMAL_MAP=texture(nrm,UV).rgb; NORMAL_MAP_DEPTH=mix(1.0,0.35,ln);
+}
