@@ -57,7 +57,7 @@ func apply_time(h:float):
 	var top=Color(.16,.34,.66).lerp(Color(.20,.27,.50),gold).lerp(Color(.012,.020,.055),night); var hor=Color(.66,.76,.86).lerp(Color(.95,.72,.54),gold).lerp(Color(.055,.065,.11),night); var S={"top":top,"hor":hor,"gnd":Color(.50,.42,.33).lerp(Color(.42,.30,.22),gold).lerp(Color(.03,.03,.035),night),"sun_col":sun.light_color,"cloud_lit":Color(1,.99,.96).lerp(Color(1,.74,.52),gold).lerp(Color(.09,.10,.15),night),"cloud_dark":Color(.70,.74,.80).lerp(Color(.55,.42,.46),gold).lerp(Color(.03,.035,.06),night),"sun_dir":d,"cover":.42,"stars":night,"glow":day}
 	for k in S: sky.set_shader_parameter(k,S[k])
 	env.ambient_light_energy=lerpf(1.2,2.05,gold)*lerpf(1.0,3.2,night); env.tonemap_exposure=lerpf(1.02,1.16,gold)*lerpf(1.0,1.1,night); env.fog_light_color=hor; env.fog_light_energy=lerpf(.9,.6,night)
-	for s in spotsl: s.visible=night>.25; s.light_energy=lerpf(0.0,3.5,night)
+	for s in spotsl: s.visible=night>.25; s.light_energy=lerpf(0.0,3.5 if quality>1 else 4.9,night)
 	lamp_mat.emission_energy_multiplier=lerpf(.2,9.0,night); bulb_mat.albedo_color=Color(1,1,1)*lerpf(.9,3.2,night); mats.facade.set_shader_parameter("night",night)
 func crowd():
 	var J=JSON.parse_string(FileAccess.get_file_as_string("res://res/crowd.json")); var n=J.c.size(); var by=[]; by.resize(n)

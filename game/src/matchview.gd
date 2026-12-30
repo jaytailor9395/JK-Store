@@ -16,7 +16,12 @@ func setup(s:Sim,home_kit:Array,away_kit:Array,c:Court):
 		var a=Athlete.new(); add_child(a); a.setup(p.body,p.head,kits[p.team],p.num,p.name,p.h); ath.append(a); anims.append({"c":"","t0":-1.0}); cp.append({})
 	cam=Camera3D.new(); cam.fov=fov; cam.near=0.08; cam.far=400; add_child(cam); cam.make_current()
 	ump=Athlete.new(); add_child(ump); ump.setup("b0",21,[Color("e9eef2"),Color("1d2733"),Color("1d2733"),Color(0,0,0,0)],"","",0.98); ump.position=Vector3(-6.15,1.32,0); ump.rotation.y=PI/2
-	prev=snap(); cur=prev
+	prev=snap(); cur=prev; blobs()
+var blob:MultiMesh; var blob_a:=.32
+func blobs(): # soft contact shadow under every player and the ball
+	var g=Gradient.new(); g.set_color(0,Color(0,0,0,1)); g.set_color(1,Color(0,0,0,0)); g.add_point(.45,Color(0,0,0,.55)); var tx=GradientTexture2D.new(); tx.gradient=g; tx.fill=GradientTexture2D.FILL_RADIAL; tx.fill_from=Vector2(.5,.5); tx.fill_to=Vector2(1.0,.5); tx.width=64; tx.height=64
+	var m=StandardMaterial3D.new(); m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; m.albedo_texture=tx; m.vertex_color_use_as_albedo=true; m.disable_fog=true; m.render_priority=-1
+	var q=PlaneMesh.new(); q.size=Vector2.ONE; blob=MultiMesh.new(); blob.transform_format=MultiMesh.TRANSFORM_3D; blob.use_colors=true; blob.mesh=q; blob.instance_count=ath.size()+1; var i=MultiMeshInstance3D.new(); i.multimesh=blob; i.material_override=m; i.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; i.custom_aabb=AABB(Vector3(-20,-1,-20),Vector3(40,3,40)); add_child(i)
 func snap()->Dictionary:
 	var a=[]
 	for p in sim.pl: a.append([Vector3(p.pos.x,p.y,p.pos.y),p.yaw,p.act,p.act_t0,p.act_sp,p.vel,p.stance])
@@ -104,6 +109,10 @@ func draw(a:Dictionary,b:Dictionary,k:float,dt:float):
 		x.ik.look=bp; x.ik.look_w=move_toward(x.ik.look_w,0.9 if ph in [Sim.RALLY,Sim.TOSS,Sim.AIM] and clip!="spike" else 0.0,dt*4.0)
 	if b.h>=0: # ball rests in the server's hands
 		var x=ath[b.h]; var l=x.bone_pos("L Finger2"); var r=x.bone_pos("R Finger2"); var m=(l+r)*0.5; bp=m+Vector3(sin(x.rotation.y),0,cos(x.rotation.y))*0.03+Vector3.UP*0.02
+	for i in ath.size():
+		var o=ath[i].position; var hp=ath[i].bone_pos("Pelvis") if ath[i].has_method("bone_pos") else o; var h=clampf(1.0-o.y*.55,.35,1.0); var w=1.05+o.y*.5
+		blob.set_instance_transform(i,Transform3D(Basis().scaled(Vector3(w,1,w)),Vector3(lerpf(o.x,hp.x,.6),.014,lerpf(o.z,hp.z,.6)))); blob.set_instance_color(i,Color(1,1,1,blob_a*h))
+	var bh=clampf(1.0-bp.y*.10,.25,1.0); var bw=.34+bp.y*.05; blob.set_instance_transform(ath.size(),Transform3D(Basis().scaled(Vector3(bw,1,bw)),Vector3(bp.x,.016,bp.z))); blob.set_instance_color(ath.size(),Color(1,1,1,maxf(blob_a,.42)*bh))
 	court.ballp.position=bp; court.ball.rotate(bspin.normalized() if bspin.length()>0.1 else Vector3.RIGHT,bspin.length()*dt)
 	if b.v.length()<0.6 and bp.y<0.2: bspin=bspin.lerp(Vector3.ZERO,dt*3)
 func hands(x:Athlete,c:Dictionary,t:float,B:Array,bp:Vector3,_s:Dictionary):

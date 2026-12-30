@@ -1,13 +1,25 @@
 extends Node
-var world:World; var court:Court; var mv:MatchView; var sim:Sim; var hud:Hud; var sfx:Sfx; var ui:CanvasLayer; var scr:Control; var show_n:Node3D; var show_cam:Camera3D; var state:="load"; var t:=0.0; var gate:=[]; var opp_i:=0; var fps_t:=0.0; var fps_n:=0; var scale3d:=1.0; var slot:=-1; var intro_t:=-1.0; var veil:ColorRect; var pending:=[]
+var world:World; var court:Court; var mv:MatchView; var sim:Sim; var hud:Hud; var sfx:Sfx; var ui:CanvasLayer; var scr:Control; var show_n:Node3D; var show_cam:Camera3D; var state:="load"; var t:=0.0; var gate:=[]; var opp_i:=0; var fps_t:=0.0; var fps_n:=0; var scale3d:=1.0; var lo:=.5; var cap:=1.0; var slow_n:=0; var good_n:=0; var relight:=false; var slot:=-1; var intro_t:=-1.0; var veil:ColorRect; var pending:=[]
 func _ready():
 	Cfg.load_(); get_window().content_scale_factor=1.0; Engine.max_fps=60; get_tree().quit_on_go_back=false
 	ui=CanvasLayer.new(); ui.layer=5; add_child(ui); sfx=Sfx.new(); add_child(sfx); sfx.on=Cfg.d.snd
-	splash(); await get_tree().create_timer(.4).timeout
+	splash(); await get_tree().create_timer(.4).timeout; first_scale()
 	world=World.new(hour(),quality()); add_child(world); await get_tree().process_frame; court=Court.new(); add_child(court); court.build(); build_gate(); await get_tree().process_frame; sfx.attach(world); showcase(); await get_tree().create_timer(.6).timeout; home()
 func quality()->int:
+	if OS.has_feature("emu"): return 0
 	if Cfg.d.gfx>=0: return int(Cfg.d.gfx)
-	return 2 if OS.get_processor_count()>=8 else 1
+	return clampi(chip(RenderingServer.get_video_adapter_name())-int(Cfg.d.down),0,2)
+static func chip(name:String)->int: # 0 light, 1 medium, 2 full - from the phone's graphics chip
+	var n=name.to_lower(); var num=0; var r=RegEx.new(); r.compile("(\\d{2,4})"); var m=r.search(n)
+	if m: num=int(m.get_string(1))
+	if "adreno" in n: return 2 if (num>=640 and num<700 and not num in [642,643,644]) or num>=720 else (1 if num>=616 else 0)
+	if "immortalis" in n or "xclipse" in n: return 2
+	if "mali-g" in n: return 2 if num in [76,77,78,610,615,710,715,720,725] or num>=700 else (1 if num in [57,68,71,72] else 0)
+	if "mali" in n or "powervr" in n or "sgx" in n: return 0
+	return 1 if OS.get_name()=="Android" else 2
+func res_scale()->float: # height of the 3D picture; text and buttons always stay full size
+	if OS.has_feature("emu"): return .3
+	var px=float(mini(get_window().size.x,get_window().size.y)); return clampf([620.0,780.0,1000.0][quality()]/maxf(px,1.0),.4,1.0)
 func hour()->float: return [World.now_hour(),7.8,13.0,17.3,20.6][int(Cfg.d.time)]
 func clear():
 	if scr: scr.queue_free(); scr=null
@@ -73,8 +85,10 @@ func credits(back:Callable):
 	var v=card(Txt.t("credits"),func(): settings_screen(back)); var sc=ScrollContainer.new(); sc.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(sc); var l=UI.lab(FileAccess.get_file_as_string("res://res/credits.txt"),18,Color(1,1,1,.85),500); l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; l.size_flags_horizontal=Control.SIZE_EXPAND_FILL; sc.add_child(l)
 func set_mv(k:String,v):
 	if mv: mv.set(k,v)
+func first_scale(): scale3d=res_scale(); cap=scale3d; lo=maxf(.36,scale3d*.62); slow_n=0; good_n=0; get_viewport().scaling_3d_scale=scale3d; get_viewport().msaa_3d=Viewport.MSAA_2X if quality()>0 else Viewport.MSAA_DISABLED
 func regfx():
 	if mv: return
+	relight=false; first_scale()
 	var h=world.hour; world.queue_free(); world=World.new(h,quality()); add_child(world); move_child(world,0); sfx.attach(world)
 # ---------- match
 func start_match():
@@ -84,11 +98,12 @@ func start_match():
 	if mv: mv.queue_free()
 	if hud: hud.queue_free()
 	mv=null; hud=null
+	if relight: regfx()
 	opp_i=int(Cfg.d.opp) if Cfg.d.opp>=0 else randi()%GD.TEAMS.size(); var T=GD.TEAMS[opp_i]; var lv=[.25,.55,.85][int(Cfg.d.lev)]; sim=Sim.new(); sim.human=0; sim.windows=[1.6,1.2,.95][int(Cfg.d.lev)]; sim.skill=[[.60,.36],[.64,.60],[.68,.80]][int(Cfg.d.lev)]
 	sim.start(GD.home_team(Cfg.d.line),GD.away_team(lv,randi()),{"target":[15,15,25][int(Cfg.d.len)],"best_of":[1,3,5][int(Cfg.d.len)],"last_target":15}); var me=Cfg.d.line.find(int(Cfg.d.me))
 	if Cfg.d.one:
 		sim.lock_p=me if me>=0 else 3; sim.ctl=sim.lock_p
-	mv=MatchView.new(); add_child(mv); mv.setup(sim,GD.home_kit(),GD.kit(T.c),court); mv.cam_mode=int(Cfg.d.cam); mv.replays=Cfg.d.rep; mv.slowmo=1.0 if Cfg.d.slow else 0.0; mv.event.connect(on_ev); hud=Hud.new(); ui.add_child(hud); hud.sim=sim; hud.mv=mv; hud.opp=T.k; hud.okit=GD.kit(T.c); hud.pause.connect(pause_menu); hud.skip.connect(func():
+	mv=MatchView.new(); add_child(mv); mv.setup(sim,GD.home_kit(),GD.kit(T.c),court); mv.cam_mode=int(Cfg.d.cam); mv.replays=Cfg.d.rep; mv.blob_a=.62 if world.night>.4 and world.quality<2 else .34; mv.slowmo=1.0 if Cfg.d.slow else 0.0; mv.event.connect(on_ev); hud=Hud.new(); ui.add_child(hud); hud.sim=sim; hud.mv=mv; hud.opp=T.k; hud.okit=GD.kit(T.c); hud.pause.connect(pause_menu); hud.skip.connect(func():
 		if hud.intro: intro_t=99.0
 		else: mv.stop_replay())
 	state="match"; intro_t=0.0; mv.intro=1.0; hud.intro=true; sim.ph_t=sim.t+5.2; sfx.ambience(world.night>.5,true); sfx.cr("dhol_hit",-3); sfx.cr("chant",-5); world.excite(.9,.3); Cfg.d.played=int(Cfg.d.played)+1
@@ -209,14 +224,21 @@ func _process(dt:float):
 		if sim.ph==Sim.RALLY and not sim.plan.is_empty() and sim.plan.get("p",-1)==sim.ctl and sim.plan.type=="spike":
 			var ax=-sim.mv.x*4.0; var az=6.6+sim.mv.y*(1.9 if sim.mv.y>0 else 3.4); var w=sim.w(1,ax,az); court.aim.visible=true; court.aim.position=Vector3(w.x,.03,w.y); court.aim.material_override.set_shader_parameter("col",Color(1,.3,.2)); court.aim.material_override.set_shader_parameter("k",.25)
 	adapt(dt)
-func adapt(dt:float): # keep it smooth: lower the 3D resolution first, never the text
-	if state!="match" or get_tree().paused: return
+func adapt(dt:float): # keep it smooth: lower the 3D resolution first, then the detail; never the text
+	if state!="match" or get_tree().paused or hud.intro or hud.replay: fps_t=0; fps_n=0; return
 	fps_t+=dt; fps_n+=1
-	if fps_t>2.5:
-		var f=fps_n/fps_t; fps_t=0; fps_n=0
-		if f<48 and scale3d>.56: scale3d=maxf(.55,scale3d-.12)
-		elif f>58 and scale3d<.99 and OS.get_name()!="Android": scale3d=minf(1.0,scale3d+.05)
-		get_viewport().scaling_3d_scale=scale3d
+	if fps_t<2.0: return
+	var f=fps_n/fps_t; fps_t=0; fps_n=0
+	if OS.has_feature("emu"): print("fps %.1f scale %.2f score %s phase %d"%[f,scale3d,str(sim.score),sim.ph]); return
+	if f<50:
+		slow_n+=1; good_n=0
+		if slow_n<2 and f>40: return
+		if scale3d>lo+.01: cap=scale3d-.04; scale3d=maxf(lo,scale3d*clampf(f/56.0,.72,.93)); slow_n=0
+		elif slow_n>3 and f<44 and int(Cfg.d.gfx)<0 and int(Cfg.d.down)<2: Cfg.d.down=int(Cfg.d.down)+1; Cfg.save(); slow_n=-999; relight=true
+	else:
+		slow_n=mini(slow_n,0); good_n+=1
+		if f>58 and good_n>5 and scale3d+.05<=cap: scale3d+=.05; good_n=0
+	get_viewport().scaling_3d_scale=scale3d
 func _notification(w:int):
 	if w==NOTIFICATION_WM_GO_BACK_REQUEST:
 		match state:
