@@ -8,12 +8,15 @@ adb shell settings put system user_rotation 1; adb shell settings put system acc
 adb shell wm size 576x1280; adb shell wm density 220; sleep 25
 adb install -r jkvb_x86.apk | tee emu/install.txt
 adb logcat -G 16M; adb logcat -c; adb logcat -v time godot:V Godot:V GodotActivity:V AndroidRuntime:E DEBUG:F libc:F ActivityTaskManager:W '*:S' > emu/log.txt &
+adb logcat -b events -v time > emu/ev_all.txt &
 adb shell am start -W -n $P/com.godot.game.GodotAppLauncher | tee emu/start.txt || true
 shot(){ adb exec-out screencap -p > emu/$1.png; }
 W=1280; H=576; U=$(python3 -c "print($H/720)")
 t(){ adb shell input tap $(python3 -c "print(int(($1)*$U), int(($2)*$U))"); }
 hold(){ X=$(python3 -c "print(int(($1)*$U))"); Y=$(python3 -c "print(int(($2)*$U))"); adb shell input swipe $X $Y $X $Y $3; }
-sleep 4; shot 01; sleep 14; shot 02; sleep 14; shot 03
+sleep 14; shot 01
+adb shell pidof $P > emu/pid0.txt; [ -s emu/pid0.txt ] || { echo died >> emu/pid0.txt; sleep 20; adb shell am start -W -n $P/com.godot.game.GodotAppLauncher; }
+sleep 14; shot 02; sleep 14; shot 03
 adb shell pidof $P > emu/pid1.txt
 t 230 330; sleep 8; shot 04                        # play -> setup
 CX=$(python3 -c "print($W/$U/2)"); t $CX 645; sleep 14; shot 05   # start match, gate
@@ -26,5 +29,6 @@ adb shell input keyevent KEYCODE_BACK; sleep 5; shot 22
 adb shell dumpsys gfxinfo $P > emu/gfx.txt || true
 adb shell dumpsys meminfo $P | head -40 > emu/mem.txt || true
 adb shell pidof $P > emu/pid.txt || echo "NOT RUNNING" > emu/pid.txt
+grep -E 'volleyball|configuration_changed' emu/ev_all.txt | tail -80 > emu/ev.txt; rm emu/ev_all.txt
 sort -u -k5 emu/log.txt | cut -c1-220 | head -60
-cat emu/pid1.txt emu/pid.txt
+cat emu/pid0.txt emu/pid1.txt emu/pid.txt
