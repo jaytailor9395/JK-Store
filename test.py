@@ -18,9 +18,26 @@ SDK=sh('getprop ro.build.version.sdk').strip(); time.sleep(75); sh('settings put
 print('SDK',SDK,'store',inst('store.apk'))
 def hold(k,ms,n):
     p=S.Popen(['adb','shell',f'input swipe {int(J[k][0]*W)} {int(J[k][1]*H)} {int(J[k][0]*W)} {int(J[k][1]*H)} {ms}']); time.sleep(1.4); shot(n); p.wait(); time.sleep(1)
-def drag(n):
-    for _ in range(n): sh(f'input swipe {W//2} {int(H*.8)} {W//2} {int(H*.3)} 350'); time.sleep(.5)
-print('L',inst('-i','com.jk.store','ludo.apk')); start(14); at('go',12); shot('01-offer'); stop(); start(9); shot('02-on'); time.sleep(5); shot('03-home'); at('learn',3); drag(12); time.sleep(2); shot('04-list'); stop()
-start(12); at('comp',3); at('start',5); shot('05-game'); at('dice',4); shot('06-dice'); stop()
+
+def tapText(*w):
+    sh('uiautomator dump /sdcard/u.xml'); x=sh('cat /sdcard/u.xml')
+    for t in w:
+        m=re.search(r'text="[^"]*'+t+r'[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
+        if m: a=list(map(int,m.groups())); sh(f'input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}'); return t
+    return ''
+def press(k,ms): sh(f'input swipe {int(J[k][0]*W)} {int(J[k][1]*H)} {int(J[k][0]*W)} {int(J[k][1]*H)} {ms}')
+print('OLD',inst('-i','com.jk.store','old.apk')); start(12); at('go',6); at('comp',3); at('start',4)
+for _ in range(3): at('dice',5)
+sh('input keyevent 3'); time.sleep(3); stop()
+print('NEW',inst('-r','-i','com.jk.store','ludo.apk')); start(12); shot('01-terms'); at('n_go',6); shot('02-home'); at('n_cont',5); shot('03-old-game'); at('n_big',2); shot('04-big'); stop()
+start(11); at('n_me',3); shot('05-profile'); stop()
+import subprocess; peer=subprocess.Popen(['node','peer.js'],stdout=open('shots/peer.txt','w'),stderr=subprocess.STDOUT)
+for _ in range(40):
+    if os.path.exists('code.txt'): break
+    time.sleep(1)
+code=open('code.txt').read().strip() if os.path.exists('code.txt') else '000000'; print('code',code)
+start(11); at('n_room',3); at('n_name',2); sh('input text Phone'); time.sleep(1); sh('input keyevent 4'); time.sleep(1.5); at('n_code',2); sh('input text '+code); time.sleep(1); sh('input keyevent 4'); time.sleep(1.5); shot('06-join'); at('n_join',12); shot('07-room')
+time.sleep(4); press('n_mic',2500); time.sleep(2); shot('08-ask'); print('ALLOW',tapText('While using','Allow')); time.sleep(3); shot('09-after'); press('n_mic',3000); time.sleep(3); shot('10-sent'); press('n_mic',2500); time.sleep(8); shot('11-got'); at('n_chat',3); shot('12-chat')
+print('GRANT',re.findall(r'RECORD_AUDIO: granted=\w+',sh(f'dumpsys package {P}'))[:1]); peer.wait(timeout=60) if peer.poll() is None else None
 print('PATCH',sh(f'run-as {P} ls files')[:200])
 log=adb('logcat','-d').stdout.decode(errors='replace'); L=log.splitlines(); print('LINE',[l[-160:] for l in L if 'JKLudo' in l][:12]); print('CRASH',[l for l in L if ('VerifyError' in l or 'ANR in com.jk' in l or ('Process: com.jk.ludo' in l))][:5]); print('JS',sorted({l.split('CONSOLE')[1][-190:] for l in L if 'CONSOLE' in l and 'android_asset' in l})[:10])

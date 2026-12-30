@@ -1,0 +1,35 @@
+/* opening scene */
+#sp{position:fixed;inset:0;z-index:4;overflow:hidden;background:#0B5A62;color:#fff}
+#sp .back,#sp .fl,#sp .shade{position:absolute;inset:0}
+#sp .fl i{position:absolute;opacity:.085;transform:rotate(var(--r));will-change:transform}#sp .fl svg{display:block;width:100%;height:100%}
+#sp .shade{background:linear-gradient(transparent 62%,#03262bd9)}
+#sp .name{position:absolute;left:0;right:0;top:calc(var(--st) + clamp(18px,6.500vh,84px));text-align:center;font-weight:800;font-size:clamp(46px,min(17vw,11vh),104px);line-height:1;letter-spacing:-.5px;color:#fff}
+#sp .stage{position:absolute;left:50%;top:50%;width:0;height:0}
+#sp .tile{position:absolute;width:var(--size);height:var(--size);left:calc(var(--size) / -2);top:calc(var(--size) / -2);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px #0005;will-change:transform}
+#sp .bd{position:absolute;inset:2.600%;border-radius:12px;overflow:hidden;will-change:transform}#sp .bd svg{display:block;width:100%;height:100%}
+#sp .pc{position:absolute;width:120px;height:120px;left:-60px;top:-60px}
+#sp .pc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+#sp .pc .d{transform-origin:65.600% 64.500%}#sp .pc .p{transform-origin:39.800% 79%}
+#sp .foot{position:absolute;left:0;right:0;bottom:0;padding:0 20px calc(var(--sb) + 12px);display:flex;flex-direction:column;align-items:center;text-align:center}
+#sp .foot small{font-size:14px;line-height:1.200;opacity:.8}
+#sp .brand{display:flex;align-items:center;justify-content:center;gap:9px;margin:4px 0 4px}#sp .brand b{font-size:23px;font-weight:700;line-height:1;padding-top:3px}
+#sp .bag{width:34px;height:34px}#sp .tick{width:20px;height:20px;margin-left:-2px}
+#sp .links{display:flex;align-items:center;font-size:14.500px;white-space:nowrap}#sp .links button{min-height:44px;padding:0 9px;text-decoration:underline;text-decoration-color:#fff7;text-underline-offset:4px}#sp .links span{opacity:.7}
+#sp .ask{width:100%;max-width:420px;margin-bottom:14px}#sp .ask p{font-size:15.500px;line-height:1.350;margin-bottom:12px;text-wrap:balance}
+@media (max-height:600px){#sp .ask{margin-bottom:6px}#sp .ask .btn{min-height:50px}#sp .foot{padding-bottom:var(--sb)}}
+@media (min-width:640px) and (min-height:640px){#sp .foot small{font-size:19px}#sp .brand{gap:12px}#sp .brand b{font-size:32px}#sp .bag{width:48px;height:48px}#sp .tick{width:27px;height:27px}#sp .links{font-size:19px}#sp .ask p{font-size:20px}}
+#sp .pc{will-change:transform}
+/* until the scene is there, the phone's own splash picture shows through */
+.boot,.boot body{background:transparent}.boot #bg,.boot #app,.sp-on #bg,.sp-on #app{visibility:hidden}
+/* Terms and Privacy pages */
+#doc{position:fixed;inset:0;z-index:40;background:#0B5A62;color:#fff;display:flex;flex-direction:column;padding-top:var(--st);animation:docIn .24s cubic-bezier(.2,.9,.3,1)}
+@keyframes docIn{from{transform:translateY(40px);opacity:0}}
+#doc .bar{padding:0 14px}#doc .bar h1{font-size:22px}
+#doc .tx{flex:1;overflow-y:auto;background:#fff;color:#26324A;border-radius:22px 22px 0 0;margin-top:8px;padding:20px 20px calc(var(--sb) + 26px);-webkit-overflow-scrolling:touch}
+#doc .tx>*{max-width:680px;margin-left:auto;margin-right:auto}
+#doc h2{font-size:20px;line-height:1.25;margin-top:22px;margin-bottom:6px;color:#0E7C86}#doc p{font-size:16.5px;line-height:1.5;margin-bottom:10px}#doc ul{padding-left:20px;margin-bottom:10px}#doc li{font-size:16.5px;line-height:1.5;margin-bottom:6px}#doc .when{opacity:.75;font-size:15px}#doc .sel{user-select:text;-webkit-user-select:text;font-weight:700;word-break:break-word}
+#doc .btn{margin-top:22px}
+@media (prefers-reduced-motion:reduce){#doc{animation:none}}
+.row.go i.ch{margin-left:auto;font-style:normal;font-size:24px;line-height:1;opacity:.6}
+#sp.side .name,#sp.side .foot{left:50%;right:0}#sp.side .name{font-size:clamp(40px,14vh,72px)}
+.hero>svg{flex:0 1 auto;min-height:0}

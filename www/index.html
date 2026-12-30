@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" class="boot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>JK Ludo</title>
+<script>
+/* every file comes from the APK, or, when a patch has a newer one, from the patch */
+var P = function (f) {
+  var css = /css$/.test(f), c = '';
+  try { if (window.JK && JK.part) c = JK.part(f); } catch (e) {}
+  if (c) { var e = document.createElement(css ? 'style' : 'script'); e.textContent = c; document.head.appendChild(e); }
+  else document.write(css ? '<link rel="stylesheet" href="' + f + '">' : '<script src="' + f + '"><\/script>');
+};
+window.onerror = function () { if (!window.jkOk && window.JK && JK.patch && JK.patch()) { window.onerror = null; JK.patchBad(); location.reload(); } };
+P('style.css'); P('splash.css');
+</script>
+</head>
+<body>
+<div id="bg"></div>
+<div id="app"></div>
+<div id="sheet" hidden></div>
+<div id="toast" role="status"></div>
+<script>
+if (!(window.CSS && CSS.supports && CSS.supports('inset', '0px'))) document.documentElement.className = '', document.body.innerHTML = '<div style="padding:60px 24px;font:20px sans-serif;color:#fff">JK Ludo needs a newer Android System WebView.<br><br>Open Play Store, search "Android System WebView" and update it. Then open the game again.</div>';
+</script>
+<script>P('mqtt.min.js')</script>
+<script>P('engine.js')</script>
+<script>P('braindata.js')</script>
+<script>P('brain.js')</script>
+<script>P('net.js')</script>
+<script>P('strings.js')</script>
+<script>P('festdates.js')</script>
+<script>P('festival.js')</script>
+<script>P('sounds.js')</script>
+<script>P('legal.js')</script>
+<script>P('avatars.js')</script>
+<script>P('lessons.js')</script>
+<script>P('demos.js')</script>
+<script>P('splash.js')</script>
+<script>P('app.js')</script>
+</body>
+</html>

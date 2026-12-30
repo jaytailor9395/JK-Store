@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>JK Ludo</title>
+<style>
+@font-face{font-family:Baloo;font-weight:500;src:url(fonts/latin-500.woff2)}@font-face{font-family:Baloo;font-weight:800;src:url(fonts/latin-800.woff2)}
+@font-face{font-family:BalooG;font-weight:500;src:url(fonts/gujarati-500.woff2)}@font-face{font-family:BalooG;font-weight:800;src:url(fonts/gujarati-800.woff2)}@font-face{font-family:BalooD;font-weight:500;src:url(fonts/devanagari-500.woff2)}@font-face{font-family:BalooD;font-weight:800;src:url(fonts/devanagari-800.woff2)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%}
+body{background:#0f464a radial-gradient(120% 70% at 50% 30%,transparent 30%,#0a3538);color:#fff4dc;font:500 18px/1.4 Baloo,BalooG,BalooD,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 26px;user-select:none;-webkit-user-select:none}
+.logo{font-weight:800;font-size:44px;line-height:1}.logo b{color:#f7ae22}
+svg{width:150px;height:150px;margin:26px 0 18px}h1{font-size:28px;font-weight:800;line-height:1.15;margin-bottom:10px}p{max-width:340px;margin-bottom:26px}small{opacity:.8;font-size:15px;margin-top:20px;display:block}
+button{font:800 20px Baloo,BalooG,BalooD,sans-serif;border:0;border-radius:18px;min-height:58px;width:100%;max-width:340px;background:#f7ae22;color:#2b1a00;box-shadow:0 5px 0 #b87608;margin-bottom:16px}button:active{transform:translateY(4px);box-shadow:0 1px 0 #b87608}
+#v{display:none;align-items:center;gap:10px;font-weight:800;font-size:20px;margin:-4px 0 12px}#v i{font-style:normal;opacity:.65}#v b{background:#f7ae22;color:#2b1a00;border-radius:14px;padding:2px 14px}#nw{display:none;width:100%;max-width:340px;max-height:24vh;overflow-y:auto;text-align:left;white-space:pre-line;font-size:16px;line-height:1.4;background:#0006;border-radius:16px;padding:12px 16px;margin:-6px 0 20px}
+button.b{background:#17595e;color:#fff4dc;box-shadow:0 5px 0 #072a2d}
+</style></head><body>
+<div class="logo"><b>JK</b> Ludo</div><div id="pic"></div><div id="v"></div><h1 id="h"></h1><p id="p"></p><div id="nw"></div><button id="go"></button><button class="b" id="no"></button><small id="s"></small>
+<script>
+var q = location.search, up = q.indexOf('update') > 0, fake = q.indexOf('fake') > 0, lang = 'en', D = document;
+try { lang = JSON.parse(JK.load('pref') || '{}').lang || 'en'; } catch (e) {}
+var gu = lang === 'gu', hi = lang === 'hi';
+var T = gu ? (up ? ['નવું વર્ઝન આવી ગયું', 'આ પેચ નથી, નવી એપ છે, એટલે અપડેટ જરૂરી છે. રમવા માટે JK Store માંથી અપડેટ કરો. તમારી સેવ ગેમ રહેશે.', 'JK Store માં અપડેટ કરો']
+  : fake ? ['આ અસલી JK Ludo નથી', 'કોઈએ આ એપ બદલી છે. એને કાઢીને અસલી એપ JK Store માંથી ડાઉનલોડ કરો.', 'JK Store ખોલો']
+  : ['JK Store માંથી ડાઉનલોડ કરો', 'JK Ludo ફક્ત JK Store માંથી ડાઉનલોડ કરેલી હોય તો જ ચાલે છે. JK Store ખોલો અને ત્યાંથી ઇન્સ્ટોલ કે વેરિફાય કરો.', 'JK Store ખોલો'])
+  : hi ? (up ? ['नया वर्ज़न आ गया', 'यह पैच नहीं, नई ऐप है, इसलिए अपडेट ज़रूरी है. खेलने के लिए JK Store से अपडेट करें. आपके सेव गेम रहेंगे.', 'JK Store में अपडेट करें']
+  : fake ? ['यह असली JK Ludo नहीं है', 'किसी ने यह ऐप बदली है. इसे हटाकर असली ऐप JK Store से डाउनलोड करें.', 'JK Store खोलें']
+  : ['JK Store से डाउनलोड करें', 'JK Ludo सिर्फ़ JK Store से डाउनलोड करने पर चलता है. JK Store खोलें और वहां से इंस्टॉल या वेरिफ़ाई करें.', 'JK Store खोलें'])
+  : (up ? ['A new version is out', 'This is a full update, not a patch, so it is required. Update it from JK Store to play. Your saved games stay.', 'Update in JK Store']
+  : fake ? ['This is not the real JK Ludo', 'Someone changed this app. Remove it and download the real one from JK Store.', 'Open JK Store']
+  : ['Download it from JK Store', 'JK Ludo only runs when it is downloaded from JK Store. Open JK Store, then install or verify it there.', 'Open JK Store']);
+D.getElementById('h').textContent = T[0]; D.getElementById('p').textContent = T[1]; D.getElementById('go').textContent = T[2]; D.getElementById('no').textContent = gu ? 'બંધ કરો' : hi ? 'बंद करें' : 'Close';
+if (!up) D.getElementById('s').textContent = gu ? 'JK Store ન હોય તો બટન તમને તેના ડાઉનલોડ પેજ પર લઈ જશે.' : hi ? 'JK Store न हो तो बटन आपको उसके डाउनलोड पेज पर ले जाएगा.' : 'No JK Store yet? The button takes you to its download page.';
+D.getElementById('pic').innerHTML = '<svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="48" fill="#0a3538"/>' + (up ? '<path d="M50 74V30M31 47l19-19 19 19" stroke="#f7ae22" stroke-width="9"/>' : '<path d="M27 40h46l-4 38H31z" fill="#dc2f38"/><path d="M38 40v-6a12 12 0 0124 0v6" stroke="#fff4dc" stroke-width="5"/><path d="M50 50v17M42 60l8 8 8-8" stroke="#fff4dc" stroke-width="5"/>') + '</svg>';
+if (up) { svgSmall(); try { var W = JSON.parse(JK.news()), v = D.getElementById('v'), w = D.getElementById('nw');
+  if (W.next) { v.style.display = 'flex'; v.innerHTML = '<i></i><span>\u2192</span><b></b>'; v.children[0].textContent = W.have; v.children[2].textContent = W.next; }
+  if (W.news) { w.style.display = 'block'; w.textContent = W.news.replace(/\r/g, '').trim(); } } catch (e) {} }
+function svgSmall() { var g = D.querySelector('#pic svg'); if (g) g.style.cssText = 'width:104px;height:104px;margin:18px 0 12px'; }
+D.getElementById('go').onclick = function () { JK.store(); }; D.getElementById('no').onclick = function () { JK.exit(); };
+window.jkBack = function () { JK.exit(); };
+</script></body></html>
