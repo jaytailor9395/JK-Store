@@ -2,6 +2,10 @@ name: JK Volleyball emulator test
 # Haath se: Actions > JK Volleyball emulator test. Game banave, Android emulator ma chalave, screenshot artifact ma muke. Screenshot branch jk-volleyball-shots par pan muke. Release nathi banavtu.
 on:
   workflow_dispatch:
+    inputs:
+      gpu:
+        description: Emulator graphics driver
+        default: swangle_indirect
 permissions:
   contents: write
 jobs:
@@ -43,7 +47,7 @@ jobs:
           profile: pixel_6
           ram-size: 4096M
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu ${{ inputs.gpu }} -noaudio -no-boot-anim -camera-back none
           script: bash emutest.sh
       - uses: actions/upload-artifact@v4
         if: always()
@@ -53,6 +57,7 @@ jobs:
       - name: Screenshots on their own branch
         if: always()
         run: |
+          sudo apt-get install -y -q imagemagick > /dev/null
           mkdir -p emu shots && for f in emu/*.png; do convert "$f" -resize 1280x -quality 80 "shots/$(basename "${f%.png}").jpg" || true; done
           cp emu/*.txt shots/ 2>/dev/null || true; tail -c 400000 emu/log.txt > shots/log.txt 2>/dev/null || true
           cd shots && git init -q -b jk-volleyball-shots && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Emulator run $GITHUB_RUN_NUMBER"
