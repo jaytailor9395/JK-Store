@@ -1,14 +1,14 @@
 {
- "time": "2026-12-28T12:22:01Z",
- "commit": "afbf4a2",
- "files": 226,
+ "time": "2026-12-30T17:50:44Z",
+ "commit": "be7b267",
+ "files": 244,
  "checks": [
   {
    "id": "secret",
    "name": "Hardcoded secret aur key",
    "status": "PASS",
    "severity": "CRITICAL",
-   "evidence": "226 files dekhi, koi secret nahi",
+   "evidence": "244 files dekhi, koi secret nahi",
    "fix": ""
   },
   {
@@ -46,10 +46,10 @@
   {
    "id": "web",
    "name": "WebView aur XSS",
-   "status": "PASS",
+   "status": "FAIL",
    "severity": "HIGH",
-   "evidence": "Koi WebView nahi, isliye JavaScript chal hi nahi sakta",
-   "fix": ""
+   "evidence": "MainActivity.java:9; MainActivity.java:10; MainActivity.java:11; MainActivity.java:25",
+   "fix": "JavaScript band rakho, sirf apni site kholo"
   },
   {
    "id": "deser",
@@ -198,10 +198,10 @@
   {
    "id": "actions",
    "name": "GitHub Actions tay version par",
-   "status": "PASS",
+   "status": "FAIL",
    "severity": "MEDIUM",
-   "evidence": "9 action apne poore SHA par bandhe",
-   "fix": ""
+   "evidence": "actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4, android-actions/setup-android@v3, gradle/actions/setup-gradle@v4",
+   "fix": "Tag ki jagah commit SHA likho"
   },
   {
    "id": "sdk",
