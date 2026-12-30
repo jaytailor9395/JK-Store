@@ -26,7 +26,7 @@ def tapText(*w):
         if m: a=list(map(int,m.groups())); sh(f'input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}'); return t
     return ''
 def press(k,ms): sh(f'input swipe {int(J[k][0]*W)} {int(J[k][1]*H)} {int(J[k][0]*W)} {int(J[k][1]*H)} {ms}')
-print('OLD',inst('-i','com.jk.store','old.apk')); start(12); at('go',6); at('comp',3); at('start',4)
+print('OLD',inst('-i','com.jk.store','old.apk')); start(12); at('go',8); shot('00-patch'); at('pnow',14); at('comp',3); at('start',4)
 for _ in range(3): at('dice',5)
 sh('input keyevent 3'); time.sleep(3); stop()
 print('NEW',inst('-r','-i','com.jk.store','ludo.apk')); start(12); shot('01-terms'); at('n_go',6); shot('02-home'); at('n_cont',5); shot('03-old-game'); at('n_big',2); shot('04-big'); stop()
@@ -36,7 +36,7 @@ for _ in range(40):
     if os.path.exists('code.txt'): break
     time.sleep(1)
 code=open('code.txt').read().strip() if os.path.exists('code.txt') else '000000'; print('code',code)
-start(11); at('n_room',3); at('n_name',2); sh('input text Phone'); time.sleep(1); sh('input keyevent 4'); time.sleep(1.5); at('n_code',2); sh('input text '+code); time.sleep(1); sh('input keyevent 4'); time.sleep(1.5); shot('06-join'); at('n_join',12); shot('07-room')
+start(11); at('n_room',3); at('n_name',2); sh('input text Phone'); time.sleep(1); sh('input keyevent 111'); time.sleep(1.5); at('n_code',2); sh('input text '+code); time.sleep(1); sh('input keyevent 111'); time.sleep(1.5); shot('06-join'); at('n_join',12); shot('07-room')
 time.sleep(4); press('n_mic',2500); time.sleep(2); shot('08-ask'); print('ALLOW',tapText('While using','Allow')); time.sleep(3); shot('09-after'); press('n_mic',3000); time.sleep(3); shot('10-sent'); press('n_mic',2500); time.sleep(8); shot('11-got'); at('n_chat',3); shot('12-chat')
 print('GRANT',re.findall(r'RECORD_AUDIO: granted=\w+',sh(f'dumpsys package {P}'))[:1]); peer.wait(timeout=60) if peer.poll() is None else None
 print('PATCH',sh(f'run-as {P} ls files')[:200])
