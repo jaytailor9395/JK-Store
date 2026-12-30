@@ -22,13 +22,15 @@ Status: Step 1 real playable prototype is live and in active development
 - [x] Slow-motion replay camera on point/net-fault — ball bounces in slow-mo with a close-up camera cut before score registers
 - [x] AI difficulty levels — Easy/Normal/Hard, toggle via ⚙ Settings panel (changes bot reaction speed + reach)
 
+- [x] DIVE button now functional: lunges JAY toward the ball (or joystick direction) with extended reach, can save balls just out of normal range; on cooldown between dives
+- [x] Best of 3 sets — first to 15 wins a set, first to 2 sets wins the match; live "Sets X-Y" line under the scoreboard
+
 ## 🔄 In Progress
 
-- [ ] DIVE button full animation+effect, Best of 3 sets, Lobby → player-select → Result screen, more Settings toggles (controls on/off, camera, sensitivity)
+- [ ] Lobby → player-select → Result screen, more Settings toggles (controls on/off, camera, sensitivity)
 
 ## ⬜ Pending — Step 1 Core
 
-- [ ] Best of 3 sets, custom point target
 - [ ] Lobby → Match → Result screen flow, player select
 
 ## ⬜ Pending — Step 2 (Local Room) / Step 3 (Online)
