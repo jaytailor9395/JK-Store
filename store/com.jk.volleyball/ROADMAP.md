@@ -33,6 +33,8 @@ Status: Step 1 core gameplay is COMPLETE and live — real playable prototype, f
 
 **Step 1 core is now feature-complete**: Lobby → Player Select → Play (joystick, real BUMP/SET/SMASH, SERVE, DIVE, bot AI with difficulty, slow-mo replay, Best-of-3 match rules, Settings) → Result screen → Play Again.
 
+- [x] Real installable Android APK — `android/jk-volleyball/` is a native WebView-wrapper project (fullscreen, landscape-locked, bundled game assets, no internet needed); `.github/workflows/android-volleyball.yml` auto-builds a debug APK and publishes it as a GitHub Release on every push to that folder (or manual run). First build delivered and installed for playtesting. Note: this wraps the same Three.js/WebGL Step 1 build used in the browser artifact — not yet a from-scratch native engine port.
+
 ## 🔄 In Progress
 
 - [ ] Playtesting / feel polish on the current Step 1 build before moving to Step 2
