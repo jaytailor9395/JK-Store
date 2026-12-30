@@ -1,5 +1,5 @@
 extends Node
-var world:World; var court:Court; var mv:MatchView; var sim:Sim; var hud:Hud; var sfx:Sfx; var ui:CanvasLayer; var scr:Control; var show_n:Node3D; var show_cam:Camera3D; var state:="load"; var t:=0.0; var gate:=[]; var opp_i:=0; var fps_t:=0.0; var fps_n:=0; var scale3d:=1.0; var lo:=.5; var cap:=1.0; var slow_n:=0; var good_n:=0; var relight:=false; var slot:=-1; var intro_t:=-1.0; var veil:ColorRect; var pending:=[]
+var world:World; var court:Court; var mv:MatchView; var sim:Sim; var hud:Hud; var sfx:Sfx; var ui:CanvasLayer; var scr:Control; var show_n:Node3D; var show_cam:Camera3D; var state:="load"; var t:=0.0; var gate:=[]; var opp_i:=0; var fps_t:=0.0; var fps_n:=0; var scale3d:=1.0; var lo:=.5; var cap:=1.0; var slow_n:=0; var good_n:=0; var relight:=false; var seen_state:=""; var slot:=-1; var intro_t:=-1.0; var veil:ColorRect; var pending:=[]
 func _ready():
 	Cfg.load_(); get_window().content_scale_factor=1.0; Engine.max_fps=60; get_tree().quit_on_go_back=false
 	ui=CanvasLayer.new(); ui.layer=5; add_child(ui); sfx=Sfx.new(); add_child(sfx); sfx.on=Cfg.d.snd
@@ -211,6 +211,7 @@ func result():
 	var mv_=UI.lab("%s: %s     %s: %d"%[Txt.t("mvp"),best.name,Txt.t("longest"),sim.longest],24,UI.AMB); mv_.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; v.add_child(mv_); var z=Control.new(); z.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(z); var h=HBoxContainer.new(); h.alignment=BoxContainer.ALIGNMENT_CENTER; h.add_theme_constant_override("separation",18); v.add_child(h); var a=UI.btn(Txt.t("again"),func(): sfx.click(); start_match(),30,UI.RED); a.custom_minimum_size=Vector2(260,64); h.add_child(a); var b=UI.btn(Txt.t("home"),func(): sfx.click(); leave(),30); b.custom_minimum_size=Vector2(200,64); h.add_child(b)
 var hk:=""
 func _process(dt:float):
+	if OS.has_feature("emu") and state!=seen_state: seen_state=state; print("screen ",state)
 	t+=dt
 	if show_n and is_instance_valid(show_n) and is_instance_valid(show_cam):
 		var a=sin(t*.16)*.28; show_cam.look_at_from_position(Vector3(.35+a*2.2,1.42,9.0),Vector3(.35+a*.3,1.18,4.4))
