@@ -33,3 +33,6 @@ static func away_team(lv:float,sd:int)->Array:
 		o.append(d)
 	return o
 static func best_line()->Array: return [2,3,1,0,4,5]
+
+static func rate(st:Dictionary,won:bool)->float: # out of 10
+	return clampf(5.6+st.kill*.34+st.block*.48+st.ace*.55+st.dig*.20+st.set*.045-st.err*.32+(.4 if won else -.1),3.0,10.0)

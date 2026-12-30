@@ -7,5 +7,6 @@ var y:=0.0; var vy:=0.0; var t_jump:=-1.0 # planned take-off time
 var act:=""; var act_t0:=0.0; var act_sp:=1.0; var busy:=0.0 # animation clip, its start time, locked until
 var stance:="ready"; var lunge:=Vector2.ZERO; var lunge_t:=0.0
 var stats:={"kill":0,"block":0,"ace":0,"dig":0,"set":0,"err":0}
+func down()->bool: return act in ["dive","pancake","sprawl"]
 func air()->bool: return y>0.001 or vy>0.0
 func reach()->float: return 2.28*h

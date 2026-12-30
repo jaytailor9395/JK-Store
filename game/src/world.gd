@@ -55,8 +55,17 @@ func apply_time(h:float):
 	if night>.6: sun.look_at_from_position(Vector3(-8,20,9),Vector3.ZERO); sun.light_color=Color(.55,.65,.95); sun.light_energy=.10
 	sun.visible=true; sun.shadow_enabled=night<.6
 	var top=Color(.16,.34,.66).lerp(Color(.20,.27,.50),gold).lerp(Color(.012,.020,.055),night); var hor=Color(.66,.76,.86).lerp(Color(.95,.72,.54),gold).lerp(Color(.055,.065,.11),night); var S={"top":top,"hor":hor,"gnd":Color(.50,.42,.33).lerp(Color(.42,.30,.22),gold).lerp(Color(.03,.03,.035),night),"sun_col":sun.light_color,"cloud_lit":Color(1,.99,.96).lerp(Color(1,.74,.52),gold).lerp(Color(.09,.10,.15),night),"cloud_dark":Color(.70,.74,.80).lerp(Color(.55,.42,.46),gold).lerp(Color(.03,.035,.06),night),"sun_dir":d,"cover":.42,"stars":night,"glow":day}
+	var dim=1.0; var cov=.42; var gry=0.0; env.fog_density=.0014; env.fog_sky_affect=0.0
+	match wx:
+		2: dim=.42; cov=.90; gry=.55
+		3: dim=.16; cov=1.25; gry=.88; env.fog_density=.0032; env.fog_sky_affect=.15
+		4: dim=.20; cov=.55; gry=.92; env.fog_density=.017; env.fog_sky_affect=.92
+		5: cov=.55; gry=.10
+	if gry>0.0:
+		var g1=Color(.60,.64,.68).lerp(Color(.62,.55,.52),gold*.6).lerp(Color(.035,.04,.055),night); var g2=Color(.78,.80,.82).lerp(Color(.88,.80,.72),gold*.4).lerp(Color(.075,.08,.10),night); S.top=S.top.lerp(g1,gry); S.hor=S.hor.lerp(g2,gry); hor=S.hor; S.cloud_lit=S.cloud_lit.lerp(Color(.80,.82,.85).lerp(Color(.10,.11,.13),night),gry); S.cloud_dark=S.cloud_dark.lerp(Color(.46,.49,.54).lerp(Color(.04,.045,.06),night),gry); S.glow=day*(1.0-gry); S.stars=night*(1.0-gry)
+	S.cover=cov; sun.light_energy*=lerpf(dim,1.0,night); sun.shadow_opacity=[1.0,1.0,.55,.25,.35,1.0][wx]
 	for k in S: sky.set_shader_parameter(k,S[k])
-	env.ambient_light_energy=lerpf(1.2,2.05,gold)*lerpf(1.0,3.2,night); env.tonemap_exposure=lerpf(1.02,1.16,gold)*lerpf(1.0,1.1,night); env.fog_light_color=hor; env.fog_light_energy=lerpf(.9,.6,night)
+	env.ambient_light_energy=lerpf(1.2,2.05,gold)*lerpf(1.0,3.2,night); env.tonemap_exposure=lerpf(1.02,1.16,gold)*lerpf(1.0,1.1,night)*(1.0+(.16 if wx in [2,3] else 0.0)*(1.0-night)); env.fog_light_color=hor; env.fog_light_energy=lerpf(.9,.6,night)
 	for s in spotsl: s.visible=night>.25; s.light_energy=lerpf(0.0,3.5 if quality>1 else 4.9,night)
 	lamp_mat.emission_energy_multiplier=lerpf(.2,9.0,night); bulb_mat.albedo_color=Color(1,1,1)*lerpf(.9,3.2,night); mats.facade.set_shader_parameter("night",night)
 func crowd():
@@ -65,26 +74,111 @@ func crowd():
 	var r=RandomNumberGenerator.new(); r.seed=77; var keep=[.35,.7,1.0][clampi(quality,0,2)]
 	for s in spots:
 		if r.randf()>keep: continue
+		s=s.duplicate(); s.append(r.randf())
 		var k=r.randi()%n
 		if J.c[k].kid and s[4]<2 and r.randf()<.5: k=r.randi()%8
 		by[k].append(s); crowd_n+=1
+	for i in n: by[i].sort_custom(func(a,b): return a[5]<b[5])
 	for i in n:
 		if by[i].is_empty(): continue
 		var c=J.c[i]; var nv=int(c.n); var f=FileAccess.open("res://res/c%d.bin"%i,FileAccess.READ); var a=[]; a.resize(Mesh.ARRAY_MAX); var p=f.get_buffer(nv*12).to_float32_array(); var q=f.get_buffer(nv*12).to_float32_array(); var u=f.get_buffer(nv*8).to_float32_array(); var ix=f.get_buffer(int(c.i)*4).to_int32_array(); var P=PackedVector3Array(); var N=PackedVector3Array(); var U=PackedVector2Array()
 		for j in nv: P.append(Vector3(p[j*3],p[j*3+1],p[j*3+2])); N.append(Vector3(q[j*3],q[j*3+1],q[j*3+2])); U.append(Vector2(u[j*2],u[j*2+1]))
 		a[Mesh.ARRAY_VERTEX]=P; a[Mesh.ARRAY_NORMAL]=N; a[Mesh.ARRAY_TEX_UV]=U; a[Mesh.ARRAY_INDEX]=ix; var m=ArrayMesh.new(); m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a); m.custom_aabb=AABB(Vector3(-1,-.1,-1),Vector3(2,2.7,2))
 		var mt=ShaderMaterial.new(); mt.shader=load("res://shaders/crowd.gdshader"); var fr=int(J.fr)*3; var im=Image.create_from_data(nv,fr,false,Image.FORMAT_RGBAH,FileAccess.get_file_as_bytes("res://res/c%d_p.bin"%i)); mt.set_shader_parameter("vp",ImageTexture.create_from_image(im)); mt.set_shader_parameter("vn",load("res://tex/crowd/c%d_n.png"%i)); mt.set_shader_parameter("tex",load("res://tex/crowd/c%d.png"%i)); mt.set_shader_parameter("fr",float(J.fr)); mt.set_shader_parameter("fps",float(J.fps)); crowd_m.append(mt)
-		var mm=MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.use_custom_data=true; mm.mesh=m; mm.instance_count=by[i].size()
+		var mm=MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.use_custom_data=true; mm.mesh=m; mm.instance_count=by[i].size(); counts.append([mm,by[i].map(func(q): return q[5])])
 		for j in by[i].size():
 			var s=by[i][j]; var sc=r.randf_range(.94,1.05); mm.set_instance_transform(j,Transform3D(Basis(Vector3.UP,s[3]+r.randf_range(-.25,.25)).scaled(Vector3.ONE*sc),Vector3(s[0],s[1],s[2]))); mm.set_instance_custom_data(j,Color(r.randf(),s[4],r.randf_range(.12,.95),r.randf()))
 		var mi=MultiMeshInstance3D.new(); mi.multimesh=mm; mi.material_override=mt; mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(mi)
 	var bm=MultiMesh.new(); bm.transform_format=MultiMesh.TRANSFORM_3D; var q=PlaneMesh.new(); q.size=Vector2(1.05,.8); bm.mesh=q; var al=[]
 	for i in n:
 		for s in by[i]: al.append(s)
+	al.sort_custom(func(a,b): return a[5]<b[5]); blob_r=al; blob_mm=bm; build_flags(al)
 	bm.instance_count=al.size()
 	for i in al.size(): bm.set_instance_transform(i,Transform3D(Basis(Vector3.UP,al[i][3]),Vector3(al[i][0],al[i][1]+.022,al[i][2])))
 	var bs=StandardMaterial3D.new(); bs.albedo_texture=load("res://tex/blob.png"); bs.albedo_color=Color(1,1,1,.62); bs.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; bs.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; var bi=MultiMeshInstance3D.new(); bi.multimesh=bm; bi.material_override=bs; bi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(bi)
+# ---------- supporters' flags: ours in kit colours on the near side, the visitors' on theirs
+var flags:=[]; var flag_m:=[]; var brollies:MultiMeshInstance3D; var fall:MeshInstance3D; var fall_m:ShaderMaterial; var wx:=0; var crowd_k:=1.0; var counts:=[]; var blob_mm:MultiMesh; var blob_r:=[]
+static func flag_mesh()->ArrayMesh:
+	var P=PackedVector3Array(); var N=PackedVector3Array(); var U=PackedVector2Array(); var C=PackedColorArray(); var I=PackedInt32Array()
+	for k in 2: # pole
+		var b=P.size(); var d=Vector3(.017,0,0) if k==0 else Vector3(0,0,.017)
+		for v in [-d,d,Vector3(0,2.35,0)-d,Vector3(0,2.35,0)+d]: P.append(v); N.append(Vector3(0,0,1) if k==0 else Vector3(1,0,0)); U.append(Vector2(-1,0)); C.append(Color(1,1,1,0))
+		I.append_array([b,b+1,b+2,b+1,b+3,b+2])
+	var b0=P.size()
+	for j in 5:
+		for i in 10: P.append(Vector3(1.32*i/9.0,2.32-.88*j/4.0,0)); N.append(Vector3(0,0,1)); U.append(Vector2(i/9.0,j/4.0)); C.append(Color(1,1,1,1))
+	for j in 4:
+		for i in 9: var a=b0+j*10+i; I.append_array([a,a+1,a+10,a+1,a+11,a+10])
+	var A=[]; A.resize(Mesh.ARRAY_MAX); A[Mesh.ARRAY_VERTEX]=P; A[Mesh.ARRAY_NORMAL]=N; A[Mesh.ARRAY_TEX_UV]=U; A[Mesh.ARRAY_COLOR]=C; A[Mesh.ARRAY_INDEX]=I; var m=ArrayMesh.new(); m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,A); return m
+func build_flags(all:Array):
+	var m=flag_mesh(); var r=RandomNumberGenerator.new(); r.seed=5
+	for sd in 2:
+		var g=[]
+		for s in all:
+			if s[4]==sd and s[1]<.6 and s[5]<.42: g.append(s)
+		var want=mini(g.size(),[7,11,16][clampi(quality,0,2)]); var step=maxf(1.0,float(g.size())/maxi(want,1)); var mt=ShaderMaterial.new(); mt.shader=load("res://shaders/flag.gdshader"); flag_m.append(mt)
+		var mm=MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.use_custom_data=true; mm.mesh=m; mm.instance_count=want
+		for i in want:
+			var s=g[int(i*step)]; var yw=s[3]; var f=Vector3(sin(yw),0,cos(yw)); var sc=r.randf_range(.88,1.12); mm.set_instance_transform(i,Transform3D(Basis(Vector3.UP,yw+r.randf_range(-.5,.5)+(PI if r.randf()<.5 else 0.0)).scaled(Vector3.ONE*sc),Vector3(s[0],s[1]+1.08,s[2])+f*.20)); mm.set_instance_custom_data(i,Color(r.randf(),r.randf(),r.randf(),1))
+		var mi=MultiMeshInstance3D.new(); mi.multimesh=mm; mi.material_override=mt; mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; mi.extra_cull_margin=2.0; add_child(mi); flags.append(mi)
+	set_teams(GD.home_kit(),GD.kit(GD.TEAMS[0].c)); flags[1].visible=false
+func set_teams(a:Array,b:Array,away:=false):
+	for i in 2:
+		var k=[a,b][i]; flag_m[i].set_shader_parameter("c1",k[0]); flag_m[i].set_shader_parameter("c2",k[2] if k[2]!=Color.WHITE and k[2]!=Color("ffffff") else k[1]); flag_m[i].set_shader_parameter("c3",Color("fff4dc"))
+	flags[1].visible=away
+# ---------- weather: 1 clear, 2 cloud, 3 rain, 4 fog, 5 wind
+static func auto_weather(h:float,rn:float)->int:
+	var d=doy(); var mon=int(d/30.45)+1
+	if mon>=6 and mon<=9: return 3 if rn<.45 else 2 if rn<.75 else 1
+	if (mon>=12 or mon<=2) and h<9.5: return 4 if rn<.40 else 1
+	if mon>=3 and mon<=5: return 5 if rn<.30 else 1
+	return 2 if rn<.22 else 5 if rn<.32 else 1
+func set_weather(k:int):
+	wx=k; apply_time(hour)
+	if fall: fall.queue_free(); fall=null; fall_m=null
+	if brollies: brollies.queue_free(); brollies=null
+	var wet=1.0 if k==3 else 0.0; var wn={1:1.0,2:1.2,3:1.5,4:.5,5:3.2}[k]
+	mats.sand.set_shader_parameter("wet",wet)
+	for m in ["paver","concrete","plaster","facade","bark"]: mats[m].set_shader_parameter("wet",wet)
+	for m in ["leaf_neem","leaf_mango","leaf_asop","cloth"]: mats[m].set_shader_parameter("wind",wn)
+	for m in flag_m: m.set_shader_parameter("wind",minf(wn,2.0))
+	if k==3 or k==5:
+		var P=PackedVector3Array(); var U=PackedVector2Array(); var C=PackedColorArray(); var I=PackedInt32Array(); var r=RandomNumberGenerator.new(); r.seed=3
+		for i in ([320,700,1200][clampi(quality,0,2)] if k==3 else 110):
+			var c=Color(r.randf(),r.randf(),r.randf(),r.randf()); var b=P.size()
+			for u in [Vector2(0,0),Vector2(1,0),Vector2(0,1),Vector2(1,1)]: P.append(Vector3.ZERO); U.append(u); C.append(c)
+			I.append_array([b,b+1,b+2,b+1,b+3,b+2])
+		var A=[]; A.resize(Mesh.ARRAY_MAX); A[Mesh.ARRAY_VERTEX]=P; A[Mesh.ARRAY_TEX_UV]=U; A[Mesh.ARRAY_COLOR]=C; A[Mesh.ARRAY_INDEX]=I; var am=ArrayMesh.new(); am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,A,[],{},Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS*0); am.custom_aabb=AABB(Vector3(-200,-20,-200),Vector3(400,80,400))
+		fall_m=ShaderMaterial.new(); fall_m.shader=load("res://shaders/rain.gdshader"); fall_m.set_shader_parameter("mode",0.0 if k==3 else 1.0); fall_m.set_shader_parameter("col",Color(.80,.86,.94,lerpf(.52,.36,night)) if k==3 else Color(.62,.52,.30,.85)); fall=MeshInstance3D.new(); fall.mesh=am; fall.material_override=fall_m; fall.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(fall)
+	if k==3: umbrellas()
+func umbrellas():
+	var m=ArrayMesh.new(); var P=PackedVector3Array(); var N=PackedVector3Array(); var C=PackedColorArray(); var I=PackedInt32Array(); P.append(Vector3(0,.30,0)); N.append(Vector3.UP); C.append(Color.WHITE)
+	for q in 2:
+		for i in 9: var a=TAU*i/8.0; var rr=[.36,.60][q]; P.append(Vector3(cos(a)*rr,[.22,.02][q]+(.05 if q==1 and i%2==1 else 0.0),sin(a)*rr)); N.append(Vector3(cos(a)*[.35,.7][q],1,sin(a)*[.35,.7][q]).normalized()); C.append(Color(1,1,1) if i%2==0 else Color(.82,.82,.82))
+	for i in 8: I.append_array([0,i+1,i+2]); I.append_array([i+1,i+10,i+2,i+2,i+10,i+11])
+	var A=[]; A.resize(Mesh.ARRAY_MAX); A[Mesh.ARRAY_VERTEX]=P; A[Mesh.ARRAY_NORMAL]=N; A[Mesh.ARRAY_COLOR]=C; A[Mesh.ARRAY_INDEX]=I; m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,A)
+	var L=[]
+	for s in blob_r:
+		if s[1]<.6 and s[5]<.75 and fmod(s[5]*97.0,1.0)<.62: L.append(s)
+	var mm=MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.use_colors=true; mm.mesh=m; mm.instance_count=L.size(); var cs=[Color("1d2733"),Color("1d2733"),Color("7a1f2b"),Color("1f5a8a"),Color("2b6b45"),Color("c8a02a"),Color("6a3f7a")]
+	for i in L.size(): var s=L[i]; var u=fmod(s[5]*313.0,1.0); mm.set_instance_transform(i,Transform3D(Basis(Vector3(1,0,0),(u-.5)*.35)*Basis(Vector3.UP,u*6.0),Vector3(s[0],s[1]+1.80+u*.08,s[2])+Vector3(sin(s[3]),0,cos(s[3]))*.10)); mm.set_instance_color(i,cs[int(u*6.99)].srgb_to_linear())
+	var mt=StandardMaterial3D.new(); mt.vertex_color_use_as_albedo=true; mt.cull_mode=BaseMaterial3D.CULL_DISABLED; mt.roughness=.45; brollies=MultiMeshInstance3D.new(); brollies.multimesh=mm; brollies.material_override=mt; brollies.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(brollies)
+func crowd_set(k:float): # 0..1: more people come as the match heats up, fewer in rain or at noon
+	crowd_k=clampf(k,.2,1.0)
+	for c in counts:
+		var n=0
+		for u in c[1]:
+			if u<crowd_k: n+=1
+		c[0].visible_instance_count=n
+	var n2=0
+	for s in blob_r:
+		if s[5]<crowd_k: n2+=1
+	blob_mm.visible_instance_count=n2
+static func crowd_base(h:float,k:int)->float: return clampf((.62 if h<9.5 else .52 if h<15.5 else .84 if h<18.8 else .78)*{1:1.0,2:1.0,3:.62,4:.72,5:.9}[k],.25,1.0)
 func excite(home:float,away:float): ex_t=Vector3(maxf(ex_t.x,home),maxf(ex_t.y,away),maxf(ex_t.z,(home+away)*.5))
 func _process(dt:float):
 	tm+=dt; ex=ex.lerp(ex_t,1.0-exp(-5.0*dt)); ex_t=ex_t.lerp(Vector3(.16,.13,.05),1.0-exp(-.55*dt))
 	for m in crowd_m: m.set_shader_parameter("ex",Vector4(ex.x,ex.y,ex.z,0)); m.set_shader_parameter("tm",tm)
+	for i in flag_m.size(): flag_m[i].set_shader_parameter("ex",ex.x if i==0 else ex.y); flag_m[i].set_shader_parameter("tm",tm)
+	if fall_m: fall_m.set_shader_parameter("tm",tm)
+	if wx==3: mats.sand.set_shader_parameter("tm",tm)

@@ -13,7 +13,11 @@ func find(t:String,nd=null):
 func tap(t:String):
 	var b=find(t); if b==null: print("no button ",t); return
 	click(b.get_global_rect().get_center())
-func save(k:String): root.get_texture().get_image().save_png(out+k+".png")
+var fast:=false; var pend:="" ; var pf:=0 # fast: draw only the frames before a picture (needs --fixed-fps)
+func save(k:String):
+	if fast: pend=k; pf=fr+5; RenderingServer.render_loop_enabled=true
+	else: snap(k)
+func snap(k:String): root.get_texture().get_image().save_png(out+k+".png")
 func bot():
 	var s=m.sim
 	if s==null or m.hud==null or m.hud.intro or m.hud.replay: return
@@ -30,6 +34,7 @@ func bot():
 func _process(_d):
 	fr+=1
 	if fr==1: m=load("res://src/main.tscn").instantiate(); root.add_child(m); return false
+	if pend!="" and fr>=pf: snap(pend); pend=""; RenderingServer.render_loop_enabled=false
 	if auto: bot()
 	if fr>limit: print("limit reached, state ",m.state," step ",st); quit(); return false
 	run(); return false

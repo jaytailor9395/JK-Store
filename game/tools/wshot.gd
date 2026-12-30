@@ -3,7 +3,7 @@ extends SceneTree
 var w:World; var cam:Camera3D; var a:PackedStringArray; var fr:=0; var i:=0; var players:=[]
 func mk():
 	a=OS.get_cmdline_user_args(); root.size=Vector2i(1280,720); w=World.new(float(a[1]),int(OS.get_environment("Q")) if OS.has_environment("Q") else 2); root.add_child(w); var c=Court.new(); root.add_child(c); c.build(); c.ballp.position=Vector3(0,3,2); cam=Camera3D.new(); root.add_child(cam); cam.far=400; seed(2)
-	var s=Sim.new(); s.human=0; s.start(GD.home_team(GD.best_line()),GD.away_team(.5,3),{"seed":4}); var mv=MatchView.new(); root.add_child(mv); mv.setup(s,GD.home_kit(),GD.kit(GD.TEAMS[0].c),c); mv.paused=true; mv.blob_a=.62 if w.quality<2 and w.night>.4 else .34; mv.draw(mv.cur,mv.cur,0,0.01); cam.make_current(); w.excite(.8,.4)
+	var s=Sim.new(); s.human=0; s.start(GD.home_team(GD.best_line()),GD.away_team(.5,3),{"seed":4}); var mv=MatchView.new(); root.add_child(mv); mv.setup(s,GD.home_kit(),GD.kit(GD.TEAMS[0].c),c); mv.paused=true; mv.blob_a=.62 if w.quality<2 and w.night>.4 else .34; mv.draw(mv.cur,mv.cur,0,0.01); cam.make_current(); w.excite(.8,.4); w.set_teams(GD.home_kit(),GD.kit(GD.TEAMS[int(OS.get_environment("TM"))].c),true); w.set_weather(int(OS.get_environment("WX")) if OS.has_environment("WX") else 1); w.crowd_set(float(OS.get_environment("CK")) if OS.has_environment("CK") else 1.0)
 func _process(_d):
 	fr+=1
 	if fr==1: mk(); return false

@@ -4,6 +4,7 @@ uniform sampler2D tex : source_color, repeat_enable, filter_linear_mipmap_anisot
 uniform sampler2D nrm : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D lm : filter_linear;
 uniform vec3 lines : source_color = vec3(0.93,0.92,0.87);
+uniform float wet = 0.0; uniform float tm = 0.0;
 varying vec3 wp;
 void vertex(){ wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
 float seg(vec2 p, vec2 a, vec2 b, float w){ vec2 q=abs(p-(a+b)*0.5)-abs(b-a)*0.5; return max(q.x,q.y)-w; }
@@ -19,4 +20,9 @@ void fragment(){
 	c=mix(c,lines*(0.72+0.4*a.g),ln);
 	vec3 l=texture(lm,UV2).rgb; ALBEDO=c; AO=clamp(l.g*1.04,0.0,1.0); AO_LIGHT_AFFECT=0.12; ROUGHNESS=0.95; SPECULAR=0.12;
 	NORMAL_MAP=texture(nrm,UV).rgb; NORMAL_MAP_DEPTH=mix(1.0,0.35,ln);
+	if(wet>0.01){ // rain: dark soil, shallow puddles with drop rings
+		float n=texture(tex,p*0.043+vec2(0.2,0.7)).g*0.65+texture(tex,p*0.11).r*0.35; float pud=smoothstep(0.52,0.43,n)*wet*(1.0-0.45*inn); ALBEDO=mix(c*mix(vec3(1.0),vec3(0.50,0.46,0.44),wet),c*0.26,pud); ROUGHNESS=mix(mix(0.95,0.62,wet),0.06,pud); SPECULAR=mix(0.12,0.5,wet);
+		vec2 g=floor(p*2.6); float r0=fract(sin(dot(g,vec2(12.7,78.2)))*43758.5); float ph=fract(tm*(0.8+0.5*r0)+r0*7.0); vec2 o=fract(p*2.6)-0.5-(vec2(r0,fract(r0*17.0))-0.5)*0.5; float rg=length(o); float rr=smoothstep(0.05,0.0,abs(rg-ph*0.42))*(1.0-ph)*wet*pud;
+		NORMAL_MAP_DEPTH=mix(NORMAL_MAP_DEPTH,0.05,pud); ALBEDO+=rr*0.16;
+	}
 }

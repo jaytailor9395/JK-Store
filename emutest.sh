@@ -17,7 +17,7 @@ hold(){ X=$(python3 -c "print(int(($1)*$U))"); Y=$(python3 -c "print(int(($2)*$U
 W8(){ for i in $(seq 1 $2); do grep -aq "screen $1" emu/log.txt && return 0; sleep 1; done; echo "no screen $1" >> emu/pid1.txt; }
 sleep 12; adb shell pidof $P > emu/pid0.txt; [ -s emu/pid0.txt ] || { echo died >> emu/pid0.txt; sleep 15; adb shell am start -W -n $P/com.godot.game.GodotAppLauncher; }
 W8 home 90; sleep 4; shot 02; adb shell pidof $P >> emu/pid1.txt
-t 230 330; W8 setup 30; sleep 3; shot 04; CX=$(python3 -c "print($W/$U/2)"); t $CX 645; W8 match 40; sleep 3; shot 05
+t 230 330; W8 ask 30; sleep 3; shot 03; CX=$(python3 -c "print($W/$U/2)"); t $(python3 -c "print($CX+160)") 466; W8 setup 30; sleep 3; shot 04; CX=$(python3 -c "print($W/$U/2)"); t $CX 645; W8 match 40; sleep 3; shot 05
 sleep 10; shot 06; BX=$(python3 -c "print($W/$U-128)")
 for i in $(seq 1 60); do hold $BX 602 $(( i%4==0 ? 800 : 60 )); sleep 1; [ $((i%5)) = 0 ] && shot $(printf %02d $((i/5+6))); done
 # home button and back in: the match must still be there
