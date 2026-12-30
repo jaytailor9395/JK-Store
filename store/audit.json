@@ -1,6 +1,6 @@
 {
- "time": "2026-12-30T17:50:44Z",
- "commit": "be7b267",
+ "time": "2026-12-30T17:51:45Z",
+ "commit": "e037ffe",
  "files": 244,
  "checks": [
   {
@@ -200,7 +200,7 @@
    "name": "GitHub Actions tay version par",
    "status": "FAIL",
    "severity": "MEDIUM",
-   "evidence": "actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4, android-actions/setup-android@v3, gradle/actions/setup-gradle@v4",
+   "evidence": "actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4, gradle/actions/setup-gradle@v4",
    "fix": "Tag ki jagah commit SHA likho"
   },
   {
