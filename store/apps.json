@@ -506,7 +506,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.5/JK-Ludo.apk",
    "updated": "2026-12-26T18:17:12Z",
    "whatsNew": "New in JK Ludo 1.0.5\r\n\r\n- Learn every rule step by step: without it, with it, then you try\r\n- Hold any token to see its shining path and what will happen there\r\n- New dice: 4 designs, glow, big number, shake them in your hand\r\n- Highlights: where tokens can stop, whom they can capture, the last move\r\n- Game time: when it started, when it finished, how long you played\r\n- A list of finished games\r\n\r\nSaved games stay.",
-   "downloads": 81,
+   "downloads": 82,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -677,7 +677,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
    "updated": "2026-12-26T16:36:05Z",
    "whatsNew": "JK Store 1.0.7\r\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\r\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\r\n- Home aur My apps par alag card, icon dabaye rakhne par bhi",
-   "downloads": 142,
+   "downloads": 145,
    "history": [
     {
      "package": "com.jk.store",
