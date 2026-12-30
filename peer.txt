@@ -1,0 +1,8 @@
+joined
+0 [2,[]]
+3 [2,[]]
+6 [2,[]]
+9 [2,["Phone:voice 2466ms 2259b"]]
+12 [2,["Phone:voice 2466ms 2259b","You:voice 1882ms 3271b","Phone:voice 2090ms 1911b"]]
+15 [2,["Phone:voice 2466ms 2259b","You:voice 1882ms 3271b","Phone:voice 2090ms 1911b"]]
+phone voice decoded 2.40s
