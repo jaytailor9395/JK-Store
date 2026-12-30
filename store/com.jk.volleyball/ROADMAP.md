@@ -27,13 +27,14 @@ Status: Step 1 real playable prototype is live and in active development
 
 - [x] Lobby screen on load (JK VOLLEYBALL title, match format, PLAY button) and a proper Result screen on match end (winner, final sets + set score, PLAY AGAIN button) — replaces the old inline-banner-only flow
 
+- [x] Player select screen — choose any of the 14 roster players before PLAY; correct jersey color/number/name-tag reflects live in-game
+
 ## 🔄 In Progress
 
-- [ ] Player select (multiple roster members, not just JAY fixed), more Settings toggles (controls on/off, camera, sensitivity)
+- [ ] Settings: joystick sensitivity, camera distance, DIVE button on/off toggles
 
 ## ⬜ Pending — Step 1 Core
 
-- [ ] Player select screen (pick from the 14-player roster before PLAY)
 - [ ] Settings: controls on/off, camera, sensitivity toggles
 
 ## ⬜ Pending — Step 2 (Local Room) / Step 3 (Online)
