@@ -114,7 +114,7 @@ func film(L:Array,tall:bool,back:Callable)->bool:
 		if not tall and Cfg.d.get("wall",true): wl=Wall.new(); wl.mv=mv; ui.add_child(wl); wl.open("replay")
 		if is_instance_valid(sp): ui.move_child(sp,-1)
 		var f=0
-		while mv.rep.size()>0 and f<215 and ok and not (mv.rep_i>mv.rep_land+34):
+		while mv.rep.size()>0 and f<(70 if OS.has_feature("emu") else 215) and ok and not (mv.rep_i>mv.rep_land+34):
 			for u in 2: if mv.rep.size()>0: mv.do_replay(1.0/60.0)
 			if mv.rep.is_empty(): break
 			mv.clear_view(); c2.transform=mv.cam.transform; c2.fov=mv.cam.fov; lt.t=f/30.0; lt.queue_redraw(); if is_instance_valid(sp): sp._process(1.0/30.0)

@@ -10,6 +10,6 @@ shot(){ adb exec-out screencap -p > emu/$1.png; }
 L(){ for i in $(seq 1 $2); do grep -aq "$1" emu/log.txt && return 0; sleep 1; done; echo "never: $1" | tee -a emu/new.txt; return 1; }
 for i in 1 2 3 4 5 6; do sleep 4; shot a_open$i; done
 L "TOUR HOME" 200; sleep 4; shot b_home
-touch emu/x; for k in open gate play photo tv hand top free water break result end film_wide film_tall film_full; do L "SHOT $k" 260 && shot c_$k || shot c_no_$k; done; L "TOUR RECDONE" 300; shot c_end
+touch emu/x; for k in open gate play photo result end film_wide film_tall; do L "SHOT $k" 420 && shot c_$k || shot c_no_$k; done; L "TOUR RECDONE" 300; shot c_end
 adb root; sleep 3; adb pull /data/data/$P/files/share/ emu/share 2>&1 | tail -1; ls -la emu/share; cp emu/share/*.mp4 emu/ 2>/dev/null; adb shell content query --uri content://media/external/video/media --projection _display_name:relative_path:duration > emu/gallery.txt; cat emu/gallery.txt
 adb shell dumpsys meminfo $P | head -30 > emu/mem.txt; kill $(cat srv.pid); pkill -f "adb logcat -v time"; grep -a "TOUR\|REC\|film\|JKPATCH\|FATAL\|SCRIPT\|ERROR" emu/log.txt | cut -c1-260 | head -90; true

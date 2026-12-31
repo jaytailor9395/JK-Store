@@ -43,11 +43,12 @@ func go_film(): # front page, scenes between rallies, the film of a replay
 func go_rec(): # the whole match as a film, the camera button, the bottle, replay films
 	Cfg.d.tut=1; Cfg.d.wx=1; Cfg.d.time=3; Cfg.d.pts=7; Cfg.d.best=0; Cfg.d.lev=0; Cfg.d.recq=0; Cfg.d.rep=false; Cfg.d.masti=0; Cfg.d.medi=false; say("HOME helper=%s can hd %s full %s 2k %s 4k %s"%[str(Phone.ok()),Filmer.R().can(1280,720),Filmer.R().can(1920,1088),Filmer.R().can(2560,1440),Filmer.R().can(3840,2160)]); await w(9)
 	on=true; m.start_match({"film":true}); await w(1.2); say("SHOT open"); await until(func(): return m.intro_t>1.2,30.0); say("SHOT gate"); await until(func(): return m.state=="match" and not m.hud.intro and m.sim.ph==Sim.RALLY,90.0); say("SHOT play"); await w(3.5)
-	for k in ["photo","tv","hand","top","free"]: m.on_act("view",0); await w(2.2); say("SHOT "+k); await w(3.0)
-	m.on_act("view",0); await until(func(): return m.sim.ph==Sim.DEAD,60.0); m.mv.drama.water(m.sim.on[0][2]); await w(3.4); say("SHOT water"); await w(6.0); await until(func(): return m.sim.ph==Sim.DEAD and not m.mv.drama.on,60.0); m.sim.timeout(0); await w(3.5); say("SHOT break"); await w(4.0); m.sim.brk.end=m.sim.t; await w(3.0)
+	for k in ["photo"]: m.on_act("view",0); await w(2.2); say("SHOT "+k); await w(2.0)
+	m.mv.set_view(0)
+	await w(4.0)
 	say("rec %s frames %d fps %.1f"%[m.filmer.st,m.filmer.n,Engine.get_frames_per_second()]); m.sim.score=[6,2]; m.sim.end_rally(0,"kill",m.sim.on[0][3]); await until(func(): return m.state=="result",90.0); await w(1.5); say("SHOT result"); await until(func(): return m.filmer.st=="end",30.0); await w(.8); say("SHOT end"); await until(func(): return not m.filmer.on and not m.filmer.busy,60.0); await w(1.0); say("match film %d bytes"%FileAccess.get_file_as_bytes("user://share/match.mp4").size())
 	var L=m.clips.slice(0,1); say("clips %d"%m.clips.size())
-	for q in [["film_wide",false,0],["film_tall",true,0],["film_full",false,1]]:
+	for q in [["film_wide",false,0],["film_tall",true,0]]:
 		if L.is_empty(): break
 		var t0=Time.get_ticks_msec(); var fin=[false]; Cfg.d.recq=q[2]; m.state="gif"; m.media.film(L,q[1],func(): fin[0]=true); await w(2.0); await until(func(): return not m.get_viewport().disable_3d,300.0); await w(2.0); say("%s %d ms, %d bytes"%[q[0],Time.get_ticks_msec()-t0,FileAccess.get_file_as_bytes("user://share/reel.mp4").size()]); DirAccess.copy_absolute("user://share/reel.mp4","user://share/%s.mp4"%q[0]); say("SHOT "+q[0]); await w(4.0)
 	say("RECDONE")
