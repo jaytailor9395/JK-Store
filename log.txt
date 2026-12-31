@@ -1,0 +1,611 @@
+--------- beginning of main
+12-31 20:43:01.419 D/GodotActivity( 4594): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 20:43:01.419 D/GodotActivity( 4594): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 20:43:01.438 V/GodotActivity( 4594): Creating new Godot fragment instance.
+12-31 20:43:01.735 V/Godot   ( 4594): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 20:43:01.739 V/Godot   ( 4594): Initializing Godot plugin registry
+12-31 20:43:01.820 V/Godot   ( 4594): Godot native layer initialization completed: true
+12-31 20:43:02.077 V/Godot   ( 4594): Godot native layer setup completed
+12-31 20:43:02.078 V/Godot   ( 4594): OnInitRenderView: GodotFragment{eabb506} (585d22e6-d147-48df-b770-b798f165ddfe id=0x7f070033)
+12-31 20:43:02.100 D/Godot   ( 4594): Render view should be transparent: false
+12-31 20:43:02.101 D/Godot   ( 4594): usesVulkan(): false
+12-31 20:43:02.101 D/Godot   ( 4594): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 20:43:02.101 D/Godot   ( 4594): 			renderer: gl_compatibility (ProjectSettings)
+12-31 20:43:02.167 V/Godot   ( 4594): OnStart: GodotFragment{eabb506} (585d22e6-d147-48df-b770-b798f165ddfe id=0x7f070033)
+12-31 20:43:02.194 V/Godot   ( 4594): OnResume: GodotFragment{eabb506} (585d22e6-d147-48df-b770-b798f165ddfe id=0x7f070033)
+12-31 20:43:02.579 I/godot   ( 4594): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 20:43:04.199 I/godot   ( 4594): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-31 20:43:04.217 I/godot   ( 4594): 
+12-31 20:43:04.560 V/Godot   ( 4594): OnGodotSetupCompleted
+12-31 20:43:04.568 V/Godot   ( 4594): OnGodotMainLoopStarted
+12-31 20:43:04.930 I/godot   ( 4594): JKPATCH no patch for this version
+12-31 20:43:10.122 I/godot   ( 4594): BOOT scene 8282 ms
+12-31 20:43:10.124 I/godot   ( 4594): screen load
+12-31 20:43:13.330 I/godot   ( 4594): BOOT world 11489 ms
+12-31 20:43:14.562 I/godot   ( 4594): BOOT people 12721 ms
+12-31 20:43:29.298 I/godot   ( 4594): BOOT shown once: 139 things, 14644 ms
+12-31 20:43:33.046 E/godot   ( 4594): WARNING: Failed to load cached shader, recompiling.
+12-31 20:43:33.046 E/godot   ( 4594):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-31 20:43:34.929 I/godot   ( 4594): BOOT ready 33088 ms
+12-31 20:43:35.364 I/godot   ( 4594): screen home
+12-31 20:43:51.748 D/CCodec  ( 4594): allocate(c2.android.avc.encoder)
+12-31 20:43:51.749 I/CCodec  ( 4594): setting up 'default' as default (vendor) store
+12-31 20:43:51.752 I/CCodec  ( 4594): Created component [c2.android.avc.encoder]
+12-31 20:43:51.764 D/MediaCodec( 4594): shapeMediaFormat: deltas(1): AMessage(what = 0x00000000) = {
+12-31 20:43:51.764 D/MediaCodec( 4594):     int32_t android._encoding-quality-level = 0
+12-31 20:43:51.764 D/MediaCodec( 4594):   }
+12-31 20:43:51.764 D/MediaCodec( 4594): flushMediametrics
+12-31 20:43:51.764 D/CCodec  ( 4594): [c2.android.avc.encoder] buffers are bound to CCodec for this session
+12-31 20:43:51.765 D/CCodec  ( 4594): encoding statistics level = 0
+12-31 20:43:51.765 D/CCodec  ( 4594): setup formats input: AMessage(what = 0x00000000) = {
+12-31 20:43:51.765 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t android._dataspace = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:43:51.765 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:43:51.765 D/CCodec  ( 4594): }
+12-31 20:43:51.765 D/CCodec  ( 4594): setup formats output: AMessage(what = 0x00000000) = {
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t bitrate = 4000000
+12-31 20:43:51.765 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t level = 4096
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t max-bitrate = 4000000
+12-31 20:43:51.765 D/CCodec  ( 4594):   string mime = "video/avc"
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t profile = 65536
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:43:51.765 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:43:51.765 D/CCodec  ( 4594): }
+12-31 20:43:51.766 D/CCodec  ( 4594): input format changed to AMessage(what = 0x00000000) = {
+12-31 20:43:51.766 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t color-standard = 1
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t color-range = 2
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t color-transfer = 3
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:43:51.766 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t android._dataspace = 260
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:43:51.766 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:43:51.766 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:43:51.766 D/CCodec  ( 4594): }
+12-31 20:43:51.766 D/GraphicBufferSource( 4594): setting dataspace: 0x104, acquired=0
+12-31 20:43:51.766 D/CCodec  ( 4594): ISConfig not changed
+12-31 20:43:51.791 D/GraphicBufferSource( 4594): got buffer with new dataSpace #104
+12-31 20:43:51.797 D/C2SoftAvcEnc(  478): Params width 1280 height 720 level 41 colorFormat 0 bframes 0
+12-31 20:43:51.808 E/C2SoftAvcEnc(  478): Unable to set air params = 0x1ad
+12-31 20:43:51.877 I/MPEG4Writer( 4594): limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-31 20:43:51.886 I/MPEG4Writer( 4594): setStartTimestampUs: 0
+12-31 20:43:51.886 I/MPEG4Writer( 4594): Earliest track starting time: 0
+12-31 20:43:52.061 I/MPEG4Writer( 4594): Received total/0-length (16/0) buffers and encoded 16 frames. - Video
+12-31 20:43:52.061 I/MPEG4Writer( 4594): Adjust the moov start time from 0 us -> 0 us
+12-31 20:43:52.061 I/MPEG4Writer( 4594): MOOV atom was written to the file
+12-31 20:43:52.062 E/MPEG4Writer( 4594): Stop() called but track is not started or stopped
+12-31 20:43:52.063 E/BufferQueueProducer( 4594): [GraphicBufferSource](id:11f200000002,api:1,p:4594,c:4594) cancelBuffer: BufferQueue has been abandoned
+12-31 20:43:52.066 D/MediaCodec( 4594): flushMediametrics
+12-31 20:43:52.066 D/MediaCodec( 4594): flushMediametrics
+12-31 20:43:52.066 W/MediaCodec( 4594): no metrics handle found
+12-31 20:43:52.070 D/CCodec  (  468): allocate(c2.android.avc.decoder)
+12-31 20:43:52.070 I/CCodec  (  468): setting up 'default' as default (vendor) store
+12-31 20:43:52.071 I/CCodec  (  468): Created component [c2.android.avc.decoder]
+12-31 20:43:52.074 D/MediaCodec(  468): flushMediametrics
+12-31 20:43:52.075 D/CCodec  (  468): [c2.android.avc.decoder] buffers are bound to CCodec for this session
+12-31 20:43:52.076 D/CCodec  (  468): client requested max input size 2738, which is smaller than what component recommended (2097152); overriding with component recommendation.
+12-31 20:43:52.076 W/CCodec  (  468): This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-31 20:43:52.076 D/CCodec  (  468): encoding statistics level = 0
+12-31 20:43:52.076 D/CCodec  (  468): setup formats input: AMessage(what = 0x00000000) = {
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t height = 720
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t level = 4096
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t max-input-size = 2097152
+12-31 20:43:52.076 D/CCodec  (  468):   string mime = "video/avc"
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t profile = 65536
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t width = 1280
+12-31 20:43:52.076 D/CCodec  (  468):   Rect crop(0, 0, 1279, 719)
+12-31 20:43:52.076 D/CCodec  (  468): }
+12-31 20:43:52.076 D/CCodec  (  468): setup formats output: AMessage(what = 0x00000000) = {
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t android._color-format = 2135033992
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t android._video-scaling = 1
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t rotation-degrees = 0
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t color-standard = 0
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t color-range = 2
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t color-transfer = 0
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t sar-height = 1
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t sar-width = 1
+12-31 20:43:52.076 D/CCodec  (  468):   Rect crop(0, 0, 1279, 719)
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t width = 1280
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t height = 720
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t max-height = 240
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t max-width = 320
+12-31 20:43:52.076 D/CCodec  (  468):   string mime = "video/raw"
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t android._dataspace = 268435456
+12-31 20:43:52.076 D/CCodec  (  468):   int32_t color-format = 2135033992
+12-31 20:43:52.076 D/CCodec  (  468): }
+12-31 20:43:52.173 D/MediaCodec(  468): flushMediametrics
+12-31 20:43:52.179 I/godot   ( 4594): TOUR self wrong drawn e02020,2040e0,20c040,e0e0e0 file 000000,000000,000000,000000 1280x720 by c2.android.avc.encoder
+12-31 20:43:52.192 D/CCodec  ( 4594): allocate(c2.android.avc.encoder)
+12-31 20:43:52.192 I/CCodec  ( 4594): setting up 'default' as default (vendor) store
+12-31 20:43:52.194 I/CCodec  ( 4594): Created component [c2.android.avc.encoder]
+12-31 20:43:52.197 D/MediaCodec( 4594): shapeMediaFormat: deltas(1): AMessage(what = 0x00000000) = {
+12-31 20:43:52.197 D/MediaCodec( 4594):     int32_t android._encoding-quality-level = 0
+12-31 20:43:52.197 D/MediaCodec( 4594):   }
+12-31 20:43:52.197 D/MediaCodec( 4594): flushMediametrics
+12-31 20:43:52.197 D/CCodec  ( 4594): [c2.android.avc.encoder] buffers are bound to CCodec for this session
+12-31 20:43:52.198 D/CCodec  ( 4594): encoding statistics level = 0
+12-31 20:43:52.198 D/CCodec  ( 4594): setup formats input: AMessage(what = 0x00000000) = {
+12-31 20:43:52.198 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t android._dataspace = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:43:52.198 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:43:52.198 D/CCodec  ( 4594): }
+12-31 20:43:52.198 D/CCodec  ( 4594): setup formats output: AMessage(what = 0x00000000) = {
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t bitrate = 4000000
+12-31 20:43:52.198 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t level = 4096
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t max-bitrate = 4000000
+12-31 20:43:52.198 D/CCodec  ( 4594):   string mime = "video/avc"
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t profile = 65536
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:43:52.198 D/CCodec  ( 4594): }
+12-31 20:43:52.198 D/CCodec  ( 4594): input format changed to AMessage(what = 0x00000000) = {
+12-31 20:43:52.198 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-standard = 1
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-range = 2
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-transfer = 3
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t android._dataspace = 260
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:43:52.198 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:43:52.198 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:43:52.198 D/CCodec  ( 4594): }
+12-31 20:43:52.198 D/GraphicBufferSource( 4594): setting dataspace: 0x104, acquired=0
+12-31 20:43:52.198 D/CCodec  ( 4594): ISConfig not changed
+12-31 20:43:52.240 D/GraphicBufferSource( 4594): got buffer with new dataSpace #104
+12-31 20:43:52.481 D/C2SoftAvcEnc(  478): Params width 1280 height 720 level 41 colorFormat 0 bframes 0
+12-31 20:43:52.488 E/C2SoftAvcEnc(  478): Unable to set air params = 0x1ad
+12-31 20:43:52.803 I/MPEG4Writer( 4594): limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-31 20:43:52.813 I/MPEG4Writer( 4594): setStartTimestampUs: 0
+12-31 20:43:52.813 I/MPEG4Writer( 4594): Earliest track starting time: 0
+12-31 20:44:06.768 I/MPEG4Writer( 4594): Received total/0-length (40/0) buffers and encoded 40 frames. - Video
+12-31 20:44:06.768 I/MPEG4Writer( 4594): Adjust the moov start time from 0 us -> 0 us
+12-31 20:44:06.768 I/MPEG4Writer( 4594): MOOV atom was written to the file
+12-31 20:44:06.771 E/MPEG4Writer( 4594): Stop() called but track is not started or stopped
+12-31 20:44:06.773 E/BufferQueueProducer( 4594): [GraphicBufferSource](id:11f200000003,api:1,p:4594,c:4594) cancelBuffer: BufferQueue has been abandoned
+12-31 20:44:06.775 I/godot   ( 4594): TOUR diag plain open ok error none close ok 40 seen 3dcccc,3dcccc,3dcccc bytes 473194
+12-31 20:44:06.775 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:06.776 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:06.776 W/MediaCodec( 4594): no metrics handle found
+12-31 20:44:06.777 D/CCodec  ( 4594): allocate(c2.android.avc.encoder)
+12-31 20:44:06.781 I/CCodec  ( 4594): setting up 'default' as default (vendor) store
+12-31 20:44:06.782 I/CCodec  ( 4594): Created component [c2.android.avc.encoder]
+12-31 20:44:06.785 D/MediaCodec( 4594): shapeMediaFormat: deltas(1): AMessage(what = 0x00000000) = {
+12-31 20:44:06.785 D/MediaCodec( 4594):     int32_t android._encoding-quality-level = 0
+12-31 20:44:06.785 D/MediaCodec( 4594):   }
+12-31 20:44:06.785 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:06.785 D/CCodec  ( 4594): [c2.android.avc.encoder] buffers are bound to CCodec for this session
+12-31 20:44:06.786 D/CCodec  ( 4594): encoding statistics level = 0
+12-31 20:44:06.786 D/CCodec  ( 4594): setup formats input: AMessage(what = 0x00000000) = {
+12-31 20:44:06.786 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t android._dataspace = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:44:06.786 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:44:06.786 D/CCodec  ( 4594): }
+12-31 20:44:06.786 D/CCodec  ( 4594): setup formats output: AMessage(what = 0x00000000) = {
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t bitrate = 6720000
+12-31 20:44:06.786 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t level = 4096
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t max-bitrate = 6720000
+12-31 20:44:06.786 D/CCodec  ( 4594):   string mime = "video/avc"
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t profile = 65536
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:06.786 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:06.786 D/CCodec  ( 4594): }
+12-31 20:44:06.787 D/CCodec  ( 4594): input format changed to AMessage(what = 0x00000000) = {
+12-31 20:44:06.787 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t color-standard = 1
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t color-range = 2
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t color-transfer = 3
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:06.787 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t android._dataspace = 260
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:44:06.787 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:44:06.787 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:44:06.787 D/CCodec  ( 4594): }
+12-31 20:44:06.787 D/GraphicBufferSource( 4594): setting dataspace: 0x104, acquired=0
+12-31 20:44:06.787 D/CCodec  ( 4594): ISConfig not changed
+12-31 20:44:06.908 D/GraphicBufferSource( 4594): got buffer with new dataSpace #104
+12-31 20:44:07.126 D/C2SoftAvcEnc(  478): Params width 1280 height 720 level 41 colorFormat 0 bframes 0
+12-31 20:44:07.152 E/C2SoftAvcEnc(  478): Unable to set air params = 0x1ad
+12-31 20:44:07.458 I/MPEG4Writer( 4594): limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-31 20:44:07.467 I/MPEG4Writer( 4594): setStartTimestampUs: 0
+12-31 20:44:07.467 I/MPEG4Writer( 4594): Earliest track starting time: 0
+12-31 20:44:19.445 I/MPEG4Writer( 4594): Received total/0-length (40/0) buffers and encoded 40 frames. - Video
+12-31 20:44:19.446 I/MPEG4Writer( 4594): Adjust the moov start time from 0 us -> 0 us
+12-31 20:44:19.446 I/MPEG4Writer( 4594): MOOV atom was written to the file
+12-31 20:44:19.447 E/MPEG4Writer( 4594): Stop() called but track is not started or stopped
+12-31 20:44:19.449 E/BufferQueueProducer( 4594): [GraphicBufferSource](id:11f200000004,api:1,p:4594,c:4594) cancelBuffer: BufferQueue has been abandoned
+12-31 20:44:19.449 I/godot   ( 4594): TOUR diag fast open ok error none close ok 40 seen 3dcccc,3dcccc,3dcccc bytes 473194
+12-31 20:44:19.450 D/MediaCodec( 4594): MediaCodec::reclaim(0x73a258b41ab0) c2.android.avc.encoder
+12-31 20:44:19.451 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:19.452 D/MediaCodec( 4594): MediaCodec looper is gone, skip reclaim
+12-31 20:44:19.452 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:19.452 W/MediaCodec( 4594): no metrics handle found
+12-31 20:44:19.453 D/CCodec  ( 4594): allocate(c2.android.avc.encoder)
+12-31 20:44:19.453 I/CCodec  ( 4594): setting up 'default' as default (vendor) store
+12-31 20:44:19.454 I/CCodec  ( 4594): Created component [c2.android.avc.encoder]
+12-31 20:44:19.458 D/MediaCodec( 4594): shapeMediaFormat: deltas(1): AMessage(what = 0x00000000) = {
+12-31 20:44:19.458 D/MediaCodec( 4594):     int32_t android._encoding-quality-level = 0
+12-31 20:44:19.458 D/MediaCodec( 4594):   }
+12-31 20:44:19.458 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:19.458 D/CCodec  ( 4594): [c2.android.avc.encoder] buffers are bound to CCodec for this session
+12-31 20:44:19.459 D/CCodec  ( 4594): encoding statistics level = 0
+12-31 20:44:19.459 D/CCodec  ( 4594): setup formats input: AMessage(what = 0x00000000) = {
+12-31 20:44:19.459 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t android._dataspace = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:44:19.459 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:44:19.459 D/CCodec  ( 4594): }
+12-31 20:44:19.459 D/CCodec  ( 4594): setup formats output: AMessage(what = 0x00000000) = {
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t bitrate = 4000000
+12-31 20:44:19.459 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t level = 4096
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t max-bitrate = 4000000
+12-31 20:44:19.459 D/CCodec  ( 4594):   string mime = "video/avc"
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t profile = 65536
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:19.459 D/CCodec  ( 4594): }
+12-31 20:44:19.459 D/CCodec  ( 4594): input format changed to AMessage(what = 0x00000000) = {
+12-31 20:44:19.459 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-standard = 1
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-range = 2
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-transfer = 3
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t android._dataspace = 260
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:44:19.459 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:44:19.459 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:44:19.459 D/CCodec  ( 4594): }
+12-31 20:44:19.460 D/GraphicBufferSource( 4594): setting dataspace: 0x104, acquired=0
+12-31 20:44:19.460 D/CCodec  ( 4594): ISConfig not changed
+12-31 20:44:19.537 D/GraphicBufferSource( 4594): got buffer with new dataSpace #104
+12-31 20:44:19.766 D/C2SoftAvcEnc(  478): Params width 1280 height 720 level 41 colorFormat 0 bframes 0
+12-31 20:44:19.772 E/C2SoftAvcEnc(  478): Unable to set air params = 0x1ad
+12-31 20:44:20.071 I/MPEG4Writer( 4594): limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-31 20:44:20.083 I/MPEG4Writer( 4594): setStartTimestampUs: 0
+12-31 20:44:20.083 I/MPEG4Writer( 4594): Earliest track starting time: 0
+12-31 20:44:33.021 I/MPEG4Writer( 4594): setStartTimestampUs: 0
+12-31 20:44:33.024 I/MPEG4Writer( 4594): Received total/0-length (40/0) buffers and encoded 40 frames. - Video
+12-31 20:44:33.024 I/MPEG4Writer( 4594): Received total/0-length (57/0) buffers and encoded 57 frames. - Audio
+12-31 20:44:33.024 I/MPEG4Writer( 4594): Audio track drift time: 0 us
+12-31 20:44:33.024 I/MPEG4Writer( 4594): Adjust the moov start time from 0 us -> 0 us
+12-31 20:44:33.024 I/MPEG4Writer( 4594): MOOV atom was written to the file
+12-31 20:44:33.027 E/MPEG4Writer( 4594): Stop() called but track is not started or stopped
+12-31 20:44:33.027 E/MPEG4Writer( 4594): Stop() called but track is not started or stopped
+12-31 20:44:33.028 E/BufferQueueProducer( 4594): [GraphicBufferSource](id:11f200000005,api:1,p:4594,c:4594) cancelBuffer: BufferQueue has been abandoned
+12-31 20:44:33.029 I/godot   ( 4594): TOUR diag sound open ok error none close ok 40 seen 3dcccc,3dcccc,3dcccc bytes 494293
+12-31 20:44:33.030 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:33.030 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:33.030 W/MediaCodec( 4594): no metrics handle found
+12-31 20:44:33.031 D/CCodec  ( 4594): allocate(c2.android.avc.encoder)
+12-31 20:44:33.032 I/CCodec  ( 4594): setting up 'default' as default (vendor) store
+12-31 20:44:33.033 I/CCodec  ( 4594): Created component [c2.android.avc.encoder]
+12-31 20:44:33.036 D/MediaCodec( 4594): shapeMediaFormat: deltas(1): AMessage(what = 0x00000000) = {
+12-31 20:44:33.036 D/MediaCodec( 4594):     int32_t android._encoding-quality-level = 0
+12-31 20:44:33.036 D/MediaCodec( 4594):   }
+12-31 20:44:33.036 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:33.036 D/CCodec  ( 4594): [c2.android.avc.encoder] buffers are bound to CCodec for this session
+12-31 20:44:33.037 D/CCodec  ( 4594): encoding statistics level = 0
+12-31 20:44:33.037 D/CCodec  ( 4594): setup formats input: AMessage(what = 0x00000000) = {
+12-31 20:44:33.037 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t android._dataspace = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:44:33.037 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:44:33.037 D/CCodec  ( 4594): }
+12-31 20:44:33.037 D/CCodec  ( 4594): setup formats output: AMessage(what = 0x00000000) = {
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t bitrate = 6720000
+12-31 20:44:33.037 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t level = 4096
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t max-bitrate = 6720000
+12-31 20:44:33.037 D/CCodec  ( 4594):   string mime = "video/avc"
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t profile = 65536
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:33.037 D/CCodec  ( 4594): }
+12-31 20:44:33.037 D/CCodec  ( 4594): input format changed to AMessage(what = 0x00000000) = {
+12-31 20:44:33.037 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-standard = 1
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-range = 2
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-transfer = 3
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t android._dataspace = 260
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:44:33.037 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:44:33.037 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:44:33.037 D/CCodec  ( 4594): }
+12-31 20:44:33.038 D/GraphicBufferSource( 4594): setting dataspace: 0x104, acquired=0
+12-31 20:44:33.038 D/CCodec  ( 4594): ISConfig not changed
+12-31 20:44:33.120 D/GraphicBufferSource( 4594): got buffer with new dataSpace #104
+12-31 20:44:33.377 D/C2SoftAvcEnc(  478): Params width 1280 height 720 level 41 colorFormat 0 bframes 0
+12-31 20:44:33.383 E/C2SoftAvcEnc(  478): Unable to set air params = 0x1ad
+12-31 20:44:33.685 I/MPEG4Writer( 4594): limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-31 20:44:33.695 I/MPEG4Writer( 4594): setStartTimestampUs: 0
+12-31 20:44:33.695 I/MPEG4Writer( 4594): Earliest track starting time: 0
+12-31 20:44:45.598 I/MPEG4Writer( 4594): setStartTimestampUs: 0
+12-31 20:44:45.601 I/MPEG4Writer( 4594): Received total/0-length (57/0) buffers and encoded 57 frames. - Audio
+12-31 20:44:45.601 I/MPEG4Writer( 4594): Audio track drift time: 0 us
+12-31 20:44:45.601 I/MPEG4Writer( 4594): Received total/0-length (40/0) buffers and encoded 40 frames. - Video
+12-31 20:44:45.603 I/MPEG4Writer( 4594): Adjust the moov start time from 0 us -> 0 us
+12-31 20:44:45.603 I/MPEG4Writer( 4594): MOOV atom was written to the file
+12-31 20:44:45.605 E/MPEG4Writer( 4594): Stop() called but track is not started or stopped
+12-31 20:44:45.605 E/MPEG4Writer( 4594): Stop() called but track is not started or stopped
+12-31 20:44:45.607 E/BufferQueueProducer( 4594): [GraphicBufferSource](id:11f200000006,api:1,p:4594,c:4594) cancelBuffer: BufferQueue has been abandoned
+12-31 20:44:45.609 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:45.609 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:45.609 W/MediaCodec( 4594): no metrics handle found
+12-31 20:44:45.609 I/godot   ( 4594): TOUR diag both open ok error none close ok 40 seen 3dcccc,3dcccc,3dcccc bytes 494293
+12-31 20:44:45.610 D/CCodec  ( 4594): allocate(c2.android.avc.encoder)
+12-31 20:44:45.610 I/CCodec  ( 4594): setting up 'default' as default (vendor) store
+12-31 20:44:45.612 I/CCodec  ( 4594): Created component [c2.android.avc.encoder]
+12-31 20:44:45.616 D/MediaCodec( 4594): shapeMediaFormat: deltas(1): AMessage(what = 0x00000000) = {
+12-31 20:44:45.616 D/MediaCodec( 4594):     int32_t android._encoding-quality-level = 0
+12-31 20:44:45.616 D/MediaCodec( 4594):   }
+12-31 20:44:45.616 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:45.616 D/CCodec  ( 4594): [c2.android.avc.encoder] buffers are bound to CCodec for this session
+12-31 20:44:45.617 D/CCodec  ( 4594): encoding statistics level = 0
+12-31 20:44:45.617 D/CCodec  ( 4594): setup formats input: AMessage(what = 0x00000000) = {
+12-31 20:44:45.617 D/CCodec  ( 4594):   Rect crop(0, 0, 719, 1279)
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t height = 1280
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t width = 720
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t android._dataspace = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:44:45.617 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:44:45.617 D/CCodec  ( 4594): }
+12-31 20:44:45.617 D/CCodec  ( 4594): setup formats output: AMessage(what = 0x00000000) = {
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t bitrate = 4000000
+12-31 20:44:45.617 D/CCodec  ( 4594):   Rect crop(0, 0, 719, 1279)
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t height = 1280
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t level = 4096
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t max-bitrate = 4000000
+12-31 20:44:45.617 D/CCodec  ( 4594):   string mime = "video/avc"
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t profile = 65536
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:45.617 D/CCodec  ( 4594):   int32_t width = 720
+12-31 20:44:45.617 D/CCodec  ( 4594): }
+12-31 20:44:45.618 D/CCodec  ( 4594): input format changed to AMessage(what = 0x00000000) = {
+12-31 20:44:45.618 D/CCodec  ( 4594):   Rect crop(0, 0, 719, 1279)
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t color-standard = 1
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t color-range = 2
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t color-transfer = 3
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t height = 1280
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:45.618 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t width = 720
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t android._dataspace = 260
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:44:45.618 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:44:45.618 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:44:45.618 D/CCodec  ( 4594): }
+12-31 20:44:45.618 D/GraphicBufferSource( 4594): setting dataspace: 0x104, acquired=0
+12-31 20:44:45.618 D/CCodec  ( 4594): ISConfig not changed
+12-31 20:44:45.702 D/GraphicBufferSource( 4594): got buffer with new dataSpace #104
+12-31 20:44:45.950 D/C2SoftAvcEnc(  478): Params width 720 height 1280 level 41 colorFormat 0 bframes 0
+12-31 20:44:45.955 E/C2SoftAvcEnc(  478): Unable to set air params = 0x1ad
+12-31 20:44:46.261 I/MPEG4Writer( 4594): limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-31 20:44:46.271 I/MPEG4Writer( 4594): setStartTimestampUs: 0
+12-31 20:44:46.271 I/MPEG4Writer( 4594): Earliest track starting time: 0
+12-31 20:44:57.983 I/MPEG4Writer( 4594): Received total/0-length (40/0) buffers and encoded 40 frames. - Video
+12-31 20:44:57.984 I/MPEG4Writer( 4594): Adjust the moov start time from 0 us -> 0 us
+12-31 20:44:57.984 I/MPEG4Writer( 4594): MOOV atom was written to the file
+12-31 20:44:57.985 E/MPEG4Writer( 4594): Stop() called but track is not started or stopped
+12-31 20:44:57.986 E/BufferQueueProducer( 4594): [GraphicBufferSource](id:11f200000007,api:1,p:4594,c:4594) cancelBuffer: BufferQueue has been abandoned
+12-31 20:44:57.987 I/godot   ( 4594): TOUR diag tall open ok error none close ok 40 seen 4d4d4d,3dcccc,3dcccc bytes 462349
+12-31 20:44:57.987 D/MediaCodec( 4594): MediaCodec::reclaim(0x73a258b489f0) c2.android.avc.encoder
+12-31 20:44:57.989 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:57.989 D/MediaCodec( 4594): MediaCodec looper is gone, skip reclaim
+12-31 20:44:57.989 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:57.989 W/MediaCodec( 4594): no metrics handle found
+12-31 20:44:57.990 D/CCodec  ( 4594): allocate(c2.android.avc.encoder)
+12-31 20:44:57.990 I/CCodec  ( 4594): setting up 'default' as default (vendor) store
+12-31 20:44:57.991 I/CCodec  ( 4594): Created component [c2.android.avc.encoder]
+12-31 20:44:57.995 D/MediaCodec( 4594): shapeMediaFormat: deltas(1): AMessage(what = 0x00000000) = {
+12-31 20:44:57.995 D/MediaCodec( 4594):     int32_t android._encoding-quality-level = 0
+12-31 20:44:57.995 D/MediaCodec( 4594):   }
+12-31 20:44:57.995 D/MediaCodec( 4594): flushMediametrics
+12-31 20:44:57.995 D/CCodec  ( 4594): [c2.android.avc.encoder] buffers are bound to CCodec for this session
+12-31 20:44:57.996 D/CCodec  ( 4594): encoding statistics level = 0
+12-31 20:44:57.996 D/CCodec  ( 4594): setup formats input: AMessage(what = 0x00000000) = {
+12-31 20:44:57.996 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t android._dataspace = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:44:57.996 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:44:57.996 D/CCodec  ( 4594): }
+12-31 20:44:57.996 D/CCodec  ( 4594): setup formats output: AMessage(what = 0x00000000) = {
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t bitrate = 4000000
+12-31 20:44:57.996 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-standard = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-range = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-transfer = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t level = 4096
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t max-bitrate = 4000000
+12-31 20:44:57.996 D/CCodec  ( 4594):   string mime = "video/avc"
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t profile = 65536
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:57.996 D/CCodec  ( 4594): }
+12-31 20:44:57.996 D/CCodec  ( 4594): input format changed to AMessage(what = 0x00000000) = {
+12-31 20:44:57.996 D/CCodec  ( 4594):   Rect crop(0, 0, 1279, 719)
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-standard = 1
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-range = 2
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-transfer = 3
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t frame-rate = 30
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t height = 720
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t intra-refresh-period = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   string mime = "video/raw"
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t video-qp-average = 0
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t width = 1280
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t android._dataspace = 260
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t using-sw-read-often = 1
+12-31 20:44:57.996 D/CCodec  ( 4594):   int64_t android._C2MemoryUsage = 1
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t color-format = 2130708361
+12-31 20:44:57.996 D/CCodec  ( 4594):   int32_t android._color-format = 2130708361
+12-31 20:44:57.996 D/CCodec  ( 4594): }
+12-31 20:44:57.996 D/GraphicBufferSource( 4594): setting dataspace: 0x104, acquired=0
+12-31 20:44:57.996 D/CCodec  ( 4594): ISConfig not changed
+12-31 20:44:58.072 D/GraphicBufferSource( 4594): got buffer with new dataSpace #104
+12-31 20:44:58.313 D/C2SoftAvcEnc(  478): Params width 1280 height 720 level 41 colorFormat 0 bframes 0
+12-31 20:44:58.321 E/C2SoftAvcEnc(  478): Unable to set air params = 0x1ad
+12-31 20:44:58.634 I/MPEG4Writer( 4594): limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-31 20:44:58.644 I/MPEG4Writer( 4594): setStartTimestampUs: 0
+12-31 20:44:58.644 I/MPEG4Writer( 4594): Earliest track starting time: 0
+12-31 20:45:11.692 I/MPEG4Writer( 4594): Received total/0-length (40/0) buffers and encoded 40 frames. - Video
+12-31 20:45:11.692 I/MPEG4Writer( 4594): Adjust the moov start time from 0 us -> 0 us
+12-31 20:45:11.692 I/MPEG4Writer( 4594): MOOV atom was written to the file
+12-31 20:45:11.694 E/MPEG4Writer( 4594): Stop() called but track is not started or stopped
+12-31 20:45:11.695 E/BufferQueueProducer( 4594): [GraphicBufferSource](id:11f200000008,api:1,p:4594,c:4594) cancelBuffer: BufferQueue has been abandoned
+12-31 20:45:11.696 I/godot   ( 4594): TOUR diag again open ok error none close ok 40 seen 3dcccc,3dcccc,3dcccc bytes 370502
+12-31 20:45:11.696 I/godot   ( 4594): TOUR RECDONE
+12-31 20:45:11.698 D/MediaCodec( 4594): flushMediametrics
+12-31 20:45:11.698 D/MediaCodec( 4594): flushMediametrics
+12-31 20:45:11.698 W/MediaCodec( 4594): no metrics handle found
