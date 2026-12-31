@@ -109,7 +109,7 @@ def details(pkg, code=0):
     return out
 
 
-RETIRED_TAG_PREFIXES = ("jk-player-",)  # app hati nakhi pan GitHub release delete nathi thai sakta; e tags future build me kabhi count na thay
+RETIRED_TAG_PREFIXES = ("jk-player-", "jk-volleyball-step1-")  # step1: juni web-view vali volleyball, have asli game ave che  # app hati nakhi pan GitHub release delete nathi thai sakta; e tags future build me kabhi count na thay
 
 
 def releases():
@@ -200,9 +200,66 @@ def build(rels, fetch, old):
         x = {**a, "downloads": total[p], "history": [line(past[p][v]) for v in sorted(past[p], reverse=True)[:20]], **details(p, a["versionCode"])}
         if p in beta and beta[p]["versionCode"] > a["versionCode"]:
             x["beta"] = line(beta[p])
-        small(x, fetch, next((o for o in old if o["package"] == p), {}), failed)
+        before = next((o for o in old if o["package"] == p), {})
+        small(x, fetch, before, failed)
+        try:
+            x["patches"] = patches(x, before.get("patches"))
+        except (ValueError, KeyError, TypeError) as e:  # patch ki file galat ho to bhi app list me rahe
+            x["patches"] = before.get("patches", [])
+            failed.append(f"{p} ki patch history: {e}")
         apps.append(x)
     return sorted(apps, key=lambda a: a["name"].lower()), failed
+
+
+def plain(x):
+    """Patch ka likha hua, line ki list me. Ek hi text ho ya list, dono chalega."""
+    rows = x if isinstance(x, list) else str(x or "").split("\n")
+    return [re.sub(r"^[-•\s]+", "", str(r)).strip()[:200] for r in rows if str(r).strip(" -•")][:12]
+
+
+def patches(app, was):
+    """Chhote sudhar (patch) ki alag history: version wahi rehta hai, isliye Releases me nahi dikhte.
+    1. store/<package>/history.json ki "patches" list (haath se ya us app ke patch workflow se).
+    2. Naya patch jo sirf patch file me hai: patch.json (Cricket), patch/<code>.json (Ludo, Volleyball), game.json (Car). Ek baar dikha to list me rehta hai."""
+    d = os.path.join(STORE, app["package"])
+    names = {h["versionCode"]: h["versionName"] for h in app["history"]}
+    out = {}
+
+    def put(code, n, date="", v="", words=None):
+        k = (int(code), int(n))
+        x = out.setdefault(k, {"v": str(v or names.get(k[0], "")), "code": k[0], "n": k[1], "date": str(date or ""), "en": [], "hi": [], "gu": []})
+        x["date"] = x["date"] or str(date or "")
+        for g in ("en", "hi", "gu"):
+            x[g] = x[g] or plain((words or {}).get(g))
+
+    def read(name):
+        try:
+            with open(os.path.join(d, name), encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return None
+
+    for x in (read("history.json") or {}).get("patches", []):
+        put(x["code"], x["n"], x.get("date"), x.get("v"), x)
+    for x in was or []:
+        put(x["code"], x["n"], x.get("date"), x.get("v"), x)
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=330)).strftime("%Y-%m-%d")
+    q = read("patch.json")
+    if isinstance(q, dict) and q.get("patch") and q.get("code"):
+        put(q["code"], q["patch"], today, words=q.get("note") if isinstance(q.get("note"), dict) else {"en": q.get("note")})
+    for f in sorted(glob.glob(os.path.join(d, "patch", "*.json"))):
+        q = read(os.path.join("patch", os.path.basename(f)))
+        if isinstance(q, dict) and isinstance(q.get("data"), str):
+            q = json.loads(q["data"])
+            if q.get("for") and q.get("n"):
+                put(q["for"], q["n"], q.get("date") or today, words=q.get("note") if isinstance(q.get("note"), dict) else {"en": q.get("note")})
+    q = read("game.json")
+    if isinstance(q, dict) and isinstance(q.get("data"), str):
+        for x in json.loads(q["data"]).get("patches", []):
+            if isinstance(x, dict) and (x.get("n") or x.get("id")) and str(x.get("n") or x.get("id")).isdigit():
+                w = x.get("note") or x.get("notes") or x.get("text")
+                put(x.get("code") or x.get("min_code") or app["versionCode"], x.get("n") or x["id"], x.get("date") or today, words=w if isinstance(w, dict) else {"en": w})
+    return [out[k] for k in sorted(out, reverse=True)][:60]
 
 
 def load(name, empty):

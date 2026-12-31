@@ -1,0 +1,96 @@
+name: JK Volleyball release
+# UPDATE (naya version). Sirf haath se: Actions > JK Volleyball release > Run workflow.
+# Branch jk-volleyball ni game banave, JK_SIGNING thi sahi kare ane Releases ma muke. Pachhi JK Store ane website ma jate ave.
+# Nano sudharo hoy to aa nahi, "JK Volleyball patch" chalavo: version e j rahe.
+on:
+  workflow_dispatch:
+    inputs:
+      try_only:
+        description: "yes = khali banavi ne tapaso, release nahi (kamchalau chavi)"
+        default: "no"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: volleyball-release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      V: 4.6.1
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: jk-volleyball }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: main, path: store }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Version
+        id: v
+        run: |
+          code=$(sed -n 's/^code=//p' game/project.godot); name=$(sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)
+          grep -q "version/code=$code" game/export_presets.cfg && grep -q "version/name=\"$name\"" game/export_presets.cfg || { echo "::error::project.godot ane export_presets.cfg na version sarkha nathi"; exit 1; }
+          echo "code=$code" >> "$GITHUB_OUTPUT"; echo "name=$name" >> "$GITHUB_OUTPUT"; echo "tag=jk-volleyball-$name" >> "$GITHUB_OUTPUT"
+          if [ "${{ inputs.try_only }}" != yes ] && gh release view "jk-volleyball-$name" >/dev/null 2>&1; then echo "::error::$name pehle thi Releases ma che. Navu version number joie."; exit 1; fi
+      - name: Signing key
+        if: inputs.try_only != 'yes'
+        env:
+          JK_SIGNING: ${{ secrets.JK_SIGNING }}
+        run: |
+          [ -n "$JK_SIGNING" ] || { echo "::error::JK_SIGNING secret nathi malyu"; exit 1; }
+          pass="${JK_SIGNING%%:*}"; echo "::add-mask::$pass"
+          printf '%s' "${JK_SIGNING#*:}" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/jk.p12"
+          { echo "KEY=$RUNNER_TEMP/jk.p12"; echo "KPASS=$pass"; echo "KALIAS=jkstore"; } >> "$GITHUB_ENV"
+      - name: Kamchalau chavi
+        if: inputs.try_only == 'yes'
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/try.p12" -storetype PKCS12 -storepass android -alias try -keyalg RSA -keysize 2048 -validity 30 -dname CN=try
+          { echo "KEY=$RUNNER_TEMP/try.p12"; echo "KPASS=android"; echo "KALIAS=try"; } >> "$GITHUB_ENV"
+      - name: Godot
+        run: |
+          B=https://github.com/godotengine/godot/releases/download/$V-stable
+          curl -sfL -o g.zip $B/Godot_v$V-stable_linux.x86_64.zip && echo "a76fd0fe1d44a2dd6c065b6f7b434ad75f5593c07bda3d3017f8304f2d069acbcf0f39cb5d0976f0434b56e9ea852032ddbcbdb7e0ce1c75a47e1dacb6794bd7  g.zip" | sha512sum -c - && unzip -q g.zip && sudo mv Godot_v$V-stable_linux.x86_64 /usr/local/bin/godot
+          curl -sfL -o t.tpz $B/Godot_v$V-stable_export_templates.tpz && echo "d80001711c07973b1fd3e88077ba99644e19db7c9e52627e16f38a2937879f809f94dbd8493936fb8204908bbc57a521d41173dce5208061fe4c99772490c541  t.tpz" | sha512sum -c - && T=~/.local/share/godot/export_templates/$V.stable && mkdir -p $T && unzip -qj t.tpz templates/version.txt templates/android_debug.apk templates/android_release.apk -d $T && rm t.tpz g.zip
+          keytool -genkeypair -keystore "$RUNNER_TEMP/debug.p12" -storetype PKCS12 -storepass android -alias d -keyalg RSA -validity 30 -dname CN=debug
+          mkdir -p ~/.config/godot && printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "d"\nexport/android/debug_keystore_pass = "android"\n' "$JAVA_HOME" "$ANDROID_HOME" "$RUNNER_TEMP/debug.p12" > ~/.config/godot/editor_settings-4.6.tres
+      - name: APK
+        run: |
+          mkdir -p out pipeline/jk/dl && sed -i 's/package\/unique_name="com.jk.volleyball.test"/package\/unique_name="com.jk.volleyball"/' game/export_presets.cfg
+          godot --headless --path game --import > import.log 2>&1 || true
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/debug.p12" GODOT_ANDROID_KEYSTORE_RELEASE_USER=d GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=android
+          godot --headless --path game --export-release Android ../out/raw.apk 2>&1 | grep -E "ERROR|SCRIPT" | head || true
+          curl -sfL -o pipeline/jk/dl/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar
+          echo "c0350abbab5314248dfe2ee0c907def4edd14f6faef1f5d372d3d4abd28f0431  pipeline/jk/dl/apktool.jar" | sha256sum -c -
+          python3 pipeline/jk/post.py out/raw.apk out/u.apk
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/3[4-6]* | tail -1)
+          KS_PASS="$KPASS" "$bt/apksigner" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias "$KALIAS" --ks-pass env:KS_PASS --key-pass env:KS_PASS --min-sdk-version 24 --out JK-Volleyball.apk out/u.apk
+          "$bt/apksigner" verify --min-sdk-version 24 JK-Volleyball.apk
+          "$bt/aapt2" dump badging JK-Volleyball.apk | grep -E "^package|^application-label:|native-code|sdkVersion"; ls -la JK-Volleyball.apk
+          "$bt/aapt2" dump badging JK-Volleyball.apk | grep -q "^package: name='com.jk.volleyball' versionCode='${{ steps.v.outputs.code }}'"
+      - name: Release me daalo
+        if: inputs.try_only != 'yes'
+        run: |
+          python3 - <<'P' > "$RUNNER_TEMP/notes.md"
+          import json
+          x = next(u for u in json.load(open("game/res/history.json", encoding="utf-8"))["updates"] if u["code"] == ${{ steps.v.outputs.code }})
+          print("\n".join("- " + l for l in x["en"]))
+          P
+          # aa version na patch pachhi thi aa j code ni sarkhamni ma bane che, etle eno commit yaad rakho
+          sha=$(git rev-parse HEAD); cd store; mkdir -p store/com.jk.volleyball/patch
+          python3 - "$sha" ${{ steps.v.outputs.code }} <<'P'
+          import json, os, sys
+          p = "store/com.jk.volleyball/patch/base.txt"; d = dict(l.split() for l in open(p)) if os.path.exists(p) else {}
+          d[sys.argv[2]] = sys.argv[1]; open(p, "w").write("".join(f"{k} {v}\n" for k, v in d.items()))
+          P
+          cp ../game/res/history.json "$RUNNER_TEMP/h.json"
+          python3 - "$RUNNER_TEMP/h.json" <<'P'
+          import json, sys
+          p = "store/com.jk.volleyball/history.json"; new = json.load(open(sys.argv[1], encoding="utf-8")); old = json.load(open(p, encoding="utf-8")); new["patches"] = old.get("patches", [])
+          json.dump(new, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          P
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store && (git diff --cached --quiet || git commit -qm "JK Volleyball ${{ steps.v.outputs.name }}") && git pull -q --rebase origin main && git push -q origin HEAD:main; cd ..
+          gh release create "${{ steps.v.outputs.tag }}" JK-Volleyball.apk --target main --title "JK Volleyball ${{ steps.v.outputs.name }}" --notes-file "$RUNNER_TEMP/notes.md"
+          gh workflow run catalog.yml --ref main

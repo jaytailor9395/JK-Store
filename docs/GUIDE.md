@@ -37,6 +37,34 @@ Chhota sudhar bina naye APK ke: `docs/PATCH.md` dekho.
 ## Chhota update
 Naya version aate hi store khud dekhta hai ki purane se kitna badla. Kam badla ho to `store/<package>/delta/` me chhoti file banti hai aur users ka data bachta hai. Tumhe kuch nahi karna.
 
+## Update aur Patch: do alag cheezein, do alag history
+
+| | Update (naya version) | Patch (chhota sudhar) |
+|---|---|---|
+| Kab | nayi tarah ka khel, nayi permission, icon, bada sudhar | chhoti galti, level balance, naya text, awaaz, kapde |
+| Number | badalta hai (0.5.0 → 0.6.0) | wahi rehta hai, sirf "Patch 1" judta hai |
+| Kaise aata hai | JK Store se install | game khulte hi apne aap |
+| History | app ka page > Version history > **Updates** | wahin **Patches** |
+
+Dono list website par bhi: https://jaytailor9395.github.io/history/
+
+Updates ki list Releases se khud banti hai. Patches ki list `store/<package>/history.json` ke `"patches"` se aati hai; Cricket, Ludo aur Car ka naya patch us game ki patch file se khud jud jaata hai. Kya badla ye saaf likhna ho to:
+
+```json
+{"patches": [{"v": "1.0.1", "code": 2, "n": 3, "date": "2027-01-05", "en": ["..."], "hi": ["..."], "gu": ["..."]}]}
+```
+
+### JK Volleyball
+- **Update**: Actions > **JK Volleyball release** > Run workflow. 10-15 minute me JK Store aur website par.
+- **Patch**: Actions > **JK Volleyball patch** > Run workflow. Pehle `jk-volleyball` branch me badlav aur `patches/<code>-<number>.json` chahiye.
+- Dono `JK_SIGNING` se sahi hote hain. Game sirf usi chaabi wala patch leti hai. Patch se game do baar na khule to patch khud hat jaata hai.
+- **Sponsor**: Actions > **JK Volleyball sponsor** > Run workflow. `add` me naam, line, rang, tareekh aur link likho; `remove` se hatao; `contact` se apna WhatsApp link do, wo game ke Sponsor page par button ban jata hai. Photo lagani ho to pehle `store/com.jk.volleyball/sponsors/` me daalo (2:1, jaise 1024x512). Naya version ya patch nahi chahiye: game khulne par board, jhande aur banner badal jate hain. Paisa seedha aap aur sponsor ke beech, game me koi ad network nahi hai. Jo sponsor diya uska naam aur photo lagane ki ijazat unse lena.
+- Band karni ho to `store/com.jk.volleyball/maintenance.json` me `"on": true`. Chalta match poora hota hai.
+- Duniya ki yaadi (leaderboard) din me kai baar khud banti hai (GitHub der bhi kar sakta hai; turant chahiye to Actions > **JK Volleyball leaderboard** > Run workflow), branch `live` par. Kisi ka naam hatana ho to `store/com.jk.volleyball/top-block.json` me uski id: `["8a79c7617d91d874"]`.
+
+## Khel ka profile
+Profile me JK games ka level, rank aur pichhle match. Game me lagane ka tareeka: [`kit/game`](../kit/game/README.md).
+
 ## Dhyan rakho
 - Signing key kho gayi to JK Store ka update kabhi install nahi hoga. Uska backup rakho aur kabhi repo me mat daalo.
 - App ke andar GitHub ka naam nahi dikhta, par repo public hai, isliye link jaanne wala use khol sakta hai.

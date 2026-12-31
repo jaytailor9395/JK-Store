@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 50,
+   "downloads": 55,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -91,7 +91,8 @@
      "size": 226895,
      "url": "store/com.jk.calculator/delta/6e1967287d8a-4b1f0e20b699.jkp"
     }
-   ]
+   ],
+   "patches": []
   },
   {
    "package": "com.jk.cargame",
@@ -115,7 +116,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.10/JK-Car-Game.apk",
    "updated": "2026-12-26T15:52:17Z",
    "whatsNew": "All new sound.\r\n\r\n- Horns, trains, rain, thunder, animals, footsteps and many engines now come from real recordings\r\n- Each kind of vehicle has its own engine sound\r\n- Four new songs: Drive, Garba, Night and Tapi. Choose one in Settings, or keep All\r\n- Birds by day, crickets at night, cows and dogs near you\r\n- Rain on the roof when you are inside a vehicle\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are.",
-   "downloads": 141,
+   "downloads": 152,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -392,7 +393,8 @@
      "size": 6388243,
      "url": "store/com.jk.cargame/delta/96f5ccfcf699-8b76e7592b2c.jkp"
     }
-   ]
+   ],
+   "patches": []
   },
   {
    "package": "com.jk.cricket",
@@ -413,7 +415,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-cricket-1.0.1/JK-Cricket.apk",
    "updated": "2026-12-27T04:30:20Z",
    "whatsNew": "JK Cricket 1.0.1\r\n\r\n- New patches go on by themselves when you open the game\r\n- A match is never cut by a patch\r\n- A bad patch is removed by itself",
-   "downloads": 8,
+   "downloads": 13,
    "history": [
     {
      "package": "com.jk.cricket",
@@ -486,28 +488,82 @@
      "size": 255940,
      "url": "store/com.jk.cricket/delta/142fbfdce13a-228247700ada.jkp"
     }
+   ],
+   "patches": [
+    {
+     "v": "1.0.1",
+     "code": 2,
+     "n": 2,
+     "date": "2026-12-30",
+     "en": [
+      "Maintenance screen: a match already running can be finished"
+     ],
+     "hi": [
+      "मेंटेनेंस स्क्रीन: चालू मैच पूरा खेल सकते हैं"
+     ],
+     "gu": [
+      "મેન્ટેનન્સ સ્ક્રીન: ચાલુ મેચ પૂરી રમી શકાય"
+     ]
+    },
+    {
+     "v": "1.0.1",
+     "code": 2,
+     "n": 1,
+     "date": "2026-12-27",
+     "en": [
+      "Whole game in English and Hindi too, with voices"
+     ],
+     "hi": [
+      "पूरा गेम अब अंग्रेज़ी और हिंदी में भी, आवाज़ के साथ"
+     ],
+     "gu": [
+      "આખી ગેમ હવે અંગ્રેજી અને હિન્દીમાં પણ, અવાજ સાથે"
+     ]
+    }
    ]
   },
   {
    "package": "com.jk.ludo",
    "label": "JK Ludo",
-   "versionCode": 6,
-   "versionName": "1.0.5",
+   "versionCode": 7,
+   "versionName": "1.0.6",
    "minSdk": 24,
    "abis": [],
    "permissions": [
     "android.permission.INTERNET",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.RECORD_AUDIO",
     "android.permission.VIBRATE"
    ],
-   "size": 1874899,
-   "sha256": "f3ed37b6a3b40d524395ce660671fd9a89ab2dbf15021d09f7cfd51766fb2a65",
+   "size": 2120659,
+   "sha256": "8fd86b8b0fdb81a4f378c6ddb9099ec94838911910fde2e624f9dfcce938efbb",
    "name": "JK Ludo",
-   "assetId": 947921538,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.5/JK-Ludo.apk",
-   "updated": "2026-12-26T18:17:12Z",
-   "whatsNew": "New in JK Ludo 1.0.5\r\n\r\n- Learn every rule step by step: without it, with it, then you try\r\n- Hold any token to see its shining path and what will happen there\r\n- New dice: 4 designs, glow, big number, shake them in your hand\r\n- Highlights: where tokens can stop, whom they can capture, the last move\r\n- Game time: when it started, when it finished, how long you played\r\n- A list of finished games\r\n\r\nSaved games stay.",
-   "downloads": 74,
+   "assetId": 972632153,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.6/JK-Ludo.apk",
+   "updated": "2026-12-30T16:03:23Z",
+   "whatsNew": "New in JK Ludo 1.0.6\r\n\r\n- Trophy 1, 2, 3 for whoever finishes, shown during the game, and who is ahead right now\r\n- Whom you captured, counted by colour, and dice rolls for every player\r\n- New capture effects: the token slides all the way back, the whole table shakes\r\n- New home effect, new big board, moving tokens and dice on the home screen\r\n- Best moments replay in 3D after the game, can be skipped\r\n- Full match details and who captured whom\r\n- My profile and 60 pictures in 5 groups\r\n- 72 emojis with names and sounds, reactions on messages\r\n- Private message, emoji and voice message to one player or to all\r\n- New custom rule: Six at the start\r\n\r\nVoice messages ask for the microphone only when you hold the button. Saved games stay.",
+   "downloads": 90,
    "history": [
+    {
+     "package": "com.jk.ludo",
+     "label": "JK Ludo",
+     "whatsNew": "New in JK Ludo 1.0.6\r\n\r\n- Trophy 1, 2, 3 for whoever finishes, shown during the game, and who is ahead right now\r\n- Whom you captured, counted by colour, and dice rolls for every player\r\n- New capture effects: the token slides all the way back, the whole table shakes\r\n- New home effect, new big board, moving tokens and dice on the home screen\r\n- Best moments replay in 3D after the game, can be skipped\r\n- Full match details and who captured whom\r\n- My profile and 60 pictures in 5 groups\r\n- 72 emojis with names and sounds, reactions on messages\r\n- Private message, emoji and voice message to one player or to all\r\n- New custom rule: Six at the start\r\n\r\nVoice messages ask for the microphone only when you hold the button. Saved games stay.",
+     "updated": "2026-12-30T16:03:23Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.6/JK-Ludo.apk",
+     "assetId": 972632153,
+     "versionCode": 7,
+     "versionName": "1.0.6",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.VIBRATE"
+     ],
+     "size": 2120659,
+     "sha256": "8fd86b8b0fdb81a4f378c6ddb9099ec94838911910fde2e624f9dfcce938efbb"
+    },
     {
      "package": "com.jk.ludo",
      "label": "JK Ludo",
@@ -620,7 +676,7 @@
    "developer": "JK",
    "category": "Games",
    "summary": "Classic Ludo with friends or a smart computer",
-   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level, slow or fast. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nCaptures come alive: tokens smash, push and spin, with slow motion when one is caught close to home. Winners stand on a podium with a summary of the match.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat.\n\nCreate a room, send the 6 digit code and play on your own phones. Chat with ready messages or write your own. The host can keep chat on, ready messages only, or off, and you can mute, block and unblock players. Room messages pass through public servers, so do not share private details.\n\nLearn every rule step by step: first without the rule, then with it, and then you try it yourself. Custom mode has 24 rules you can turn on: two dice, teams of two, timed games, magic squares, capturing backwards and more.\n\nPause and resume any game. Press and hold any token to see its shining path, square by square. See when the game started, when it finished and how long you played. 24 pictures, 4 board designs, 4 dice designs, a big board view and shapes on the tokens.\n\nEvery game saves by itself after each move. 22 festival themes through the year by India's date, with an on and off switch, own music and sounds.\n\nEnglish, Gujarati and Hindi. No ads, no login. Only rooms need internet.",
+   "description": "Classic Ludo with the original rules, on one phone or in a room with friends.\n\nPlay against the computer at Easy, Hard or Master level, slow or fast. Master learned by playing 450,000 games against itself. The dice are the same for everyone.\n\nCaptures come alive: tokens break, spin and slide all the way back to their yard while the whole table shakes. A token that gets home takes a crown, and whoever finishes first gets a trophy on the board. You always see who is ahead, whom each player captured by colour, and how many times the dice were rolled.\n\nAfter the game, watch the best moments again in 3D, or skip them. Then see who captured whom, every player's rolls and sixes, and how long each one took.\n\nPass one phone around, and choose for each colour: a player, a computer or an empty seat.\n\nCreate a room, send the 6 digit code and play on your own phones. Hold the microphone to send a voice message, write in the chat, react to messages, or choose from 72 emojis with their own sounds. Send to everyone or privately to one player. The host can limit the chat, and you can mute, block and unblock players. The microphone is used only while you hold the button.\n\nLearn every rule step by step: first without the rule, then with it, and then you try it yourself. Custom mode has 24 rules you can turn on, plus a choice that brings a six by the 6th or 10th roll when all your tokens are still in the yard.\n\nMake your profile with a name and one of 60 pictures. 4 board designs, 4 dice designs, a big board that leans back like a real table, and shapes on the tokens. Pause and resume any game, and hold any token to see its path.\n\nEvery game saves by itself after each move. 22 festival themes through the year by India's date, with an on and off switch, own music and sounds.\n\nEnglish, Gujarati and Hindi. No ads, no login. Only rooms need internet.",
    "tags": [
     "quick",
     "friends",
@@ -628,33 +684,48 @@
     "offline"
    ],
    "icon": "store/com.jk.ludo/icon.png?v=2d017a60",
-   "video": "store/com.jk.ludo/trailer.mp4?v=17d8fa1b",
+   "video": "store/com.jk.ludo/trailer.mp4?v=375c3bd6",
    "screenshots": [
     "store/com.jk.ludo/screenshots/1.jpg?v=509c1c28",
-    "store/com.jk.ludo/screenshots/2.jpg?v=e2ff7a52",
-    "store/com.jk.ludo/screenshots/3.jpg?v=6b6f8bf4",
-    "store/com.jk.ludo/screenshots/4.jpg?v=d3c38348",
-    "store/com.jk.ludo/screenshots/5.jpg?v=41d36453",
-    "store/com.jk.ludo/screenshots/6.jpg?v=6dd2c786",
-    "store/com.jk.ludo/screenshots/7.jpg?v=96beb02d",
-    "store/com.jk.ludo/screenshots/8.jpg?v=985c7e7e",
-    "store/com.jk.ludo/screenshots/9.jpg?v=f1856e24"
+    "store/com.jk.ludo/screenshots/2.jpg?v=41cc7e9e",
+    "store/com.jk.ludo/screenshots/3.jpg?v=f3c92b31",
+    "store/com.jk.ludo/screenshots/4.jpg?v=58bc0a87",
+    "store/com.jk.ludo/screenshots/5.jpg?v=42683167",
+    "store/com.jk.ludo/screenshots/6.jpg?v=c2593b32",
+    "store/com.jk.ludo/screenshots/7.jpg?v=f37e1ef9",
+    "store/com.jk.ludo/screenshots/8.jpg?v=afb25928",
+    "store/com.jk.ludo/screenshots/9.jpg?v=be9e2d84"
    ],
-   "deltaKey": "b478c033d66a-f3ed37b6a3b4",
-   "deltas": [
+   "deltaKey": "f3ed37b6a3b4-8fd86b8b0fdb",
+   "patches": [
     {
-     "from": 5,
-     "fromSha": "b478c033d66a45995f1a9b01c56a0f429618e5d57bf85675bdb290912124e475",
-     "size": 97565,
-     "url": "store/com.jk.ludo/delta/b478c033d66a-f3ed37b6a3b4.jkp"
+     "v": "1.0.5",
+     "code": 6,
+     "n": 2,
+     "date": "2026-12-30",
+     "en": [
+      "Maintenance screen: a running game can always be finished",
+      "Team + Quick + Block: the game no longer gets stuck",
+      "The list of rules scrolls to the last rule"
+     ],
+     "hi": [
+      "मेंटेनेंस स्क्रीन: चालू गेम हमेशा पूरा खेल सकेंगे",
+      "टीम + झटपट + ब्लॉक नियम में गेम अब अटकेगा नहीं",
+      "नियमों की सूची आखिरी नियम तक नीचे जाती है"
+     ],
+     "gu": [
+      "મેન્ટેનન્સ સ્ક્રીન: ચાલુ ગેમ હંમેશા પૂરી રમી શકાશે",
+      "ટીમ + ઝડપી + બ્લોક નિયમમાં ગેમ હવે અટકશે નહીં",
+      "નિયમોની યાદી છેલ્લા નિયમ સુધી નીચે જાય છે"
+     ]
     }
    ]
   },
   {
    "package": "com.jk.store",
    "label": "JK Store",
-   "versionCode": 8,
-   "versionName": "1.0.7",
+   "versionCode": 9,
+   "versionName": "1.0.8",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -670,15 +741,42 @@
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
    ],
-   "size": 580732,
-   "sha256": "d4f77b317d60fec91212896e45075d2a04a76bea55ce25dffee960d0f9ba4252",
+   "size": 588332,
+   "sha256": "86aadeb1c5ed042f57a64964869bbdea0710ae0b7040a388a306ec32a7e415a2",
    "name": "JK Store",
-   "assetId": 947465443,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
-   "updated": "2026-12-26T16:36:05Z",
-   "whatsNew": "JK Store 1.0.7\r\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\r\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\r\n- Home aur My apps par alag card, icon dabaye rakhne par bhi",
-   "downloads": 139,
+   "assetId": 979266638,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.8/JK-Store.apk",
+   "updated": "2026-12-31T17:16:20Z",
+   "whatsNew": "- History ab do alag list me: Updates (naya version) aur Patches (chhota sudhar)\n- Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru",
+   "downloads": 165,
    "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "- History ab do alag list me: Updates (naya version) aur Patches (chhota sudhar)\n- Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru",
+     "updated": "2026-12-31T17:16:20Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.8/JK-Store.apk",
+     "assetId": 979266638,
+     "versionCode": 9,
+     "versionName": "1.0.8",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 588332,
+     "sha256": "86aadeb1c5ed042f57a64964869bbdea0710ae0b7040a388a306ec32a7e415a2"
+    },
     {
      "package": "com.jk.store",
      "label": "JK Store",
@@ -911,7 +1009,91 @@
     "store/com.jk.store/screenshots/8.jpg?v=9e282a7c",
     "store/com.jk.store/screenshots/9.jpg?v=071a5158"
    ],
-   "deltaKey": "dd48d29c60b2-d4f77b317d60"
+   "deltaKey": "d4f77b317d60-86aadeb1c5ed",
+   "patches": []
+  },
+  {
+   "package": "com.jk.volleyball",
+   "label": "JK Volleyball",
+   "versionCode": 70,
+   "versionName": "0.7.0",
+   "minSdk": 24,
+   "abis": [
+    "arm64-v8a"
+   ],
+   "permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.ACCESS_WIFI_STATE",
+    "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+    "android.permission.INTERNET",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.VIBRATE"
+   ],
+   "size": 142559479,
+   "sha256": "62b4978c5e465db02de9bf57b785137608fb822a68e5a96ab0ee44ce70cd9fad",
+   "name": "JK Volleyball",
+   "assetId": 979275118,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-0.7.0/JK-Volleyball.apk",
+   "updated": "2026-12-31T17:18:14Z",
+   "whatsNew": "- Dust flies, feet leave prints, players sweat. The hand stings after a smash, the knees after a dive\n- Water, glucose and bananas now and then. In a time-out you choose what the team gets\n- A film of the whole match: opening, gate, play and result, with the JK Store name. HD to 4K, as far as the phone can\n- Camera button: photographer, TV, handheld, from above or by finger. A tree in the way becomes see-through\n- The new gate of Govind Park, parking, cars, rickshaw, bikes and a watchman\n- If the net goes, a Reconnect button. The computer plays for you until you are back\n- Room talk and voices are end-to-end encrypted, with a safety code on both phones, and the host can lock the room\n- New voices: umpire, commentary, coach and 4 different players. All sounds and music of the game are new\n- Sponsors on every screen in a time-out",
+   "downloads": 0,
+   "history": [
+    {
+     "package": "com.jk.volleyball",
+     "label": "JK Volleyball",
+     "whatsNew": "- Dust flies, feet leave prints, players sweat. The hand stings after a smash, the knees after a dive\n- Water, glucose and bananas now and then. In a time-out you choose what the team gets\n- A film of the whole match: opening, gate, play and result, with the JK Store name. HD to 4K, as far as the phone can\n- Camera button: photographer, TV, handheld, from above or by finger. A tree in the way becomes see-through\n- The new gate of Govind Park, parking, cars, rickshaw, bikes and a watchman\n- If the net goes, a Reconnect button. The computer plays for you until you are back\n- Room talk and voices are end-to-end encrypted, with a safety code on both phones, and the host can lock the room\n- New voices: umpire, commentary, coach and 4 different players. All sounds and music of the game are new\n- Sponsors on every screen in a time-out",
+     "updated": "2026-12-31T17:18:14Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-0.7.0/JK-Volleyball.apk",
+     "assetId": 979275118,
+     "versionCode": 70,
+     "versionName": "0.7.0",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.ACCESS_WIFI_STATE",
+      "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+      "android.permission.INTERNET",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.VIBRATE"
+     ],
+     "size": 142559479,
+     "sha256": "62b4978c5e465db02de9bf57b785137608fb822a68e5a96ab0ee44ce70cd9fad"
+    }
+   ],
+   "developer": "JK",
+   "category": "Games",
+   "summary": "6 against 6 volleyball in the common plot of Govind Park, Utran",
+   "description": "Real volleyball in the common plot of Govind Park society, Utran, Surat. Walk in through the gate, the crowd is already waiting.\n\n6 against 6 with the real rules: rotation, three touches, blocks, digs, time-outs, substitutions and video review with a line camera. You play one player or the whole team. Serve, receive, set, smash, roll shot, block and dive, with your timing deciding how good the hit is.\n\nThe umpire calls every point and a local commentator talks through the match. Choose how they speak: plain Gujarati, Surati, Kathiyawadi, Adivasi, Hindi or English. The Gujarati ways of speaking were written for this game with respect; tell us if a word should be better.\n\nIt feels like a real local final: cameramen and photographers round the court, a big screen, many cameras in a replay, a doctor when somebody is hurt, and team-mates who scold, tap and then make up. That part can be switched off.\n\nThe ground feels real too: dust and footprints, sweat, a stinging hand after a hard smash, and somebody running in with water, glucose or a banana.\n\nThe 14 players of Govind Park, each with their own number and strengths. Choose your six, or play Govind Park against Govind Park.\n\n12 ways to play: a normal match, a new challenge every day, 2 against 2, a 3 minute race, your own rules, the society cup and league, and practice. A tutorial teaches everything step by step.\n\nWith friends: open a room on the same WiFi or over the internet, one phone is one player. Send the room link on WhatsApp. What you say in a room is end-to-end encrypted. If somebody's internet goes, the computer plays in his place until he is back. Make a clan with a code, chat, collect a weekly chest together, and put your nickname on the world list if you want.\n\nFilm the whole match from the opening to the result, in HD up to 4K if your phone can, or make a video of your best rallies for WhatsApp or Instagram, share the result, photos and GIFs. The best rallies of every match are kept for you.\n\nDay, evening and night follow India's time, with rain, fog and wind like the sky over Surat, and the festivals of 2027 on the ground from Uttarayan to Diwali.\n\nLevels, ranks, trophies, more than 60 designs and celebrations. Everything opens by playing: no real money and no login. Sponsors' boards, flags and banners are part of the ground; an ad never stops a match and nothing about you goes to a sponsor.\n\nGujarati, Hindi and English. Matches against the computer play without internet. It is a big game, over 100 MB, so use WiFi for the first install.",
+   "tags": [
+    "friends",
+    "solo",
+    "quick",
+    "offline"
+   ],
+   "icon": "store/com.jk.volleyball/icon.png?v=e21b84c8",
+   "video": "store/com.jk.volleyball/trailer.mp4?v=a8012f4f",
+   "screenshots": [
+    "store/com.jk.volleyball/screenshots/01.jpg?v=b2fe11d8",
+    "store/com.jk.volleyball/screenshots/02.jpg?v=d8b61a6b",
+    "store/com.jk.volleyball/screenshots/03.jpg?v=d9b5283c",
+    "store/com.jk.volleyball/screenshots/04.jpg?v=29a32771",
+    "store/com.jk.volleyball/screenshots/05.jpg?v=977888cb",
+    "store/com.jk.volleyball/screenshots/06.jpg?v=bd441224",
+    "store/com.jk.volleyball/screenshots/07.jpg?v=9e08db2a",
+    "store/com.jk.volleyball/screenshots/08.jpg?v=3c453c3f",
+    "store/com.jk.volleyball/screenshots/09.jpg?v=d4ac46f9",
+    "store/com.jk.volleyball/screenshots/10.jpg?v=17e2f728"
+   ],
+   "patches": []
   }
  ],
  "banners": [],
@@ -937,6 +1119,15 @@
  "festivals": [],
  "broadcast": [],
  "stories": [],
- "soon": [],
+ "soon": [
+  {
+   "id": "volleyball",
+   "name": "JK Volleyball",
+   "text": "Govind Park, Utran ke maidan me 6 vs 6 volleyball. Dosto ke saath room, clan aur replay.",
+   "date": "",
+   "image": "store/img/volleyball-soon.jpg?v=204d6e7b",
+   "app": "com.jk.volleyball"
+  }
+ ],
  "vote": {}
 }

@@ -1,3 +1,7 @@
+JK Store 1.0.8
+- History ab do alag list me: Updates (naya version) aur Patches (chhota sudhar)
+- Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru
+
 JK Store 1.0.7
 - APK check ab app ke andar: file asli hai ya nakli, turant pata
 - Download link bhi paste karke jaancho, JK Store ka hai ya nahi

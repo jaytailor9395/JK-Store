@@ -33,6 +33,7 @@ final class Lang {
         now = want;
     }
 
+    /** Abhi ki bhasha, NAMES ke kram me. */
     static int now() { return now; }
 
     static String t(String s) {

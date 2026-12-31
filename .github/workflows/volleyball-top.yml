@@ -1,0 +1,34 @@
+name: JK Volleyball leaderboard
+# Dar adhe kalake (GitHub modu kare to ochhu): je khelaadio e "duniya ni yaadi" ma naam muku che emni chitthi bhegi kari ne branch "live" par ek nani list muke.
+# main ma kai commit thatu nathi. "live" ma hamesha ek j commit rahe che, etle kadhi nakhelu naam juna itihas ma pan nathi rehtu.
+on:
+  schedule:
+    - cron: "17,47 * * * *" # GitHub ghani vaar modu ke chhodi de che, etle be vaar
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: volleyball-top
+jobs:
+  top:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: |
+            tools
+            store/com.jk.volleyball
+      - name: Yaadi banavo
+        run: |
+          python3 -c "import cryptography" 2>/dev/null || pip install -q "cryptography==43.0.3"
+          curl -sfL -o /tmp/old.json "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/live/volleyball/top.json" || echo "{}" > /tmp/old.json
+          python3 tools/vb_top.py /tmp/old.json /tmp/top.json
+      - name: Branch live par muko
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/live/volleyball && cp /tmp/top.json /tmp/live/volleyball/top.json && cd /tmp/live
+          printf 'JK Volleyball ni duniya ni yaadi. Aa branch jate bane che, haath thi kai badalvu nahi.\n' > README.md
+          git init -q -b live && git add -A && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Leaderboard"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" live
