@@ -113,8 +113,8 @@ if find_desc("Screenshot 1"):
     want("1 / 2", "bada screenshot")
     shot("12-bada")
     w, h = size()
-    sh(f"input swipe {int(w * .8)} {h // 2} {int(w * .2)} {h // 2} 120")
-    time.sleep(1.2)
+    sh(f"input swipe {int(w * .8)} {h // 2} {int(w * .2)} {h // 2} 260")
+    time.sleep(2.5)
     want("2 / 2", "screenshot khiskana")
     sh(f"input tap {w // 2} {h // 2}; input tap {w // 2} {h // 2}")
     time.sleep(1.2)
@@ -408,7 +408,7 @@ find_tap("Meri report")
 time.sleep(2)
 shot("47-report")
 want("Nayi apps", "report")
-tap_text(f"JK Rewind {time.strftime('%Y')}")
+tap_text(f"JK Rewind {time.strftime('%Y', time.gmtime(time.time() + 19800))}")  # app India ka saal dikhati hai
 for i in range(5):
     time.sleep(2)
     shot(f"48-rewind{i}")
@@ -514,6 +514,7 @@ if SDK >= 28:  # purane emulator me PIN lagane ki command nahi
     tap_text("Install")
     time.sleep(3)
     shot("63-pehchaan")
+    print("PEHCHAAN:", part_size(), sh("dumpsys activity activities | grep -i resumedactivity")[:400])
     if part_size() or "com.jk.store.test" in sh("dumpsys activity activities | grep -m1 -i resumedactivity"):
         bad.append("bina pehchaan install shuru")
     sh("input text 1234")
