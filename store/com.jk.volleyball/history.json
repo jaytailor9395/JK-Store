@@ -1,6 +1,44 @@
 {
  "updates": [
   {
+   "v": "0.6.0",
+   "code": 60,
+   "date": "2026-12-31",
+   "gu": [
+    "નવા અવાજ: અમ્પાયર પોઇન્ટ બોલે, કોમેન્ટરી, કોચ અને ખેલાડી. સાદી, સુરતી, કાઠિયાવાડી, આદિવાસી, હિન્દી કે અંગ્રેજી",
+    "નવું 3D હોમ: સ્વાઇપ કરો ને મેદાન ફરો. નવું સેટિંગ અને ડિઝાઇન",
+    "મેદાન ની આસપાસ કેમેરામેન, ફોટોગ્રાફર અને મોટી સ્ક્રીન. રીપ્લે માં ઘણા કેમેરા એક સાથે",
+    "મેડિકલ ટાઇમ આઉટ, ગુસ્સો, ટપલી અને 'બોલો' માં તૈયાર ડાયલોગ",
+    "રીપ્લે નો વિડિયો બનાવો: WhatsApp સ્ટેટસ અને રીલ",
+    "દરેક મેચ ની બેસ્ટ રૈલી જાતે સચવાય",
+    "2027 ના તહેવાર મેદાન માં, અને JK પાસ ની ઝલક",
+    "English ભાષા",
+    "સ્પોન્સર ના બોર્ડ, ઝંડા અને બેનર"
+   ],
+   "hi": [
+    "नई आवाज़ें: अंपायर पॉइंट बोले, कमेंट्री, कोच और खिलाड़ी। सादी, सूरती, काठियावाड़ी, आदिवासी, हिन्दी या अंग्रेज़ी",
+    "नया 3D होम: स्वाइप करो और मैदान घूमो। नई सेटिंग और डिज़ाइन",
+    "मैदान के चारों ओर कैमरामैन, फ़ोटोग्राफ़र और बड़ी स्क्रीन। रीप्ले में कई कैमरे एक साथ",
+    "मेडिकल टाइम आउट, ग़ुस्सा, टपली और 'बोलो' में तैयार डायलॉग",
+    "रीप्ले का वीडियो बनाओ: WhatsApp स्टेटस और रील",
+    "हर मैच की बेस्ट रैली खुद सेव",
+    "2027 के त्योहार मैदान में, और JK पास की झलक",
+    "English भाषा",
+    "स्पॉन्सर के बोर्ड, झंडे और बैनर"
+   ],
+   "en": [
+    "New voices: the umpire calls the points, commentary, coach and players. Plain Gujarati, Surati, Kathiyawadi, Adivasi, Hindi or English",
+    "New 3D front page: swipe round the ground. New settings and design",
+    "Cameramen, photographers and a big screen round the court. Many cameras at once in a replay",
+    "Medical time-out, tempers, a tap on the head, and ready lines under 'Talk'",
+    "Make a video of a replay for WhatsApp status and reels",
+    "The best rallies of every match are kept by themselves",
+    "The festivals of 2027 on the ground, and a look at the JK Pass",
+    "English language",
+    "Sponsors' boards, flags and banners"
+   ]
+  },
+  {
    "v": "0.5.0",
    "code": 50,
    "date": "2026-12-31",

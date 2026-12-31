@@ -38,7 +38,7 @@ jobs:
           base="$BASE_IN"; [ -n "$base" ] || base=$(awk -v c="$code" '$1==c{print $2}' store/store/com.jk.volleyball/patch/base.txt 2>/dev/null)
           [ -n "$base" ] && git cat-file -e "$base^{commit}" || { echo "::error::version $code release thayu nathi, etle patch na bane"; exit 1; }
           # aa badlav patch thi na jay: Java, permission, native bhag. E mate navu version joie
-          bad=$(git diff --name-only "$base" HEAD -- pipeline/jk/src pipeline/jk/post.py game/webrtc game/src/boot.gd game/src/boot.tscn | head -5)
+          bad=$(git diff --name-only "$base" HEAD -- pipeline/jk/src pipeline/jk/post.py game/webrtc game/src/boot.gd game/src/boot.tscn game/src/spl.gd game/ui/ball.png | head -5)
           [ -z "$bad" ] || { echo "::error::aa badlav patch thi na jay, navu version banavo: $bad"; exit 1; }
           git show "$base:game/project.godot" | grep -q "^code=$code$" || { echo "::error::version code badlayo che: aa patch nathi, navu version che"; exit 1; }
           { echo "code=$code"; echo "n=$n"; echo "note=$note"; echo "base=$base"; } >> "$GITHUB_OUTPUT"; echo "version $code, patch $n, base $base"

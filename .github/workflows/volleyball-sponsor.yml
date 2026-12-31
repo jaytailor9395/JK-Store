@@ -1,0 +1,61 @@
+name: JK Volleyball sponsor
+# Sponsor umero ke kadho. Game kholta j (internet hoy to) nava board, zanda ane banner dekhay. Navu version ke patch ni jarur nathi.
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "Shu karvu che?"
+        type: choice
+        options: ["add", "remove", "contact"]
+        default: add
+      name:
+        description: "Sponsor nu naam (board par dekhase)"
+        default: ""
+      line:
+        description: "Naam niche ni nani line (Gujarati)"
+        default: ""
+      line_hi:
+        description: "E j line Hindi ma (khali = Gujarati vali)"
+        default: ""
+      line_en:
+        description: "E j line English ma (khali = Gujarati vali)"
+        default: ""
+      colors:
+        description: "Be rang, jem ke 0e7c86 f5a524"
+        default: "0e7c86 f5a524"
+      dates:
+        description: "Kyarthi kya sudhi: 2027-01-01 2027-01-31 (khali = hamesha)"
+        default: ""
+      link:
+        description: "Website / WhatsApp link (https://...). 'contact' ma: jaherat mate tamaro sampark"
+        default: ""
+      image:
+        description: "Photo nu naam (pehla store/com.jk.volleyball/sponsors ma muko), na hoy to khali"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: volleyball-sponsor
+jobs:
+  sponsor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Yaadi badlo
+        env:
+          W: ${{ inputs.what }}
+          N: ${{ inputs.name }}
+          G: ${{ inputs.line }}
+          H: ${{ inputs.line_hi }}
+          E: ${{ inputs.line_en }}
+          C: ${{ inputs.colors }}
+          D: ${{ inputs.dates }}
+          L: ${{ inputs.link }}
+          I: ${{ inputs.image }}
+        run: |
+          read -r c1 c2 _ <<< "$C"; read -r d1 d2 _ <<< "$D"
+          python3 tools/vb_sponsor.py "$W" --name="$N" --gu="$G" --hi="$H" --en="$E" --c1="$c1" --c2="$c2" --from="$d1" --to="$d2" --link="$L" --img="$I"
+          git config user.name "JK Store bot"; git config user.email "actions@users.noreply.github.com"
+          git add store/com.jk.volleyball/sponsors.json; git diff --cached --quiet && { echo "kai badlayu nathi"; exit 0; }
+          git commit -qm "Volleyball sponsor: $W ${N//[^a-zA-Z0-9 ]/}"; git pull -q --rebase && git push -q
