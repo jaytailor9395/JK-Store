@@ -24,6 +24,9 @@ def tour(tag):
     shot(f"{tag}-3-settings")
     swipe(.5, .8, .5, .3)
     shot(f"{tag}-4-settings")
+    find_tap("Jaldi aayega") if S == "Settings" else None
+    time.sleep(1.5)
+    want("Leaderboard", "Settings ka aakhri card") if S == "Settings" else None
     alive()
     home()
     tap_desc(P)

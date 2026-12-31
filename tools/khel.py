@@ -108,7 +108,7 @@ for _ in range(10):
 else:
     bad.append("trailer khud nahi chala")
 for _ in range(4):
-    swipe(.5, .85, .5, .2)
+    swipe(.5, .72, .5, .2)
     if "Chhota player band karo" in xml():
         break
 time.sleep(1.5)
@@ -125,8 +125,8 @@ else:
     m = re.search(r'content-desc="Trailer [^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml())
     if not m or int(m.group(3)) - int(m.group(1)) < 260 * dp:
         bad.append("chhota player wapas bada nahi hua")
-    swipe(.5, .85, .5, .2)
-    swipe(.5, .85, .5, .2)
+    swipe(.5, .72, .5, .2)
+    swipe(.5, .72, .5, .2)
     time.sleep(1)
     tap_desc("Chhota player band karo")
     time.sleep(1)

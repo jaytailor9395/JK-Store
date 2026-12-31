@@ -217,7 +217,9 @@ sh("cmd connectivity airplane-mode disable; svc wifi enable; svc data enable")
 start()
 part("Dikhawat")
 find_tap("Tiranga")
-time.sleep(4)
+time.sleep(2)
+sh("input keyevent 3")  # app se bahar jaate hi icon badalta hai
+time.sleep(10)
 adb("install", "-r", NEW)
 time.sleep(2)
 q = sh(f"cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}") if SDK >= 26 else "IconFlag"

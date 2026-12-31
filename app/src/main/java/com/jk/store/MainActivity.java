@@ -941,7 +941,7 @@ public final class MainActivity extends BaseActivity {
                 line.addView(part(i, false, 128), lp(0, MATCH, 1, 5, 5, 5, 5));
                 n++;
             }
-            for (; n % 3 != 0; n++) line.addView(new View(this), lp(0, 1, 1, 5, 0, 5, 0));
+            for (; n % 3 != 0; n++) line.addView(new View(this), lp(0, MATCH, 1, 5, 0, 5, 0));
         } else {
             list.addView(part(0, true, 96), lp(MATCH, WRAP, 0, 20, 5, 20, 5));
             LinearLayout mix = row(), side = column();
@@ -958,7 +958,7 @@ public final class MainActivity extends BaseActivity {
                 line.addView(part(i, false, 118), lp(0, MATCH, 1, 5, 5, 5, 5));
                 n++;
             }
-            if (n % 2 != 0) line.addView(new View(this), lp(0, 1, 1, 5, 0, 5, 0));
+            if (n % 2 != 0) line.addView(new View(this), lp(0, MATCH, 1, 5, 0, 5, 0));
         }
         list.addView(new MadeInIndia.Strip(this), lp(MATCH, WRAP, 0, 0, 28, 0, 0));
     }
