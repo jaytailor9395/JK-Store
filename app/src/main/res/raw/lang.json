@@ -5558,5 +5558,155 @@
 "Its own card on Home and My apps, and when you hold the icon",
 "Home और My apps पर अलग कार्ड, आइकन दबाए रखने पर भी",
 "Home અને My apps પર અલગ કાર્ડ, આઇકન દબાવી રાખો ત્યારે પણ"
+],
+"%d update": [
+"%d updates",
+"%d अपडेट",
+"%d અપડેટ"
+],
+"%d patch": [
+"%d patches",
+"%d पैच",
+"%d પેચ"
+],
+"Updates (%d)": [
+"Updates (%d)",
+"अपडेट (%d)",
+"અપડેટ (%d)"
+],
+"Patches (%d)": [
+"Patches (%d)",
+"पैच (%d)",
+"પેચ (%d)"
+],
+"Naya version JK Store se lagta hai aur number badalta hai.": [
+"A new version is installed from JK Store and the number changes.",
+"नया वर्ज़न JK Store से लगता है और नंबर बदलता है।",
+"નવું વર્ઝન JK Store માંથી લાગે છે અને નંબર બદલાય છે."
+],
+"Patch app khulte hi apne aap aata hai. Version ka number wahi rehta hai.": [
+"A patch arrives by itself when the app opens. The version number stays the same.",
+"पैच ऐप खुलते ही अपने आप आता है। वर्ज़न का नंबर वही रहता है।",
+"પેચ એપ ખૂલતાં જ જાતે આવે છે. વર્ઝનનો નંબર એ જ રહે છે."
+],
+"Is app me abhi koi patch nahi aaya.": [
+"No patch for this app yet.",
+"इस ऐप में अभी कोई पैच नहीं आया।",
+"આ એપમાં હજી કોઈ પેચ નથી આવ્યો."
+],
+"Patch %d": [
+"Patch %d",
+"पैच %d",
+"પેચ %d"
+],
+"Version %s par": [
+"On version %s",
+"वर्ज़न %s पर",
+"વર્ઝન %s પર"
+],
+"Phone me yahi version hai": [
+"This version is on your phone",
+"फ़ोन में यही वर्ज़न है",
+"ફોનમાં આ જ વર્ઝન છે"
+],
+"Is patch ke baare me kuch likha nahi hai.": [
+"Nothing is written about this patch.",
+"इस पैच के बारे में कुछ लिखा नहीं है।",
+"આ પેચ વિશે કંઈ લખેલું નથી."
+],
+"Khel ka profile": [
+"Game profile",
+"खेल की प्रोफ़ाइल",
+"રમતની પ્રોફાઇલ"
+],
+"Saari games ka kul level: %d": [
+"Level of all games together: %d",
+"सारे गेम का कुल लेवल: %d",
+"બધી ગેમનું ભેગું લેવલ: %d"
+],
+"Level %d": [
+"Level %d",
+"लेवल %d",
+"લેવલ %d"
+],
+"%d match, %d jeet": [
+"%d matches, %d won",
+"%d मैच, %d जीत",
+"%d મેચ, %d જીત"
+],
+"Match": [
+"Matches",
+"मैच",
+"મેચ"
+],
+"Jeet": [
+"Won",
+"जीत",
+"જીત"
+],
+"Haar": [
+"Lost",
+"हार",
+"હાર"
+],
+"Jeet ka hissa": [
+"Win rate",
+"जीत का हिस्सा",
+"જીતનો ભાગ"
+],
+"Trophy": [
+"Trophies",
+"ट्रॉफ़ी",
+"ટ્રોફી"
+],
+"Smash": [
+"Smash",
+"स्मैश",
+"સ્મેશ"
+],
+"Block": [
+"Block",
+"ब्लॉक",
+"બ્લોક"
+],
+"Ace": [
+"Ace",
+"एस",
+"એસ"
+],
+"Dig": [
+"Dig",
+"बचाव",
+"બચાવ"
+],
+"Pichhle match": [
+"Last matches",
+"पिछले मैच",
+"છેલ્લી મેચ"
+],
+"Abhi koi match nahi khela.": [
+"No match played yet.",
+"अभी कोई मैच नहीं खेला।",
+"હજી કોઈ મેચ નથી રમી."
+],
+"Hero %s": [
+"Hero %s",
+"हीरो %s",
+"હીરો %s"
+],
+"Ye hisaab game se seedha aata hai aur isi phone me rehta hai.": [
+"This comes straight from the game and stays on this phone.",
+"यह हिसाब गेम से सीधा आता है और इसी फ़ोन में रहता है।",
+"આ હિસાબ ગેમમાંથી સીધો આવે છે અને આ જ ફોનમાં રહે છે."
+],
+"History ab do alag list: Updates aur Patches": [
+"History is now two separate lists: Updates and Patches",
+"हिस्ट्री अब दो अलग सूची: अपडेट और पैच",
+"હિસ્ટ્રી હવે બે અલગ યાદી: અપડેટ અને પેચ"
+],
+"Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru": [
+"Your games in the profile: level, rank and last matches, starting with JK Volleyball",
+"प्रोफ़ाइल में खेल का हिसाब: लेवल, रैंक और पिछले मैच, JK Volleyball से शुरू",
+"પ્રોફાઇલમાં રમતનો હિસાબ: લેવલ, રેન્ક અને છેલ્લી મેચ, JK Volleyball થી શરૂ"
 ]
 }

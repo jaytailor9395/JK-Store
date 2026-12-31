@@ -7,20 +7,22 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Ek app ke saare version. Har version ek chhoti patti; dabao to kya badla wo khulta hai. */
+/** Ek app ki history, do alag list: Updates (naya version, JK Store se) aur Patches (chhota sudhar, app me apne aap). Har cheez ek patti; dabao to kya badla wo khulta hai. */
 public final class VersionsActivity extends PageActivity {
     private App back;       // purana version jo uninstall ke baad lagega
     private long shown = -2; // abhi jis version par "Phone me yahi hai" likha hai
     private int open;       // khuli hui patti, -1 = koi nahi
+    private int kind;       // 0 = updates, 1 = patches
 
     @Override String title() { return "Version history"; }
 
     @Override protected void onCreate(Bundle b) {
         open = b == null ? 0 : b.getInt("open");
+        kind = b == null ? 0 : b.getInt("kind");
         super.onCreate(b);
     }
 
-    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("open", open); }
+    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("open", open); b.putInt("kind", kind); }
 
     @Override void render() {
         App a = Catalog.find(getIntent().getStringExtra("pkg"));
@@ -31,12 +33,64 @@ public final class VersionsActivity extends PageActivity {
         top.addView(icon(a, 52), dp(52), dp(52));
         LinearLayout t = column();
         t.addView(oneLine(text(a.name, 18, R.color.ink, true)));
-        t.addView(text(Lang.f("%d version", a.history.size()), 14, R.color.muted, false));
+        t.addView(text(Lang.f("%d update", a.history.size()) + "  ·  " + Lang.f("%d patch", a.patches.size()), 14, R.color.muted, false));
         top.addView(t, lp(0, WRAP, 1, 14, 0, 0, 0));
-        body.addView(top, lp(MATCH, WRAP, 0, 20, 8, 20, 16));
+        body.addView(top, lp(MATCH, WRAP, 0, 20, 8, 20, 14));
         long have = shown = a.installed(this);
+        LinearLayout tabs = row();
+        for (int i = 0; i < 2; i++) {
+            int k = i;
+            boolean on = i == kind;
+            TextView c = text(Lang.f(i == 0 ? "Updates (%d)" : "Patches (%d)", i == 0 ? a.history.size() : a.patches.size()), 15, on ? R.color.accent : R.color.muted, true);
+            c.setGravity(Gravity.CENTER);
+            c.setBackground(box(on ? R.color.accent_soft : R.color.surface, 14));
+            c.setSelected(on);
+            c.setOnClickListener(v -> { if (k != kind) { buzz(v); kind = k; open = 0; render(); } });
+            tabs.addView(c, lp(0, dp(46), 1, i == 0 ? 0 : 5, 0, i == 0 ? 5 : 0, 0));
+        }
+        body.addView(tabs, lp(MATCH, WRAP, 0, 20, 0, 20, 10));
+        body.addView(text(kind == 0 ? "Naya version JK Store se lagta hai aur number badalta hai." : "Patch app khulte hi apne aap aata hai. Version ka number wahi rehta hai.", 13, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 0, 20, 12));
+        if (kind == 1) { patches(a, have); return; }
         int n = a.history.size();
         for (int i = 0; i < n; i++) body.addView(line(a, i, n, have), lp(MATCH, WRAP, 0, 12, 0, 20, 0));
+    }
+
+    /** Chhote sudhar: kis version par, kaunsa number, kab. */
+    private void patches(App a, long have) {
+        int n = a.patches.size();
+        if (n == 0) {
+            TextView t = text("Is app me abhi koi patch nahi aaya.", 15, R.color.muted, false);
+            t.setGravity(Gravity.CENTER);
+            body.addView(t, lp(MATCH, WRAP, 0, 20, 40, 20, 0));
+        }
+        for (int i = 0; i < n; i++) {
+            int at = i;
+            App.Patch p = a.patches.get(i);
+            String w = p.words[Math.min(Lang.now(), p.words.length - 1)];
+            boolean mine = p.code == have;
+            LinearLayout r = row(), c = column(), t = row(), m = column();
+            r.setGravity(Gravity.TOP);
+            r.addView(new Lively.Rail(this, i == 0, i == n - 1), dp(28), MATCH);
+            c.setBackground(box(R.color.surface, 16));
+            c.setPadding(dp(16), dp(4), dp(12), dp(4));
+            t.setGravity(Gravity.CENTER_VERTICAL);
+            t.setMinimumHeight(dp(48));
+            m.addView(text(Lang.f("Patch %d", p.n), 16, R.color.ink, true));
+            String on = Lang.f("Version %s par", p.version);
+            m.addView(text(p.day + "  ·  " + on + (mine ? "  ·  " + Lang.t("Phone me yahi version hai") : ""), 13, mine ? R.color.accent : R.color.muted, mine));
+            t.addView(m, new LinearLayout.LayoutParams(0, WRAP, 1));
+            TextView more = text("›", 24, R.color.muted, false);
+            more.setRotation(i == open ? -90 : 90);
+            t.addView(more, lp(WRAP, WRAP, 0, 8, 0, 8, 0));
+            c.addView(t);
+            TextView what = text(w.isEmpty() ? "Is patch ke baare me kuch likha nahi hai." : w, 14, R.color.muted, false);
+            what.setLineSpacing(0, 1.2f);
+            what.setVisibility(i == open ? View.VISIBLE : View.GONE);
+            c.addView(what, lp(MATCH, WRAP, 0, 0, 0, 4, 10));
+            c.setOnClickListener(v -> { buzz(v); open = open == at ? -1 : at; render(); });
+            r.addView(c, lp(0, WRAP, 1, 8, 0, 0, 10));
+            body.addView(r, lp(MATCH, WRAP, 0, 12, 0, 20, 0));
+        }
     }
 
     private View line(App a, int i, int n, long have) {

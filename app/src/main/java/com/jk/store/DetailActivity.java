@@ -371,10 +371,10 @@ public final class DetailActivity extends BaseActivity {
 
     /** Purane version: yahan sirf ek patti, poori list apne page par. App ka page lamba nahi hota. */
     private void versions(App a) {
-        if (a.history.size() < 2) return;
+        if (a.history.isEmpty() || a.history.size() < 2 && a.patches.isEmpty()) return;
         String[] h = a.history.get(0);
         View[] card = new View[1];
-        opt("Version history", Lang.f("%d version", a.history.size()) + "  ·  " + Lang.f("Sabse naya %s", h[0]), arrow(),
+        opt("Version history", Lang.f("%d update", a.history.size()) + "  ·  " + Lang.f("%d patch", a.patches.size()) + "  ·  " + Lang.f("Sabse naya %s", h[0]), arrow(),
                 v -> go(new android.content.Intent(this, VersionsActivity.class).putExtra("pkg", a.pkg), card[0], null, 18, col(R.color.surface), 0));
         card[0] = body.getChildAt(body.getChildCount() - 1);
         ((LinearLayout.LayoutParams) card[0].getLayoutParams()).setMargins(dp(20), dp(24), dp(20), 0);

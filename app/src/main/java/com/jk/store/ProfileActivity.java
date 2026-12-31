@@ -74,6 +74,34 @@ public final class ProfileActivity extends PageActivity {
         stat(s, updates, "Updates baaki");
         body.addView(s, lp(MATCH, WRAP, 0, 14, 24, 14, 0));
         badges();
+        games();
+    }
+
+    /** JK ki games khud batati hain: level, rank, pichhle match. Jawab dheere aaye to page ruke nahi. */
+    private void games() {
+        int at = body.getChildCount();
+        GameCard.all(this, list -> {
+            if (isDestroyed() || list.isEmpty() || body.getChildCount() < at) return;
+            LinearLayout box = column();
+            box.addView(text("Khel ka profile", 18, R.color.ink, true), lp(MATCH, WRAP, 0, 20, 20, 20, 4));
+            int sum = 0;
+            for (GameCard g : list) sum += g.level;
+            box.addView(text(Lang.f("Saari games ka kul level: %d", sum), 13, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 0, 20, 10));
+            for (GameCard g : list) {
+                LinearLayout r = row(), m = column();
+                r.setBackground(box(R.color.surface, 18));
+                r.setPadding(dp(14), dp(12), dp(16), dp(12));
+                View ic = g.face(this, 48);
+                r.addView(ic, dp(48), dp(48));
+                m.addView(oneLine(text(g.name, 16, R.color.ink, true)));
+                m.addView(oneLine(text(g.line(), 13, R.color.muted, false)));
+                r.addView(m, lp(0, WRAP, 1, 14, 0, 10, 0));
+                r.addView(text("›", 24, R.color.muted, false));
+                r.setOnClickListener(v -> go(new android.content.Intent(this, MatchesActivity.class).putExtra("who", g.who), r, ic, 18, col(R.color.surface), 0));
+                box.addView(r, lp(MATCH, WRAP, 0, 20, 0, 20, 10));
+            }
+            body.addView(box, Math.min(at, body.getChildCount()), new LinearLayout.LayoutParams(MATCH, WRAP));
+        });
     }
 
     /** Mile hue badge rang me, baaki ka raasta patti me. */

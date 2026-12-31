@@ -1,0 +1,122 @@
+{
+ "updates": [
+  {
+   "v": "0.5.0",
+   "code": 50,
+   "date": "2026-12-31",
+   "gu": [
+    "ક્લાન: કોડ થી ભેગા થાઓ, ચેટ, અઠવાડિયા ની પેટી",
+    "મિત્રો: મેસેજ અને રૂમ નું આમંત્રણ, ગેમ બંધ હોય તો પણ સૂચના",
+    "આખી દુનિયા ની યાદી: રેન્ક, અઠવાડિયું અને ક્લાન",
+    "JK Cricket, Ludo, Car Game રમતા હો તો ખાસ ડિઝાઇન",
+    "JK Store ની પ્રોફાઇલ માં તમારી મેચ",
+    "નાના સુધારા હવે પેચ થી જાતે આવશે"
+   ],
+   "hi": [
+    "क्लान: कोड से जुड़ो, चैट, हफ़्ते की पेटी",
+    "दोस्त: मैसेज और रूम का बुलावा, गेम बंद हो तब भी सूचना",
+    "पूरी दुनिया की सूची: रैंक, हफ़्ता और क्लान",
+    "JK Cricket, Ludo, Car Game खेलते हो तो खास डिज़ाइन",
+    "JK Store की प्रोफ़ाइल में आपके मैच",
+    "छोटे सुधार अब पैच से खुद आएँगे"
+   ],
+   "en": [
+    "Clans: join with a code, chat, weekly chest",
+    "Friends: messages and room invitations, with a notification even when the game is closed",
+    "World list: rank, this week and clans",
+    "Special designs if you play JK Cricket, Ludo or Car Game",
+    "Your matches in the JK Store profile",
+    "Small fixes now arrive by themselves as patches"
+   ]
+  },
+  {
+   "v": "0.4.1",
+   "code": 41,
+   "date": "2026-12-31",
+   "gu": [
+    "WhatsApp ની લિંક થી સીધું રૂમ ખૂલે"
+   ],
+   "hi": [
+    "WhatsApp के लिंक से सीधे रूम खुले"
+   ],
+   "en": [
+    "A WhatsApp link opens the room directly"
+   ]
+  },
+  {
+   "v": "0.4.0",
+   "code": 40,
+   "date": "2026-12-31",
+   "gu": [
+    "મિત્રો સાથે રૂમ: WiFi અને ઓનલાઇન",
+    "રમત ના ૧૨ પ્રકાર, કપ અને લીગ",
+    "JK પાસ, રેન્ક, ટ્રોફી, ડિઝાઇન",
+    "ફોટો, GIF, રીપ્લે સાચવો",
+    "૬૦ થી વધુ નવી વસ્તુ"
+   ],
+   "hi": [
+    "दोस्तों के साथ रूम: WiFi और ऑनलाइन",
+    "खेल के 12 तरीके, कप और लीग",
+    "JK पास, रैंक, ट्रॉफ़ी, डिज़ाइन",
+    "फ़ोटो, GIF, रीप्ले सेव करो",
+    "60 से ज़्यादा नई चीज़ें"
+   ],
+   "en": [
+    "Rooms with friends: WiFi and online",
+    "12 ways to play, cup and league",
+    "JK Pass, ranks, trophies, designs",
+    "Photos, GIFs, saved replays",
+    "More than 60 new things"
+   ]
+  },
+  {
+   "v": "0.3.0",
+   "code": 30,
+   "date": "2026-12-31",
+   "gu": [
+    "૧૧ અધૂરી વસ્તુ પૂરી",
+    "રોલ શોટ, પેનકેક, હવામાન, શીખવા ની રીત"
+   ],
+   "hi": [
+    "11 अधूरी चीज़ें पूरी",
+    "रोल शॉट, पैनकेक, मौसम, सीखने का तरीका"
+   ],
+   "en": [
+    "11 half-done things finished",
+    "Roll shot, pancake, weather, tutorial"
+   ]
+  },
+  {
+   "v": "0.2.1",
+   "code": 21,
+   "date": "2026-12-31",
+   "gu": [
+    "સર્વ કરતી ટીમ હવે નેટ તરફ જુએ"
+   ],
+   "hi": [
+    "सर्व करती टीम अब नेट की ओर देखे"
+   ],
+   "en": [
+    "The serving team now faces the net"
+   ]
+  },
+  {
+   "v": "0.2.0",
+   "code": 20,
+   "date": "2026-12-31",
+   "gu": [
+    "સાચી 3D ગેમ તરીકે ફરી બનાવી",
+    "૬ સામે ૬, સાચા નિયમ, ગોવિંદ પાર્ક નું મેદાન"
+   ],
+   "hi": [
+    "असली 3D गेम के रूप में फिर से बनाया",
+    "6 बनाम 6, असली नियम, गोविंद पार्क का मैदान"
+   ],
+   "en": [
+    "Rebuilt as a real 3D game",
+    "6 against 6, real rules, the Govind Park ground"
+   ]
+  }
+ ],
+ "patches": []
+}

@@ -108,6 +108,7 @@
         <activity android:name=".DetailActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".NotificationsActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".ProfileActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
+        <activity android:name=".MatchesActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".SettingsActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".CategoryActivity" android:theme="@style/AppTheme.Page" android:exported="false" />
         <activity android:name=".InfoActivity" android:theme="@style/AppTheme.Page" android:exported="false" android:windowSoftInputMode="adjustResize" />

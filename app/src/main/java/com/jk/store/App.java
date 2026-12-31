@@ -28,6 +28,17 @@ final class App {
     final List<String[]> history = new ArrayList<>(); // version, tareekh, kya badla; naya upar
     final List<App> older = new ArrayList<>();        // history ke barabar; jiski file ab nahi hai wo null
 
+    final List<Patch> patches = new ArrayList<>();    // version badle bina aaye chhote sudhar; naya upar
+
+    /** Patch: app khulte hi apne aap aata hai, version wahi rehta hai. words = Lang ke kram me (Hinglish ki jagah English). */
+    static final class Patch { int n; long code; String version, day; final String[] words = new String[Lang.NAMES.length]; }
+
+    private static String lines(JSONArray a) throws JSONException {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; a != null && i < a.length(); i++) b.append(i == 0 ? "- " : "\n- ").append(a.getString(i));
+        return b.toString();
+    }
+
     /** Purane version se naye tak sirf badla hua hissa. */
     static final class Delta { long from, size; String fromSha, url; }
 
@@ -73,6 +84,19 @@ final class App {
             JSONObject x = h.getJSONObject(i);
             a.history.add(new String[] {x.optString("versionName"), x.optString("updated"), x.optString("whatsNew")});
             a.older.add(x.optString("apk").isEmpty() || x.optString("sha256").isEmpty() ? null : a.at(x, base));
+        }
+        JSONArray q = o.optJSONArray("patches");
+        for (int i = 0; q != null && i < q.length(); i++) {
+            JSONObject x = q.getJSONObject(i);
+            Patch y = new Patch();
+            y.n = x.optInt("n");
+            y.code = x.optLong("code");
+            y.version = x.optString("v");
+            y.day = x.optString("date");
+            String en = lines(x.optJSONArray("en"));
+            String[] all = {en, en, lines(x.optJSONArray("hi")), lines(x.optJSONArray("gu"))};
+            for (int k = 0; k < all.length; k++) y.words[k] = all[k].isEmpty() ? en : all[k];
+            a.patches.add(y);
         }
         a.video = abs(o.optString("video"), base);
         a.before = abs(o.optString("before"), base);
