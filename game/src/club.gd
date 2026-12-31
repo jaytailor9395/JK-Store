@@ -95,7 +95,7 @@ func friends(v:VBoxContainer):
 		var s=strip(L,Color(1,1,1,.04)); pg.text(s,T("%s  (સાથે રમ્યા)","%s  (साथ खेले)")%x.n,20,Color(1,1,1,.8),0,false).size_flags_horizontal=Control.SIZE_EXPAND_FILL; small(s,T("મિત્ર બનાવો","दोस्त बनाओ"),func(): m.soc.add(c,x.n); pg.note(T("વિનંતી મોકલી","अनुरोध भेजा")); hub(1),UI.TEAL,18)
 	if S.fr.is_empty(): pg.text(L,T("હજી કોઈ મિત્ર નથી. કોડ આપો કે લો.","अभी कोई दोस्त नहीं। कोड दो या लो।"),20,Color(1,1,1,.6),1)
 	pg.text(b,T("આવેલા મેસેજ","आए हुए मैसेज"),22,UI.AMB); var B=pg.scroll(b); B.add_theme_constant_override("separation",5)
-	if S["in"].is_empty(): pg.text(B,T("હજી કોઈ મેસેજ નથી. ગેમ બંધ હોય તો પણ લગભગ ૧૫ મિનિટ માં સૂચના આવે છે.","अभी कोई मैसेज नहीं। गेम बंद हो तब भी लगभग 15 मिनट में सूचना आती है।"),19,Color(1,1,1,.6),1)
+	if S["in"].is_empty(): pg.text(B,T("હજી કોઈ મેસેજ નથી. ગેમ બંધ હોય તો પણ સૂચના આવે છે, લગભગ ૧૫ મિનિટ માં (ફોન બેટરી બચાવતો હોય તો વધુ).","अभी कोई मैसेज नहीं। गेम बंद हो तब भी सूचना आती है, लगभग 15 मिनट में (फ़ोन बैटरी बचा रहा हो तो ज़्यादा)।"),19,Color(1,1,1,.6),1)
 	for x in S["in"]: line(B,x)
 	Cfg.save()
 func write(k:String):
