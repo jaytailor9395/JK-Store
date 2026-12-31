@@ -14,10 +14,12 @@ func run():
 	if m.state=="result":
 		note("result",30); if fr>seen.result+20: print("events ",evs," sets ",s.set_scores if s else "", " XP ",Prog.P().xp); quit()
 		return
-	if s and s.ph==Sim.DEAD and s.reviews[0]>0 and A.has("rev") and m.state=="match" and s.last_call.get("win",0)!=0 and s.last_call.has("undo") and not s.last_call.has("used") and s.t-s.ph_t>.4: print("review ",s.last_call.type," m ",s.last_call.get("m",9)); s.review(0,s.last_call.type if s.last_call.type=="line" else "net")
+	if s and s.ph==Sim.DEAD and s.reviews[0]>0 and A.has("rev") and m.state=="match" and (s.last_call.get("win",0)!=0 or A.has("near") and s.last_call.get("type","")=="line") and s.last_call.has("undo") and not s.last_call.has("used") and s.t-s.ph_t>.4:
+		if A.has("near") and s.last_call.type=="line": var L=s.last_call; var d=Vector3(-4.55,L.pos.y,-5.0)-L.pos; L.pos+=d; var q=PackedVector3Array(); for v in L.path: q.append(v+d); L.path=q; L.m=.055; L["in"]=true; L.called=false; L.alt=[0,"kill",3]; L.win=1
+		print("review ",s.last_call.type," m ",s.last_call.get("m",9)); s.review(0,s.last_call.type if s.last_call.type=="line" else "net")
 	if s and A.has("to") and s.ph==Sim.DEAD and s.score[0]+s.score[1]>=2 and not did.has("to") and m.state=="match": did.to=1; s.timeout(0)
 	if s and s.ph==Sim.BREAK: note("break",240)
-	if m.hud and m.hud.rvk!="": note("rv1",150); note("rv2",330)
+	if m.hud and m.hud.rvk!="": note("rv1",150); note("rv2",300); note("rv3",345)
 	if m.hud and m.hud.replay: note("replay",50)
 	if A.has("sub") and s.ph==Sim.DEAD and not did.has("sub") and s.score[0]+s.score[1]>=1: did.sub=1; m.sub_screen(); note("sub",20)
 	if did.has("sub") and m.state=="sub" and fr>seen.sub+20 and not did.has("sub2"): did.sub2=1; s.swap_in(3,2); m.close_ov()

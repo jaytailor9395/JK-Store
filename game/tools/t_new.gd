@@ -9,7 +9,7 @@ func run():
 	match st:
 		1: save("home"); tap(Txt.t("play")); next(2)
 		2: save("ask"); tap(Txt.t("tno")); next(3)
-		3: save("setup"); tap(Txt.t("back")); next(4)
+		3: save("setup"); m.home(); m.start_tutor(); next(9,10)
 		4: tap(Txt.t("settings")); next(5)
 		5: save("settings"); tap(Txt.t("controls")); next(6)
 		6: save("controls"); tap(Txt.t("back")); next(7)

@@ -178,13 +178,13 @@ func drop_match():
 	tutor=null; drill=null; mv=null; hud=null; reset_rules()
 func reset_rules(): Sim.NET=2.43; Sim.HW=4.5; Sim.HL=9.0; Sim.G=9.81; court.size_to(2.43,4.5); Style.ground(world)
 func start_tutor():
-	clear(); sfx.music(false); drop_match(); sim=Sim.new(); sim.human=0; sim.windows=1.8; sim.stamina=false; sim.start(GD.home_team(GD.best_line()),GD.away_team(.4,5),{"seed":3}); var ak=Style.away_kit(GD.TEAMS[1].c)
+	clear(); sfx.music(false); drop_match(); spec=base_spec(); clock=-1.0; sim=Sim.new(); sim.human=0; sim.windows=1.8; sim.stamina=false; sim.start(GD.home_team(GD.best_line()),GD.away_team(.4,5),{"seed":3}); var ak=Style.away_kit(GD.TEAMS[1].c)
 	mv=MatchView.new(); add_child(mv); mv.setup(sim,GD.home_kit(),ak,court); mv.cam_mode=1; mv.slowmo=0.0; mv.blob_a=.62 if world.night>.4 and world.quality<2 else .34; hud=Hud.new(); ui.add_child(hud); hud.sim=sim; hud.mv=mv; hud.okit=ak; mv.event.connect(on_ev); state="tut"; world.set_teams(GD.home_kit(),GD.home_kit()); sfx.ambience(world.night>.5,false)
 	tutor=Tutor.new(); ui.add_child(tutor); tutor.done.connect(func(play:bool):
 		leave()
 		if play: setup_screen()); tutor.begin(sim,mv,hud,sfx)
 func start_drill(k:String): # serve, smash, receive: aim at the mark, against the clock
-	clear(); sfx.music(false); drop_match(); sim=Sim.new(); sim.human=0; sim.windows=1.3; sim.stamina=false; sim.start(GD.home_team(Cfg.d.line),GD.away_team(.4,5),{"seed":randi()}); var ak=Style.away_kit(GD.TEAMS[1].c); sim.auto_aim=not Cfg.d.joy
+	clear(); sfx.music(false); drop_match(); spec=base_spec(); clock=-1.0; sim=Sim.new(); sim.human=0; sim.windows=1.3; sim.stamina=false; sim.start(GD.home_team(Cfg.d.line),GD.away_team(.4,5),{"seed":randi()}); var ak=Style.away_kit(GD.TEAMS[1].c); sim.auto_aim=not Cfg.d.joy
 	mv=MatchView.new(); add_child(mv); mv.setup(sim,GD.home_kit(),ak,court); mv.cam_mode=1; mv.slowmo=0.0; mv.blob_a=.62 if world.night>.4 and world.quality<2 else .34; hud=Hud.new(); ui.add_child(hud); hud.sim=sim; hud.mv=mv; hud.okit=ak; mv.event.connect(on_ev); state="tut"; sfx.ambience(world.night>.5,false)
 	drill=Drill.new(); ui.add_child(drill); drill.done.connect(func(ag:bool):
 		var kk=k; leave()
