@@ -1,7 +1,7 @@
 extends "res://tools/apptest.gd"
 # Records trailer and reels from the real game. args: w|t (wide or tall) then scene names. PREV=1: only a few still pictures of each scene.
 var A; var tall:=false; var L:=[]; var i:=-1; var f:=0; var f0:=0; var cam:Camera3D; var cap:Cap; var prev:=false; var phase:=0; var ph0:=0; var D; var S; var look:=Vector3.ZERO
-const LEN={"gate":165,"feel":165,"water":185,"views":180,"break":120,"net":105,"film":105,"open":150,"home":165,"rally":195,"voices":225,"scold":180,"medical":165,"review":135,"crew":108,"sponsor":120,"fest":150,"share":105,"end":105}
+var LEN={"gate":165,"feel":165,"water":185,"views":180,"break":120,"net":105,"film":105,"open":150,"home":165,"rally":195,"voices":225,"scold":180,"medical":165,"review":135,"crew":108,"sponsor":120,"fest":150,"share":105,"end":105}
 class Cap extends Control: # a slanted plate with big words, and a line under it
 	var a:=""; var b:=""; var t:=0.0; var top:=false; var out_:=99.0; var mid:=false; var who:=""
 	func set_(x:String,y:="",tp:=false,md:=false,w:=""): a=x; b=y; t=0.0; top=tp; out_=99.0; mid=md; who=w

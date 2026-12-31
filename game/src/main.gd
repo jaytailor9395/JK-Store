@@ -6,10 +6,10 @@ func _ready():
 	get_window().content_scale_factor=1.0; rate(); get_tree().quit_on_go_back=false
 	ui=CanvasLayer.new(); ui.layer=5; add_child(ui); sfx=Sfx.new(); add_child(sfx); sfx.on=Cfg.d.snd
 	Prog.P(); my_seed(); pg=Pages.new(); pg.m=self; add_child(pg); soc=Social.new(); soc.m=self; add_child(soc); pg.club=Club.new(); pg.club.m=self; pg.club.pg=pg; add_child(pg.club); guard=Gate.new(); guard.m=self; add_child(guard); Phone.front(true); filmer=Filmer.new(); filmer.m=self; add_child(filmer); media=Media.new(); media.m=self; add_child(media)
-	splash(); var root_=get_tree().root; root_.disable_3d=true; await get_tree().process_frame; first_scale()
-	world=World.new(hour(),quality()); world.soft=true; world.visible=false; add_child(world); step(.62); await world.built; step(.74); court=Court.new(); add_child(court); court.build(); court.visible=false; await get_tree().process_frame; build_gate(); street.visible=false; await get_tree().process_frame; sfx.attach(world); Style.apply(court,world); step(.80); await get_tree().process_frame; await press(true); for x in [crew,ads,fest]: x.visible=false
-	await get_tree().process_frame; showcase(); get_weather(); get_week(); step(.86); await get_tree().process_frame; await warm(); root_.disable_3d=false; if Engine.has_meta("pre"): Engine.remove_meta("pre")
-	await open_home(); ready_match.call_deferred()
+	print("BOOT scene %d ms"%Time.get_ticks_msec()); splash(); var root_=get_tree().root; root_.disable_3d=true; await get_tree().process_frame; first_scale()
+	world=World.new(hour(),quality()); world.soft=true; world.visible=false; add_child(world); step(.62); await world.built; print("BOOT world %d ms"%Time.get_ticks_msec()); step(.74); court=Court.new(); add_child(court); court.build(); court.visible=false; await get_tree().process_frame; build_gate(); street.visible=false; await get_tree().process_frame; sfx.attach(world); Style.apply(court,world); step(.80); await get_tree().process_frame; await press(true); for x in [crew,ads,fest]: x.visible=false
+	await get_tree().process_frame; showcase(); get_weather(); get_week(); step(.86); await get_tree().process_frame; print("BOOT people %d ms"%Time.get_ticks_msec()); await warm(); root_.disable_3d=false; if Engine.has_meta("pre"): Engine.remove_meta("pre")
+	print("BOOT ready %d ms"%Time.get_ticks_msec()); await open_home(); ready_match.call_deferred()
 	if OS.has_feature("emu") and not by_link: var tr=Tour.new(); tr.m=self; add_child(tr); tr.go()
 var ready_:=[]
 func ready_match(): # while the player looks at the front page, what a match needs is read in the background, one thing at a time
@@ -27,9 +27,15 @@ func warm(): # every kind of surface is shown once, a few in each picture, while
 		x.visible=true
 	var sc=root_.scaling_3d_scale; root_.scaling_3d_scale=.25; root_.disable_3d=false; var cam=Camera3D.new(); add_child(cam); cam.look_at_from_position(Vector3(0,5.0,15.5),Vector3(0,1,-2)); cam.fov=70; cam.make_current(); var i=0
 	var fx=Fx.new(); add_child(fx); fx.position=Vector3(0,3.6,11.5); var sp=[]
-	while i<L.size():
-		for k in 5: if i<L.size(): L[i].visible=true; i+=1
+	var n=5; var t0=Time.get_ticks_msec()
+	while i<L.size(): # only the new ones are drawn; a phone that needs long for one picture gets fewer and fuller pictures
+		var a=i; var t1=Time.get_ticks_msec()
+		for k in n: if i<L.size(): L[i].visible=true; i+=1
 		step(.86+.10*i/L.size()); await get_tree().process_frame
+		for k in range(a,i): L[k].visible=false
+		if Time.get_ticks_msec()-t1>90: n=mini(n*2,40)
+	for x in L: x.visible=true
+	print("BOOT shown once: %d things, %d ms"%[L.size(),Time.get_ticks_msec()-t0])
 	fx.put("flash",Vector3.ZERO,Color(1,1,1,.02),.2,.2,2.0); await get_tree().process_frame; fx.put("ring",Vector3(.4,0,0),Color(1,1,1,.02),.2,.2,2.0); await get_tree().process_frame; fx.put("ring",Vector3(.8,0,0),Color(1,1,1,.02),.2,.2,2.0,true); fx.splash(Vector3(-.5,0,0),.3); await get_tree().process_frame
 	court.mark.visible=true; court.aim.visible=true; await get_tree().process_frame; court.mark.visible=false; court.aim.visible=false; fx.queue_free(); cam.queue_free(); root_.scaling_3d_scale=sc; if is_instance_valid(show_cam): show_cam.make_current()
 func rate(): # as many pictures a second as this screen can show, up to 120
