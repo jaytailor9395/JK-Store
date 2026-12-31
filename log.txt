@@ -1,0 +1,1068 @@
+--------- beginning of main
+12-31 16:13:08.010 D/GodotActivity( 4742): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 16:13:08.026 D/GodotActivity( 4742): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 16:13:08.134 V/GodotActivity( 4742): Creating new Godot fragment instance.
+12-31 16:13:08.362 V/Godot   ( 4742): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 16:13:08.362 V/Godot   ( 4742): Initializing Godot plugin registry
+12-31 16:13:08.526 V/Godot   ( 4742): Godot native layer initialization completed: true
+12-31 16:13:08.884 V/Godot   ( 4742): Godot native layer setup completed
+12-31 16:13:08.887 V/Godot   ( 4742): OnInitRenderView: GodotFragment{d98efbc} (47f45160-8eeb-4599-ba4d-49ac7a3caec4 id=0x7f070033)
+12-31 16:13:08.914 D/Godot   ( 4742): Render view should be transparent: false
+12-31 16:13:08.914 D/Godot   ( 4742): usesVulkan(): false
+12-31 16:13:08.914 D/Godot   ( 4742): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 16:13:08.914 D/Godot   ( 4742): 			renderer: gl_compatibility (ProjectSettings)
+12-31 16:13:08.987 V/Godot   ( 4742): OnStart: GodotFragment{d98efbc} (47f45160-8eeb-4599-ba4d-49ac7a3caec4 id=0x7f070033)
+12-31 16:13:08.992 V/Godot   ( 4742): OnResume: GodotFragment{d98efbc} (47f45160-8eeb-4599-ba4d-49ac7a3caec4 id=0x7f070033)
+12-31 16:13:09.033 V/Godot   ( 4742): OnPause: GodotFragment{d98efbc} (47f45160-8eeb-4599-ba4d-49ac7a3caec4 id=0x7f070033)
+12-31 16:13:09.040 V/Godot   ( 4742): OnStop: GodotFragment{d98efbc} (47f45160-8eeb-4599-ba4d-49ac7a3caec4 id=0x7f070033)
+12-31 16:13:09.043 V/GodotActivity( 4742): Destroying GodotActivity com.godot.game.GodotApp@9bc2ab9...
+12-31 16:13:09.050 V/Godot   ( 4742): OnDestroy: GodotFragment{d98efbc} (47f45160-8eeb-4599-ba4d-49ac7a3caec4 id=0x7f070033)
+12-31 16:13:09.051 E/godot   ( 4742): ERROR: Condition "!_start_success" is true.
+12-31 16:13:09.051 E/godot   ( 4742):    at: cleanup (main/main.cpp:5088)
+12-31 16:13:09.054 V/Godot   ( 4742): OnGodotTerminating
+12-31 16:13:09.118 D/GodotActivity( 4742): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 16:13:09.119 D/GodotActivity( 4742): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 16:13:09.122 I/godot   ( 4742): JKLIFE opened again
+12-31 16:13:09.173 D/Godot   ( 4742): Engine already initialized
+12-31 16:13:09.173 V/Godot   ( 4742): OnInitRenderView: GodotFragment{d37cac2} (47f45160-8eeb-4599-ba4d-49ac7a3caec4 id=0x7f070033)
+12-31 16:13:09.175 V/GodotActivity( 4742): Reusing existing Godot fragment instance.
+12-31 16:13:09.190 V/Godot   ( 4742): OnStart: GodotFragment{d37cac2} (47f45160-8eeb-4599-ba4d-49ac7a3caec4 id=0x7f070033)
+12-31 16:13:09.192 V/Godot   ( 4742): OnResume: GodotFragment{d37cac2} (47f45160-8eeb-4599-ba4d-49ac7a3caec4 id=0x7f070033)
+12-31 16:13:09.870 V/GodotActivity( 4742): Force quitting Godot instance
+12-31 16:13:12.112 D/GodotActivity( 4828): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 16:13:12.114 D/GodotActivity( 4828): Launch intent Intent { flg=0x10008000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 16:13:12.145 V/GodotActivity( 4828): Creating new Godot fragment instance.
+12-31 16:13:12.374 V/Godot   ( 4828): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 16:13:12.375 V/Godot   ( 4828): Initializing Godot plugin registry
+12-31 16:13:12.506 V/Godot   ( 4828): Godot native layer initialization completed: true
+12-31 16:13:12.686 V/Godot   ( 4828): Godot native layer setup completed
+12-31 16:13:12.689 V/Godot   ( 4828): OnInitRenderView: GodotFragment{9ad3b8e} (0dfcfe46-637c-4420-a8ee-5a74fd376bc6 id=0x7f070033)
+12-31 16:13:12.696 D/Godot   ( 4828): Render view should be transparent: false
+12-31 16:13:12.697 D/Godot   ( 4828): usesVulkan(): false
+12-31 16:13:12.697 D/Godot   ( 4828): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 16:13:12.697 D/Godot   ( 4828): 			renderer: gl_compatibility (ProjectSettings)
+12-31 16:13:12.731 V/Godot   ( 4828): OnStart: GodotFragment{9ad3b8e} (0dfcfe46-637c-4420-a8ee-5a74fd376bc6 id=0x7f070033)
+12-31 16:13:12.752 V/Godot   ( 4828): OnResume: GodotFragment{9ad3b8e} (0dfcfe46-637c-4420-a8ee-5a74fd376bc6 id=0x7f070033)
+12-31 16:13:12.963 I/godot   ( 4828): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 16:13:14.620 I/godot   ( 4828): 1: 
+12-31 16:13:14.620 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:14.620 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:14.620 E/godot   ( 4828): 
+12-31 16:13:14.620 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:14.620 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:14.624 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:14.650 I/godot   ( 4828): 1: 
+12-31 16:13:14.650 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:14.650 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:14.650 E/godot   ( 4828): 
+12-31 16:13:14.650 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:14.651 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:14.651 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:14.659 I/godot   ( 4828): 1: 
+12-31 16:13:14.659 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:14.659 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:14.659 E/godot   ( 4828): 
+12-31 16:13:14.659 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:14.659 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:14.659 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:14.671 I/godot   ( 4828): 1: 
+12-31 16:13:14.671 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:14.671 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:14.671 E/godot   ( 4828): 
+12-31 16:13:14.671 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:14.671 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:14.671 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:14.671 E/godot   ( 4828): WARNING: shader failed to compile, unable to bind shader.
+12-31 16:13:14.671 E/godot   ( 4828):    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:217)
+12-31 16:13:14.675 I/godot   ( 4828): OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-31 16:13:14.693 I/godot   ( 4828): 
+12-31 16:13:15.257 V/Godot   ( 4828): OnGodotSetupCompleted
+12-31 16:13:15.952 V/Godot   ( 4828): OnGodotMainLoopStarted
+12-31 16:13:16.161 I/godot   ( 4828): 1: 
+12-31 16:13:16.161 E/godot   ( 4828): ERROR: CanvasShaderGLES3: Program linking failed:
+12-31 16:13:16.161 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:16.161 E/godot   ( 4828): 
+12-31 16:13:16.161 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:16.161 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:16.161 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:16.168 I/godot   ( 4828): 1: 
+12-31 16:13:16.168 E/godot   ( 4828): ERROR: CanvasShaderGLES3: Program linking failed:
+12-31 16:13:16.168 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:16.168 E/godot   ( 4828): 
+12-31 16:13:16.168 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:16.168 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:16.168 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:16.174 I/godot   ( 4828): 1: 
+12-31 16:13:16.175 E/godot   ( 4828): ERROR: CanvasShaderGLES3: Program linking failed:
+12-31 16:13:16.175 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:16.175 E/godot   ( 4828): 
+12-31 16:13:16.175 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:16.175 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:16.175 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:16.309 I/godot   ( 4828): JKPATCH no patch for this version
+12-31 16:13:17.420 I/godot   ( 4828): screen load
+12-31 16:13:20.584 I/godot   ( 4828): 1: 
+12-31 16:13:20.584 E/godot   ( 4828): ERROR: SkyShaderGLES3: Program linking failed:
+12-31 16:13:20.584 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.584 E/godot   ( 4828): 
+12-31 16:13:20.584 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.585 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.586 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.594 I/godot   ( 4828): 1: 
+12-31 16:13:20.594 E/godot   ( 4828): ERROR: SkyShaderGLES3: Program linking failed:
+12-31 16:13:20.594 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.594 E/godot   ( 4828): 
+12-31 16:13:20.595 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.595 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.595 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.618 I/godot   ( 4828): 1: 
+12-31 16:13:20.618 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.618 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.618 E/godot   ( 4828): 
+12-31 16:13:20.618 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.618 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.618 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.639 I/godot   ( 4828): 1: 
+12-31 16:13:20.639 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.639 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.639 E/godot   ( 4828): 
+12-31 16:13:20.639 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.639 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.639 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.651 I/godot   ( 4828): 1: 
+12-31 16:13:20.651 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.651 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.651 E/godot   ( 4828): 
+12-31 16:13:20.651 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.651 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.651 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.663 I/godot   ( 4828): 1: 
+12-31 16:13:20.663 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.663 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.663 E/godot   ( 4828): 
+12-31 16:13:20.663 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.663 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.664 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.675 I/godot   ( 4828): 1: 
+12-31 16:13:20.675 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.675 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.675 E/godot   ( 4828): 
+12-31 16:13:20.676 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.677 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.677 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.696 I/godot   ( 4828): 1: 
+12-31 16:13:20.697 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.697 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.697 E/godot   ( 4828): 
+12-31 16:13:20.697 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.697 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.697 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.717 I/godot   ( 4828): 1: 
+12-31 16:13:20.717 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.717 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.717 E/godot   ( 4828): 
+12-31 16:13:20.717 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.717 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.717 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.729 I/godot   ( 4828): 1: 
+12-31 16:13:20.729 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.729 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.729 E/godot   ( 4828): 
+12-31 16:13:20.729 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.729 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.730 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.740 I/godot   ( 4828): 1: 
+12-31 16:13:20.741 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.741 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.741 E/godot   ( 4828): 
+12-31 16:13:20.741 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.741 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.741 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.752 I/godot   ( 4828): 1: 
+12-31 16:13:20.752 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.752 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.752 E/godot   ( 4828): 
+12-31 16:13:20.752 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.753 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.753 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.771 I/godot   ( 4828): 1: 
+12-31 16:13:20.772 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.772 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.772 E/godot   ( 4828): 
+12-31 16:13:20.772 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.772 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.776 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.797 I/godot   ( 4828): 1: 
+12-31 16:13:20.797 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.797 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.797 E/godot   ( 4828): 
+12-31 16:13:20.798 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.798 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.798 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.806 I/godot   ( 4828): 1: 
+12-31 16:13:20.806 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.806 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.806 E/godot   ( 4828): 
+12-31 16:13:20.806 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.806 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.806 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.817 I/godot   ( 4828): 1: 
+12-31 16:13:20.817 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.817 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.817 E/godot   ( 4828): 
+12-31 16:13:20.817 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.818 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.819 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.834 I/godot   ( 4828): 1: 
+12-31 16:13:20.838 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.838 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.838 E/godot   ( 4828): 
+12-31 16:13:20.838 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.838 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.839 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.854 I/godot   ( 4828): 1: 
+12-31 16:13:20.854 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.854 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.854 E/godot   ( 4828): 
+12-31 16:13:20.854 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.854 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.855 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.868 I/godot   ( 4828): 1: 
+12-31 16:13:20.868 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.868 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.868 E/godot   ( 4828): 
+12-31 16:13:20.868 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.868 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.868 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.876 I/godot   ( 4828): 1: 
+12-31 16:13:20.876 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.876 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.876 E/godot   ( 4828): 
+12-31 16:13:20.876 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.876 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.877 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.890 I/godot   ( 4828): 1: 
+12-31 16:13:20.890 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.890 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.890 E/godot   ( 4828): 
+12-31 16:13:20.890 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.890 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.890 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.901 I/godot   ( 4828): 1: 
+12-31 16:13:20.901 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.901 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.901 E/godot   ( 4828): 
+12-31 16:13:20.901 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.901 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.901 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.927 I/godot   ( 4828): 1: 
+12-31 16:13:20.928 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.928 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.928 E/godot   ( 4828): 
+12-31 16:13:20.928 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.928 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.928 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.945 I/godot   ( 4828): 1: 
+12-31 16:13:20.945 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.945 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.945 E/godot   ( 4828): 
+12-31 16:13:20.945 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.945 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.945 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.953 I/godot   ( 4828): 1: 
+12-31 16:13:20.953 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.953 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.953 E/godot   ( 4828): 
+12-31 16:13:20.954 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.954 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.954 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.962 I/godot   ( 4828): 1: 
+12-31 16:13:20.962 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.962 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.962 E/godot   ( 4828): 
+12-31 16:13:20.962 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.963 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.963 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.978 I/godot   ( 4828): 1: 
+12-31 16:13:20.978 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.978 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.978 E/godot   ( 4828): 
+12-31 16:13:20.978 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.978 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.978 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:20.990 I/godot   ( 4828): 1: 
+12-31 16:13:20.990 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:20.990 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:20.990 E/godot   ( 4828): 
+12-31 16:13:20.991 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:20.991 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:20.991 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.003 I/godot   ( 4828): 1: 
+12-31 16:13:21.003 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.003 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.003 E/godot   ( 4828): 
+12-31 16:13:21.003 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.003 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.003 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.012 I/godot   ( 4828): 1: 
+12-31 16:13:21.012 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.012 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.012 E/godot   ( 4828): 
+12-31 16:13:21.012 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.012 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.012 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.021 I/godot   ( 4828): 1: 
+12-31 16:13:21.021 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.021 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.021 E/godot   ( 4828): 
+12-31 16:13:21.021 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.021 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.021 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.035 I/godot   ( 4828): 1: 
+12-31 16:13:21.035 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.035 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.035 E/godot   ( 4828): 
+12-31 16:13:21.035 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.035 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.035 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.058 I/godot   ( 4828): 1: 
+12-31 16:13:21.058 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.058 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.058 E/godot   ( 4828): 
+12-31 16:13:21.058 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.058 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.058 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.075 I/godot   ( 4828): 1: 
+12-31 16:13:21.075 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.075 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.075 E/godot   ( 4828): 
+12-31 16:13:21.075 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.076 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.076 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.085 I/godot   ( 4828): 1: 
+12-31 16:13:21.085 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.085 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.085 E/godot   ( 4828): 
+12-31 16:13:21.085 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.085 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.085 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.095 I/godot   ( 4828): 1: 
+12-31 16:13:21.095 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.095 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.095 E/godot   ( 4828): 
+12-31 16:13:21.095 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.095 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.096 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.105 I/godot   ( 4828): 1: 
+12-31 16:13:21.105 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.105 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.105 E/godot   ( 4828): 
+12-31 16:13:21.105 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.105 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.105 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.121 I/godot   ( 4828): 1: 
+12-31 16:13:21.121 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.121 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.121 E/godot   ( 4828): 
+12-31 16:13:21.121 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.122 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.122 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.135 I/godot   ( 4828): 1: 
+12-31 16:13:21.135 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.135 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.135 E/godot   ( 4828): 
+12-31 16:13:21.135 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.136 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.136 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.144 I/godot   ( 4828): 1: 
+12-31 16:13:21.144 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.144 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.144 E/godot   ( 4828): 
+12-31 16:13:21.144 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.144 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.145 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.153 I/godot   ( 4828): 1: 
+12-31 16:13:21.154 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.154 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.154 E/godot   ( 4828): 
+12-31 16:13:21.154 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.154 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.154 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.163 I/godot   ( 4828): 1: 
+12-31 16:13:21.163 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.163 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.163 E/godot   ( 4828): 
+12-31 16:13:21.163 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.163 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.164 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.177 I/godot   ( 4828): 1: 
+12-31 16:13:21.177 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.177 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.177 E/godot   ( 4828): 
+12-31 16:13:21.177 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.177 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.177 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.190 I/godot   ( 4828): 1: 
+12-31 16:13:21.190 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.190 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.190 E/godot   ( 4828): 
+12-31 16:13:21.190 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.190 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.190 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.199 I/godot   ( 4828): 1: 
+12-31 16:13:21.199 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.199 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.199 E/godot   ( 4828): 
+12-31 16:13:21.199 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.199 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.199 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.208 I/godot   ( 4828): 1: 
+12-31 16:13:21.208 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.208 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.208 E/godot   ( 4828): 
+12-31 16:13:21.208 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.208 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.208 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.216 I/godot   ( 4828): 1: 
+12-31 16:13:21.216 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.216 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.216 E/godot   ( 4828): 
+12-31 16:13:21.217 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.217 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.217 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.236 I/godot   ( 4828): 1: 
+12-31 16:13:21.236 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.236 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.236 E/godot   ( 4828): 
+12-31 16:13:21.236 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.236 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.236 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.253 I/godot   ( 4828): 1: 
+12-31 16:13:21.253 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.253 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.253 E/godot   ( 4828): 
+12-31 16:13:21.253 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.253 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.253 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.261 I/godot   ( 4828): 1: 
+12-31 16:13:21.261 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.261 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.261 E/godot   ( 4828): 
+12-31 16:13:21.261 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.261 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.261 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.268 I/godot   ( 4828): 1: 
+12-31 16:13:21.268 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.268 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.268 E/godot   ( 4828): 
+12-31 16:13:21.268 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.268 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.268 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.276 I/godot   ( 4828): 1: 
+12-31 16:13:21.276 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.276 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.276 E/godot   ( 4828): 
+12-31 16:13:21.276 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.276 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.277 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.290 I/godot   ( 4828): 1: 
+12-31 16:13:21.290 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.290 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.290 E/godot   ( 4828): 
+12-31 16:13:21.290 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.291 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.291 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.305 I/godot   ( 4828): 1: 
+12-31 16:13:21.306 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.306 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.306 E/godot   ( 4828): 
+12-31 16:13:21.306 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.306 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.306 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.314 I/godot   ( 4828): 1: 
+12-31 16:13:21.314 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.314 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.314 E/godot   ( 4828): 
+12-31 16:13:21.314 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.314 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.314 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.322 I/godot   ( 4828): 1: 
+12-31 16:13:21.322 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.322 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.322 E/godot   ( 4828): 
+12-31 16:13:21.323 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.323 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.323 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.331 I/godot   ( 4828): 1: 
+12-31 16:13:21.332 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.332 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.332 E/godot   ( 4828): 
+12-31 16:13:21.332 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.332 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.332 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.349 I/godot   ( 4828): 1: 
+12-31 16:13:21.349 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.349 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.349 E/godot   ( 4828): 
+12-31 16:13:21.349 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.349 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.349 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.366 I/godot   ( 4828): 1: 
+12-31 16:13:21.367 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.367 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.367 E/godot   ( 4828): 
+12-31 16:13:21.367 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.367 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.367 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.378 I/godot   ( 4828): 1: 
+12-31 16:13:21.379 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.379 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.379 E/godot   ( 4828): 
+12-31 16:13:21.379 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.379 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.379 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.389 I/godot   ( 4828): 1: 
+12-31 16:13:21.390 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.390 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.390 E/godot   ( 4828): 
+12-31 16:13:21.390 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.390 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.390 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.408 I/godot   ( 4828): 1: 
+12-31 16:13:21.408 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.408 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.408 E/godot   ( 4828): 
+12-31 16:13:21.408 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.409 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.409 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.426 I/godot   ( 4828): 1: 
+12-31 16:13:21.426 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.426 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.426 E/godot   ( 4828): 
+12-31 16:13:21.426 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.426 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.426 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.442 I/godot   ( 4828): 1: 
+12-31 16:13:21.442 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.442 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.442 E/godot   ( 4828): 
+12-31 16:13:21.442 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.443 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.443 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.451 I/godot   ( 4828): 1: 
+12-31 16:13:21.452 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.452 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.452 E/godot   ( 4828): 
+12-31 16:13:21.452 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.452 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.452 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.461 I/godot   ( 4828): 1: 
+12-31 16:13:21.461 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.461 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.461 E/godot   ( 4828): 
+12-31 16:13:21.461 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.461 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.461 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.473 I/godot   ( 4828): 1: 
+12-31 16:13:21.473 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.473 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.473 E/godot   ( 4828): 
+12-31 16:13:21.473 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.474 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.474 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.493 I/godot   ( 4828): 1: 
+12-31 16:13:21.494 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.494 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.494 E/godot   ( 4828): 
+12-31 16:13:21.494 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.494 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.494 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.511 I/godot   ( 4828): 1: 
+12-31 16:13:21.513 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.513 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.513 E/godot   ( 4828): 
+12-31 16:13:21.514 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.514 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.515 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.524 I/godot   ( 4828): 1: 
+12-31 16:13:21.525 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.525 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.525 E/godot   ( 4828): 
+12-31 16:13:21.525 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.525 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.525 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.534 I/godot   ( 4828): 1: 
+12-31 16:13:21.534 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.534 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.534 E/godot   ( 4828): 
+12-31 16:13:21.535 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.535 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.535 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.544 I/godot   ( 4828): 1: 
+12-31 16:13:21.545 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.545 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.545 E/godot   ( 4828): 
+12-31 16:13:21.545 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.545 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.545 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.562 I/godot   ( 4828): 1: 
+12-31 16:13:21.562 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.562 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.562 E/godot   ( 4828): 
+12-31 16:13:21.562 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.563 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.563 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.579 I/godot   ( 4828): 1: 
+12-31 16:13:21.579 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.579 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.579 E/godot   ( 4828): 
+12-31 16:13:21.579 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.579 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.580 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.588 I/godot   ( 4828): 1: 
+12-31 16:13:21.588 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.588 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.588 E/godot   ( 4828): 
+12-31 16:13:21.589 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.589 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.589 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.597 I/godot   ( 4828): 1: 
+12-31 16:13:21.598 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.598 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.598 E/godot   ( 4828): 
+12-31 16:13:21.598 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.598 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.598 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.607 I/godot   ( 4828): 1: 
+12-31 16:13:21.607 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.607 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.607 E/godot   ( 4828): 
+12-31 16:13:21.608 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.608 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.608 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.621 I/godot   ( 4828): 1: 
+12-31 16:13:21.621 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.621 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.621 E/godot   ( 4828): 
+12-31 16:13:21.621 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.621 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.621 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.633 I/godot   ( 4828): 1: 
+12-31 16:13:21.634 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.634 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.634 E/godot   ( 4828): 
+12-31 16:13:21.634 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.634 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.634 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.642 I/godot   ( 4828): 1: 
+12-31 16:13:21.643 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.643 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.643 E/godot   ( 4828): 
+12-31 16:13:21.643 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.643 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.643 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.652 I/godot   ( 4828): 1: 
+12-31 16:13:21.652 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.652 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.652 E/godot   ( 4828): 
+12-31 16:13:21.652 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.653 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.653 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.662 I/godot   ( 4828): 1: 
+12-31 16:13:21.662 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.662 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.662 E/godot   ( 4828): 
+12-31 16:13:21.662 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.663 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.663 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.684 I/godot   ( 4828): 1: 
+12-31 16:13:21.684 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.684 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.684 E/godot   ( 4828): 
+12-31 16:13:21.684 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.684 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.684 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.705 I/godot   ( 4828): 1: 
+12-31 16:13:21.705 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.705 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.705 E/godot   ( 4828): 
+12-31 16:13:21.705 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.705 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.705 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.716 I/godot   ( 4828): 1: 
+12-31 16:13:21.717 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.717 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.717 E/godot   ( 4828): 
+12-31 16:13:21.717 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.717 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.717 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.728 I/godot   ( 4828): 1: 
+12-31 16:13:21.729 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.729 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.729 E/godot   ( 4828): 
+12-31 16:13:21.729 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.729 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.729 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.748 I/godot   ( 4828): 1: 
+12-31 16:13:21.749 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.749 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.749 E/godot   ( 4828): 
+12-31 16:13:21.750 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.750 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.750 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.778 I/godot   ( 4828): 1: 
+12-31 16:13:21.779 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.779 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.779 E/godot   ( 4828): 
+12-31 16:13:21.779 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.779 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.779 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.801 I/godot   ( 4828): 1: 
+12-31 16:13:21.801 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.801 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.801 E/godot   ( 4828): 
+12-31 16:13:21.801 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.801 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.801 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.818 I/godot   ( 4828): 1: 
+12-31 16:13:21.819 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.819 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.819 E/godot   ( 4828): 
+12-31 16:13:21.819 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.820 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.820 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.836 I/godot   ( 4828): 1: 
+12-31 16:13:21.840 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.840 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.840 E/godot   ( 4828): 
+12-31 16:13:21.840 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.840 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.840 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.871 I/godot   ( 4828): 1: 
+12-31 16:13:21.872 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.872 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.872 E/godot   ( 4828): 
+12-31 16:13:21.872 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.872 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.872 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.893 I/godot   ( 4828): 1: 
+12-31 16:13:21.894 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.894 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.894 E/godot   ( 4828): 
+12-31 16:13:21.894 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.894 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.894 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.909 I/godot   ( 4828): 1: 
+12-31 16:13:21.909 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.909 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.909 E/godot   ( 4828): 
+12-31 16:13:21.909 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.909 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.909 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.928 I/godot   ( 4828): 1: 
+12-31 16:13:21.928 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.928 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.928 E/godot   ( 4828): 
+12-31 16:13:21.928 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.928 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.928 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.946 I/godot   ( 4828): 1: 
+12-31 16:13:21.946 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.946 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.946 E/godot   ( 4828): 
+12-31 16:13:21.947 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.947 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.947 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.962 I/godot   ( 4828): 1: 
+12-31 16:13:21.965 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.965 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.965 E/godot   ( 4828): 
+12-31 16:13:21.965 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.965 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.965 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:21.983 I/godot   ( 4828): 1: 
+12-31 16:13:21.986 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:21.986 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:21.986 E/godot   ( 4828): 
+12-31 16:13:21.986 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:21.986 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:21.986 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.007 I/godot   ( 4828): 1: 
+12-31 16:13:22.008 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.008 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.008 E/godot   ( 4828): 
+12-31 16:13:22.008 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.008 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.008 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.029 I/godot   ( 4828): 1: 
+12-31 16:13:22.029 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.029 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.029 E/godot   ( 4828): 
+12-31 16:13:22.029 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.030 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.030 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.046 I/godot   ( 4828): 1: 
+12-31 16:13:22.046 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.046 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.046 E/godot   ( 4828): 
+12-31 16:13:22.046 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.046 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.046 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.060 I/godot   ( 4828): 1: 
+12-31 16:13:22.060 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.060 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.060 E/godot   ( 4828): 
+12-31 16:13:22.060 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.060 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.060 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.074 I/godot   ( 4828): 1: 
+12-31 16:13:22.074 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.074 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.074 E/godot   ( 4828): 
+12-31 16:13:22.074 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.074 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.075 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.085 I/godot   ( 4828): 1: 
+12-31 16:13:22.085 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.085 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.085 E/godot   ( 4828): 
+12-31 16:13:22.085 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.085 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.085 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.108 I/godot   ( 4828): 1: 
+12-31 16:13:22.108 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.108 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.108 E/godot   ( 4828): 
+12-31 16:13:22.108 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.108 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.108 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.115 I/godot   ( 4828): 1: 
+12-31 16:13:22.115 E/godot   ( 4828): ERROR: SkyShaderGLES3: Program linking failed:
+12-31 16:13:22.115 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.115 E/godot   ( 4828): 
+12-31 16:13:22.115 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.115 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.115 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.137 I/godot   ( 4828): 1: 
+12-31 16:13:22.137 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.137 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.137 E/godot   ( 4828): 
+12-31 16:13:22.137 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.137 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.137 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.160 I/godot   ( 4828): 1: 
+12-31 16:13:22.162 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.162 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.162 E/godot   ( 4828): 
+12-31 16:13:22.162 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.162 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.162 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.183 I/godot   ( 4828): 1: 
+12-31 16:13:22.183 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.183 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.183 E/godot   ( 4828): 
+12-31 16:13:22.183 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.183 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.183 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.204 I/godot   ( 4828): 1: 
+12-31 16:13:22.204 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.204 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.204 E/godot   ( 4828): 
+12-31 16:13:22.204 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.204 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.204 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.215 I/godot   ( 4828): 1: 
+12-31 16:13:22.215 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.215 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.215 E/godot   ( 4828): 
+12-31 16:13:22.215 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.215 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.215 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.230 I/godot   ( 4828): 1: 
+12-31 16:13:22.230 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.230 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.230 E/godot   ( 4828): 
+12-31 16:13:22.230 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.230 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.230 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.249 I/godot   ( 4828): 1: 
+12-31 16:13:22.249 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.249 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.249 E/godot   ( 4828): 
+12-31 16:13:22.249 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.249 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.249 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:22.677 I/godot   ( 4828): 1: 
+12-31 16:13:22.677 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:22.677 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:22.677 E/godot   ( 4828): 
+12-31 16:13:22.678 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:22.678 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:22.678 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:23.527 I/godot   ( 4828): 1: 
+12-31 16:13:23.527 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:23.527 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:23.527 E/godot   ( 4828): 
+12-31 16:13:23.527 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:23.528 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:23.528 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:23.554 I/godot   ( 4828): 1: 
+12-31 16:13:23.554 E/godot   ( 4828): ERROR: CanvasShaderGLES3: Program linking failed:
+12-31 16:13:23.554 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:23.554 E/godot   ( 4828): 
+12-31 16:13:23.554 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:23.554 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:23.554 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:23.562 I/godot   ( 4828): screen home
+12-31 16:13:26.332 I/godot   ( 4828): 1: 
+12-31 16:13:26.332 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.332 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.332 E/godot   ( 4828): 
+12-31 16:13:26.332 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.332 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.332 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.349 I/godot   ( 4828): 1: 
+12-31 16:13:26.350 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.350 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.350 E/godot   ( 4828): 
+12-31 16:13:26.350 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.350 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.350 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.359 I/godot   ( 4828): 1: 
+12-31 16:13:26.359 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.359 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.359 E/godot   ( 4828): 
+12-31 16:13:26.360 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.360 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.360 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.372 I/godot   ( 4828): 1: 
+12-31 16:13:26.372 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.372 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.372 E/godot   ( 4828): 
+12-31 16:13:26.372 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.373 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.373 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.385 I/godot   ( 4828): 1: 
+12-31 16:13:26.385 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.385 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.385 E/godot   ( 4828): 
+12-31 16:13:26.385 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.385 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.385 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.409 I/godot   ( 4828): 1: 
+12-31 16:13:26.409 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.409 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.409 E/godot   ( 4828): 
+12-31 16:13:26.409 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.409 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.409 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.427 I/godot   ( 4828): 1: 
+12-31 16:13:26.427 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.427 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.427 E/godot   ( 4828): 
+12-31 16:13:26.427 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.427 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.427 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.438 I/godot   ( 4828): 1: 
+12-31 16:13:26.439 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.439 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.439 E/godot   ( 4828): 
+12-31 16:13:26.439 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.439 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.439 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.452 I/godot   ( 4828): 1: 
+12-31 16:13:26.452 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.452 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.452 E/godot   ( 4828): 
+12-31 16:13:26.452 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.452 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.452 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.464 I/godot   ( 4828): 1: 
+12-31 16:13:26.465 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.465 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.465 E/godot   ( 4828): 
+12-31 16:13:26.465 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.465 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.465 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.477 I/godot   ( 4828): 1: 
+12-31 16:13:26.477 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.477 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.477 E/godot   ( 4828): 
+12-31 16:13:26.477 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.477 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.477 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.493 I/godot   ( 4828): 1: 
+12-31 16:13:26.493 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.493 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.493 E/godot   ( 4828): 
+12-31 16:13:26.493 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.493 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.493 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.512 I/godot   ( 4828): 1: 
+12-31 16:13:26.512 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.512 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.512 E/godot   ( 4828): 
+12-31 16:13:26.512 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.512 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.512 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.529 I/godot   ( 4828): 1: 
+12-31 16:13:26.529 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.529 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.529 E/godot   ( 4828): 
+12-31 16:13:26.529 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.529 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.529 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.546 I/godot   ( 4828): 1: 
+12-31 16:13:26.546 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.546 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.546 E/godot   ( 4828): 
+12-31 16:13:26.546 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.546 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.546 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:26.564 I/godot   ( 4828): 1: 
+12-31 16:13:26.564 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:26.564 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:26.564 E/godot   ( 4828): 
+12-31 16:13:26.564 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:26.564 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:26.564 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:29.657 I/godot   ( 4828): TOUR self ok drawn e02020,2040e0,20c040,e0e0e0 file 18be39,dedfde,de2018,1841de 1280x720 by c2.android.avc.encoder
+12-31 16:13:31.465 I/godot   ( 4828): TOUR diag plain tex 315 size (640, 360) format 5 engine 4d4d4d,4d4d4d,4d4d4d,4d4d4d >> main 8cd5 4c4c4c,4c4c4c,4c4c4c,4c4c4c e0 | shared 8cd5 4c4c4c,4c4c4c,4c4c4c,4c4c4c e0 tex? true | drawn 4d4d4d,4d4d4d,4d4d4d,4d4d4d ok
+12-31 16:13:31.861 I/godot   ( 4828): TOUR diag clear tex 321 size (640, 360) format 5 engine 000000,000000,000000,000000 >> main 8cd5 000000,000000,000000,000000 e0 | shared 8cd5 000000,000000,000000,000000 e0 tex? true | drawn 000000,000000,000000,000000 ok
+12-31 16:13:32.232 I/godot   ( 4828): TOUR diag screen tex 21 size (1200, 540) format 5 engine ffffff,ffffff,ffffff,ffffff >> main 8cd5 ffffff,ffffff,ffffff,ffffff e0 | shared 8cd5 ffffff,ffffff,ffffff,ffffff e0 tex? true | drawn ffffff,ffffff,ffffff,ffffff ok
+12-31 16:13:32.232 I/godot   ( 4828): TOUR RECDONE
+12-31 16:13:58.886 I/godot   ( 4828): 1: 
+12-31 16:13:58.890 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:58.890 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:58.890 E/godot   ( 4828): 
+12-31 16:13:58.891 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:58.891 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:58.891 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:58.908 I/godot   ( 4828): 1: 
+12-31 16:13:58.910 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:58.910 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:58.910 E/godot   ( 4828): 
+12-31 16:13:58.911 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:58.911 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:58.911 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:58.925 I/godot   ( 4828): 1: 
+12-31 16:13:58.926 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:58.926 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:58.926 E/godot   ( 4828): 
+12-31 16:13:58.926 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:58.926 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:58.926 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:58.937 I/godot   ( 4828): 1: 
+12-31 16:13:58.938 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:58.938 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:58.938 E/godot   ( 4828): 
+12-31 16:13:58.938 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:58.938 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:58.938 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)
+12-31 16:13:58.956 I/godot   ( 4828): 1: 
+12-31 16:13:58.957 E/godot   ( 4828): ERROR: SceneShaderGLES3: Program linking failed:
+12-31 16:13:58.957 E/godot   ( 4828): Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-31 16:13:58.957 E/godot   ( 4828): 
+12-31 16:13:58.957 E/godot   ( 4828):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)
+12-31 16:13:58.957 E/godot   ( 4828): ERROR: Method/function failed.
+12-31 16:13:58.958 E/godot   ( 4828):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)

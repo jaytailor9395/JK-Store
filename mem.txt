@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 334174 Realtime: 334174
+
+** MEMINFO in pid 4828 [com.jk.volleyball.test] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   544505   544472        0        0   547764   626668   554093    63993
+  Dalvik Heap     1517     1416        0        0     9444     5541     2803     2738
+ Dalvik Other     1405     1384        0        0     2128                           
+        Stack      644      644        0        0      648                           
+       Ashmem       27        0        0        0      648                           
+    Other dev       11        0        8        0      336                           
+     .so mmap    28047     2036    23352        0    70588                           
+    .jar mmap     1059        0        0        0    30208                           
+    .apk mmap      641        0      536        0     2084                           
+    .ttf mmap       26        0        0        0      188                           
+    .dex mmap        5        0        0        0      740                           
+    .oat mmap      476        0        0        0    13788                           
+    .art mmap      857      492        0        0    27056                           
+   Other mmap       13        8        0        0      864                           
+      Unknown     7522     7520        0        0     8084                           
+        TOTAL   586755   557972    23896        0   714568   632209   556896    66731
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     1908                          36500
+         Native Heap:   544472                         547764
+                Code:    25924                         117644
