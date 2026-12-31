@@ -11,7 +11,7 @@ Out of the first 100 features: **97 done, 3 partly done.** The 18 parts of 0.6.0
 | 2 | Same-WiFi room, 1 phone = 1 player | ✅ Built, needs a try on real phones |
 | 3 | Online rooms, ranks, voice chat | ✅ Built, needs a try on real phones |
 
-The old WebView APK is no longer listed in JK Store; a "coming soon" card is there until 0.7.0 is released (Actions > **JK Volleyball release**).
+**Released in JK Store on 31 Dec 2026** (0.7.0, with trailer and 10 pictures). The old WebView APK is no longer listed.
 
 ---
 
