@@ -77,6 +77,8 @@ time.sleep(20)
 for _ in range(3):
     swipe(.5, .3, .5, .85)
 time.sleep(4)
+if size()[0] > size()[1]:
+    swipe(.5, .7, .5, .45)
 two = film(play=False)
 print("TRAILER:", one, two)
 if one < 0 or two < 0:
@@ -113,7 +115,7 @@ if find_desc("Screenshot 1"):
     want("1 / 2", "bada screenshot")
     shot("12-bada")
     w, h = size()
-    sh(f"input swipe {int(w * .8)} {h // 2} {int(w * .2)} {h // 2} 260")
+    sh(f"input swipe {int(w * .8)} {h // 2} {int(w * .2)} {h // 2} 700")
     time.sleep(2.5)
     want("2 / 2", "screenshot khiskana")
     sh(f"input tap {w // 2} {h // 2}; input tap {w // 2} {h // 2}")
