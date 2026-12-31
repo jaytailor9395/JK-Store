@@ -1,6 +1,44 @@
 {
  "updates": [
   {
+   "v": "0.7.0",
+   "code": 70,
+   "date": "2026-12-31",
+   "gu": [
+    "મેદાન માં ધૂળ ઊડે, પગલાં પડે, ખેલાડી ને પરસેવો વળે. સ્મેશ પછી હાથ દુખે, ડાઇવ પછી ઘૂંટણ",
+    "વચ્ચે વચ્ચે પાણી ની બોટલ, ગ્લુકોઝ અને કેળું. ટાઇમ આઉટ માં ટીમ ને શું આપવું એ તમે પસંદ કરો",
+    "આખી મેચ નો વિડિયો: શરૂઆત, ગેટ, મેચ અને રિઝલ્ટ, JK Store ના નામ સાથે. HD થી 4K, ફોન ની તાકાત પ્રમાણે",
+    "કેમેરા બટન: ફોટોગ્રાફર, ટીવી, હાથ માં કેમેરા, ઉપર થી કે આંગળી થી. વચ્ચે ઝાડ આવે તો આરપાર દેખાય",
+    "ગોવિંદ પાર્ક નો નવો ગેટ, પાર્કિંગ, કાર, રિક્ષા, બાઇક અને ચોકીદાર",
+    "નેટ જાય તો 'ફરી જોડાઓ' બટન. ત્યાં સુધી તમારી જગ્યા કોમ્પ્યુટર રમે",
+    "રૂમ ની વાત અને અવાજ E2EE થી બંધ, બંને ફોન માં સુરક્ષા કોડ, અને હોસ્ટ રૂમ ને તાળું મારી શકે",
+    "નવા અવાજ: અમ્પાયર, કોમેન્ટરી, કોચ અને 4 અલગ ખેલાડી. આખી ગેમ ના અવાજ અને સંગીત નવા",
+    "ટાઇમ આઉટ માં દરેક સ્ક્રીન પર સ્પોન્સર ની જાહેરાત"
+   ],
+   "hi": [
+    "मैदान में धूल उड़े, पैरों के निशान पड़ें, खिलाड़ी को पसीना आए। स्मैश के बाद हाथ दुखे, डाइव के बाद घुटना",
+    "बीच-बीच में पानी की बोतल, ग्लूकोज़ और केला। टाइम आउट में टीम को क्या देना है, आप चुनो",
+    "पूरे मैच का वीडियो: शुरुआत, गेट, मैच और रिज़ल्ट, JK Store के नाम के साथ। HD से 4K, फ़ोन की ताक़त के हिसाब से",
+    "कैमरा बटन: फ़ोटोग्राफ़र, टीवी, हाथ का कैमरा, ऊपर से या उँगली से। बीच में पेड़ आए तो आर-पार दिखे",
+    "गोविंद पार्क का नया गेट, पार्किंग, कार, रिक्शा, बाइक और चौकीदार",
+    "नेट जाए तो 'फिर से जुड़ो' बटन। तब तक आपकी जगह कंप्यूटर खेले",
+    "रूम की बात और आवाज़ E2EE से बंद, दोनों फ़ोन में सुरक्षा कोड, और होस्ट रूम को ताला लगा सके",
+    "नई आवाज़ें: अंपायर, कमेंट्री, कोच और 4 अलग खिलाड़ी। पूरे गेम की आवाज़ और संगीत नया",
+    "टाइम आउट में हर स्क्रीन पर स्पॉन्सर का विज्ञापन"
+   ],
+   "en": [
+    "Dust flies, feet leave prints, players sweat. The hand stings after a smash, the knees after a dive",
+    "Water, glucose and bananas now and then. In a time-out you choose what the team gets",
+    "A film of the whole match: opening, gate, play and result, with the JK Store name. HD to 4K, as far as the phone can",
+    "Camera button: photographer, TV, handheld, from above or by finger. A tree in the way becomes see-through",
+    "The new gate of Govind Park, parking, cars, rickshaw, bikes and a watchman",
+    "If the net goes, a Reconnect button. The computer plays for you until you are back",
+    "Room talk and voices are end-to-end encrypted, with a safety code on both phones, and the host can lock the room",
+    "New voices: umpire, commentary, coach and 4 different players. All sounds and music of the game are new",
+    "Sponsors on every screen in a time-out"
+   ]
+  },
+  {
    "v": "0.6.0",
    "code": 60,
    "date": "2026-12-31",

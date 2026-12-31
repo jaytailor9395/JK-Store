@@ -2,8 +2,8 @@
 
 Govind Park Society, Utran | Gujarati + Hindi + English
 
-**Status, 31 Dec 2026:** 0.6.0, a native Android game (Godot 4.6, no WebView), about 135 MB. Full project: branch `jk-volleyball`.
-Out of the first 100 features: **97 done, 3 partly done.** The 18 new parts asked for on 31 Dec are in 0.6.0, listed next. What is left needs something from outside the game; see below.
+**Status, 31 Dec 2026:** 0.7.0, a native Android game (Godot 4.6, no WebView), about 140 MB. Full project: branch `jk-volleyball`.
+Out of the first 100 features: **97 done, 3 partly done.** The 18 parts of 0.6.0 and the 14 parts of 0.7.0 are listed next. What is left needs something from outside the game; see below.
 
 | Step | What | Status |
 |---|---|---|
@@ -11,7 +11,28 @@ Out of the first 100 features: **97 done, 3 partly done.** The 18 new parts aske
 | 2 | Same-WiFi room, 1 phone = 1 player | ✅ Built, needs a try on real phones |
 | 3 | Online rooms, ranks, voice chat | ✅ Built, needs a try on real phones |
 
-The old WebView APK is no longer listed in JK Store; a "coming soon" card is there until 0.6.0 is released (Actions > **JK Volleyball release**).
+The old WebView APK is no longer listed in JK Store; a "coming soon" card is there until 0.7.0 is released (Actions > **JK Volleyball release**).
+
+---
+
+## 🆕 New in 0.7.0 (parts 119–132)
+
+✅ built | 🟡 built, but one thing about it still has to be checked by a person
+
+119. ✅ Dust and footprints on the ground, slide marks after a dive, sweat and dirt on the players
+120. ✅ Body pain: the palm stings after a hard smash, knees hurt after dives, tired players bend over and breathe hard. It changes their play a little; rest, water and food help
+121. ✅ Helpers with crates: a bottle thrown in between rallies; water, glucose or banana in a time-out, the player chooses
+122. ✅ Time-out: every screen on the ground and a card on the phone show a sponsor; boxes show the court, the huddle and the coach
+123. ✅ Camera button in the match: photographer, TV, handheld, from above, by finger. "Take a photo" from there too. Trees and walls in the way become see-through
+124. ✅ New gate, watchman's room, parking stand, cars, rickshaw, scooters and bikes, street lamps at night, modelled for this game
+125. ✅ Lost internet: a Reconnect button that also tries by itself; the match goes on. If the host leaves, finish the match against the computer
+126. ✅ The computer takes a lost player's place after 2.5 seconds and gives it back; if his net keeps going, it stays until he presses the button. It looks at the score, tired hitters and weak receivers
+127. ✅ Room security: end-to-end encryption on WiFi, internet and relay (a new RSA-2048 key for every room, AES-256, every message signed and counted), a safety code to compare, room lock, remove a person, limits on what a phone may send. No game can promise "never hacked"; the host's own phone still decides the match
+128. 🟡 A film of the whole match, opening to closing card, with the JK Store mark: HD, Full HD, 2K, 4K. Tested on an Android 14 emulator in HD and Full HD; 4K depends on the phone's encoder and has to be tried on a real phone
+129. ✅ Replay videos in the same qualities, drawn picture by picture
+130. 🟡 New voices (Kokoro, 1935 clips, four different players). A test program scores them 4.2 out of 5 for naturalness, the old ones 2.4. They are still made by a computer: people who speak Surati, Kathiyawadi and Adivasi should hear them
+131. ✅ New sounds for the whole game: ball, whistle, crowd, claps, vehicles, gate, dhol and tunes, made for this game; crowd, birds and steps have real public-domain recordings under them
+132. ✅ If Android rebuilds the screen (a new theme colour, right after the phone starts), the game opens again by itself. Before, it closed
 
 ---
 
@@ -19,7 +40,7 @@ The old WebView APK is no longer listed in JK Store; a "coming soon" card is the
 
 ✅ built | 🟡 built, but one thing about it still has to be checked by a person
 
-101. 🟡 New voices for umpire, commentary, coach, players and crowd in six styles: plain Gujarati, Surati, Kathiyawadi, Adivasi, Hindi, English (1563 clips made with AI4Bharat's Indian-language voices; still a computer voice, but an Indian one. The Surati, Kathiyawadi and Adivasi words were written without a native speaker and should be heard by one)
+101. 🟡 New voices for umpire, commentary, coach, players and crowd in six styles: plain Gujarati, Surati, Kathiyawadi, Adivasi, Hindi, English (replaced by better ones in 0.7.0, see 130. The Surati, Kathiyawadi and Adivasi words were written without a native speaker and should be heard by one)
 102. ✅ Umpire calls every point and the score; captions can be turned on
 103. ✅ English as the third language
 104. ✅ Opening ball turns into the front page without a cut
