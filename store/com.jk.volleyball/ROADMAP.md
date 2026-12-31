@@ -2,8 +2,8 @@
 
 Govind Park Society, Utran | Gujarati + Hindi
 
-**Status, 31 Dec 2026:** test build 0.4.0, a native Android game (Godot 4.6, no WebView), about 107 MB. Full project: branch `jk-volleyball`.
-Out of 100 features: **92 done, 7 partly done, 1 not started.** What is left needs something from outside the game; see below.
+**Status, 31 Dec 2026:** test build 0.4.1, a native Android game (Godot 4.6, no WebView), about 107 MB. Full project: branch `jk-volleyball`.
+Out of 100 features: **93 done, 6 partly done, 1 not started.** What is left needs something from outside the game; see below.
 
 | Step | What | Status |
 |---|---|---|
@@ -19,7 +19,7 @@ JK Store still lists the old WebView APK until the new one is approved.
 
 - Every mode was played by a bot to its result without an error: 1 to 6 a side, time, cup, all daily rules, drills, tutorial
 - Two copies of the game played one match with the same score on both, over WiFi, over the real internet, and over the slower second route; a friend who dropped out came back to his own place
-- Android 14 emulator: menus, match, result, share sheet, gallery, reminder, invitation link, and an online room against another computer. The widget's look was drawn there, but it was not placed on a home screen
+- Android 14 emulator: menus, match, result, share sheet, gallery, reminder, an online room against another computer, and the invitation link opened in Chrome: it opened the game and joined a real room by itself. The widget's look was drawn there, but it was not placed on a home screen
 - **Not checked yet:** a real phone (speed, heat, touch, sound), two real phones in one room, the microphone, a Bluetooth controller
 
 ## 🧩 What is left, and what it needs
@@ -30,7 +30,6 @@ JK Store still lists the old WebView APK until the new one is approved.
 | 35. Voice chat, 74. Controller | A try on real phones |
 | 47. Shared progress with Cricket, Ludo, Car | The same change in those apps |
 | 48. Clan, 50. Worldwide leaderboard, 56. Messages from friends | A small server of our own |
-| 62. One-tap invite link | One page on the website |
 | 77. History in the JK Store profile | A change in JK Store |
 
 Rooms use free public servers to let two phones find each other. They cost nothing, but nobody promises they will always be up. Everything sent through them is locked with the room code.
@@ -39,7 +38,7 @@ Rooms use free public servers to let two phones find each other. They cost nothi
 
 ## 📋 100-Feature Master List
 
-✅ done: 92 | 🟡 partly: 7 | ⬜ not started: 1 (checked against test build 0.4.0, 31 Dec 2026)
+✅ done: 93 | 🟡 partly: 6 | ⬜ not started: 1 (checked against test build 0.4.1, 31 Dec 2026)
 
 ### 🎮 Core Game (1–25)
 1. ✅ Gujarati + Hindi only (player names stay in English letters, as given)
@@ -113,7 +112,7 @@ Rooms use free public servers to let two phones find each other. They cost nothi
 59. ✅ Substitution System (bring in bench players mid-match) (6 per set)
 60. ✅ Coach Mode (tactical hints toggle) (tips from how you are really playing)
 61. ✅ Home Screen Live Score Widget (last score, level, streak)
-62. 🟡 WhatsApp Invite Link (direct room-join) (WhatsApp message with the room code, paste it in the game; a link that opens the room by itself needs one page on the website)
+62. ✅ WhatsApp Invite Link (direct room-join) (a tap on the link opens the game and the room by itself; without the game, the page shows the code and what to do)
 63. ✅ Floodlight Color Themes (night match) (6 colours)
 64. ✅ Ball Trail Color Customization (8 trails)
 65. ✅ Mini-map/Overhead Court View toggle
