@@ -42,7 +42,7 @@ The old WebView APK is no longer listed in JK Store; a "coming soon" card is the
 ## 🌍 How the online parts work without a server of our own
 
 - Rooms, clan and messages go as locked letters through free public MQTT brokers. Only someone with the code can open them. The brokers cost nothing, but nobody promises they will always be up, and they may forget a letter; every phone sends its own again when the game opens.
-- The world list is made about every hour by a GitHub Action from letters the players sign themselves. A name goes there only when the player asks. Impossible numbers are thrown out, but a changed game could still cheat, so no prizes are tied to it.
+- The world list is made several times a day by a GitHub Action (GitHub often runs timed jobs late) from letters the players sign themselves. A name goes there only when the player asks. Impossible numbers are thrown out, but a changed game could still cheat, so no prizes are tied to it.
 - With the game closed, the phone looks for messages about every 15 minutes; Android may make that longer to save battery.
 
 ---

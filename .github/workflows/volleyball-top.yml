@@ -1,9 +1,9 @@
 name: JK Volleyball leaderboard
-# Dar kalake: je khelaadio e "duniya ni yaadi" ma naam muku che emni chitthi bhegi kari ne branch "live" par ek nani list muke.
+# Dar adhe kalake (GitHub modu kare to ochhu): je khelaadio e "duniya ni yaadi" ma naam muku che emni chitthi bhegi kari ne branch "live" par ek nani list muke.
 # main ma kai commit thatu nathi. "live" ma hamesha ek j commit rahe che, etle kadhi nakhelu naam juna itihas ma pan nathi rehtu.
 on:
   schedule:
-    - cron: "47 * * * *"
+    - cron: "17,47 * * * *" # GitHub ghani vaar modu ke chhodi de che, etle be vaar
   workflow_dispatch:
 permissions:
   contents: write

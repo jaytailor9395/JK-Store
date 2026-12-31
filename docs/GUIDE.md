@@ -56,7 +56,7 @@ Updates ki list Releases se khud banti hai. Patches ki list `store/<package>/his
 - **Patch**: Actions > **JK Volleyball patch** > Run workflow. Pehle `jk-volleyball` branch me badlav aur `patches/<code>-<number>.json` chahiye.
 - Dono `JK_SIGNING` se sahi hote hain. Game sirf usi chaabi wala patch leti hai. Patch se game do baar na khule to patch khud hat jaata hai.
 - Band karni ho to `store/com.jk.volleyball/maintenance.json` me `"on": true`. Chalta match poora hota hai.
-- Duniya ki yaadi (leaderboard) har ghante khud banti hai, branch `live` par. Kisi ka naam hatana ho to `store/com.jk.volleyball/top-block.json` me uski id: `["8a79c7617d91d874"]`.
+- Duniya ki yaadi (leaderboard) din me kai baar khud banti hai (GitHub der bhi kar sakta hai; turant chahiye to Actions > **JK Volleyball leaderboard** > Run workflow), branch `live` par. Kisi ka naam hatana ho to `store/com.jk.volleyball/top-block.json` me uski id: `["8a79c7617d91d874"]`.
 
 ## Khel ka profile
 Profile me JK games ka level, rank aur pichhle match. Game me lagane ka tareeka: [`kit/game`](../kit/game/README.md).
