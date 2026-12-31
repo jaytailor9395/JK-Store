@@ -38,7 +38,14 @@ jobs:
           mkdir -p out && godot --headless --path game --import > import.log 2>&1 || true
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/t.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=t GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=android
           godot --headless --path game --export-release AndroidX86 ../out/jkvb_x86.apk 2>&1 | tail -20
-          cp out/jkvb_x86.apk . && ls -la jkvb_x86.apk
+          mkdir -p pipeline/jk/dl && curl -sL -o pipeline/jk/dl/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar
+          python3 pipeline/jk/post.py out/jkvb_x86.apk u.apk && $(ls -d $ANDROID_HOME/build-tools/3[4-6]* | tail -1)/apksigner sign --ks ~/t.keystore --ks-key-alias t --ks-pass pass:android --key-pass pass:android --min-sdk-version 24 --out jkvb_x86.apk u.apk && ls -la jkvb_x86.apk
+      - name: Two copies over the real internet
+        run: |
+          mkdir -p emu
+          for k in rtc relay; do C=$(tr -dc 'A-HJ-NP-Z2-9' </dev/urandom | head -c5)
+          (timeout 100 godot --headless --path game -s tools/ci_room.gd -- host $C $k 80 > emu/net_${k}_host.txt 2>&1 &); sleep 4; timeout 100 godot --headless --path game -s tools/ci_room.gd -- guest $C $k 76 > emu/net_${k}_guest.txt 2>&1 || true; sleep 6; done
+          grep -h "connected\|end\|brokers up" emu/net_* | sort | uniq -c | head -40; true
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
