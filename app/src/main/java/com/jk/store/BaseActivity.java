@@ -126,7 +126,7 @@ abstract class BaseActivity extends Activity {
         Installer.listen(onState);
         guard();
     }
-    @Override protected void onStop() { super.onStop(); if (--visible == 0) { leftAt = android.os.SystemClock.elapsedRealtime(); UpdateJob.whenWifi(this, Catalog.apps, 60000); } Installer.unlisten(onState); }
+    @Override protected void onStop() { super.onStop(); if (--visible == 0) { Compat.faceLater(this, out); leftAt = android.os.SystemClock.elapsedRealtime(); UpdateJob.whenWifi(this, Catalog.apps, 60000); } Installer.unlisten(onState); }
 
     @Override protected void onResume() {
         super.onResume();
@@ -135,9 +135,18 @@ abstract class BaseActivity extends Activity {
         waiting = null;
         if (a != null && Compat.canInstall(this)) Installer.start(this, a);
         top = this;
+        out = false;
         afterShown(() -> InstallReceiver.back(this));
         render();
         if (this instanceof TestActivity) { if (testBar != null) { ((ViewGroup) testBar.getParent()).removeView(testBar); testBar = null; } } else testBar();
+    }
+
+    private static boolean out; // hum khud kisi aur app me bhej rahe hain (install, file chunna, share): wapas aayenge
+
+    @Override public void startActivityForResult(Intent i, int request, android.os.Bundle b) {
+        String to = i.getComponent() == null ? "" : i.getComponent().getPackageName();
+        out = !to.equals(getPackageName());
+        super.startActivityForResult(i, request, b);
     }
 
     abstract void render();
@@ -230,6 +239,8 @@ abstract class BaseActivity extends Activity {
         else if (id == R.color.brand) id = BRAND8[look];
         return getColor(id);
     }
+
+    boolean night() { return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
 
     void tint(android.widget.Switch s) {
         int[][] st = {{android.R.attr.state_checked}, {}};

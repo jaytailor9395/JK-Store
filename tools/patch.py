@@ -5,7 +5,7 @@ python3 tools/patch.py check   sirf jaanch, kuch nahi likhta
 python3 tools/patch.py make    sign bhi (JK_KEY_FILE aur JK_KEY_PASS chahiye)
 Version hamesha wahi jo abhi store me live hai. Patch number khud +1. Poori jaankari: docs/PATCH.md
 """
-import base64, glob, json, os, re, subprocess, sys, tempfile
+import base64, datetime, glob, json, os, re, subprocess, sys, tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -99,6 +99,18 @@ def envelope(d, code, n, key, password):
     return {"code": code, "patch": n, "data": text, "sig": sign(text, key, password)}
 
 
+def history(name, code, n, news):
+    """App ke "Version history > Patches" me bhi dikhe: baaki JK apps jaisi hi file."""
+    p = os.path.join(ROOT, "store", "com.jk.store", "history.json")
+    h = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    pick = lambda i: [x[i] or x[0] for x in news]
+    ist = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    h.setdefault("patches", []).append({"v": name, "code": code, "n": n, "date": ist.strftime("%Y-%m-%d"), "en": pick(1), "hi": pick(2), "gu": pick(3)})
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(h, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
 if __name__ == "__main__":
     with open(os.path.join(ROOT, "patch", "patch.json"), encoding="utf-8") as f:
         d = json.load(f)
@@ -122,4 +134,5 @@ if __name__ == "__main__":
         with open(out, "w", encoding="utf-8") as f:
             json.dump(envelope(d, code, n, os.environ["JK_KEY_FILE"], os.environ["JK_KEY_PASS"]), f, ensure_ascii=False, indent=1)
             f.write("\n")
+        history(name, code, n, d.get("news", []))
     print(f"JK Store {name} ka Patch {n} {'taiyar' if sys.argv[1:] == ['make'] else 'theek hai'}")

@@ -5743,5 +5743,150 @@
 "Patch safety",
 "पैच की सुरक्षा",
 "પેચની સુરક્ષા"
+],
+"Jaldi on / off": [
+"Quick on / off",
+"झटपट ऑन / ऑफ",
+"ઝડપી ઓન / ઓફ"
+],
+"Sirf Wi-Fi": [
+"Wi-Fi only",
+"सिर्फ़ Wi-Fi",
+"ફક્ત Wi-Fi"
+],
+"On": [
+"On",
+"ऑन",
+"ઓન"
+],
+"Baaki sab": [
+"Everything else",
+"बाकी सब",
+"બાકી બધું"
+],
+"Card share karo": [
+"Share card",
+"कार्ड शेयर करो",
+"કાર્ડ શેર કરો"
+],
+"Naam aur rang badlo": [
+"Change name and colour",
+"नाम और रंग बदलो",
+"નામ અને રંગ બદલો"
+],
+"Din lagataar": [
+"Days in a row",
+"दिन लगातार",
+"દિવસ સળંગ"
+],
+"Mere badge": [
+"My badges",
+"मेरे बैज",
+"મારા બેજ"
+],
+"%d me se %d": [
+"Out of %d: %d",
+"%d में से %d",
+"%d માંથી %d"
+],
+"%s tak %d points baaki": [
+"To %s: %d points left",
+"%s तक %d पॉइंट बाकी",
+"%s સુધી %d પોઇન્ટ બાકી"
+],
+"Sabse upar ka level!": [
+"Top level!",
+"सबसे ऊपर का लेवल!",
+"સૌથી ઉપરનું લેવલ!"
+],
+"Icon chun liya. App se bahar jaate hi badal jayega.": [
+"Icon chosen. It changes as soon as you leave the app.",
+"आइकन चुन लिया। ऐप से बाहर जाते ही बदल जाएगा।",
+"આઇકન પસંદ થયો. એપમાંથી બહાર જતાં જ બદલાશે."
+],
+"Neeche khinchne par kya aaye": [
+"What appears on pull to refresh",
+"नीचे खींचने पर क्या आए",
+"નીચે ખેંચતાં શું આવે"
+],
+"JK bag": [
+"JK bag",
+"JK बैग",
+"JK બેગ"
+],
+"Rickshaw": [
+"Rickshaw",
+"रिक्शा",
+"રિક્ષા"
+],
+"Cricket ball": [
+"Cricket ball",
+"क्रिकेट बॉल",
+"ક્રિકેટ બોલ"
+],
+"Patang": [
+"Kite",
+"पतंग",
+"પતંગ"
+],
+"JK Store me kaam chal raha hai": [
+"JK Store is under maintenance",
+"JK Store में काम चल रहा है",
+"JK Store માં કામ ચાલે છે"
+],
+"Thodi der me wapas aata hai. Tumhari apps aur data bilkul surakshit hain.": [
+"Back shortly. Your apps and data are completely safe.",
+"थोड़ी देर में वापस आता है। तुम्हारे ऐप और डेटा बिल्कुल सुरक्षित हैं।",
+"થોડી વારમાં પાછું આવે છે. તમારી એપ અને ડેટા એકદમ સુરક્ષિત છે."
+],
+"%s tak": [
+"Until %s",
+"%s तक",
+"%s સુધી"
+],
+"Dobara dekho": [
+"Check again",
+"दोबारा देखो",
+"ફરી જુઓ"
+],
+"Tab tak apni apps kholo": [
+"Open your apps meanwhile",
+"तब तक अपने ऐप खोलो",
+"ત્યાં સુધી તમારી એપ ખોલો"
+],
+"Nayi design: Settings me rangin card aur ek tap wale button": [
+"New design: colourful cards and one-tap buttons in Settings",
+"नई डिज़ाइन: सेटिंग में रंगीन कार्ड और एक टैप वाले बटन",
+"નવી ડિઝાઇન: સેટિંગમાં રંગીન કાર્ડ અને એક ટેપવાળા બટન"
+],
+"Profile me chamakta JK card, photo banakar share karo": [
+"A shining JK card in Profile, share it as a photo",
+"प्रोफ़ाइल में चमकता JK कार्ड, फ़ोटो बनाकर शेयर करो",
+"પ્રોફાઇલમાં ચમકતું JK કાર્ડ, ફોટો બનાવી શેર કરો"
+],
+"App ke page par Install button hamesha saamne, download me lehrati line": [
+"Install button always in view on the app page, wavy line while downloading",
+"ऐप के पेज पर इंस्टॉल बटन हमेशा सामने, डाउनलोड में लहराती लाइन",
+"એપના પેજ પર ઇન્સ્ટોલ બટન હંમેશા સામે, ડાઉનલોડમાં લહેરાતી લાઇન"
+],
+"Neeche khinchne par rickshaw, patang ya ball: Settings > Dikhawat": [
+"Pull down for a rickshaw, kite or ball: Settings > Appearance",
+"नीचे खींचने पर रिक्शा, पतंग या बॉल: सेटिंग > दिखावट",
+"નીચે ખેંચતાં રિક્ષા, પતંગ કે બોલ: સેટિંગ > દેખાવ"
+],
+"Chhote sudhar ab patch se, bina install kiye": [
+"Small fixes now arrive as patches, no install needed",
+"छोटे सुधार अब पैच से, बिना इंस्टॉल किए",
+"નાના સુધારા હવે પેચથી, ઇન્સ્ટોલ વગર"
+],
+"Store ka icon badalne par app ab band nahi hoti": [
+"Changing the store icon no longer closes the app",
+"स्टोर का आइकन बदलने पर ऐप अब बंद नहीं होती",
+"સ્ટોરનો આઇકન બદલતાં એપ હવે બંધ થતી નથી"
+],
+"Off": [
+"Off",
+"ऑफ",
+"ઓફ"
 ]
 }

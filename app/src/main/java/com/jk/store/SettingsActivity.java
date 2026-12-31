@@ -27,7 +27,7 @@ public final class SettingsActivity extends PageActivity {
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
             "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast",
-            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode", "z_check", "z_story", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon"};
+            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode", "z_check", "z_story", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon", "puller"};
 
     private final SettingsActivity a = this;
     private LinearLayout group;
@@ -196,6 +196,7 @@ public final class SettingsActivity extends PageActivity {
         group("Motion");
         toggle("Animation kam karo", "Purane phone me app tez lagegi", "calm", false, this::relook);
         toggle("Halka vibration", "Button dabane par", "buzz", true, null);
+        choice("Neeche khinchne par kya aaye", "puller", 0, null, Puller.NAMES);
         group("Phone ki home screen");
         faces();
         if (Compat.canPin(this)) setting("JK Store widget lagao", "Aaj ki app aur updates ki ginti", arrow(), v -> { if (!Compat.pin(this)) say("Widget home screen par ungli dabakar lagao."); });
@@ -520,7 +521,7 @@ public final class SettingsActivity extends PageActivity {
                 buzz(x);
                 Compat.face(this, n);
                 Diary.note("SETTING", "icon = " + n);
-                say("Icon badal gaya. Dikhne me thoda samay lag sakta hai.");
+                say("Icon chun liya. App se bahar jaate hi badal jayega.");
                 render();
             });
             r.addView(c, lp(0, WRAP, 1, 4, 0, 4, 0));

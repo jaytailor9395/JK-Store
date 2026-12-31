@@ -275,12 +275,13 @@ public final class MainActivity extends BaseActivity {
         out.putInt("scroll", body.getScrollY());
     }
 
-    @Override boolean covered() { return super.covered() || busy || tour != null; }
+    @Override boolean covered() { return super.covered() || busy || tour != null || shut != null; }
 
     private void ready() {
         busy = false;
         testBar();
         if (renderLater) render();
+        if (closed()) return;
         body.post(this::startTour);
     }
 
@@ -330,7 +331,7 @@ public final class MainActivity extends BaseActivity {
         if (Patch.on(this, "tilt", true) && Compat.animationsOn()) tilt.on();
         if (System.currentTimeMillis() - lastRefresh > 60000) refresh();
         if (intro != null) { intro.resume(); return; } // Terms ya Privacy padh kar wapas
-        if (festMoved() || patched()) return;
+        if (closed() || festMoved() || patched()) return;
         if (wantSplash) { wantSplash = false; body.post(this::replaySplash); }
         if (wantTour) { wantTour = false; replayTour(); }
         Compat.shortcuts(this);
@@ -339,6 +340,7 @@ public final class MainActivity extends BaseActivity {
 
     @Override public void onBackPressed() {
         if (shielded()) super.onBackPressed();
+        else if (shut != null) moveTaskToBack(true);
         else if (tour != null) tour.end();
         else if (cover != null) cover.close();
         else if (tab == SEARCH && search.length() > 0) search.setText("");
@@ -359,7 +361,11 @@ public final class MainActivity extends BaseActivity {
             if (!ok && Catalog.apps.isEmpty()) body.postDelayed(() -> { if (!isDestroyed() && visible() && !loading && Catalog.apps.isEmpty()) refresh(); }, 8000); // pehli baar internet der se aaya
             body.done();
             Ledger.visit(this);
-            if (festMoved() || patched()) return;
+            if (BuildConfig.DEBUG && prefs().getInt("test_crash", 0) > 0) { // sirf test build: patch ka crash wala bachav
+                prefs().edit().putInt("test_crash", prefs().getInt("test_crash", 0) - 1).commit();
+                throw new IllegalStateException("test crash");
+            }
+            if (closed() || festMoved() || patched()) return;
             render();
             jump();
             popup();
@@ -375,6 +381,20 @@ public final class MainActivity extends BaseActivity {
         }
         recreate();
         return true;
+    }
+
+    private Shut shut;
+
+    /** Kaam chal raha ho to poori screen ka parda. Chalte download peeche poore hote hain; khatam hote hi khud hat jaata hai. */
+    private boolean closed() {
+        boolean on = Shut.on() && !busy && intro == null && tour == null;
+        if (shut != null && (!on || !shut.same())) { drop(shut); shut = null; }
+        if (on && shut == null) {
+            if (cover != null) cover.close();
+            overlay(shut = new Shut(this, this::refresh));
+        }
+        if (shut != null) shut.again.setText(Lang.t("Dobara dekho"));
+        return on;
     }
 
     /** Naya patch aaya: home naye shabd aur rang me. Animation ya kisi khule page ke beech me nahi. */
@@ -836,16 +856,16 @@ public final class MainActivity extends BaseActivity {
             r.setPadding(dp(20), 0, dp(4), 0);
             for (App a : fresh.subList(0, Math.min(8, fresh.size()))) {
                 LinearLayout c = column();
-                View ic = icon(a, 104);
+                c.setPadding(dp(14), dp(16), dp(14), dp(14));
+                View ic = icon(a, 84);
                 heroIcons.add(ic);
-                c.addView(ic, dp(104), dp(104));
-                TextView n = text(a.name, 14, R.color.ink, false);
-                n.setMaxLines(2);
-                c.addView(n, lp(dp(104), WRAP, 0, 0, 8, 0, 0));
-                c.addView(text(a.sizeText(), 12, R.color.muted, false));
+                c.addView(ic, lp(dp(84), dp(84), 0, 0, 0, 0, 14));
+                c.addView(oneLine(text(a.name, 15, R.color.ink, true)));
+                c.addView(oneLine(text(a.sizeText(), 13, R.color.muted, false)));
+                toned(c, a);
                 c.setOnClickListener(v -> openDetail(a, ic, ic));
                 hold(c, a, ic);
-                r.addView(c, lp(WRAP, WRAP, 0, 0, 0, 16, 0));
+                r.addView(c, lp(dp(148), WRAP, 0, 0, 0, 12, 0));
             }
             hs.addView(r);
             list.addView(hs);
@@ -858,6 +878,20 @@ public final class MainActivity extends BaseActivity {
         heading(category.equals(ALL) ? "All apps" : category);
         grid(show, a -> a.summary.isEmpty() ? a.category : a.summary);
     }
+
+    /** Card ka rang app ke icon se; ek baar mila to list dobara banne par turant wahi. */
+    private void toned(View c, App a) {
+        Integer t = TONES.get(a.icon);
+        paint(c, t == null ? 0 : t);
+        if (t == null && Patch.on(this, "tone", true)) Images.tone(this, a.icon, x -> { TONES.put(a.icon, x); if (!isDestroyed()) paint(c, x); });
+    }
+
+    private void paint(View c, int t) {
+        if (t == 0 || !Patch.on(this, "tone", true)) c.setBackground(box(R.color.surface, 26));
+        else c.setBackground(Skin.back(this, ActionButton.blend(col(R.color.bg), t, night() ? .3f : .16f), t, 26, 118));
+    }
+
+    private static final Map<String, Integer> TONES = new HashMap<>();
 
     // ---------------------------------------------------------------- settings
 
@@ -882,32 +916,82 @@ public final class MainActivity extends BaseActivity {
     }
 
     private void renderSettings() {
-        IdCard me = new IdCard(this);
-        me.setOnClickListener(v -> { buzz(v); go(new Intent(this, ProfileActivity.class), me, me.face, 26, FACES[Math.max(0, Math.min(FACES.length - 1, prefs().getInt("face", 0)))], .5f); });
-        list.addView(me, lp(MATCH, WRAP, 0, 20, 8, 20, 12));
+        IdCard me = new IdCard(this, false, false);
+        me.setOnClickListener(v -> { buzz(v); go(new Intent(this, ProfileActivity.class), me, me.face, 28, FACES[Math.max(0, Math.min(FACES.length - 1, prefs().getInt("face", 0)))], .5f); });
+        list.addView(me, lp(MATCH, WRAP, 0, 20, 8, 20, 0));
 
-        int cols = getResources().getConfiguration().screenWidthDp >= 600 ? 2 : 1;
-        LinearLayout line = null;
-        for (int k = 0; k < SettingsActivity.ORDER.length; k++) {
-            int i = SettingsActivity.ORDER[k];
-            String name = SettingsActivity.PARTS[i];
-            int n = i;
-            LinearLayout c = row();
-            c.setBackground(box(R.color.surface, 18));
-            c.setPadding(dp(14), dp(13), dp(16), dp(13));
-            View b = bubble(SettingsActivity.ICONS[i], i, 44);
-            c.addView(b, dp(44), dp(44));
-            LinearLayout t = column();
-            t.addView(text(name, 16, R.color.ink, true));
-            t.addView(text(SettingsActivity.about(this, i), 13, R.color.muted, false));
-            c.addView(t, lp(0, WRAP, 1, 14, 0, 8, 0));
-            c.addView(text("›", 24, R.color.muted, false));
-            c.setOnClickListener(v -> go(n == 8 ? new Intent(this, TestActivity.class) : n == 9 ? new Intent(this, SoonActivity.class) : n == 10 ? new Intent(this, GuardActivity.class) : new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 18, col(R.color.surface), .5f));
-            if (k % cols == 0) list.addView(line = row(), lp(MATCH, WRAP, 0, 15, 0, 15, 0));
-            line.addView(c, lp(0, WRAP, 1, 5, 5, 5, 5));
+        small14("Jaldi on / off", 20);
+        boolean big = getResources().getConfiguration().screenWidthDp >= 600;
+        LinearLayout q1 = row(), q2 = big ? q1 : row();
+        quick(q1, R.drawable.ic_update, "Auto update", "auto", true);
+        quick(q1, R.drawable.ic_wifi, "Sirf Wi-Fi", "wifi_only", false);
+        quick(q2, R.drawable.ic_vibrate, "Vibration", "buzz", true);
+        Skin.Quick dark = new Skin.Quick(this, R.drawable.ic_moon, "Dark", night());
+        dark.setOnClickListener(v -> { buzz(v); dark.set(!dark.on); prefs().edit().putInt("theme", dark.on ? 2 : 1).apply(); Diary.note("SETTING", "theme = " + (dark.on ? 2 : 1)); v.postDelayed(MainActivity::relook, 260); });
+        q2.addView(dark, lp(0, MATCH, 1, 5, 5, 5, 5));
+        list.addView(q1, lp(MATCH, WRAP, 0, 15, 0, 15, 0));
+        if (q2 != q1) list.addView(q2, lp(MATCH, WRAP, 0, 15, 0, 15, 0));
+
+        small14("Baaki sab", 16);
+        if (big) { // tablet: ek line me teen
+            LinearLayout line = null;
+            int n = 0;
+            for (int i : SettingsActivity.ORDER) {
+                if (n % 3 == 0) list.addView(line = row(), lp(MATCH, WRAP, 0, 15, 0, 15, 0));
+                line.addView(part(i, false, 128), lp(0, MATCH, 1, 5, 5, 5, 5));
+                n++;
+            }
+            for (; n % 3 != 0; n++) line.addView(new View(this), lp(0, 1, 1, 5, 0, 5, 0));
+        } else {
+            list.addView(part(0, true, 96), lp(MATCH, WRAP, 0, 20, 5, 20, 5));
+            LinearLayout mix = row(), side = column();
+            mix.addView(part(2, false, 230), lp(0, MATCH, 1, 5, 5, 5, 5));
+            side.addView(part(3, false, 118), lp(MATCH, 0, 1, 5, 5, 5, 5));
+            side.addView(part(1, false, 118), lp(MATCH, 0, 1, 5, 5, 5, 5));
+            mix.addView(side, lp(0, WRAP, 1, 0, 0, 0, 0));
+            list.addView(mix, lp(MATCH, WRAP, 0, 15, 0, 15, 0));
+            LinearLayout line = null;
+            int n = 0;
+            for (int i : SettingsActivity.ORDER) {
+                if (i <= 3) continue;
+                if (n % 2 == 0) list.addView(line = row(), lp(MATCH, WRAP, 0, 15, 0, 15, 0));
+                line.addView(part(i, false, 118), lp(0, MATCH, 1, 5, 5, 5, 5));
+                n++;
+            }
+            if (n % 2 != 0) line.addView(new View(this), lp(0, 1, 1, 5, 0, 5, 0));
         }
-        if (line.getChildCount() < cols) line.addView(new View(this), lp(0, 1, 1, 5, 0, 5, 0));
         list.addView(new MadeInIndia.Strip(this), lp(MATCH, WRAP, 0, 0, 28, 0, 0));
+    }
+
+    private void small14(String t, int top) { list.addView(text(t, 14, R.color.accent, true), lp(MATCH, WRAP, 0, 22, top, 22, 5)); }
+
+    private void quick(LinearLayout r, int icon, String name, String key, boolean normal) {
+        Skin.Quick q = new Skin.Quick(this, icon, name, key.equals("buzz") ? Patch.on(this, key, normal) : prefs().getBoolean(key, normal));
+        q.setOnClickListener(v -> { q.set(!q.on); prefs().edit().putBoolean(key, q.on).apply(); buzz(v); Diary.note("SETTING", key + " = " + q.on); });
+        r.addView(q, lp(0, MATCH, 1, 5, 5, 5, 5));
+    }
+
+    /** Har vibhag ka rang; accent palette ke kram se, dark me khud badalta hai. */
+    private static final int[] PART_TONE = {0, 1, 4, 5, 1, 0, 5, 3, 4, 3, 2};
+
+    private View part(int n, boolean wide, int high) {
+        LinearLayout c = Skin.card(this, SettingsActivity.ICONS[n], SettingsActivity.PARTS[n], SettingsActivity.about(this, n), PART_TONE[n], wide, high);
+        View b = c.findViewWithTag("icon");
+        if (n == 2 && !wide) { // chune ja sakne wale rang, ek jhalak
+            LinearLayout r = row();
+            for (int i = 0; i < 4; i++) {
+                View dot = new View(this);
+                GradientDrawable g = circle(getColor(BRANDS[i]));
+                g.setStroke(dp(2), getColor(TINT[PART_TONE[n]]));
+                dot.setBackground(g);
+                LinearLayout.LayoutParams p = lp(dp(26), dp(26), 0, 0, 0, 0, 0);
+                p.rightMargin = -dp(7);
+                r.addView(dot, p);
+            }
+            c.addView(r, c.getChildCount() - 1, lp(WRAP, WRAP, 0, 0, 12, 0, 0));
+        }
+        c.setOnClickListener(v -> go(n == 8 ? new Intent(this, TestActivity.class) : n == 9 ? new Intent(this, SoonActivity.class) : n == 10 ? new Intent(this, GuardActivity.class) : new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 26, getColor(TINT[PART_TONE[n]]), .33f));
+        return c;
     }
 
     private void renderCats() {

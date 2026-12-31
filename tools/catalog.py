@@ -355,7 +355,7 @@ if __name__ == "__main__":
     stories, soon = ([{**x, "image": fresh(x["image"])} if x.get("image") else x for x in l] for l in (stories, soon))
     patches = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(STORE, "com.jk.store", "patch", "*.json")))]  # JK Store ke apne patch
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"patches": patches, "apps": apps, "banners": [{**b, "image": fresh(b["image"])} if isinstance(b, dict) and b.get("image") else b for b in load("banners.json", [])], "reviews": conf, "contact": contact,
+        json.dump({"patches": patches, "maintenance": load("com.jk.store/maintenance.json", {}), "apps": apps, "banners": [{**b, "image": fresh(b["image"])} if isinstance(b, dict) and b.get("image") else b for b in load("banners.json", [])], "reviews": conf, "contact": contact,
                    "festivals": fests, "broadcast": casts, "stories": stories, "soon": soon, "vote": votes[0] if votes else {}}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"{len(apps)} apps store me hain")

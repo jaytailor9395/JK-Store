@@ -70,9 +70,10 @@ public final class DownloadsActivity extends PageActivity {
             top.addView(actionButton(a, false), dp(56), WRAP);
         }
         c.addView(top);
-        Lively.Share bar = new Lively.Share(this, new long[] {j.percent(), 100 - j.percent()}, new int[] {col(R.color.accent), col(R.color.line)});
-        c.addView(bar, lp(MATCH, dp(6), 0, 0, 12, 0, 4));
-        live(() -> bar.set(new long[] {j.percent(), 100 - j.percent()}));
+        Skin.Wave bar = new Skin.Wave(this, col(R.color.accent));
+        c.addView(bar, lp(MATCH, WRAP, 0, 0, 8, 0, 0));
+        bar.set(j.percent() / 100f, s == 0);
+        live(() -> bar.set(j.percent() / 100f, kind(Installer.state(a.pkg)) == 0));
         if (s == Installer.INSTALLING) return c;
         LinearLayout low = row();
         if (n > 1 && s != 0) {

@@ -23,6 +23,7 @@ final class Pull extends ScrollView {
     private final BaseActivity a;
     private final Bag bag;
     private final Scenery art;
+    private final Puller toy;
     private final Paint red = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float d, slop, need;
     Runnable refresh, moved;
@@ -46,6 +47,7 @@ final class Pull extends ScrollView {
         art = new Scenery(d);
         bag = new Bag();
         red.setColor(brand);
+        toy = new Puller(64 * d);
     }
 
     /** Android poori unchai ginta hai, nav bar wali jagah bhi; tab aakhri patti chhupi reh jaati aur page nahi khisakta. */
@@ -179,6 +181,14 @@ final class Pull extends ScrollView {
                 postInvalidateOnAnimation();
             }
             float cy = getPaddingTop() + pull / 2 + hop;
+            int kind = Math.max(0, Math.min(Puller.NAMES.length - 1, a.prefs().getInt("puller", 0)));
+            if (kind > 0) { // rickshaw baayein se chalkar aata hai, patang hawa me, ball ghoomti hui
+                boolean go = busy && Compat.animationsOn();
+                float t = go ? (SystemClock.uptimeMillis() - since) / 1000f : 0;
+                toy.draw(c, kind, kind == 1 ? cx - (1 - k) * getWidth() * .4f : cx, getPaddingTop() + pull / 2 + (kind == 1 ? 0 : hop), k * (kind == 3 ? .8f : 1), go ? t : pull / (60 * d), go || kind != 1 ? 1 : k);
+                super.dispatchDraw(c);
+                return;
+            }
             c.save();
             c.rotate((1 - k) * -50, cx, cy);
             float w = s / 2 * sx, h = s / 2 * sy, foot = cy + s / 2;

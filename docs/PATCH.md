@@ -35,6 +35,9 @@ Patch me sirf data jaata hai, code kabhi nahi. Lock, PIN, auto update aur suraks
 2. Actions > **JK Store patch** > Run workflow. Galti ho to laal nishan aur wajah dikhegi, kuch live nahi hoga.
 3. Patch number khud badhta hai: 1.0.8 · Patch 1, phir Patch 2. App khulte hi ya ghante bhar me khud lag jaata hai, install nahi karna padta.
 
+## JK Store ko thodi der band karna (maintenance)
+`store/com.jk.store/maintenance.json` me `"on": true` karo. Do-chaar minute me sabko "JK Store me kaam chal raha hai" dikhega, chalte download poore honge. `"until": "2027-01-05 18:30"` likho to us samay (India) khud khul jayega. `en`, `hi`, `gu` me apna message, khaali ho to app ka apna. Wapas chalu karne ke liye `false`.
+
 ## Yaad rakho
 - Naya patch purane ki jagah leta hai. Purani line rakhni ho to file me rehne do.
 - Patch wapas lena ho to file ke saare khane khaali karke phir Run karo.

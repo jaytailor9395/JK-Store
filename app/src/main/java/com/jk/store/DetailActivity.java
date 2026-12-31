@@ -14,7 +14,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 public final class DetailActivity extends BaseActivity {
-    private LinearLayout body;
+    private LinearLayout body, foot; // foot = neeche tika Install
     private Reviews.Page page;
     private LinearLayout bar;
     private Lively.Heart heart;
@@ -44,7 +44,7 @@ public final class DetailActivity extends BaseActivity {
         film.mini(small);
         if (!small) { seat.addView(film, MATCH, WRAP); seat.setMinimumHeight(0); return; }
         android.widget.FrameLayout.LayoutParams p = new android.widget.FrameLayout.LayoutParams(dp(190), WRAP, Gravity.BOTTOM | Gravity.END);
-        p.setMargins(0, 0, edge[2] + dp(14), edge[3] + dp(14));
+        p.setMargins(0, 0, edge[2] + dp(14), Math.max(edge[3], foot.getHeight()) + dp(10));
         ((ViewGroup) findViewById(android.R.id.content)).addView(film, p);
         if (Compat.animationsOn()) { film.setScaleX(.6f); film.setScaleY(.6f); film.setAlpha(0); film.animate().scaleX(1).scaleY(1).alpha(1).setDuration(260).start(); }
     }
@@ -66,6 +66,9 @@ public final class DetailActivity extends BaseActivity {
         body.setPadding(0, dp(8), 0, dp(32));
         sc.addView(body);
         root.addView(sc, new LinearLayout.LayoutParams(MATCH, 0, 1));
+        foot = column();
+        foot.setPadding(dp(18), dp(8), dp(18), dp(12));
+        root.addView(foot, MATCH, WRAP);
         page0 = root;
         page1 = sc;
         sc.getViewTreeObserver().addOnScrollChangedListener(slid);
@@ -75,7 +78,8 @@ public final class DetailActivity extends BaseActivity {
             // Tablet par text bahut lamba na ho: beech me 720dp tak.
             int spare = Math.max(0, (getResources().getDisplayMetrics().widthPixels - edge[0] - edge[2] - dp(720)) / 2);
             root.setPadding(edge[0] + spare, edge[1], edge[2] + spare, 0);
-            body.setPadding(0, dp(8), 0, dp(32) + edge[3]); // content nav bar ke neeche se scroll hota hai
+            body.setPadding(0, dp(8), 0, dp(24));
+            foot.setPadding(dp(18), dp(8), dp(18), dp(12) + edge[3]); // button hamesha saamne
         });
     }
 
@@ -124,15 +128,19 @@ public final class DetailActivity extends BaseActivity {
         clearButtons();
         Notify.clear(this, a.pkg);
         body.removeAllViews();
+        foot.removeAllViews();
         tools(a);
         paint(a);
 
         LinearLayout top = row();
-        View ic = icon(a, 80);
-        top.addView(ic, dp(80), dp(80));
+        View ic = icon(a, 100);
+        ic.setElevation(dp(6));
+        top.addView(ic, dp(100), dp(100));
+        top.setClipChildren(false);
+        body.setClipChildren(false);
         morphIcon(ic);
         LinearLayout m = column();
-        m.addView(text(a.name, 22, R.color.ink, true));
+        m.addView(text(a.name, 25, R.color.ink, true));
         String by = a.developer.isEmpty() ? a.category : a.developer + "  ·  " + Lang.t(a.category);
         if (!by.isEmpty()) m.addView(text(by, 14, R.color.accent, true), lp(WRAP, WRAP, 0, 0, 2, 0, 0));
         if (a.trial) {
@@ -156,28 +164,36 @@ public final class DetailActivity extends BaseActivity {
         fact(facts, a.downloadsText(), "Downloads");
         fact(facts, a.sizeText(), "Size");
         fact(facts, a.versionName, "Version");
-        body.addView(facts, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
+        body.addView(facts, lp(MATCH, WRAP, 0, 16, 20, 16, 0));
 
         LinearLayout acts = row();
         removable = a.installed(this) >= 0 && !a.pkg.equals(getPackageName());
         if (removable) {
             TextView u = text("Uninstall", 14, R.color.accent, true);
             u.setGravity(Gravity.CENTER);
-            u.setBackground(box(R.color.surface, 10));
+            u.setBackground(box(R.color.surface, 26));
             u.setOnClickListener(v -> Kids.ask(this, () -> Installer.uninstall(this, a)));
-            acts.addView(u, lp(0, dp(48), 1, 0, 0, 12, 0));
+            acts.addView(u, lp(0, dp(54), 1, 0, 0, 10, 0));
         }
         if (Origin.needs(this, a)) { // neeche verify wala button hai; do button ek saath na ghoomein
             TextView open = button("Open", false);
             open.setOnClickListener(v -> { buzz(v); Installer.open(this, a); });
-            acts.addView(open, new LinearLayout.LayoutParams(0, dp(48), 1));
-        } else acts.addView(actionButton(a, true), new LinearLayout.LayoutParams(0, dp(48), 1));
-        body.addView(acts, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
+            acts.addView(open, new LinearLayout.LayoutParams(0, dp(54), 1));
+        } else {
+            ActionButton b = (ActionButton) actionButton(a, true);
+            b.extra = a.sizeText();
+            acts.addView(b, new LinearLayout.LayoutParams(0, dp(54), 1));
+        }
         TextView live = progressLine(a);
         live.setGravity(Gravity.CENTER);
-        live.setPadding(0, dp(8), 0, 0);
+        live.setPadding(0, 0, 0, dp(6));
         live.setOnClickListener(v -> downloads(null));
-        body.addView(live, lp(MATCH, WRAP, 0, 20, 0, 20, 0));
+        Skin.Wave wave = new Skin.Wave(this, col(R.color.accent));
+        live(() -> wave(wave, a));
+        wave(wave, a);
+        foot.addView(wave, lp(MATCH, WRAP, 0, 2, 0, 2, 2));
+        foot.addView(live, MATCH, WRAP);
+        foot.addView(acts, MATCH, WRAP);
         if (a.hasUpdate(this)) {
             TextView size = text(change(a), 13, R.color.muted, true);
             size.setGravity(Gravity.CENTER);
@@ -238,6 +254,15 @@ public final class DetailActivity extends BaseActivity {
             reviews(box, a);
         }
         similar(a);
+    }
+
+    /** Lehrati line sirf download ke waqt; ruka ho to lehar thami rehti hai. */
+    static void wave(Skin.Wave w, App a) {
+        int s = Installer.state(a.pkg);
+        Installer.Job j = Installer.job(a.pkg);
+        boolean on = j != null && s != Installer.IDLE && s != Installer.INSTALLING;
+        w.setVisibility(on ? View.VISIBLE : View.GONE);
+        if (on) w.set(j.percent() / 100f, s >= 0 && s <= 100);
     }
 
     /** Upar daayein: save aur share. */
@@ -528,12 +553,19 @@ public final class DetailActivity extends BaseActivity {
 
     private void fact(LinearLayout r, String value, String label) {
         LinearLayout c = column();
-        TextView v = oneLine(text(value, 15, R.color.ink, true)), l = text(label, 12, R.color.muted, false);
+        int tone = new int[] {0, 4, 5, 1}[r.getChildCount() % 4];
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(getColor(TINT[tone]));
+        g.setCornerRadius(dp(18));
+        c.setBackground(g);
+        c.setPadding(dp(4), dp(11), dp(4), dp(11));
+        TextView v = oneLine(text(value, 16, R.color.ink, true)), l = oneLine(text(label, 12, R.color.ink, false));
+        v.setTextColor(ActionButton.blend(getColor(INK[tone]), col(R.color.ink), .3f));
         v.setGravity(Gravity.CENTER);
         l.setGravity(Gravity.CENTER);
         c.addView(v, MATCH, WRAP);
         c.addView(l, MATCH, WRAP);
-        r.addView(c, new LinearLayout.LayoutParams(0, WRAP, 1));
+        r.addView(c, lp(0, WRAP, 1, 4, 0, 4, 0));
     }
 
     private void section(String title, String s) {

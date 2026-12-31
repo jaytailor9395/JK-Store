@@ -8,19 +8,15 @@ import patch
 
 CODE = int(re.search(r"versionCode (\d+)", open("app/build.gradle").read()).group(1))
 if "again" in sys.argv:
-    time.sleep(60)
-    adb("wait-for-device")
     adb("uninstall", PKG)
 if not os.path.exists("/tmp/debug.p12"):  # test APK jis key se bani, patch bhi usi se
     home_ = os.path.expanduser("~")
     where = next(p for p in (f"{os.environ.get('ANDROID_USER_HOME', '')}/debug.keystore", f"{os.environ.get('XDG_CONFIG_HOME', home_ + '/.config')}/.android/debug.keystore", f"{home_}/.android/debug.keystore") if os.path.exists(p))
     subprocess.run(["keytool", "-importkeystore", "-srckeystore", where, "-srcstorepass", "android",
                     "-destkeystore", "/tmp/debug.p12", "-deststoretype", "PKCS12", "-deststorepass", "android"], check=True)
-print(adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk").stdout.decode())
-adb("logcat", "-c")
-adb("logcat", "-b", "crash", "-c")
-sh("svc wifi enable; cmd wifi connect-network AndroidWifi open")
-time.sleep(15)
+fresh()
+for k in ("mood", "z_story", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon"):
+    setp("boolean", k, None)
 
 FULL = {"words": {"Settings": ["Pasand", "Choices", "", ""], "Naam, aasman aur aaj ka inaam": ["Patch wala lakhan", "", "", ""]},
         "colors": {"accent": ["#0E6E78", "#6CD0DB"]}, "normal": {"z_mood": True, "z_pack": True}, "off": ["z_check", "z_pack"],
@@ -54,11 +50,7 @@ def expect(n, why):
 
 
 start()
-tap_text("Continue") or bad.append("Continue nahi mila")
 time.sleep(4)
-tap_text("Allow")
-time.sleep(3)
-popup()
 want("Settings", "patch se pehle")
 shot("01-pehle")
 sh(f"am force-stop {PKG}")
@@ -112,12 +104,12 @@ alive()
 
 give(3, FULL)
 expect(3, "teesra patch")
+setp("int", "test_crash", 2)
 for i in range(2):  # khulte hi crash, do baar
     sh(f"am force-stop {PKG}")
     sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
-    time.sleep(7)
-    print(sh(f"am crash {PKG}"))
-    time.sleep(4)
+    time.sleep(9)
+    expect(3 if i == 0 else 0, f"crash {i + 1} ke baad")
 print(pref("jk")[-600:])
 expect(0, "2 crash ke baad patch hata")
 adb("logcat", "-b", "crash", "-c")

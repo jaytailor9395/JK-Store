@@ -173,6 +173,7 @@ public final class UpdateJob extends JobService {
             }
         }
         whenWifi(this, apps, 0);
+        Catalog.UI.post(() -> Compat.faceSet(getApplicationContext()));
     }
 
     /** Ek version ki khabar sirf ek baar. */
