@@ -4,6 +4,7 @@ class_name Social extends Node
 # A name goes on the open world list only when the player asks for it.
 signal changed
 var m; var mq:Mqtt; var rest:=0.0; var dirty:={}; var push_t:=0.0; var up_t:=0.0; var top_d:={}; var top_at:=-9999.0; var top_busy:=false; var th:Thread; var other:=[]
+var top_t:="jkvb1/top/"
 const A32="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 const START={"fc":"","fr":{},"req":[],"in":[],"out":{},"seen":[],"unread":0,"clan":{},"cm":{},"ct":{},"cread":0,"mute":[],"top":false,"topclan":true,"last":0,"say":[],"cgot":[]}
 const CHEST=[[800,60],[2500,120],[6000,250]] # clan XP in one week -> coins for each member who played
@@ -67,6 +68,7 @@ func sub_all():
 func wipe(t:String): if mq: mq.pub(t,PackedByteArray(),-1,true)
 func _ready():
 	if OS.has_environment("MQ"): Mqtt.HOSTS=[OS.get_environment("MQ")]
+	elif OS.has_feature("emu") or OS.has_feature("editor"): top_t="jkvb1/trial/" # test runs never reach the real world list
 	var s=S(); var t=Phone.mailed() # what the background check has already announced
 	for i in t.split(",",false): if not i in s.say: s.say.append(i)
 	while s.say.size()>300: s.say.pop_front()
@@ -94,8 +96,8 @@ func push():
 		if c.has("info"): mq.pub(t+"/i/0",lock(c.c,c.info),-1,true)
 		if s.ct.has(Cfg.d.uid): mq.pub(t+"/t/"+Cfg.d.uid,lock(c.c,{"u":Cfg.d.uid,"n":cut(nm(),14),"m":s.ct[Cfg.d.uid].m}),-1,true)
 	if d.has("top"):
-		if s.top: mq.pub("jkvb1/top/"+Cfg.d.uid,letter({}),-1,true)
-		elif int(s.last)>0: mq.pub("jkvb1/top/"+Cfg.d.uid,letter({"del":true}),-1,true)
+		if s.top: mq.pub(top_t+Cfg.d.uid,letter({}),-1,true)
+		elif int(s.last)>0: mq.pub(top_t+Cfg.d.uid,letter({"del":true}),-1,true)
 		if s.top: s.last=now()
 	Cfg.save()
 func letter(x:Dictionary)->PackedByteArray:
