@@ -12,5 +12,6 @@ adb shell am force-stop $P; adb uninstall $P; adb shell wm size 432x960; adb she
 adb uninstall $P; sleep 20; adb install jkvb_x86.apk; go "6 screen size settled"
 sleep 10; adb shell settings put system font_scale 1.3; sleep 6; echo "7 bigger letters while open: $(adb shell pidof $P || echo CLOSED)" | tee -a $O
 adb shell cmd uimode night yes; sleep 6; echo "8 dark mode while open: $(adb shell pidof $P || echo CLOSED)" | tee -a $O
+adb shell am force-stop $P; adb shell am start -n $P/com.godot.game.GodotAppLauncher > /dev/null; sleep 2; adb shell "settings put secure theme_customization_overlay_packages '{\"android.theme.customization.system_palette\":\"FF5722\",\"android.theme.customization.accent_color\":\"FF5722\",\"android.theme.customization.color_source\":\"preset\"}'"; sleep 22; echo "9 theme colour changed two seconds after the start: $(adb shell pidof $P || echo CLOSED)" | tee -a $O; adb exec-out screencap -p > emu/02.png
 adb shell settings put system font_scale 1.0; adb exec-out screencap -p > emu/01.png
-grep -a "GodotActivity\|ActivityTaskManager\|relaunch\|onfig.*hang" emu/full.txt | cut -c1-700 > emu/log.txt; rm -f emu/full.txt; cat $O
+grep -a "JKLIFE\|GodotActivity\|ActivityTaskManager\|relaunch\|onfig.*hang" emu/full.txt | cut -c1-700 > emu/log.txt; rm -f emu/full.txt; cat $O

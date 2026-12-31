@@ -3,7 +3,7 @@ import android.content.*; import android.database.*; import android.net.*; impor
 /** Hands one shared picture to the app the player picked. Only the share folder, only for reading. */
 public class Files extends ContentProvider {
   File f(Uri u) throws FileNotFoundException { String n=new File(u.getLastPathSegment()).getName(); File x=new File(new File(getContext().getFilesDir(),"share"),n); if(!x.isFile()) throw new FileNotFoundException(n); return x; }
-  public boolean onCreate(){ return true; }
+  public boolean onCreate(){ Life.watch(getContext()); return true; }
   public String getType(Uri u){ String s=""+u; return s.endsWith(".mp4")?"video/mp4":s.endsWith(".gif")?"image/gif":s.endsWith(".png")?"image/png":"application/octet-stream"; }
   public ParcelFileDescriptor openFile(Uri u,String m) throws FileNotFoundException { return ParcelFileDescriptor.open(f(u),0x10000000); }
   public Cursor query(Uri u,String[] p,String s,String[] a,String o){
