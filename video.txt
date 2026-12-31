@@ -1,0 +1,8 @@
+== match
+stream|codec_name=h264|width=1600|height=720|duration=171.619044|nb_frames=454
+stream|codec_name=aac|duration=171.154286|nb_frames=7371
+[Parsed_volumedetect_0 @ 0x7ffb34002000] mean_volume: -22.1 dB
+[Parsed_volumedetect_0 @ 0x7ffb34002000] max_volume: 0.0 dB
+== reel
+== self
+stream|codec_name=h264|width=1280|height=720|duration=0.533333|nb_frames=16

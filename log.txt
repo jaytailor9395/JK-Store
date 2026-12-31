@@ -1,0 +1,70 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-31 20:08:31.274 D/GodotActivity( 5393): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 20:08:31.278 D/GodotActivity( 5393): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 20:08:31.292 V/GodotActivity( 5393): Creating new Godot fragment instance.
+12-31 20:08:31.325 V/Godot   ( 5393): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 20:08:31.325 V/Godot   ( 5393): Initializing Godot plugin registry
+12-31 20:08:31.392 V/Godot   ( 5393): Godot native layer initialization completed: true
+12-31 20:08:31.541 V/Godot   ( 5393): Godot native layer setup completed
+12-31 20:08:31.544 V/Godot   ( 5393): OnInitRenderView: GodotFragment{d18ea1a} (182a17b8-3560-49bd-a825-df220a00f0f7 id=0x7f070033)
+12-31 20:08:31.557 D/Godot   ( 5393): Render view should be transparent: false
+12-31 20:08:31.557 D/Godot   ( 5393): usesVulkan(): false
+12-31 20:08:31.557 D/Godot   ( 5393): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 20:08:31.557 D/Godot   ( 5393): 			renderer: gl_compatibility (ProjectSettings)
+12-31 20:08:31.591 V/Godot   ( 5393): OnStart: GodotFragment{d18ea1a} (182a17b8-3560-49bd-a825-df220a00f0f7 id=0x7f070033)
+12-31 20:08:31.601 V/Godot   ( 5393): OnResume: GodotFragment{d18ea1a} (182a17b8-3560-49bd-a825-df220a00f0f7 id=0x7f070033)
+12-31 20:08:32.524 I/godot   ( 5393): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 20:08:33.948 I/godot   ( 5393): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-31 20:08:33.979 I/godot   ( 5393): 
+12-31 20:08:34.729 V/Godot   ( 5393): OnGodotSetupCompleted
+12-31 20:08:34.737 V/Godot   ( 5393): OnGodotMainLoopStarted
+12-31 20:08:35.300 I/godot   ( 5393): JKPATCH no patch for this version
+12-31 20:08:41.680 I/godot   ( 5393): screen load
+12-31 20:09:14.211 E/godot   ( 5393): WARNING: Failed to load cached shader, recompiling.
+12-31 20:09:14.211 E/godot   ( 5393):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-31 20:09:17.239 I/godot   ( 5393): screen home
+12-31 20:09:22.789 I/godot   ( 5393): TOUR HOME helper=true can hd 1 full 1 2k 0 4k 0
+12-31 20:09:38.048 I/godot   ( 5393): TOUR self ok drawn e02020,2040e0,20c040,e0e0e0 file 21be42,dedfde,de1c21,213cde 1280x720 by OMX.google.h264.encoder
+12-31 20:09:38.496 I/godot   ( 5393): TOUR self again ok drawn e02020,2040e0,20c040,e0e0e0 file 21be42,dedfde,de1c21,213cde 1280x720 by OMX.google.h264.encoder
+12-31 20:09:56.593 I/godot   ( 5393): REC self ok drawn e02020,2040e0,20c040,e0e0e0 file 21be42,dedfde,de1c21,213cde 1280x720 by OMX.google.h264.encoder
+12-31 20:09:56.630 I/godot   ( 5393): REC open (1600, 720) ok
+12-31 20:09:58.948 I/godot   ( 5393): screen match
+12-31 20:10:05.919 I/godot   ( 5393): TOUR SHOT open
+12-31 20:10:11.597 I/godot   ( 5393): TOUR SHOT gate
+12-31 20:10:32.704 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 20:10:38.476 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 20:10:43.776 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 20:10:49.511 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 20:10:54.830 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 20:11:00.718 I/godot   ( 5393): fps 7.6 scale 0.30 score [0, 0] phase 1
+12-31 20:11:06.437 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 2
+12-31 20:11:12.136 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 2
+12-31 20:11:17.385 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 3
+12-31 20:11:23.066 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 3
+12-31 20:11:26.607 I/godot   ( 5393): TOUR SHOT play
+12-31 20:11:30.579 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 20:11:36.617 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 20:11:42.618 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 20:11:43.450 I/godot   ( 5393): TOUR SHOT photo
+12-31 20:11:48.961 I/godot   ( 5393): fps 7.4 scale 0.30 score [0, 0] phase 4
+12-31 20:11:54.723 I/godot   ( 5393): fps 7.6 scale 0.30 score [0, 0] phase 4
+12-31 20:12:00.758 I/godot   ( 5393): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 20:12:00.889 I/godot   ( 5393): TOUR rec run frames 320 fps 2.0
+12-31 20:12:08.463 I/godot   ( 5393): fps 7.5 scale 0.30 score [7, 2] phase 6
+12-31 20:12:14.588 I/godot   ( 5393): fps 7.5 scale 0.30 score [7, 2] phase 6
+12-31 20:12:20.133 I/godot   ( 5393): fps 7.5 scale 0.30 score [7, 2] phase 6
+12-31 20:12:25.224 I/godot   ( 5393): fps 7.5 scale 0.30 score [7, 2] phase 6
+12-31 20:12:30.089 I/godot   ( 5393): fps 7.5 scale 0.30 score [7, 2] phase 6
+12-31 20:12:30.869 I/godot   ( 5393): screen result
+12-31 20:12:34.999 I/godot   ( 5393): TOUR SHOT result
+12-31 20:12:45.355 I/godot   ( 5393): TOUR SHOT end
+12-31 20:12:49.998 I/godot   ( 5393): REC close ok 454 seen 0d1e23,0d2026,192a30 frames 454 seconds 171 (1600, 720) 
+12-31 20:12:50.038 I/godot   ( 5393): REC gallery true
+12-31 20:12:54.685 I/godot   ( 5393): TOUR match film 10880444 bytes
+12-31 20:12:54.687 I/godot   ( 5393): TOUR clips 1
+12-31 20:12:54.749 I/godot   ( 5393): REC film open 1280x720 ok
+12-31 20:12:58.750 I/godot   ( 5393): screen gif
+12-31 20:13:00.132 I/godot   ( 5393): REC film java.lang.IllegalStateException
+12-31 20:13:01.575 I/godot   ( 5393): REC film java.lang.IllegalStateException
