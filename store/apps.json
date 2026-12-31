@@ -723,7 +723,7 @@
   },
   {
    "package": "com.jk.store",
-   "name": "JK Store",
+   "label": "JK Store",
    "versionCode": 9,
    "versionName": "1.0.8",
    "minSdk": 24,
@@ -743,7 +743,7 @@
    ],
    "size": 588332,
    "sha256": "86aadeb1c5ed042f57a64964869bbdea0710ae0b7040a388a306ec32a7e415a2",
-   "label": "JK Store",
+   "name": "JK Store",
    "assetId": 979266638,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.8/JK-Store.apk",
    "updated": "2026-12-31T17:16:20Z",
@@ -1010,6 +1010,89 @@
     "store/com.jk.store/screenshots/9.jpg?v=071a5158"
    ],
    "deltaKey": "d4f77b317d60-86aadeb1c5ed",
+   "patches": []
+  },
+  {
+   "package": "com.jk.volleyball",
+   "name": "JK Volleyball",
+   "versionCode": 70,
+   "versionName": "0.7.0",
+   "minSdk": 24,
+   "abis": [
+    "arm64-v8a"
+   ],
+   "permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.ACCESS_WIFI_STATE",
+    "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+    "android.permission.INTERNET",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.VIBRATE"
+   ],
+   "size": 142559479,
+   "sha256": "62b4978c5e465db02de9bf57b785137608fb822a68e5a96ab0ee44ce70cd9fad",
+   "label": "JK Volleyball",
+   "assetId": 979275118,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-0.7.0/JK-Volleyball.apk",
+   "updated": "2026-12-31T17:18:14Z",
+   "whatsNew": "- Dust flies, feet leave prints, players sweat. The hand stings after a smash, the knees after a dive\n- Water, glucose and bananas now and then. In a time-out you choose what the team gets\n- A film of the whole match: opening, gate, play and result, with the JK Store name. HD to 4K, as far as the phone can\n- Camera button: photographer, TV, handheld, from above or by finger. A tree in the way becomes see-through\n- The new gate of Govind Park, parking, cars, rickshaw, bikes and a watchman\n- If the net goes, a Reconnect button. The computer plays for you until you are back\n- Room talk and voices are end-to-end encrypted, with a safety code on both phones, and the host can lock the room\n- New voices: umpire, commentary, coach and 4 different players. All sounds and music of the game are new\n- Sponsors on every screen in a time-out",
+   "downloads": 0,
+   "history": [
+    {
+     "package": "com.jk.volleyball",
+     "label": "JK Volleyball",
+     "whatsNew": "- Dust flies, feet leave prints, players sweat. The hand stings after a smash, the knees after a dive\n- Water, glucose and bananas now and then. In a time-out you choose what the team gets\n- A film of the whole match: opening, gate, play and result, with the JK Store name. HD to 4K, as far as the phone can\n- Camera button: photographer, TV, handheld, from above or by finger. A tree in the way becomes see-through\n- The new gate of Govind Park, parking, cars, rickshaw, bikes and a watchman\n- If the net goes, a Reconnect button. The computer plays for you until you are back\n- Room talk and voices are end-to-end encrypted, with a safety code on both phones, and the host can lock the room\n- New voices: umpire, commentary, coach and 4 different players. All sounds and music of the game are new\n- Sponsors on every screen in a time-out",
+     "updated": "2026-12-31T17:18:14Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-0.7.0/JK-Volleyball.apk",
+     "assetId": 979275118,
+     "versionCode": 70,
+     "versionName": "0.7.0",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.ACCESS_WIFI_STATE",
+      "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+      "android.permission.INTERNET",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.VIBRATE"
+     ],
+     "size": 142559479,
+     "sha256": "62b4978c5e465db02de9bf57b785137608fb822a68e5a96ab0ee44ce70cd9fad"
+    }
+   ],
+   "developer": "JK",
+   "category": "Games",
+   "summary": "6 against 6 volleyball in the common plot of Govind Park, Utran",
+   "description": "Real volleyball in the common plot of Govind Park society, Utran, Surat. Walk in through the gate, the crowd is already waiting.\n\n6 against 6 with the real rules: rotation, three touches, blocks, digs, time-outs, substitutions and video review with a line camera. You play one player or the whole team. Serve, receive, set, smash, roll shot, block and dive, with your timing deciding how good the hit is.\n\nThe umpire calls every point and a local commentator talks through the match. Choose how they speak: plain Gujarati, Surati, Kathiyawadi, Adivasi, Hindi or English. The Gujarati ways of speaking were written for this game with respect; tell us if a word should be better.\n\nIt feels like a real local final: cameramen and photographers round the court, a big screen, many cameras in a replay, a doctor when somebody is hurt, and team-mates who scold, tap and then make up. That part can be switched off.\n\nThe ground feels real too: dust and footprints, sweat, a stinging hand after a hard smash, and somebody running in with water, glucose or a banana.\n\nThe 14 players of Govind Park, each with their own number and strengths. Choose your six, or play Govind Park against Govind Park.\n\n12 ways to play: a normal match, a new challenge every day, 2 against 2, a 3 minute race, your own rules, the society cup and league, and practice. A tutorial teaches everything step by step.\n\nWith friends: open a room on the same WiFi or over the internet, one phone is one player. Send the room link on WhatsApp. What you say in a room is end-to-end encrypted. If somebody's internet goes, the computer plays in his place until he is back. Make a clan with a code, chat, collect a weekly chest together, and put your nickname on the world list if you want.\n\nFilm the whole match from the opening to the result, in HD up to 4K if your phone can, or make a video of your best rallies for WhatsApp or Instagram, share the result, photos and GIFs. The best rallies of every match are kept for you.\n\nDay, evening and night follow India's time, with rain, fog and wind like the sky over Surat, and the festivals of 2027 on the ground from Uttarayan to Diwali.\n\nLevels, ranks, trophies, more than 60 designs and celebrations. Everything opens by playing: no real money and no login. Sponsors' boards, flags and banners are part of the ground; an ad never stops a match and nothing about you goes to a sponsor.\n\nGujarati, Hindi and English. Matches against the computer play without internet. It is a big game, over 100 MB, so use WiFi for the first install.",
+   "tags": [
+    "friends",
+    "solo",
+    "quick",
+    "offline"
+   ],
+   "icon": "store/com.jk.volleyball/icon.png?v=e21b84c8",
+   "video": "store/com.jk.volleyball/trailer.mp4?v=fd0a24ed",
+   "screenshots": [
+    "store/com.jk.volleyball/screenshots/01.jpg?v=b2fe11d8",
+    "store/com.jk.volleyball/screenshots/02.jpg?v=d8b61a6b",
+    "store/com.jk.volleyball/screenshots/03.jpg?v=d9b5283c",
+    "store/com.jk.volleyball/screenshots/04.jpg?v=29a32771",
+    "store/com.jk.volleyball/screenshots/05.jpg?v=977888cb",
+    "store/com.jk.volleyball/screenshots/06.jpg?v=bd441224",
+    "store/com.jk.volleyball/screenshots/07.jpg?v=9e08db2a",
+    "store/com.jk.volleyball/screenshots/08.jpg?v=3c453c3f",
+    "store/com.jk.volleyball/screenshots/09.jpg?v=d4ac46f9",
+    "store/com.jk.volleyball/screenshots/10.jpg?v=17e2f728"
+   ],
    "patches": []
   }
  ],
