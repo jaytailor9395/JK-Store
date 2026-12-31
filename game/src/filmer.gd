@@ -57,7 +57,7 @@ func shoot(): # after every drawn picture
 	if k<=last: return
 	last=k; n+=1
 	if fake: return
-	var h=tex(m.get_viewport()); var r=str(R().frame(h,1.0,us))
+	var h=tex(m.get_viewport()); var r=str(R().frame(h,-1.0,us))
 	if r!="ok" and err=="": err=r; print("REC frame ",r)
 func _process(dt:float):
 	if st=="open":
@@ -109,7 +109,7 @@ func film(L:Array,tall:bool,back:Callable)->bool:
 		if fake:
 			if fn in [30,48,90,150,240]: vp.get_texture().get_image().save_png("user://share/f%d_%d.png"%[H,fn])
 			return true
-		var r=str(R().frame(tex(vp),1.0,int((fn-1)*1000000.0/30.0))); if r!="ok": print("REC film ",r)
+		var r=str(R().frame(tex(vp),-1.0,int((fn-1)*1000000.0/30.0))); if r!="ok": print("REC film ",r)
 		return r=="ok"
 	var sp=load("res://src/spl.gd").new(); sp.set_process(false); ui.add_child(sp); sp.ln=["JK Volleyball","%s  vs  %s"%[m.hud.na,m.hud.nb]]; sp.k=.4; sp.goal=1.0
 	for ci in L.size():
