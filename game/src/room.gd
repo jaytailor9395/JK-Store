@@ -272,7 +272,9 @@ func apply(d:Dictionary):
 	if k!=last_plan: last_plan=k; s.me.clear()
 	if d.has("st"): for i in 12: s.pl[i].stats=d.st[i]
 # ---------- voices
-func mic(on:bool): vc.talk(on)
+func mic(on:bool):
+	vc.talk(on)
+	if on and not vc.on: m.pg.note(T("માઈક ની પરવાનગી આપો, પછી ફરી અડો","माइक की इजाज़त दो, फिर दोबारा छुओ")); if hud and is_instance_valid(hud): hud.mic=false
 func on_voice(b:PackedByteArray):
 	if ln==null: return
 	if host: relay_voice("me",b)

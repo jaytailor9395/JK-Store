@@ -7,7 +7,7 @@ func _ready():
 	ui=CanvasLayer.new(); ui.layer=5; add_child(ui); sfx=Sfx.new(); add_child(sfx); sfx.on=Cfg.d.snd
 	Prog.P(); my_seed(); pg=Pages.new(); pg.m=self; add_child(pg); media=Media.new(); media.m=self; add_child(media)
 	splash(); await get_tree().create_timer(.4).timeout; first_scale()
-	world=World.new(hour(),quality()); add_child(world); await get_tree().process_frame; court=Court.new(); add_child(court); court.build(); build_gate(); await get_tree().process_frame; sfx.attach(world); Style.apply(court,world); showcase(); get_weather(); await get_tree().create_timer(.6).timeout; home()
+	world=World.new(hour(),quality()); add_child(world); await get_tree().process_frame; court=Court.new(); add_child(court); court.build(); build_gate(); await get_tree().process_frame; sfx.attach(world); Style.apply(court,world); showcase(); get_weather(); get_week(); await get_tree().create_timer(.6).timeout; home()
 	if OS.has_feature("emu"): var tr=Tour.new(); tr.m=self; add_child(tr); tr.go()
 func quality()->int:
 	if OS.has_feature("emu"): return 0
@@ -36,6 +36,13 @@ func get_weather(): # what the sky over Surat is doing right now, free and witho
 		var c=int(j.current.get("weather_code",0)); var w=float(j.current.get("wind_speed_10m",0)); surat_wx=3 if c in [51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99] else 4 if c in [45,48] else 5 if w>22.0 else 2 if c==3 else 1
 		if state=="home" and int(Cfg.d.time)==0: world.set_weather(surat_wx); sfx.weather(surat_wx))
 	r.request("https://api.open-meteo.com/v1/forecast?latitude=21.23&longitude=72.86&current=weather_code,wind_speed_10m")
+var week:={}
+func get_week(): # match of the week, chosen by the store's owner in one small file on GitHub
+	if OS.has_feature("emu"): return
+	var r=HTTPRequest.new(); r.timeout=8.0; add_child(r); r.request_completed.connect(func(res,code,_h,body):
+		r.queue_free(); var j=JSON.parse_string(body.get_string_from_utf8()) if res==0 and code==200 else null
+		if j is Dictionary and j.get("on",false): week=j)
+	r.request("https://raw.githubusercontent.com/jaytailor9395/JK-Store/main/store/com.jk.volleyball/week.json")
 static func http_time(x:String)->float: # "Thu, 31 Dec 2026 10:20:30 GMT"
 	var p=x.split(" "); if p.size()<5: return 0.0
 	var mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].find(p[2])+1; return float(Time.get_unix_time_from_datetime_string("%s-%02d-%02dT%s"%[p[3],mo,int(p[1]),p[4]]))

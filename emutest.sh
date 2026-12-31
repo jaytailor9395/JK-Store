@@ -9,6 +9,7 @@ adb install -r jkvb_x86.apk | tee emu/install.txt
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS; adb shell pm grant $P android.permission.RECORD_AUDIO
 adb logcat -G 16M; adb logcat -c; adb logcat -v time godot:V Godot:V GodotActivity:V AndroidRuntime:E DEBUG:F libc:F ActivityTaskManager:W '*:S' > emu/log.txt &
 adb shell am start -W -n $P/com.godot.game.GodotAppLauncher | tee emu/start.txt || true
+sleep 12; adb shell pidof $P || { echo died >> emu/start.txt; sleep 15; adb shell am start -W -n $P/com.godot.game.GodotAppLauncher; }
 shot(){ adb exec-out screencap -p > emu/$1.png; }
 G=0
 for i in $(seq 1 75); do

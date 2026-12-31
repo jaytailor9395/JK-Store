@@ -339,7 +339,9 @@ func stats(tab:=-1):
 			for k in REC: var x=PanelContainer.new(); x.add_theme_stylebox_override("panel",UI.sb(Color(1,1,1,.08),14,18)); x.size_flags_horizontal=Control.SIZE_EXPAND_FILL; var y=VBoxContainer.new(); x.add_child(y); text(y,pr(REC,k),20,Color(1,1,1,.7),0,false); text(y,(str(snappedf(float(d.rec[k]),1)).trim_suffix(".0")+REC[k][2]) if d.rec.has(k) else "-",32,UI.AMB,0,false); g.add_child(x)
 			var L=d.life; text(b,T("અત્યાર સુધી: %d મેચ, %d જીત, %d સ્મેશ, %d બ્લોક, %d એસ, %d બચાવ","अब तक: %d मैच, %d जीत, %d स्मैश, %d ब्लॉक, %d एस, %d बचाव")%[int(L.get("play",0)),int(L.get("win",0)),int(L.get("kill",0)),int(L.get("block",0)),int(L.get("ace",0)),int(L.get("dig",0))],22,UI.WHITE,1)
 		1:
-			var b=scroll(v)
+			var b=scroll(v); var W=m.week
+			if not W.is_empty(): b.add_child(card(T("અઠવાડિયા ની મેચ: ","हफ़्ते का मैच: ")+str(W.get("a",""))+"  vs  "+str(W.get("b","")),"%s   %s   %s"%[W.get("s",""),W.get("hero",""),W.get("gu" if Txt.lang=="gu" else "hi","")],"star",func(): pass,88,T("JK Store","JK Store"),Color(UI.AMB,.25)))
+			if Cfg.d.hist.size(): var q0=Cfg.d.hist[0]; b.add_child(UI.btn(T("છેલ્લી મેચ 'અઠવાડિયા ની મેચ' માટે મોકલો","आख़िरी मैच 'हफ़्ते का मैच' के लिए भेजो"),func(): m.sfx.click(); Phone.whatsapp("JK Volleyball, match of the week: %s vs %s, %s, hero %s, %s"%[q0.a,q0.b," ".join(q0.s.map(func(k): return "%d-%d"%[int(k[0]),int(k[1])])),q0.hero,q0.d]),19,Color(1,1,1,.10)))
 			if Cfg.d.hist.is_empty(): text(b,T("હજી કોઈ મેચ નથી","अभी कोई मैच नहीं"),24,Color(1,1,1,.6),1)
 			for q in Cfg.d.hist:
 				var ss="  ".join(q.s.map(func(k): return "%d-%d"%[int(k[0]),int(k[1])])); var x=PanelContainer.new(); x.add_theme_stylebox_override("panel",UI.sb(Color(.10,.45,.36,.55) if q.w else Color(UI.RED,.35),12,16)); var h=HBoxContainer.new(); h.add_theme_constant_override("separation",18); x.add_child(h); b.add_child(x); var a=text(h,"%s  %s"%[q.d,q.t],19,Color(1,1,1,.7),0,false); a.custom_minimum_size=Vector2(120,0); var c=text(h,"%s  vs  %s"%[q.a,q.b],22,UI.WHITE,0,false); c.size_flags_horizontal=Control.SIZE_EXPAND_FILL; text(h,ss,23,UI.AMB,0,false); text(h,str(q.hero),19,Color(1,1,1,.7),0,false)
