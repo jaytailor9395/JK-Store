@@ -441,7 +441,8 @@ func lobby():
 	var g=HBoxContainer.new(); g.alignment=BoxContainer.ALIGNMENT_CENTER; g.add_theme_constant_override("separation",14); v.add_child(g); g.add_child(UI.btn(T("મારો ખેલાડી: ","मेरा खिलाड़ी: ")+GD.HOME[int(R.M[R.me_c].p) if R.M.has(R.me_c) else 0][0],func(): m.sfx.click(); pick_me(),23,Color(1,1,1,.12)))
 	if R.host: var s=UI.btn(Txt.t("start"),func(): m.sfx.click(); R.launch(),30,UI.RED); s.custom_minimum_size=Vector2(330,64); g.add_child(s)
 	else: text(g,T("હોસ્ટ શરૂ કરે એની રાહ જુઓ","होस्ट शुरू करे उसका इंतज़ार करो"),23,UI.AMB,0,false)
-func invite(c:String)->String: return T("ગોવિંદ પાર્ક માં વોલીબોલ રમવા આવો! રૂમ કોડ: %s\nJK Volleyball ખોલો, રૂમ માં જાઓ, 'પેસ્ટ' દબાવો.","गोविंद पार्क में वॉलीबॉल खेलने आओ! रूम कोड: %s\nJK Volleyball खोलो, रूम में जाओ, 'पेस्ट' दबाओ।")%c
+func invite(c:String)->String: return T("ગોવિંદ પાર્ક માં વોલીબોલ રમવા આવો! રૂમ કોડ: %s\nઆ લિંક પર અડો એટલે રૂમ ખૂલશે:\n%s?r=%s","गोविंद पार्क में वॉलीबॉल खेलने आओ! रूम कोड: %s\nइस लिंक को छुओ तो रूम खुलेगा:\n%s?r=%s&l=hi")%[c,INVITE,c]
+const INVITE="https://jaytailor9395.github.io/vb/"
 func pick_me():
 	var R=m.room; var v=m.card(T("મારો ખેલાડી","मेरा खिलाड़ी"),lobby); var g=grid(scroll(v),4)
 	for i in 14: var fr=R.free_p(i,R.me_c); g.add_child(card(GD.HOME[i][0],"%s  %s"%[GD.HOME[i][1],Txt.t("r_"+GD.HOME[i][4])] if fr else T("કોઈએ લીધો છે","किसी ने लिया है"),"shirt" if fr else "lock",func(): if fr: R.choose(i); lobby(),92,"",Color(UI.AMB,.3) if i==int(Cfg.d.me) else Color(1,1,1,.09)))
