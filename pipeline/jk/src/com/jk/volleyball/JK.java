@@ -4,6 +4,7 @@ import android.app.*; import android.content.*; import android.net.*; import and
 public class JK {
   static SharedPreferences sp(Context c){ return c.getSharedPreferences("jk",0); }
   static void copy(InputStream i, OutputStream o) throws IOException { byte[] b=new byte[65536]; int n; while((n=i.read(b))>0) o.write(b,0,n); i.close(); o.close(); }
+  static int rid(Context c,String n,String t){ int i=c.getResources().getIdentifier(n,t,c.getPackageName()); return i!=0?i:c.getResources().getIdentifier(n,t,"com.godot.game"); } // the resource table keeps the engine's own package name
   static Uri uri(Context c,String path){ return Uri.parse("content://"+c.getPackageName()+".files/"+Uri.encode(new File(path).getName())); }
   public static String share(Activity a,String path,String mime,String text){
     try{
@@ -49,18 +50,27 @@ public class JK {
   static void show(Context c,int id,String title,String text){
     NotificationManager m=(NotificationManager)c.getSystemService("notification"); Notification.Builder b;
     if(Build.VERSION.SDK_INT>=26){ m.createNotificationChannel(new NotificationChannel("jk","JK Volleyball",3)); b=new Notification.Builder(c,"jk"); } else b=new Notification.Builder(c);
-    Intent o=c.getPackageManager().getLaunchIntentForPackage(c.getPackageName()); b.setSmallIcon(c.getResources().getIdentifier("jk_ball","drawable",c.getPackageName())).setContentTitle(title).setContentText(text).setAutoCancel(true).setContentIntent(PendingIntent.getActivity(c,id,o,0x08000000|0x04000000)); m.notify(id,b.build());
+    Intent o=c.getPackageManager().getLaunchIntentForPackage(c.getPackageName()); b.setSmallIcon(rid(c,"jk_ball","drawable")).setContentTitle(title).setContentText(text).setAutoCancel(true).setContentIntent(PendingIntent.getActivity(c,id,o,0x08000000|0x04000000)); m.notify(id,b.build());
   }
   // ---------- home-screen widget
   public static void widget(Activity a,String json){
     try{ sp(a).edit().putString("w",json).commit(); draw(a); }catch(Throwable t){}
   }
-  static void draw(Context c){
-    AppWidgetManager m=AppWidgetManager.getInstance(c); int[] ids=m.getAppWidgetIds(new ComponentName(c,Score.class)); if(ids==null||ids.length==0) return;
-    String p=c.getPackageName(); android.content.res.Resources r=c.getResources(); RemoteViews v=new RemoteViews(p,r.getIdentifier("jk_widget","layout",p));
+  static RemoteViews view(Context c){
+    RemoteViews v=new RemoteViews(c.getPackageName(),rid(c,"jk_widget","layout"));
     String[] k={"a","b","s","l","h"}; String[] d={"JK Volleyball","","-","",""};
     try{ JSONObject j=new JSONObject(sp(c).getString("w","{}")); for(int i=0;i<k.length;i++) d[i]=j.optString(k[i],d[i]); }catch(Throwable t){}
-    for(int i=0;i<k.length;i++) v.setTextViewText(r.getIdentifier("jk_"+k[i],"id",p),d[i]);
-    Intent o=c.getPackageManager().getLaunchIntentForPackage(p); v.setOnClickPendingIntent(r.getIdentifier("jk_root","id",p),PendingIntent.getActivity(c,77,o,0x08000000|0x04000000)); m.updateAppWidget(ids,v);
+    for(int i=0;i<k.length;i++) v.setTextViewText(rid(c,"jk_"+k[i],"id"),d[i]);
+    Intent o=c.getPackageManager().getLaunchIntentForPackage(c.getPackageName()); v.setOnClickPendingIntent(rid(c,"jk_root","id"),PendingIntent.getActivity(c,77,o,0x08000000|0x04000000)); return v;
   }
+  static void draw(Context c){
+    AppWidgetManager m=AppWidgetManager.getInstance(c); int[] ids=m.getAppWidgetIds(new ComponentName(c,Score.class)); if(ids==null||ids.length==0) return;
+    m.updateAppWidget(ids,view(c));
+  }
+  static String pr="";
+  /** test build only: puts the widget on top of the game so a screenshot shows it, and reports any error */
+  public static void probe(final Activity a){
+    a.runOnUiThread(new Runnable(){ public void run(){ try{ android.view.View w=view(a).apply(a,null); a.addContentView(w,new android.widget.FrameLayout.LayoutParams(600,190)); pr="widget ok"; }catch(Throwable t){ pr="widget "+t; } try{ show(a,9,"JK Volleyball","probe"); pr+=" note ok"; }catch(Throwable t){ pr+=" note "+t; } } });
+  }
+  public static String probed(){ return pr; }
 }

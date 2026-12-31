@@ -1,7 +1,9 @@
 extends SceneTree
 # Real internet check, no pictures. args: host|guest CODE rtc|relay seconds
 var m; var fr:=0; var a; var st:=0; var t0:=0; var tapw:=-1.0; var ch:=-1.0; var last:=""; var delays:=[]
-func _init(): a=OS.get_cmdline_user_args(); t0=Time.get_ticks_msec()
+func _init():
+	a=OS.get_cmdline_user_args(); t0=Time.get_ticks_msec()
+	if OS.has_environment("MQ"): Mqtt.HOSTS=[OS.get_environment("MQ")]
 func el()->float: return (Time.get_ticks_msec()-t0)/1000.0
 func say(s): print("%s %.1f %s"%[a[0],el(),s])
 func bot():

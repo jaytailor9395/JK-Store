@@ -197,7 +197,7 @@ func on_msg(c:String,d):
 			"po": rtt[c]=Time.get_ticks_msec()-int(d[1])
 			"i":
 				if not playing or not sim or not seats.has(c) or d.size()<4 or not sim.seats.has(seats[c]): return
-				var u=sim.seats[seats[c]]; u.mv=Vector2(clampi(int(d[2]),-100,100),clampi(int(d[3]),-100,100))/100.0; u.mv=u.mv.limit_length(1.0); var x=clampf(sim.t-float(d[1])+.02,0.0,.36); u.lag=x if x>u.lag else lerpf(u.lag,x,.04)
+				var u=sim.seats[seats[c]]; u.mv=Vector2(clampi(int(d[2]),-100,100),clampi(int(d[3]),-100,100))/100.0; u.mv=u.mv.limit_length(1.0); var x=clampf(sim.t-float(d[1])+.02,.05,.36); u.lag=x if x>u.lag else lerpf(u.lag,x,.04)
 			"a":
 				if not playing or not sim or not seats.has(c) or d.size()<4: return
 				if d[1]=="p": watch_fair(c,float(d[2]))

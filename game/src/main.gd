@@ -532,6 +532,7 @@ func result():
 	Cfg.save(); sfx.one(sfx.voice,"v_win" if w else "v_lose",-3); sfx.cr("cheer_big" if w else "cheer_mid",-2)
 	if w: sfx.cr("chant",-6)
 	sfx.music(Cfg.d.mus); result_page(w,best,br)
+	if Cfg.d.note and not Cfg.d.askn: Cfg.d.askn=true; Cfg.save(); Phone.ask_notify() # once, after the first match
 func result_page(w:bool,best:int,br:float):
 	var U=us(); var s=screen(); var sh=ColorRect.new(); sh.color=Color(.02,.05,.07,.45); put(sh,0,0,1,1); var p=UI.panel(); put(p,0,0,1,1,56,14,-56,-14); var v=VBoxContainer.new(); v.add_theme_constant_override("separation",6); p.add_child(v); var top=HBoxContainer.new(); top.alignment=BoxContainer.ALIGNMENT_CENTER; top.add_theme_constant_override("separation",16); v.add_child(top); top.add_child(Style.emb_node(Cfg.d.emb,58)); var l=UI.lab(Txt.t("won" if w else "lost"),44,UI.AMB if w else UI.WHITE,800); top.add_child(l); var ss=""
 	for q in sim.set_scores: ss+="%d-%d   "%[q[0],q[1]]

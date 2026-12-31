@@ -1,6 +1,6 @@
 import os,re
 S='''
-android.app.Activity abstract class extends android.content.Context | public android.content.Intent getIntent()
+android.app.Activity abstract class extends android.content.Context | public android.content.Intent getIntent(); public void runOnUiThread(Runnable a); public void addContentView(android.view.View a,android.view.ViewGroup.LayoutParams b)
 android.app.AlarmManager class | public void set(int a,long b,PendingIntent c); public void setInexactRepeating(int a,long b,long c,PendingIntent d); public void cancel(PendingIntent a)
 android.app.PendingIntent class | public static PendingIntent getBroadcast(android.content.Context a,int b,android.content.Intent c,int d); public static PendingIntent getActivity(android.content.Context a,int b,android.content.Intent c,int d)
 android.app.NotificationManager class | public void createNotificationChannel(NotificationChannel a); public void notify(int a,Notification b)
@@ -24,7 +24,10 @@ android.os.Build class | @public static class VERSION{ public static final int S
 android.os.ParcelFileDescriptor class implements Parcelable | public static ParcelFileDescriptor open(java.io.File a,int b) throws java.io.FileNotFoundException
 android.appwidget.AppWidgetManager class | public static AppWidgetManager getInstance(android.content.Context a); public int[] getAppWidgetIds(android.content.ComponentName a); public void updateAppWidget(int[] a,android.widget.RemoteViews b)
 android.appwidget.AppWidgetProvider class extends android.content.BroadcastReceiver | public void onReceive(android.content.Context a,android.content.Intent b); public void onUpdate(android.content.Context a,AppWidgetManager b,int[] c)
-android.widget.RemoteViews class implements android.os.Parcelable | public RemoteViews(String a,int b); public void setTextViewText(int a,CharSequence b); public void setOnClickPendingIntent(int a,android.app.PendingIntent b)
+android.widget.RemoteViews class implements android.os.Parcelable | public RemoteViews(String a,int b); public void setTextViewText(int a,CharSequence b); public void setOnClickPendingIntent(int a,android.app.PendingIntent b); public android.view.View apply(android.content.Context a,android.view.ViewGroup b)
+android.view.View class | @
+android.view.ViewGroup abstract class extends android.view.View | @public static class LayoutParams{}
+android.widget.FrameLayout class extends android.view.ViewGroup | @public static class LayoutParams extends android.view.ViewGroup.LayoutParams{ public LayoutParams(int a,int b){} }
 android.database.Cursor interface | @
 android.database.MatrixCursor class implements Cursor | public MatrixCursor(String[] a,int b); public void addRow(Object[] a)
 android.provider.Settings class | @

@@ -16,10 +16,12 @@ func _process(_d):
 		if s.t>=i+tapw: m.hud.down.call(); tapw=-1.0
 	elif i<0: tapw=-1.0
 func go():
-	Cfg.d.tut=1; Cfg.d.wx=1; Cfg.d.time=3; Cfg.d.pts=3; Cfg.d.best=0; Cfg.d.lev=0; say("start helper=%s"%str(Phone.ok())); say("ip %s link '%s'"%[Phone.ip(),Phone.link()]); Phone.remind(7,"JK Volleyball","TOUR notice",12.0); await w(3)
+	Cfg.d.tut=1; Cfg.d.wx=1; Cfg.d.time=3; Cfg.d.pts=3; Cfg.d.best=0; Cfg.d.lev=0; say("start helper=%s"%str(Phone.ok())); say("ip %s link '%s'"%[Phone.ip(),Phone.link()]); Phone.remind(7,"JK Volleyball","TOUR notice",12.0); if Phone.ok(): Phone.J().probe(Phone.act()); await w(2); say("probe %s"%str(Phone.J().probed()) if Phone.ok() else "no helper"); await w(2)
 	for q in [["modes",m.pg.modes],["locker",func(): m.pg.locker(1)],["pass",func(): m.pg.jkpass(0)],["settings",func(): m.settings_screen(m.home,2)]]: q[1].call(); say("page "+q[0]); await w(1)
 	on=true; m.start_match({"quick":true}); say("match"); var t=0.0; await w(6); get_viewport().disable_3d=true # this machine draws without a graphics card
-	while m.state!="result" and t<150.0: await w(1); t+=1.0
+	while m.state!="result" and t<150.0:
+		await w(1); t+=1.0
+		if int(t)==15: m.sim.score=[2,1]; m.sim.finish_now()
 	say("result after %d s, state %s, score %s"%[int(t),m.state,str(m.sim.set_scores if m.sim else [])]); await w(2)
 	if m.state=="result":
 		m.media.scorecard(true,0,7.5); await w(6); get_viewport().disable_3d=false; say("card file %s"%FileAccess.file_exists("user://share/score.png")); say("gallery %s"%str(Phone.gallery("user://share/score.png","JK_tour.png","image/png")))
