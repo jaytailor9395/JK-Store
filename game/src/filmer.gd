@@ -30,6 +30,7 @@ func start()->bool:
 		if r!="ok": err=r; m.pg.note(T("આ ફોન માં વિડિયો ન બન્યો","इस फ़ोन में वीडियो नहीं बना")); return false
 	on=true; st="run"; t0=Time.get_ticks_usec(); hole=0; hold_=0; n=0; last=-1; lay=CanvasLayer.new(); lay.layer=70; m.add_child(lay); var h=HBoxContainer.new(); h.add_theme_constant_override("separation",10); h.position=Vector2(16,12); lay.add_child(h); h.add_child(m.media.mark()); RenderingServer.frame_post_draw.connect(shoot); return true
 static var sure:=-1
+static func tex(v:Viewport)->int: return RenderingServer.texture_get_native_handle(RenderingServer.viewport_get_texture(v.get_viewport_rid())) # the real picture; the texture that Viewport hands out is only a stand-in without a number
 static func works()->bool: # once for every phone: it films four coloured squares and looks at its own file. Only a phone that passes films this way
 	if R()==null: return true
 	if sure<0:
@@ -56,7 +57,7 @@ func shoot(): # after every drawn picture
 	if k<=last: return
 	last=k; n+=1
 	if fake: return
-	var h=RenderingServer.texture_get_native_handle(m.get_viewport().get_texture().get_rid()); var r=str(R().frame(h,1.0,us))
+	var h=tex(m.get_viewport()); var r=str(R().frame(h,1.0,us))
 	if r!="ok" and err=="": err=r; print("REC frame ",r)
 func _process(dt:float):
 	if st=="open":
@@ -108,7 +109,7 @@ func film(L:Array,tall:bool,back:Callable)->bool:
 		if fake:
 			if fn in [30,48,90,150,240]: vp.get_texture().get_image().save_png("user://share/f%d_%d.png"%[H,fn])
 			return true
-		var r=str(R().frame(RenderingServer.texture_get_native_handle(vp.get_texture().get_rid()),1.0,int((fn-1)*1000000.0/30.0))); if r!="ok": print("REC film ",r)
+		var r=str(R().frame(tex(vp),1.0,int((fn-1)*1000000.0/30.0))); if r!="ok": print("REC film ",r)
 		return r=="ok"
 	var sp=load("res://src/spl.gd").new(); sp.set_process(false); ui.add_child(sp); sp.ln=["JK Volleyball","%s  vs  %s"%[m.hud.na,m.hud.nb]]; sp.k=.4; sp.goal=1.0
 	for ci in L.size():
