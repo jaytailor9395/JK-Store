@@ -90,6 +90,9 @@ func friends(v:VBoxContainer):
 	for q in S.req.duplicate(): var s=strip(L,Color(UI.AMB,.28)); pg.text(s,T("%s મિત્ર બનવા માગે છે","%s दोस्त बनना चाहता है")%q.n,20).size_flags_horizontal=Control.SIZE_EXPAND_FILL; small(s,T("હા","हाँ"),func(): m.soc.add(q.f); hub(1),UI.TEAL,18); small(s,T("ના","नहीं"),func(): m.soc.drop(q.f); hub(1),Color(1,1,1,.12),18); small(s,T("બ્લોક","ब्लॉक"),func(): m.soc.drop(q.f,true); hub(1),UI.RED,18)
 	for k in S.fr:
 		var x=S.fr[k]; var s=strip(L); pg.text(s,(x.n if x.n!="" else Social.show_code(k))+("" if x.get("ok",false) else T("  (રાહ જુએ છે)","  (इंतज़ार)")),21,UI.WHITE,0,false).size_flags_horizontal=Control.SIZE_EXPAND_FILL; small(s,T("રૂમ માં બોલાવો","रूम में बुलाओ"),func(): live=""; m.make_room(); m.soc.send(k,"room",m.room.code); pg.note(T("બોલાવ્યા","बुलाया")),UI.RED,18); small(s,T("મેસેજ","मैसेज"),write.bind(k),UI.TEAL,18)
+	for k in Prog.P().friends: # people we have already played a room with
+		var x=Prog.P().friends[k]; var c=str(x.get("fc","")); if c=="" or c==S.fc or S.fr.has(c) or S.req.any(func(q): return q.f==c): continue
+		var s=strip(L,Color(1,1,1,.04)); pg.text(s,T("%s  (સાથે રમ્યા)","%s  (साथ खेले)")%x.n,20,Color(1,1,1,.8),0,false).size_flags_horizontal=Control.SIZE_EXPAND_FILL; small(s,T("મિત્ર બનાવો","दोस्त बनाओ"),func(): m.soc.add(c,x.n); pg.note(T("વિનંતી મોકલી","अनुरोध भेजा")); hub(1),UI.TEAL,18)
 	if S.fr.is_empty(): pg.text(L,T("હજી કોઈ મિત્ર નથી. કોડ આપો કે લો.","अभी कोई दोस्त नहीं। कोड दो या लो।"),20,Color(1,1,1,.6),1)
 	pg.text(b,T("આવેલા મેસેજ","आए हुए मैसेज"),22,UI.AMB); var B=pg.scroll(b); B.add_theme_constant_override("separation",5)
 	if S["in"].is_empty(): pg.text(B,T("હજી કોઈ મેસેજ નથી. ગેમ બંધ હોય તો પણ લગભગ ૧૫ મિનિટ માં સૂચના આવે છે.","अभी कोई मैसेज नहीं। गेम बंद हो तब भी लगभग 15 मिनट में सूचना आती है।"),19,Color(1,1,1,.6),1)

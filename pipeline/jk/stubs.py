@@ -20,6 +20,7 @@ android.content.pm.PackageManager abstract class | public abstract android.conte
 android.content.pm.PackageInfo class | @public SigningInfo signingInfo; public Signature[] signatures;
 android.content.pm.SigningInfo class | public Signature[] getApkContentsSigners()
 android.content.pm.Signature class | public byte[] toByteArray()
+android.util.Log class | public static int i(String a,String b)
 android.util.Base64 class | public static byte[] decode(String a,int b)
 android.app.job.JobParameters class | @
 android.app.job.JobService abstract class extends android.content.ContextWrapper | public abstract boolean onStartJob(JobParameters a); public abstract boolean onStopJob(JobParameters a); public final void jobFinished(JobParameters a,boolean b)
