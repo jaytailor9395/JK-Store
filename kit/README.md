@@ -22,6 +22,9 @@ Manifest me `<uses-permission android:name="android.permission.INTERNET"/>` chah
 ## JK Store splash
 Darek app nu splash `splash/` mathi: niche no bhag sarkho, vachche app nu potanu drishya. Rit, rang ane icon: [splash/README.md](splash/README.md).
 
+## Game ka card
+Game ka level, rank aur pichhle match JK Store ki Profile me: [game/README.md](game/README.md).
+
 ## Dhyan rakho
 - Android Studio / Godot se seedha chalao to (debug build) check nahi hota.
 - Pehle app ko JK Store me daalo, phir check wala version do. Warna user ke paas verify karne ki jagah nahi hogi.
