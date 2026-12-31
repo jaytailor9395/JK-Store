@@ -1,0 +1,28 @@
+--------- beginning of main
+12-31 16:22:37.187 D/GodotActivity( 4444): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 16:22:37.188 D/GodotActivity( 4444): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 16:22:37.196 V/GodotActivity( 4444): Creating new Godot fragment instance.
+12-31 16:22:37.382 V/Godot   ( 4444): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 16:22:37.382 V/Godot   ( 4444): Initializing Godot plugin registry
+12-31 16:22:37.446 V/Godot   ( 4444): Godot native layer initialization completed: true
+12-31 16:22:37.619 V/Godot   ( 4444): Godot native layer setup completed
+12-31 16:22:37.624 V/Godot   ( 4444): OnInitRenderView: GodotFragment{4e7cf0b} (4fde5677-ed77-4b28-8bec-98455dd8ce92 id=0x7f070033)
+12-31 16:22:37.636 D/Godot   ( 4444): Render view should be transparent: false
+12-31 16:22:37.636 D/Godot   ( 4444): usesVulkan(): false
+12-31 16:22:37.636 D/Godot   ( 4444): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 16:22:37.636 D/Godot   ( 4444): 			renderer: gl_compatibility (ProjectSettings)
+12-31 16:22:37.659 V/Godot   ( 4444): OnStart: GodotFragment{4e7cf0b} (4fde5677-ed77-4b28-8bec-98455dd8ce92 id=0x7f070033)
+12-31 16:22:37.663 V/Godot   ( 4444): OnResume: GodotFragment{4e7cf0b} (4fde5677-ed77-4b28-8bec-98455dd8ce92 id=0x7f070033)
+12-31 16:22:38.297 I/godot   ( 4444): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 16:22:40.681 I/godot   ( 4444): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-31 16:22:40.692 I/godot   ( 4444): 
+12-31 16:22:41.629 V/Godot   ( 4444): OnGodotSetupCompleted
+12-31 16:22:42.364 V/Godot   ( 4444): OnGodotMainLoopStarted
+12-31 16:22:42.917 I/godot   ( 4444): JKPATCH no patch for this version
+12-31 16:22:43.917 I/godot   ( 4444): screen load
+12-31 16:23:01.448 I/godot   ( 4444): screen home
+12-31 16:23:24.177 I/godot   ( 4444): TOUR self wrong drawn e02020,2040e0,20c040,e0e0e0 file 000000,000000,000000,000000 1280x720 by c2.android.avc.encoder
+12-31 16:23:31.239 I/godot   ( 4444): TOUR diag plain tex 315 size (640, 360) format 5 engine e08020,2060c0,30a040,d0d0d0 >> main 8cd5 30a040,2060c0,2060c0,e08020 e0 | shared 8cd5 30a040,2060c0,2060c0,e08020 e0 tex? true | drawn e08020,2060c0,30a040,d0d0d0 ok
+12-31 16:23:31.989 I/godot   ( 4444): TOUR diag clear tex 321 size (640, 360) format 5 engine e08020,2060c0,e08020,2060c0 >> main 8cd5 e08020,2060c0,2060c0,e08020 e0 | shared 8cd5 e08020,2060c0,2060c0,e08020 e0 tex? true | drawn e08020,2060c0,e08020,2060c0 ok
+12-31 16:23:32.706 I/godot   ( 4444): TOUR diag screen tex 21 size (1200, 540) format 5 engine 937a4f,0f1e23,a16d38,282e1e >> main 8cd5 a16d38,d59454,0f1e23,665d41 e0 | shared 8cd5 a16d38,d59454,0f1e23,665d41 e0 tex? true | drawn 9b8052,101e23,924e17,050b04 ok
+12-31 16:23:32.706 I/godot   ( 4444): TOUR RECDONE

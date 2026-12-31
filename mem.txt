@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 330357 Realtime: 330357
+
+** MEMINFO in pid 4444 [com.jk.volleyball.test] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   559848   559832        4       17   561372   646088   561072    64742
+  Dalvik Heap     1447     1404        0       81     4220     5067     2550     2517
+ Dalvik Other     1552     1520        0        5     3316                           
+        Stack      592      592        0        0      596                           
+       Ashmem       19        0        0        0      580                           
+    Other dev       30        0       28        0      316                           
+     .so mmap    44703     2044    40092        0    83060                           
+    .jar mmap      829        0      140        0    26376                           
+    .apk mmap      610        0      528        0     1956                           
+    .ttf mmap       16        0        0        0      128                           
+    .dex mmap     5141     5136        0        0     5700                           
+    .oat mmap      376        0        4        0    13360                           
+    .art mmap      846      620       12       40    16444                           
+   Other mmap       14        8        0        0      880                           
+      Unknown     2389     2388        0        0     2688                           
+        TOTAL   618555   573544    40808      143   720992   651155   563622    67259
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     2036                          20664
+         Native Heap:   559832                         561372
+                Code:    47944                         130668
