@@ -1,4 +1,12 @@
 {
+ "patches": [],
+ "maintenance": {
+  "on": false,
+  "until": "",
+  "en": "",
+  "gu": "",
+  "hi": ""
+ },
  "apps": [
   {
    "package": "com.jk.calculator",
@@ -21,7 +29,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 55,
+   "downloads": 71,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -116,7 +124,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.10/JK-Car-Game.apk",
    "updated": "2026-12-26T15:52:17Z",
    "whatsNew": "All new sound.\r\n\r\n- Horns, trains, rain, thunder, animals, footsteps and many engines now come from real recordings\r\n- Each kind of vehicle has its own engine sound\r\n- Four new songs: Drive, Garba, Night and Tapi. Choose one in Settings, or keep All\r\n- Birds by day, crickets at night, cows and dogs near you\r\n- Rain on the roof when you are inside a vehicle\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are.",
-   "downloads": 152,
+   "downloads": 175,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -542,7 +550,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.6/JK-Ludo.apk",
    "updated": "2026-12-30T16:03:23Z",
    "whatsNew": "New in JK Ludo 1.0.6\r\n\r\n- Trophy 1, 2, 3 for whoever finishes, shown during the game, and who is ahead right now\r\n- Whom you captured, counted by colour, and dice rolls for every player\r\n- New capture effects: the token slides all the way back, the whole table shakes\r\n- New home effect, new big board, moving tokens and dice on the home screen\r\n- Best moments replay in 3D after the game, can be skipped\r\n- Full match details and who captured whom\r\n- My profile and 60 pictures in 5 groups\r\n- 72 emojis with names and sounds, reactions on messages\r\n- Private message, emoji and voice message to one player or to all\r\n- New custom rule: Six at the start\r\n\r\nVoice messages ask for the microphone only when you hold the button. Saved games stay.",
-   "downloads": 90,
+   "downloads": 107,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -748,7 +756,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.8/JK-Store.apk",
    "updated": "2026-12-31T17:16:20Z",
    "whatsNew": "- History ab do alag list me: Updates (naya version) aur Patches (chhota sudhar)\n- Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru",
-   "downloads": 165,
+   "downloads": 171,
    "history": [
     {
      "package": "com.jk.store",
@@ -1039,7 +1047,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-0.7.0/JK-Volleyball.apk",
    "updated": "2026-12-31T17:18:14Z",
    "whatsNew": "- Dust flies, feet leave prints, players sweat. The hand stings after a smash, the knees after a dive\n- Water, glucose and bananas now and then. In a time-out you choose what the team gets\n- A film of the whole match: opening, gate, play and result, with the JK Store name. HD to 4K, as far as the phone can\n- Camera button: photographer, TV, handheld, from above or by finger. A tree in the way becomes see-through\n- The new gate of Govind Park, parking, cars, rickshaw, bikes and a watchman\n- If the net goes, a Reconnect button. The computer plays for you until you are back\n- Room talk and voices are end-to-end encrypted, with a safety code on both phones, and the host can lock the room\n- New voices: umpire, commentary, coach and 4 different players. All sounds and music of the game are new\n- Sponsors on every screen in a time-out",
-   "downloads": 0,
+   "downloads": 4,
    "history": [
     {
      "package": "com.jk.volleyball",
