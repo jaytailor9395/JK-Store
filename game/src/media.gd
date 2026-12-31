@@ -35,6 +35,16 @@ func mark()->Control: # the store's stamp on everything that leaves the phone
 	var p=PanelContainer.new(); p.add_theme_stylebox_override("panel",UI.sb(Color(.03,.10,.13,.72),9,10)); var h=HBoxContainer.new(); h.add_theme_constant_override("separation",7); p.add_child(h); var ic=TextureRect.new(); ic.texture=load("res://ui/jkstore.png"); ic.custom_minimum_size=Vector2(26,26); ic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; ic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED; h.add_child(ic); h.add_child(UI.lab("JK Volleyball",18,Color.WHITE,800)); h.add_child(UI.lab("JK Store",18,UI.AMB,800)); return p
 func snap():
 	m.screen(); m.put(watermark(),0,1,0,1,22,-56,500,-16); var vp=get_viewport(); var k=vp.scaling_3d_scale; vp.scaling_3d_scale=1.0; await get_tree().process_frame; await get_tree().process_frame; var im=await shot(); vp.scaling_3d_scale=k; m.sfx.one(m.sfx.ui,"good",-6); var n="JK_Volleyball_%s.png"%stamp(); im.save_png("user://share/photo.png"); done_card("user://share/photo.png","image/png",n,photo_ui)
+var qb:=false
+func quick(): # a photo in the middle of the match: the game goes on, the picture lands in the gallery
+	if qb: return
+	qb=true; var h=m.hud; h.visible=false; if h.wall: h.wall.visible=false
+	var L=CanvasLayer.new(); L.layer=50; m.add_child(L); var w=watermark(); L.add_child(w); w.position=Vector2(22,m.get_viewport().get_visible_rect().size.y-62); m.sfx.one(m.sfx.ui,"shutter" if m.sfx.s.has("shutter") else "good",-4); await RenderingServer.frame_post_draw; await RenderingServer.frame_post_draw; var im=get_viewport().get_texture().get_image(); L.queue_free()
+	if is_instance_valid(h): h.visible=true; h.flash=1.0; if h.wall: h.wall.visible=true
+	var th=Thread.new(); th.start(func(): return im.save_jpg("user://share/quick.jpg",.93))
+	while th.is_alive(): await get_tree().process_frame
+	th.wait_to_finish(); var ok=Phone.gallery("user://share/quick.jpg","JK_Photo_%s.jpg"%stamp(),"image/jpeg"); if m.hud and is_instance_valid(m.hud): m.hud.say_tip(T("ફોટો ગેલેરી માં સચવાયો","फ़ोटो गैलरी में सेव हुआ") if ok else T("ફોટો પડ્યો","फ़ोटो खिंची"),2.5)
+	qb=false
 class Drag extends Control: # one finger turns, two fingers zoom, two fingers together move
 	var mv; var f:={}
 	func _gui_input(e:InputEvent):
@@ -153,6 +163,7 @@ class Shape extends Button:
 		while f.get_string_size(a,0,-1,z).x>size.x-20: z-=1
 		draw_string(f,Vector2(size.x*.5-f.get_string_size(a,0,-1,z).x*.5,282),a,0,-1,z,Color.WHITE)
 func film(L:Array,tall:bool,back:Callable): # plays the rallies step by step and hands every picture to the encoder
+	if await m.filmer.film(L,tall,back): return # straight from the graphics chip; what follows is for phones where that does not work
 	var mv=m.mv; var W=540 if tall else 960; var H=960 if tall else 540; var au="user://share/reel.m4a"; DirAccess.make_dir_recursive_absolute("user://share"); var af=FileAccess.open(au,FileAccess.WRITE); af.store_buffer(FileAccess.get_file_as_bytes("res://res/reel.bin")); af.close(); var path="user://share/reel.mp4"
 	if not Phone.film(path,W,H,24,au): m.pg.note(T("આ ફોન માં વિડિયો ન બન્યો","इस फ़ोन में वीडियो नहीं बना")); back.call(); return
 	var vp=get_viewport(); var k3=vp.scaling_3d_scale; vp.scaling_3d_scale=clampf(k3*1.15,.5,1.0); var n=0; var okk=true; var wl=Cfg.d.wall; film_pic=null

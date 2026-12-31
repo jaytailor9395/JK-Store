@@ -1,6 +1,6 @@
 class_name Crew extends Node3D
 # The press around the court: photographers, television cameras, line cameras, the doctor, the big screen
-const SPOT=[[0,-6.7,-10.4],[1,6.9,-10.5],[2,-7.3,2.9],[3,7.25,-3.45],[0,6.9,10.7],[1,-6.8,10.9]]
+const SPOT=[[0,-7.55,-11.0],[1,7.7,-11.1],[2,-7.95,2.3],[3,7.95,-2.2],[0,7.75,11.3],[1,-7.75,11.5]] # outside the court and its free zone, just inside the boards
 var world:World; var mats:=[]; var tm:=0.0; var doc:Athlete; var bag:MeshInstance3D; var fl:=[]; var fq:=0.0; var clap:=0.0; var clap_t:=0.0; var led:Led; var m; var doc_home:=Vector3(7.35,0,2.5)
 func _ready():
 	var J=JSON.parse_string(FileAccess.get_file_as_string("res://res/crew.json")); var M={}; var q=world.quality; var n=[3,5,6][clampi(q,0,2)]

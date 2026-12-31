@@ -91,7 +91,7 @@ func _process(dt:float):
 	for k in emo.keys():
 		emo[k].t-=dt
 		if emo[k].t<=0.0: emo.erase(k)
-	draw(prev,cur,clampf(acc/Sim.DT,0,1),dt*ts); do_coach(dt*maxf(ts,.2)); camera(dt); marks()
+	draw(prev,cur,clampf(acc/Sim.DT,0,1),dt*ts); do_coach(dt*maxf(ts,.2)); camera(dt); clear_view(); marks()
 	court.tick(dt*ts,cam,sim.bv.length() if sim.ph in [Sim.RALLY,Sim.TOSS] else 0.0)
 	if want_rep and rv.is_empty() and sim.ph in [Sim.DEAD,Sim.OVER] and sim.t-sim.ph_t>1.15: want_rep=false; start_replay()
 	if clip_t>0.0 and sim.t>=clip_t: clip_t=-1.0; var c=grab(); if not c.is_empty(): clip_n+=1; event.emit({"e":"clip","c":c})
@@ -191,8 +191,32 @@ func hands(x:Athlete,c:Dictionary,t:float,B:Array,bp:Vector3,_s:Dictionary):
 var rep_hold:=false # the GIF maker moves the replay by itself
 var flip:=false # playing for the far side in a room: everything is seen from there
 var free_cam:=false; var fc:={"yaw":0.6,"pitch":0.25,"d":6.0,"c":Vector3(0,1.3,0)} # photo mode
+var view:=0; var vc:={"yaw":0.0,"pitch":.34,"d":13.0,"c":Vector3(0,1.2,0)}; var vt:=0.0; var vp_:=Vector3.ZERO; var vl_:=Vector3.ZERO
+const VIEWS:=["", "photo","tv","hand","top","free"]
+func set_view(i:int):
+	view=posmod(i,VIEWS.size()); vt=0.0
+	if view==0: cam_p=fl(Vector3(0,5,15.6)); cam_t=fl(Vector3(0,1.25,-1.4))
+	elif view==5: vc.yaw=PI if flip else 0.0
+func keep_in(p:Vector3)->Vector3: # the camera stays over the plot and the road, never inside a house
+	if p.y<9.0: p.x=clampf(p.x,-13.2,13.2); p.z=clampf(p.z,-16.2,24.2)
+	p.y=maxf(p.y,.15); return p
+func view_cam(dt:float): # the same match through somebody else's eyes, from outside the lines
+	vt+=dt; var b:Vector3=court.ballp.position; var s=-1.0 if flip else 1.0; var f=46.0; var p:Vector3; var l:Vector3; var ks=5.0; var foc=Vector3(b.x*.75,clampf(b.y*.72,.9,3.4),b.z*.85)
+	match VIEWS[view]:
+		"photo": # kneeling beyond the corner with a long lens
+			var h=ath[clampi(sim.plan.get("p",sim.ctl if sim.ctl>=0 else sim.on[0][0]) if sim.ph==Sim.RALLY else star,0,11)].position; p=Vector3(-7.75,1.12+sin(vt*1.3)*.012,11.5*s); l=Vector3(h.x,1.25+h.y,h.z).lerp(foc,.35); f=24.0+clampf(8.0-p.distance_to(l)*.45,0,8); ks=4.2
+		"tv": p=Vector3(-7.95,1.95,3.4*s); l=foc; f=50.0; ks=3.4
+		"hand": p=Vector3(clampf(b.x*.5+5.8,3.0,7.8),1.62+sin(vt*5.2)*.018,(clampf(absf(b.z)*.35,0,3)+10.6)*s); l=foc+Vector3(sin(vt*2.1)*.05,cos(vt*2.6)*.04,0); f=46.0; ks=4.0
+		"top": p=Vector3(b.x*.2,15.5,b.z*.15+7.6*s); l=Vector3(b.x*.25,0,b.z*.2+.4*s); f=48.0; ks=2.6
+		"free": var q=Vector3(sin(vc.yaw)*cos(vc.pitch),sin(vc.pitch),cos(vc.yaw)*cos(vc.pitch))*vc.d; l=vc.c; p=l+q; f=46.0; ks=14.0
+	p=keep_in(p)
+	if vt<=dt*1.5: vp_=p; vl_=l; cam.fov=f
+	vp_=vp_.lerp(p,1.0-exp(-ks*dt)); vl_=vl_.lerp(l,1.0-exp(-ks*1.3*dt)); shake*=exp(-7.0*dt); var j=Vector3(randf()-.5,randf()-.5,0)*shake*(.05 if view!=4 else .0); cam_p=vp_; cam_t=vl_; cam.look_at_from_position(vp_+j,vl_+j,Vector3.UP if absf((vp_-vl_).normalized().y)<.99 else Vector3(0,0,-s)); cam.fov=lerpf(cam.fov,f,1.0-exp(-4.0*dt))
+func clear_view(): # what stands in front of the camera is told to every leaf and wall
+	var a=cam.global_position; var b=fc.c if paused and free_cam else cam_t; RenderingServer.global_shader_parameter_set("cut_a",a); RenderingServer.global_shader_parameter_set("cut_b",b); RenderingServer.global_shader_parameter_set("cut_k",0.0 if intro>0.0 else 2.0 if view==5 or (paused and free_cam) else 1.0)
+func _exit_tree(): RenderingServer.global_shader_parameter_set("cut_k",0.0)
 func fl(v:Vector3)->Vector3: return Vector3(-v.x,v.y,-v.z) if flip else v
-func photo_cam(): var q=Vector3(sin(fc.yaw)*cos(fc.pitch),sin(fc.pitch),cos(fc.yaw)*cos(fc.pitch))*fc.d; var p=fc.c+q; p.y=maxf(p.y,.15); cam.look_at_from_position(p,fc.c,Vector3.UP)
+func photo_cam(): var q=Vector3(sin(fc.yaw)*cos(fc.pitch),sin(fc.pitch),cos(fc.yaw)*cos(fc.pitch))*fc.d; var p=keep_in(fc.c+q); cam.look_at_from_position(p,fc.c,Vector3.UP); clear_view()
 func camera(dt:float):
 	var b=fl(court.ballp.position)
 	if intro>0.0: return
@@ -204,6 +228,7 @@ func camera(dt:float):
 		brk_cam+=dt; var hc=sim.huddle(1 if flip else 0); var an=(PI if flip else 0.0)+0.5+brk_cam*0.16; var hp=Vector3(hc.x,1.12,hc.y)+Vector3(cos(an),0,-sin(an))*1.35; cam_p=cam_p.lerp(hp+Vector3(sin(an)*4.0,0.9,cos(an)*4.0),1.0-exp(-3.0*dt)); cam_t=cam_t.lerp(hp,1.0-exp(-5.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,42.0,1.0-exp(-3*dt)); return
 	if sim.ph==Sim.OVER and rep_focus>=0 and sim.t-sim.ph_t>1.3 and celebrate.size()>0: # walk around the hero of the last point
 		var st=ath[star]; var an=sim.t*0.45; var hp=st.position+Vector3.UP*1.25; cam_p=cam_p.lerp(hp+Vector3(sin(an)*3.5,0.55,cos(an)*3.5),1.0-exp(-3.0*dt)); cam_t=cam_t.lerp(hp,1.0-exp(-5.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,40.0,1.0-exp(-3*dt)); return
+	if view>0: view_cam(dt); return
 	var m=[{"h":3.1,"z":12.0,"f":47.0},{"h":4.5,"z":14.3,"f":44.5},{"h":6.8,"z":17.0,"f":43.0},{"side":true}][cam_mode]
 	var want:Vector3; var look:Vector3; var px=0.0
 	if sim.ctl>=0: px=fl(ath[sim.ctl].position).x

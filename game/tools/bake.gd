@@ -13,7 +13,7 @@ func _init():
 	var W="/home/claude/g/work/"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://res"))
 	var J=JSON.parse_string(FileAccess.get_file_as_string(W+"mesh.json")); var f:FileAccess; var all:=0
-	for src in ["mesh","mesh2"]:
+	for src in (["mesh","mesh2"] if not "anim" in OS.get_cmdline_user_args() else []):
 		var J2=JSON.parse_string(FileAccess.get_file_as_string(W+src+".json")); f=FileAccess.open(W+src+".bin",FileAccess.READ); all+=J2.meshes.size()
 		for nm in J2.meshes:
 			var im=ImporterMesh.new()

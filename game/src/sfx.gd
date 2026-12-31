@@ -2,11 +2,12 @@ class_name Sfx extends Node
 # Sound: positional hits, crowd that follows the game, dhol
 var s:={}; var pool:=[]; var pi:=0; var bed:AudioStreamPlayer; var amb:AudioStreamPlayer; var mus:AudioStreamPlayer; var ui:AudioStreamPlayer; var voice:AudioStreamPlayer; var crowd:=[]; var ci:=0; var on:=true; var heat:=0.0; var sky:AudioStreamPlayer; var wx:=1; var thun:=9.0; var world:Node3D
 func _ready():
-	for f in ["net","whistle","whistle2","whistle_long","cheer_big","cheer_mid","ohh","crowd_bed","amb_day","amb_night","slide","land","chant","dhol","dhol_hit","ui","good","perfect","rain","wind","thunder","heart"]: s[f]=load("res://snd/%s.ogg"%f)
+	for f in ["net","whistle","whistle2","whistle_long","cheer_big","cheer_mid","ohh","crowd_bed","amb_day","amb_night","slide","land","chant","dhol","dhol_hit","ui","good","perfect","rain","wind","thunder","heart","breath","gulp","shutter","bottle","gate","s_setpt","s_set","s_win","s_lose","s_time","coin","logo","back","switch","swish","wipe","v_rick","v_bike","v_car"]: s[f]=load("res://snd/%s.ogg"%f)
 	for f in ["bump","set","spike","serve","block","floor"]:
-		for i in 4: s[f+str(i)]=load("res://snd/%s%d.ogg"%[f,i])
+		for i in 6: s[f+str(i)]=load("res://snd/%s%d.ogg"%[f,i])
+	for i in 3: s["claps%d"%i]=load("res://snd/claps%d.ogg"%i); s["horn%d"%i]=load("res://snd/horn%d.ogg"%i)
 	for i in 6: s["step%d"%i]=load("res://snd/step%d.ogg"%i)
-	for k in ["crowd_bed","amb_day","amb_night","dhol","rain","wind"]: s[k].loop=true
+	for k in ["crowd_bed","amb_day","amb_night","dhol","rain","wind","v_rick","v_bike","v_car"]: s[k].loop=true
 	say=Say.new(); say.sfx=self; add_child(say); talk=mk(); bed=mk(); amb=mk(); mus=mk(); ui=mk(); voice=mk(); sky=mk()
 	for i in 4: crowd.append(mk())
 func mk()->AudioStreamPlayer:
@@ -18,7 +19,9 @@ func attach(w:Node3D):
 func at(n:String,p:Vector3,db:=0.0,pt:=1.0):
 	if not on or pool.is_empty(): return
 	var a=pool[pi]; pi=(pi+1)%pool.size(); a.stream=s[n]; a.position=p; a.volume_db=db; a.pitch_scale=pt*randf_range(.96,1.04); a.play()
-func v(n:String,p:Vector3,db:=0.0,pt:=1.0): at(n+str(randi()%4),p,db,pt)
+func v(n:String,p:Vector3,db:=0.0,pt:=1.0): at(n+str(alt(n)),p,db,pt)
+var was:={}
+func alt(n:String)->int: var i=randi()%6; i=(i+1)%6 if i==was.get(n,-1) else i; was[n]=i; return i # never the very same hit twice in a row
 func one(a:AudioStreamPlayer,n:String,db:=0.0,pt:=1.0):
 	if not on: return
 	a.stream=s[n]; a.volume_db=db; a.pitch_scale=pt; a.play()
@@ -34,6 +37,10 @@ func play3(st:AudioStream,p:Vector3,db:=0.0,pt:=1.0):
 	var a=pool[pi]; pi=(pi+1)%pool.size(); a.stream=st; a.position=p; a.volume_db=db; a.pitch_scale=pt; a.play()
 func fire(): one(crowd[ci],"dhol_hit",-9,.5); ci=(ci+1)%crowd.size()
 func click(): one(ui,"ui",-6)
+func tick(): one(ui,"switch",-8)
+func back(): one(ui,"back",-7)
+func page(): one(crowd[ci],"swish",-12); ci=(ci+1)%crowd.size()
+func sting(n:String,db:=-4.0): one(voice if not voice.playing else ui,n,db)
 func ambience(night:bool,match_on:bool):
 	if not on: bed.stop(); amb.stop(); sky.stop(); return
 	weather(wx)

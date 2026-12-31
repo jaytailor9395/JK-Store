@@ -19,9 +19,14 @@ func acts()->Array: # small buttons between rallies: review, time-out, change, e
 		if sim.touts[tm]>0 and not sim.noscore and not sim.set_over: o.append(["timeout","%s %d"%[Txt.t("a_timeout"),sim.touts[tm]],Color(.035,.075,.11,.88)])
 		if sim.bench[tm].size()>0 and sim.subs[tm]>0 and sim.seats.is_empty(): o.append(["sub",Txt.t("a_sub"),Color(.035,.075,.11,.88)])
 	if sim.ph!=Sim.RALLY and sim.ph!=Sim.TOSS: o.append(["emote",Txt.t("a_emote"),Color(.035,.075,.11,.88)]); o.append(["words",Txt.p("બોલો","बोलो"),Color(.035,.075,.11,.88)])
+	if mv and mv.view>0: o.append(["snap",Txt.p("ફોટો પાડો","फ़ोटो खींचो"),UI.RED])
 	var D=mv.drama if mv else null
 	if D and D.level()>0 and D.bad>=0 and sim.ph==Sim.DEAD and sim.t-D.bad_t<2.9 and sim.pl[D.bad].team==tm and D.bad!=sim.ctl and sim.ctl>=0 and not D.used.has("btn%d"%int(D.bad_t)): o.append(["tapli",Txt.p("ટપલી","टपली"),UI.AMB]); o.append(["pat",Txt.p("શાબાશ","शाबाश"),UI.TEAL])
 	return o
+var vd:={}; var vname_t:=0.0
+func cam_on()->bool: return Cfg.d.get("camb",true) and not tut and not intro and mv!=null
+func cam_at()->Vector2: return Vector2(size.x-(178.0 if talk else 112.0),44)
+static func vname(i:int)->String: return [Txt.p("રમત નો કેમેરા","खेल का कैमरा"),Txt.p("ફોટોગ્રાફર ની નજર","फ़ोटोग्राफ़र की नज़र"),Txt.p("ટીવી કેમેરામેન","टीवी कैमरामैन"),Txt.p("હાથ માં કેમેરા","हाथ में कैमरा"),Txt.p("ઉપર થી","ऊपर से"),Txt.p("આંગળી થી ફેરવો","उँगली से घुमाओ")][i]
 func act_rect(i:int)->Rect2: return Rect2(size.x-176 if not Cfg.d.swap else 24.0,92+i*56,152,48)
 func wheel_pos(i:int)->Vector2: return Vector2(size.x*.5,size.y*.52)+Vector2.from_angle(-PI/2+TAU*i/8.0)*Vector2(230,175)
 var sim:Sim; var mv:MatchView; var stick:=Vector2.ZERO; var js_id:=-1; var js_o:=Vector2.ZERO; var js_p:=Vector2.ZERO; var m_id:=-1; var s_id:=-1; var bm:=Vector2.ZERO; var bs:=Vector2.ZERO; var RM:=74.0; var RS:=46.0; const RJ:=88.0; var cine:=false; var tut:=false; var focus:=""; var ang:=""
@@ -59,16 +64,30 @@ func _input(e:InputEvent):
 					elif AC[i][0]=="words": words=true
 					else: act.emit(AC[i][0],0)
 					return
+			if cam_on() and p.distance_to(cam_at())<33: act.emit("view",0); return
 			if talk and p.distance_to(Vector2(size.x-112,44))<34: mic=not mic; act.emit("mic",1 if mic else 0); return
-			if watch and p.distance_to(Vector2(size.x-46,44))>=38: act.emit("watchcam",0); return
+			if watch and p.distance_to(Vector2(size.x-46,44))>=38:
+				if mv.view==5: vd[e.index]=p
+				else: act.emit("watchcam",0)
+				return
 			if p.distance_to(Vector2(size.x-46,44))<38: pause.emit(); return
 			if p.distance_to(bm)<RM*1.35 and m_id<0: m_id=e.index; down.call(); pulse=1.0; buzz(12)
 			elif (Cfg.d.b2 or sim.ph==Sim.AIM) and p.distance_to(bs)<RS*1.4 and s_id<0: s_id=e.index; down2.call(); buzz(12)
 			elif Cfg.d.joy and (p.x>size.x*.5 if Cfg.d.swap else p.x<size.x*.5) and js_id<0: js_id=e.index; js_o=Vector2(clampf(p.x,size.x*.55 if Cfg.d.swap else RJ+14,size.x-RJ-14 if Cfg.d.swap else size.x*.45),clampf(p.y,size.y*.3,size.y-RJ-10)); js_p=p; upd()
+			elif mv.view==5: vd[e.index]=p
 		else:
+			vd.erase(e.index)
 			if e.index==m_id: m_id=-1; up.call()
 			if e.index==s_id: s_id=-1
 			if e.index==js_id: js_id=-1; stick=Vector2.ZERO
+	elif e is InputEventScreenDrag and vd.has(e.index): # free camera: one finger turns it, two fingers bring it near
+		var c=mv.vc; var p1=get_global_transform_with_canvas().affine_inverse()*e.position
+		if vd.size()<2: c.yaw-=e.relative.x*.006; c.pitch=clampf(c.pitch+e.relative.y*.005,-.02,1.45)
+		else:
+			var o=null
+			for k in vd: if k!=e.index: o=vd[k]
+			c.d=clampf(c.d*vd[e.index].distance_to(o)/maxf(p1.distance_to(o),10.0),2.2,22.0)
+		vd[e.index]=p1
 	elif e is InputEventScreenDrag and e.index==js_id: js_p=get_global_transform_with_canvas().affine_inverse()*e.position; upd()
 	elif e is InputEventKey and not e.echo:
 		if e.keycode==KEY_SPACE: 
@@ -103,7 +122,7 @@ func _process(dt:float):
 	if not sim: return
 	lay(); var k=Vector2(Input.get_axis("ui_left","ui_right"),Input.get_axis("ui_down","ui_up")); var jv=Vector2(Input.get_joy_axis(0,JOY_AXIS_LEFT_X),-Input.get_joy_axis(0,JOY_AXIS_LEFT_Y)); k=jv if jv.length()>.2 else k; sim.mv=stick if stick!=Vector2.ZERO else k.limit_length(1); pulse=move_toward(pulse,0,dt*5); hint_t-=dt; tip_t-=dt; flash=move_toward(flash,0,dt*2.2)
 	for p in pops: p.t+=dt
-	pops=pops.filter(func(p): return p.t<1.0); spon_t-=dt
+	pops=pops.filter(func(p): return p.t<1.0); spon_t-=dt; vname_t-=dt
 	for i in bub.keys():
 		bub[i].t-=dt
 		if bub[i].t<=0.0: bub.erase(i)
@@ -150,6 +169,7 @@ func _draw():
 		var vd=mv.verdict()
 		if vd!="": var o=clampf((mv.rep_i-mv.rep_land)*.12,0,1); var ce=Vector2(size.x/2,size.y*.27); rr(Rect2(ce.x-170*o,ce.y-52,340*o,104),Color(UI.TEAL if vd=="in" else UI.RED,.94),18); tx(ce+Vector2(0,22),Txt.t("in" if vd=="in" else "out"),64,Color(1,1,1,o),fb,1,6)
 		return
+	if mv.view>0: finder()
 	if watch: tx(Vector2(size.x/2,size.y-30),Txt.t("watching"),24,Color(1,1,1,.8),fm,1,6)
 	elif sim.ph!=Sim.BREAK: markers(); controls()
 	popups(); names(); bubbles(); extras(); captions()
@@ -204,6 +224,17 @@ func buttons(cx:Array):
 	if focus!="": var fc={"main":bm,"second":bs,"stick":js_o}[focus]; var fr={"main":RM,"second":RS,"stick":RJ}[focus]; var pu=.5+.5*sin(Time.get_ticks_msec()*.008); ring(fc,fr+12+10*pu,Color(1,.85,.2,.95-.4*pu),7)
 	if cx[1]!="": draw_circle(bs+Vector2(0,4),RS,Color(0,0,0,.35)); draw_circle(bs,RS,Color(.055,.49,.525,.92)); ring(bs,RS-2,Color(1,1,1,.7),3); tx(bs+Vector2(0,8),Txt.t(cx[1]),22 if Txt.t(cx[1]).length()<6 else 18,Color.WHITE,fb)
 func bar(p:Vector2,w:float,v:float): draw_rect(Rect2(p,Vector2(w,5)),Color(0,0,0,.55)); draw_rect(Rect2(p,Vector2(w*clampf(v,0,1),5)),Style.good() if v>.55 else Color("ffd34d") if v>.3 else Style.bad())
+func finder(): # what a camera shows its owner: corners, focus, clock
+	var c=Color(1,1,1,.85); var m=34.0; var L=46.0; var w=mv.view
+	if w!=5:
+		for q in [[Vector2(m,m+62),1,1],[Vector2(size.x-m,m+62),-1,1],[Vector2(m,size.y-m),1,-1],[Vector2(size.x-m,size.y-m),-1,-1]]: draw_line(q[0],q[0]+Vector2(L*q[1],0),c,3); draw_line(q[0],q[0]+Vector2(0,L*q[2]),c,3)
+	if w==1: var b=scr(mv.vl_).clamp(Vector2(120,140),size-Vector2(120,120)); draw_rect(Rect2(b-Vector2(38,30),Vector2(76,60)),Color("7dff9a"),false,2.0); tx(Vector2(m+60,size.y-m-10),"1/1000   f2.8   ISO %d"%(400 if sim.t>=0 and mv.night<.3 else 3200),17,c,fm,0,4)
+	elif w in [2,3]: draw_circle(Vector2(m+66,m+88),7,Color("ff3b2a") if fmod(sim.t,1.0)<.6 else Color(.5,.1,.08)); var s=int(mv.vt); tx(Vector2(m+82,m+95),"%02d:%02d"%[s/60,s%60],20,c,fb,0,5)
+	if vname_t>0.0: var a=clampf(vname_t*2.0,0,1); var s=vname(w); var z=fb.get_string_size(s,0,-1,28).x+60; rr(Rect2(size.x*.5-z*.5,size.y*.70,z,50),Color(.03,.10,.13,.85*a),14,2,Color(UI.AMB,a)); tx(Vector2(size.x*.5,size.y*.70+35),s,28,Color(1,1,1,a),fb)
+func ache(p:Ply,x:float,y:float): # small signs: a stinging hand, a sore knee, glucose still working
+	if p.hand>.42: var r=.55+.45*sin(sim.t*7.0); draw_rect(Rect2(x,y-2,9,9),Color(Style.bad(),r)); for k in 4: draw_rect(Rect2(x+k*2.4,y-8+absf(k-1.5),1.8,7),Color(Style.bad(),r)); x+=17
+	if p.knee>.42: draw_arc(Vector2(x+5,y+1),6,-PI*.5,PI*.6,10,Color("ffb02e"),4,true); x+=17
+	if p.zip>0.0: draw_colored_polygon(PackedVector2Array([Vector2(x+6,y-8),Vector2(x,y+2),Vector2(x+4,y+2),Vector2(x+2,y+9),Vector2(x+10,y-2),Vector2(x+5,y-2)]),Color("ffe14a"))
 func names(): # in a room everybody sees who is who
 	for i in who:
 		if i==sim.ctl or i>=mv.ath.size() or not mv.ath[i].visible: continue
@@ -217,6 +248,8 @@ func names(): # in a room everybody sees who is who
 func extras():
 	var AC=acts()
 	for i in AC.size(): var r=act_rect(i); rr(r,AC[i][2],14,1,Color(1,1,1,.22)); tx(r.get_center()+Vector2(0,8),AC[i][1],22 if AC[i][1].length()<10 else 18,UI.NAVY if AC[i][2]==UI.AMB else UI.WHITE,fb)
+	if cam_on(): # the camera button: a different pair of eyes with every tap
+		var q=cam_at(); draw_circle(q,25,Color(UI.TEAL,.95) if mv.view>0 else Color(.035,.075,.11,.8)); rr(Rect2(q.x-14,q.y-8,28,19),UI.WHITE,5); draw_rect(Rect2(q.x-6,q.y-12,12,5),UI.WHITE); draw_circle(q+Vector2(0,1.5),6.5,UI.TEAL if mv.view>0 else UI.NAVY); draw_circle(q+Vector2(0,1.5),3.0,UI.WHITE)
 	if talk: var mp=Vector2(size.x-112,44); draw_circle(mp,25,UI.RED if mic else Color(.035,.075,.11,.8)); rr(Rect2(mp.x-5,mp.y-13,10,16),UI.WHITE,5); draw_arc(mp+Vector2(0,-1),10,0.1,PI-.1,14,UI.WHITE,2.5,true); draw_line(mp+Vector2(0,9),mp+Vector2(0,14),UI.WHITE,2.5)
 	var y=92.0; var lx=24.0 if not Cfg.d.swap else size.x-24-124
 	if Cfg.d.mini: # the whole court from above
@@ -226,10 +259,11 @@ func extras():
 		draw_circle(c+Vector2(clampf(sim.bp.x,-5.2,5.2),clampf(sim.bp.z,-11,11))*k,3.2+sim.bp.y*.35,Color(1,1,.75,.95)); y+=178
 	if sim.stamina and Cfg.d.stab and not tut and sim.ph!=Sim.BREAK:
 		var tm=maxi(sim.human,0)
-		for i in sim.on[tm]: var p=sim.pl[i]; rr(Rect2(lx,y,84,20),Color(.035,.075,.11,.62),6); tx(Vector2(lx+6,y+16),p.num,15,UI.AMB if i==sim.ctl else UI.WHITE,fb,0); bar(Vector2(lx+30,y+8),48,p.sta); y+=23
+		for i in sim.on[tm]: var p=sim.pl[i]; rr(Rect2(lx,y,84,20),Color(.035,.075,.11,.62),6); tx(Vector2(lx+6,y+16),p.num,15,UI.AMB if i==sim.ctl else UI.WHITE,fb,0); bar(Vector2(lx+30,y+8),48,p.sta); ache(p,lx+92,y+10); y+=23
 	if wind_on: var c=Vector2(size.x/2+400,44); var a=Vector2(sim.wind.x,sim.wind.z)*8.0; draw_circle(c,24,Color(.035,.075,.11,.75)); draw_line(c-a,c+a,Color("9fe0ff"),4,true); var n=a.normalized(); draw_colored_polygon(PackedVector2Array([c+a+n*7,c+a+Vector2(-n.y,n.x)*7,c+a-Vector2(-n.y,n.x)*7]),Color("9fe0ff"))
 	if tip_t>0.0 and tip!="": var a=clampf(tip_t*2,0,1); var w=fm.get_string_size(tip,0,-1,22).x+92; var r=Rect2(size.x/2-w/2,size.y-64,w,46); rr(r,Color(.03,.07,.10,.86*a),14,2,Color(UI.AMB,.7*a)); tx(Vector2(r.position.x+16,r.position.y+31),Txt.t("coach"),19,Color(UI.AMB,a),fb,0); tx(Vector2(r.end.x-16,r.position.y+31),tip,22,Color(1,1,1,a),fm,2)
 	if netinfo!="": tx(Vector2(24,size.y-14),netinfo,15,Color(1,1,1,.6),fm,0,4)
+	if vname_t>0.0 and mv.view==0: finder()
 	if words: word_sheet()
 	if wheel:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(0,0,0,.45)); tx(Vector2(size.x*.5,size.y*.52+10),Txt.t("a_emote"),30,UI.AMB,fb,1,6)

@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode diffuse_lambert, specular_schlick_ggx;
 // static world: tiled texture x tint x baked sky light, plus dirt near the ground
+#include "res://shaders/cut.gdshaderinc"
 uniform sampler2D tex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D nrm : hint_normal, repeat_enable, filter_linear_mipmap;
 uniform sampler2D lm : filter_linear;
@@ -10,6 +11,7 @@ varying vec3 wp; varying vec3 wn;
 void vertex(){ wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; wn=NORMAL; }
 float h1(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
 void fragment(){
+	if(!IN_SHADOW_PASS && cut_out(wp,FRAGCOORD.xy)) discard;
 	vec3 t=texture(tex,UV).rgb; vec3 c=t*COLOR.rgb;
 	vec3 l=mix(vec3(1.0),texture(lm,UV2).rgb,use_lm);
 	float g=grime*smoothstep(1.3,0.0,wp.y+0.35*sin(wp.x*1.7)+0.25*sin(wp.z*2.3))*0.45; c=mix(c,c*vec3(0.50,0.40,0.30),g);

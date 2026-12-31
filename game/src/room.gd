@@ -1,13 +1,14 @@
 class_name Room extends Node
 # Friends together: one phone = one player. The host's phone runs the rules; every other phone shows exactly what the host's phone decided.
-signal changed; signal closed(why:String); signal go(spec:Dictionary)
-const VER:=4
-var m; var host:=false; var code:=""; var ln:Link; var M:={}; var opts:={"pts":15,"best":1,"fill":0,"casual":false,"lev":1}; var me_c:="me"; var spec_now:={}; var seats:={}; var sim:Sim; var mv:MatchView; var hud:Hud; var playing:=false; var my_i:=-1; var status:=""; var vc:Voice; var heard:=0.0; var rtt:={}
+signal changed; signal closed(why:String); signal go(spec:Dictionary); signal lost(on:bool); signal bot_(on:bool,i:int)
+const VER:=5
+var m; var host:=false; var code:=""; var ln:Link; var M:={}; var opts:={"pts":15,"best":1,"fill":0,"casual":false,"lev":1,"lock":false}; var me_c:="me"; var spec_now:={}; var seats:={}; var sim:Sim; var mv:MatchView; var hud:Hud; var playing:=false; var my_i:=-1; var status:=""; var vc:Voice; var heard:=0.0; var rtt:={}
+var tok:={}; var tk:=""; var ban:=[]; var bots:={}; var rc:={}; var i_bot:=false # rc: trying to come back; bots: friends whose place the computer is keeping warm
 func T(g:String,h:String)->String: return Txt.p(g,h)
-func mine()->Dictionary: var p=int(Cfg.d.me); var d=GD.ply(p,GD.HOME[p][4]); return {"n":str(Cfg.d.get("nick","")),"p":p,"id":m.pg.my_id(),"ref":str(Prog.P().refs[0]) if Prog.P().refs.size() else "","lv":Prog.level(),"rp":int(Prog.P().rp),"fc":str(Social.S().fc),"d":{"look":d.look,"h":d.h,"num":d.num,"nm":d.nm,"cele":d.cele},"v":VER}
+func mine()->Dictionary: var p=int(Cfg.d.me); var d=GD.ply(p,GD.HOME[p][4]); return {"n":str(Cfg.d.get("nick","")),"p":p,"id":m.pg.my_id(),"ref":str(Prog.P().refs[0]) if Prog.P().refs.size() else "","lv":Prog.level(),"rp":int(Prog.P().rp),"fc":str(Social.S().fc),"d":{"look":d.look,"h":d.h,"num":d.num,"nm":d.nm,"cele":d.cele},"v":VER,"tk":tk}
 static func new_code()->String:
 	var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; var o=""
-	for i in 5: o+=A[randi()%A.length()]
+	for b in Safe.rnd(5): o+=A[b%32]
 	return o
 func _ready(): vc=Voice.new(); add_child(vc); vc.out.connect(on_voice)
 func start_link():
@@ -15,18 +16,25 @@ func start_link():
 func create(online:=true):
 	host=true; code=new_code(); start_link(); var x=mine(); x["tm"]=0; M["me"]=x; ln.info=func(): return {"n":M.me.n if M.me.n!="" else GD.HOME[M.me.p][0],"k":M.size(),"v":VER,"on":playing}
 	ln.open(code,online)
-func enter(c:String): host=false; code=c; start_link(); status=T("શોધે છે...","ढूँढ रहा है..."); ln.join(c); changed.emit()
+func enter(c:String): host=false; code=c; var q=Cfg.d.get("lastroom",{}); tk=str(q.get("tk","")) if q is Dictionary and str(q.get("c",""))==c else ""; start_link(); status=T("શોધે છે...","ढूँढ रहा है..."); ln.join(c); changed.emit()
 func on_note(s:String):
 	status={"net":T("ઇન્ટરનેટ થી જોડે છે...","इंटरनेट से जोड़ रहा है..."),"relay":T("બીજા રસ્તે થી જોડે છે...","दूसरे रास्ते से जोड़ रहा है..."),"nolan":T("WiFi રૂમ ન ખૂલ્યો","WiFi रूम नहीं खुला"),"fail":""}.get(s,status)
+	if s in ["fail","old"] and not rc.is_empty(): rc.at=now()+minf(12.0,2.0+rc.n*1.5); rc.busy=false; return # one more try in a moment
+	if s=="old": closed.emit(T("હોસ્ટ ના ફોન સાથે સુરક્ષિત જોડાણ ન થયું. બંને માં નવું વર્ઝન જોઈએ.","होस्ट के फ़ोन से सुरक्षित जुड़ाव नहीं हुआ। दोनों में नया वर्ज़न चाहिए।")); return
 	if s=="fail": closed.emit(T("રૂમ ન મળ્યો. કોડ અને ઇન્ટરનેટ જુઓ.","रूम नहीं मिला। कोड और इंटरनेट देखो।"))
 	changed.emit()
 func on_up(c:String):
 	if not host: status=""; heard=0.0; var x=mine(); x["t"]="hi"; ln.send("H",x)
+func now()->float: return Time.get_ticks_msec()*.001
 func on_down(c:String):
-	if not host: closed.emit(T("હોસ્ટ નો ફોન જતો રહ્યો","होस्ट का फ़ोन चला गया")); return
+	if not host:
+		if rc.is_empty(): drop()
+		else: rc["busy"]=false; rc["at"]=now()+1.5
+		return
 	if not M.has(c): return
+	bots.erase(c)
 	var i=seats.get(c,-1)
-	if playing and sim and i>=0: sim.seats.erase(i); hud.who.erase(i); hud.banner(T("%s ગયો","%s चला गया")%label(M[c]),T("એની જગ્યા કોમ્પ્યુટર રમશે","उसकी जगह कंप्यूटर खेलेगा"),UI.RED,2.2)
+	if playing and sim and i>=0: if sim.seats.has(i): sim.seats.erase(i); tell_bot(i,true,label(M[c]))
 	if playing and i>=0: M[c]["gone"]=true; M[c]["seat"]=i
 	else: M.erase(c)
 	seats.erase(c); push_lobby()
@@ -48,7 +56,7 @@ func push_lobby():
 	if not host: return
 	var L={}
 	for c in M: L[c]=M[c]
-	for c in ln.C: ln.send(c,{"t":"lobby","M":L,"o":opts,"you":c,"on":playing})
+	for c in ln.C: ln.send(c,{"t":"lobby","M":L,"o":opts,"you":c,"on":playing,"tk":tok.get(c,"")})
 func cycle(c:String): # the host moves people between the teams and the benches
 	if not host or not M.has(c): return
 	var q=[0,1,-1]; var at=q.find(int(M[c].tm))
@@ -96,7 +104,7 @@ func launch():
 	spec_now={"mode":"room","home":teams[0],"away":teams[1],"n":teams[0].size(),"n2":teams[1].size(),"seed":randi()%100000,"pts":opts.pts,"best":opts.best,"casual":opts.casual,"lev":opts.lev,"rank":false,"wx":wx,"time":int(Cfg.d.time),"wdir":randf()*TAU,"gp":gp,"k1":Style.home_kit().map(func(c): return c.to_html(false)),"k2":Style.away_kit(["c8321a","26324a","ffffff","ffffff"]).map(func(c): return c.to_html(false)),"ai2":S[1].is_empty()}; begin_all()
 func begin_all():
 	for c in ln.C: ln.send(c,{"t":"go","s":spec_now,"you":seats.get(c,-1),"M":M})
-	my_i=seats.get("me",-1); playing=true; go.emit(spec_now)
+	bots.clear(); my_i=seats.get("me",-1); playing=true; go.emit(spec_now)
 func kit(t:int)->Array: return spec_now["k%d"%(t+1)].map(func(c): return Color(c))
 func name_of(t:int)->String: return T("ગોવિંદ પાર્ક %d","गोविंद पार्क %d")%(t+1) if spec_now.get("gp",true) else (T("ગોવિંદ પાર્ક","गोविंद पार्क") if (t==0)==spec_now.get("ai2",true) else T("કોમ્પ્યુટર","कंप्यूटर"))
 func begin(s:Sim):
@@ -109,7 +117,7 @@ func view(v:MatchView,h:Hud):
 	for i in 12: if not sim.pl[i].off and sim.pl[i].who!="": h.who[i]=sim.pl[i].who
 	if host: v.stepped.connect(after_step)
 	else:
-		v.ghost=ghost; h.down=press; h.up=lift; h.down2=ask.bind("p2")
+		remember(); v.ghost=ghost; h.down=press; h.up=lift; h.down2=ask.bind("p2")
 # ---------- host: rules -> friends
 var out:=[]; var sent_sig:=""; var snap_t:=0.0; const EV:=["hit","floor","net","dive","jump","wall","whistle","judge","point","foul","review","break","resume","sub","time","setup","toss","miss","nochance","leave","rotate","servetype"]
 const ACTS:=["","bump","set","spike","block","serve","toss","dive","pancake","sprawl","tip","dig"]
@@ -137,7 +145,7 @@ func pack()->PackedByteArray:
 	b.encode_s16(o,int(sim.serve_aim.x*1000)); b.encode_s16(o+2,int(sim.serve_aim.y*1000)); o=38
 	for p in sim.pl:
 		if not p.off:
-			b.encode_s16(o,int(p.pos.x*1500)); b.encode_s16(o+2,int(p.pos.y*1500)); b[o+4]=clampi(int(p.y*180),0,255); b.encode_s16(o+5,int(wrapf(p.yaw,-PI,PI)*10000)); b.encode_s8(o+7,clampi(int(p.vel.x*16),-127,127)); b.encode_s8(o+8,clampi(int(p.vel.y*16),-127,127)); b[o+9]=maxi(0,ACTS.find(p.act)); b.encode_u16(o+10,clampi(int((sim.t-p.act_t0)*1000),0,65000)); b[o+12]=clampi(int(p.act_sp*50),0,255); b[o+13]=1 if p.stance=="netready" else 0; b[o+14]=int(p.sta*255)
+			b.encode_s16(o,int(p.pos.x*1500)); b.encode_s16(o+2,int(p.pos.y*1500)); b[o+4]=clampi(int(p.y*180),0,255); b.encode_s16(o+5,int(wrapf(p.yaw,-PI,PI)*10000)); b.encode_s8(o+7,clampi(int(p.vel.x*16),-127,127)); b.encode_s8(o+8,clampi(int(p.vel.y*16),-127,127)); b[o+9]=maxi(0,ACTS.find(p.act)); b.encode_u16(o+10,clampi(int((sim.t-p.act_t0)*1000),0,65000)); b[o+12]=clampi(int(p.act_sp*50),0,255); b[o+13]=1 if p.stance=="netready" else 0; b[o+14]=int(p.sta*255); b[o+15]=int(p.hand*255); b[o+16]=int(p.knee*255); b[o+17]=int(p.zip)
 		o+=18
 	return b
 func _process(dt:float):
@@ -151,6 +159,7 @@ func _process(dt:float):
 				ln.send(c,["pg",now],false)
 				if M.has(c) and now-int(M[c].get("at",now))>14000: ln.kick(c)
 		if playing and sim and mv and is_instance_valid(mv):
+			keep_seats(dt)
 			snap_t-=dt; slow_t-=dt
 			if snap_t<=0.0:
 				snap_t+=1.0/30.0; if snap_t<-.1: snap_t=0.0
@@ -158,7 +167,8 @@ func _process(dt:float):
 				for c in ln.C: if not ln.slow(c): ln.send(c,b,false)
 			if slow_t<=0.0: slow_t=.12; for c in ln.C: if ln.slow(c): ln.send(c,["s",pack()],false)
 	else:
-		if ln.C.has("H") and heard>12.0: closed.emit(T("હોસ્ટ સાથે કનેક્શન તૂટ્યું","होस्ट से कनेक्शन टूटा")); heard=0.0; return
+		if not rc.is_empty(): retry(); return
+		if ln.SS.has("H") and heard>6.0: drop(); return
 		if playing and sim and hud and is_instance_valid(hud):
 			hud.netinfo=T("હોસ્ટ ની રાહ...","होस्ट का इंतज़ार...") if heard>1.5 else "%s  %d ms"%[{"L":"WiFi","R":"Net","M":"Relay"}.get(ln.kind("H"),""),int(delay*1000)]
 			inp_t-=dt
@@ -178,12 +188,15 @@ func do_act(i:int,k:String,at:float,v):
 	if i<0 and k!="emote": return
 	var tm=i/6
 	match k:
+		"back":
+			for c in seats: if seats[c]==i and bots.has(c): bots[c]["want"]=true
 		"p": sim.press(i,at)
 		"p2": sim.press2(i,at)
 		"r": if sim.ph==Sim.AIM and sim.server==i: sim.I(i).charge_t=maxf(0.0,sim.t); sim.release(i,clampf(float(v),0.0,1.0))
 		"timeout": sim.timeout(tm)
 		"hold": if sim.ph in [Sim.DEAD,Sim.OVER] and sim.reviews[tm]>0: sim.wait_until=maxf(sim.wait_until,sim.t+6.0)
 		"review": sim.wait_until=0.0; sim.review(tm,["line","net","foot"][clampi(int(v),0,2)])
+		"refresh": if m.paani and sim.ph==Sim.BREAK and not sim.brk.has("ref%d"%tm): m.paani.serve(tm,Paani.KIND[clampi(int(v),0,2)])
 		"emote":
 			if i<0: return
 			m.emote(i,int(v)); for c in ln.C: ln.send(c,["em",i,int(v)])
@@ -201,37 +214,113 @@ func on_msg(c:String,d):
 			"a":
 				if not playing or not sim or not seats.has(c) or d.size()<4: return
 				if d[1]=="p": watch_fair(c,float(d[2]))
-				do_act(seats[c],str(d[1]),float(d[2]),d[3])
+				if not d[1] is String or not (d[2] is float or d[2] is int) or not (d[3] is float or d[3] is int): return
+				do_act(seats[c],d[1],float(d[2]),d[3])
 			"v": if d.size()>1 and d[1] is PackedByteArray and d[1].size()<900: vc.play(c,d[1]); relay_voice(c,d[1])
 		return
 	if d is Dictionary:
 		match d.get("t",""):
-			"lobby": M=d.M; opts=d.o; me_c=d.you; changed.emit()
-			"go": M=d.M; spec_now=d.s; my_i=int(d.you); playing=true; go.emit(spec_now)
-			"bye": closed.emit(str(d.get("w","")))
+			"lobby":
+				M=d.M; opts=d.o; me_c=d.you; tk=str(d.get("tk","")); if playing: remember()
+				if not rc.is_empty(): rc={}; lost.emit(false)
+				changed.emit()
+			"go":
+				var again=playing and sim!=null and mv and is_instance_valid(mv) and int(d.s.seed)==int(spec_now.get("seed",-1)); M=d.M; my_i=int(d.you)
+				if again: snaps.clear(); offs.clear(); q_ev.clear(); base=-1e9; last_plan=""; sim.ctl=my_i; sim.lock_p=my_i; heard=0.0; hud.banner(T("પાછા જોડાઈ ગયા","फिर जुड़ गए"),"",UI.TEAL,1.6) # the same match goes on
+				else: spec_now=d.s; playing=true; go.emit(spec_now)
+				if not rc.is_empty(): rc={}; lost.emit(false)
+			"bye":
+				if playing and sim and mv and is_instance_valid(mv): rc={"end":true,"why":str(d.get("w",""))}; lost.emit(true)
+				else: closed.emit(str(d.get("w","")))
 		return
 	if not d is Array: return
 	match d[0]:
 		"pg": ln.send("H",["po",d[1]],false)
 		"s": if playing: add_snap(d[1])
 		"e": if playing: q_ev.append(d)
+		"bot":
+			if d.size()>3 and hud and is_instance_valid(hud): said_bot(int(d[1]),bool(d[2]),str(d[3]))
 		"em": if mv and is_instance_valid(mv): m.emote(int(d[1]),int(d[2]))
 		"v": vc.play(str(d[1]),d[2])
 func host_dict(c:String,d:Dictionary):
 	match d.get("t",""):
 		"hi":
 			if int(d.get("v",0))!=VER: ln.send(c,{"t":"bye","w":T("બંને ફોન માં એક જ વર્ઝન જોઈએ","दोनों फ़ोन में एक ही वर्ज़न चाहिए")}); return
-			for o in M.keys(): # the same person coming back after a dropped call
-				if M[o].has("gone") and M[o].id==d.id:
-					var i=int(M[o].seat); d["tm"]=M[o].tm; d["p"]=M[o].p; M.erase(o); M[c]=d
-					if playing and sim: seats[c]=i; var u=Inp.new(); u.lag=.05; sim.seats[i]=u; hud.who[i]=label(d); ln.send(c,{"t":"go","s":spec_now,"you":i,"M":M}); ln.send(c,["e",sim.t,[],full()])
+			d=clean(d); var key=str(d.tk); d.erase("tk")
+			if d.id in ban: ln.send(c,{"t":"bye","w":T("હોસ્ટે આ રૂમ માં ના પાડી છે","होस्ट ने इस रूम में मना किया है")}); return
+			for o in M.keys(): # the same person coming back after a dropped call: only his own phone has the key to his place
+				if o!="me" and o!=c and key!="" and tok.get(o,"")==key:
+					if ln.C.has(o): ln.kick(o)
+					if not M.has(o): break
+					var i=int(M[o].get("seat",-1)); d["tm"]=M[o].tm; d["p"]=M[o].p; M.erase(o); M[c]=d; tok[c]=key; tok.erase(o); d["at"]=Time.get_ticks_msec()
+					if playing and sim and i>=0: seats[c]=i; var u=Inp.new(); u.lag=.05; sim.seats[i]=u; tell_bot(i,false,label(d)); ln.send(c,{"t":"go","s":spec_now,"you":i,"M":M}); ln.send(c,["e",sim.t,[],full()])
 					push_lobby(); return
-			d["p"]=some_free(clampi(int(d.p),0,13),c); d["tm"]=(0 if count(0)<=count(1) else 1) if count(0)+count(1)<12 else -1; d["n"]=str(d.n).substr(0,12); M[c]=d
+			if opts.get("lock",false): ln.send(c,{"t":"bye","w":T("હોસ્ટે રૂમ ને તાળું માર્યું છે","होस्ट ने रूम को ताला लगाया है")}); return
+			if M.size()>=16: ln.send(c,{"t":"bye","w":T("રૂમ ભરાઈ ગયો છે","रूम भर गया है")}); return
+			tok[c]=Safe.rnd(12).hex_encode(); d["at"]=Time.get_ticks_msec(); d["p"]=some_free(clampi(int(d.p),0,13),c); d["tm"]=(0 if count(0)<=count(1) else 1) if count(0)+count(1)<12 else -1; d["n"]=str(d.n).substr(0,12); M[c]=d
 			if playing: d["tm"]=-1; ln.send(c,{"t":"go","s":spec_now,"you":-1,"M":M}); ln.send(c,["e",sim.t,[],full()]) # late: he can watch
 			push_lobby(); m.sfx.one(m.sfx.ui,"good",-8)
 		"pick":
-			if M.has(c) and free_p(int(d.p),c): M[c].p=clampi(int(d.p),0,13); M[c].d=d.d
+			d=clean(d); if M.has(c) and free_p(int(d.p),c): M[c].p=int(d.p); M[c].d=d.d
 			push_lobby()
+func clean(x:Dictionary)->Dictionary: # whatever a phone says about itself is cut down to what the game can use
+	var o={"p":0,"lv":1,"rp":0,"n":"","id":"","ref":"","fc":"","tk":"","d":{}}
+	for k in o:
+		if not x.has(k): continue
+		if o[k] is int and (x[k] is int or x[k] is float): o[k]=clampi(int(x[k]),0,13 if k=="p" else 99999)
+		elif o[k] is String and x[k] is String: o[k]=x[k].substr(0,12 if k=="n" else 40).strip_edges().replace("\n"," ")
+	if x.get("d") is Dictionary:
+		var e=x.d
+		for k in ["num","nm","cele"]: if e.get(k) is String: o.d[k]=e[k].substr(0,10)
+		if e.get("num") is int: o.d["num"]=str(e.num)
+		if e.get("h") is float: o.d["h"]=clampf(e.h,.94,1.07)
+		if e.get("look") is Dictionary and e.look.size()<24:
+			var L={}
+			for k in e.look: if k is String and k.length()<12: var v=e.look[k]; if v is bool or v is Color or (v is int or v is float) and absf(float(v))<64.0 or v is String and v.length()<16: L[k]=v
+			o.d["look"]=L
+	return o
+func throw_out(c:String): # the host shows somebody the gate
+	if not host or c=="me" or not M.has(c): return
+	ban.append(M[c].id); tok.erase(c); ln.send(c,{"t":"bye","w":T("હોસ્ટે તમને રૂમ માંથી કાઢ્યા","होस्ट ने आपको रूम से निकाला")}); M[c]["out"]=true; await get_tree().create_timer(.4).timeout
+	if ln and ln.C.has(c): ln.kick(c)
+	if M.has(c) and not playing: M.erase(c)
+	push_lobby()
+# ---------- a friend whose net goes away: the computer plays in his place until he is back
+func keep_seats(dt:float):
+	var n=Time.get_ticks_msec()
+	for c in seats.keys():
+		if c=="me" or not M.has(c) or M[c].has("gone"): continue
+		var i=int(seats[c]); var q=n-int(M[c].get("at",n)); var b=bots.get(c,{"on":false,"ok":0.0,"n":0,"want":false}); bots[c]=b
+		if not b.on:
+			if q>2500: b.on=true; b.n+=1; b.ok=0.0; b.want=false; sim.seats.erase(i); tell_bot(i,true,label(M[c]))
+		else:
+			b.ok=b.ok+dt if q<700 else 0.0
+			var need=[1.0,1.0,2.5,6.0][mini(int(b.n),3)] if b.n<4 else 2.0 # comes and goes again and again: the computer stays until he presses the button himself
+			if b.ok>need and (b.n<4 or b.want): b.on=false; b.want=false; var u=Inp.new(); u.lag=.1; sim.seats[i]=u; tell_bot(i,false,label(M[c]))
+func tell_bot(i:int,on:bool,who:String):
+	for c in ln.C: ln.send(c,["bot",i,on,who])
+	said_bot(i,on,who)
+func said_bot(i:int,on:bool,who:String):
+	if hud==null or not is_instance_valid(hud): return
+	if on: hud.who[i]="%s (%s)"%[who,T("કોમ્પ્યુટર","कंप्यूटर")]
+	else: hud.who[i]=who
+	if i==my_i and not host: i_bot=on; bot_.emit(on,i)
+	else: hud.banner(T("%s નું નેટ ગયું","%s का नेट गया")%who if on else T("%s પાછો આવ્યો","%s वापस आया")%who,T("એની જગ્યા કોમ્પ્યુટર રમશે","उसकी जगह कंप्यूटर खेलेगा") if on else "",UI.RED if on else UI.TEAL,2.2)
+	m.sfx.say.comm("drop" if on else "join",false)
+# ---------- this phone lost the host: keep knocking, the match waits on the screen
+func remember(): if not host and tk!="": Cfg.d["lastroom"]={"c":code,"tk":tk,"t":int(Time.get_unix_time_from_system())}; Cfg.save()
+func drop():
+	if not rc.is_empty() or ln==null: return
+	if M.is_empty(): closed.emit(T("હોસ્ટ નો ફોન જતો રહ્યો","होस्ट का फ़ोन चला गया")); return
+	rc={"n":0,"at":now()+.6,"t0":now(),"busy":false}; lost.emit(true)
+func retry():
+	if rc.has("end"): return
+	if rc.busy and now()-rc.get("since",0.0)>40.0: rc.busy=false
+	if rc.busy or now()<rc.at: return
+	if now()-rc.t0>300.0: rc={"end":true,"why":T("હોસ્ટ ૫ મિનિટ થી મળતો નથી","होस्ट 5 मिनट से नहीं मिल रहा")}; lost.emit(true); return
+	knock()
+func knock(): # the big button, and the clock behind it
+	rc.n+=1; rc.busy=true; rc["since"]=now(); var L=ln; L.close(); var nl=L.no_lan; var ro=L.relay_only and L.no_lan; start_link(); ln.no_lan=nl; ln.relay_only=ro; heard=0.0; ln.join(code)
 func watch_fair(c:String,at:float): # a real person is never perfect every time
 	var i=seats[c]; var q=sim.ideal(i); if q<=0.0: return
 	var f=fair.get(c,{"n":0,"k":0}); f.n+=1; if absf(at-q)<.012: f.k+=1
@@ -262,7 +351,7 @@ func ghost():
 		if not p.off:
 			var q0=Vector2(a.decode_s16(o),a.decode_s16(o+2))/1500.0; var q1=Vector2(b.decode_s16(o),b.decode_s16(o+2))/1500.0; p.pos=q0.lerp(q1,k); p.y=lerpf(a[o+4],b[o+4],k)/180.0; p.yaw=lerp_angle(a.decode_s16(o+5)*1e-4,b.decode_s16(o+5)*1e-4,k); p.vel=Vector2(b.decode_s8(o+7),b.decode_s8(o+8))/16.0; var ac=ACTS[mini(b[o+9],ACTS.size()-1)]; var t0=B.t-b.decode_u16(o+10)*.001
 			if ac!="" and t0<=s.t+.02 or ac=="": if ac!=p.act or absf(t0-p.act_t0)>.05: p.act=ac; p.act_t0=t0
-			p.act_sp=b[o+12]/50.0; p.stance="netready" if b[o+13]==1 else "ready"; p.sta=b[o+14]/255.0
+			p.act_sp=b[o+12]/50.0; p.stance="netready" if b[o+13]==1 else "ready"; p.sta=b[o+14]/255.0; p.hand=b[o+15]/255.0; p.knee=b[o+16]/255.0; p.zip=float(b[o+17])
 		o+=18
 func apply(d:Dictionary):
 	var s=sim; s.score=d.sc; s.sets=d.se; s.set_no=d.sn; s.set_scores=d.ss; s.serving=d.sv; s.server=d.sr; s.touches=d.tc; s.poss=d.po; s.last_team=d.lt; s.last_p=d.lp; s.last_kind=d.lk; s.plan=d.pl; s.attack=d.at; s.blockers=d.bl; s.rot=d.ro; s.land=d.la; s.land_t=d.ld; s.toss_info=d.ti; s.rally_len=d.rl; s.longest=d.lo; s.brk=d.br; s.set_over=d.so; s.touts=d.to; s.reviews=d.rv; s.last_call=d.lc; s.ph_t=d.pt; if s.path.is_empty(): s.path=PackedVector3Array([Vector3.ZERO])
@@ -283,7 +372,7 @@ func relay_voice(from:String,b:PackedByteArray):
 	for c in ln.C: if c!=from: ln.send(c,["v",from,b],false)
 # ---------- after the match, and goodbye
 func finished(won:bool): # remember who we played with; pay for a friend who came with our code
-	playing=false; var F=Prog.P().friends; var me_=m.pg.my_id(); var o=[]
+	playing=false; Cfg.d.erase("lastroom"); var F=Prog.P().friends; var me_=m.pg.my_id(); var o=[]
 	for c in M:
 		var x=M[c]; if x.id==me_: continue
 		var f=F.get(x.id,{"n":"","g":0,"w":0,"lv":1,"rp":0,"paid":false}); f.n=label(x); f.g=int(f.g)+1; f.w=int(f.w)+(1 if won else 0); f.lv=int(x.get("lv",1)); f.rp=int(x.get("rp",0)); f["fc"]=Social.fix(str(x.get("fc","")))
@@ -296,6 +385,6 @@ func quit():
 	playing=false
 	if ln:
 		if host: for c in ln.C.keys(): ln.send(c,{"t":"bye","w":T("હોસ્ટે રૂમ બંધ કર્યો","होस्ट ने रूम बंद किया")})
-		for p in [ln.en,ln.rtc]: if p: p.poll()
-		ln.close(); ln=null
+		var L=ln; ln=null; remove_child(L); m.add_child(L) # half a second more, so that the goodbye really leaves the phone
+		m.get_tree().create_timer(.5).timeout.connect(func(): if is_instance_valid(L): L.close())
 	queue_free()

@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert_wrap, specular_disabled;
+#include "res://shaders/cut.gdshaderinc"
 uniform sampler2D tex : source_color, filter_linear_mipmap;
 uniform sampler2D vp : filter_nearest, repeat_disable; uniform sampler2D vn : filter_nearest, repeat_disable;
 uniform float fr = 20.0; uniform float fps = 10.0; uniform vec4 ex = vec4(0.0); uniform float tm = 0.0; uniform float dim = 1.0;
@@ -11,4 +12,6 @@ void vertex(){
 	if(w>0.01){ vec3 q=mix(texelFetch(vp,ivec2(id,i0+o),0).xyz,texelFetch(vp,ivec2(id,i1+o),0).xyz,k); p=mix(p,q,w); n=mix(n,texelFetch(vn,ivec2(id,i0+o),0).xyz*2.0-1.0,w); if(ch>1.5) p.y+=abs(sin(f*0.62+u.x*9.0))*0.11*step(0.5,u.w)*w; }
 	VERTEX=p; NORMAL=normalize(n);
 }
-void fragment(){ vec4 c=texture(tex,UV); ALBEDO=c.rgb*dim; ALPHA=c.a; ALPHA_SCISSOR_THRESHOLD=0.4; ROUGHNESS=0.9; }
+void fragment(){
+	vec3 cw=(INV_VIEW_MATRIX*vec4(VERTEX,1.0)).xyz; if(!IN_SHADOW_PASS && cut_out(cw,FRAGCOORD.xy)) discard;
+	vec4 c=texture(tex,UV); ALBEDO=c.rgb*dim; ALPHA=c.a; ALPHA_SCISSOR_THRESHOLD=0.4; ROUGHNESS=0.9; }

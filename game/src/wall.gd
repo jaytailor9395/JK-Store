@@ -1,7 +1,7 @@
 class_name Wall extends Control
 # Several cameras at once, each in its own square box: beside a replay, during a review, when somebody is hurt and in the time-out
 var mv; var court; var vps:=[]; var fi:=0; var k:=0.0; var mode:=""; var tk:=0.0; var names:=[]; var edge:=0.0 # when a film is made: half the width of the film
-const SET={"replay":["line","net","hero","spider"],"review":["line","spider","net"],"drama":["face","crowd","umpire"],"break":["huddle","coach","crowd"]}
+const SET={"replay":["line","net","hero","spider"],"review":["line","spider","net"],"drama":["face","crowd","umpire"],"break":["court","huddle","coach"]}
 func _ready(): set_anchors_and_offsets_preset(PRESET_FULL_RECT); mouse_filter=MOUSE_FILTER_IGNORE
 func open(m:String):
 	if m==mode: return
@@ -27,6 +27,7 @@ func place(c:Camera3D,n:String):
 		"umpire": c.fov=30; c.look_at_from_position(Vector3(-3.0,3.1,1.0),Vector3(-6.15,2.75,0))
 		"crowd": c.fov=34; var a=tk*.05; c.look_at_from_position(Vector3(5.4,1.7,-2.0),Vector3(9.6,1.45,-2.0+sin(a)*4.0))
 		"coach": if mv.coach: var h=mv.coach.bone_pos("Head"); var cy=mv.coach.rotation.y+.75; c.fov=42; c.look_at_from_position(h+Vector3(sin(cy),.10,cos(cy))*.95,h)
+		"court": var a=tk*.10; c.fov=52; c.look_at_from_position(Vector3(sin(a)*2.0,7.4,13.6),Vector3(0,0.0,.8))
 		"huddle": var g=S.huddle(1 if mv.flip else 0); c.fov=50; c.look_at_from_position(Vector3(g.x+.02,4.6,g.y+.2),Vector3(g.x,1.0,g.y))
 func _process(dt:float):
 	tk+=dt

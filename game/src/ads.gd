@@ -81,7 +81,7 @@ func place():
 	for i in S.size(): # boards round the court, changed round every half a minute
 		var q=MeshInstance3D.new(); var h=QuadMesh.new(); h.size=Vector2(2.78,.70); q.mesh=h; q.position=S[i][0]; q.rotation.y=S[i][1]; q.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; holder.add_child(q); strips.append(q); var f=Prop.new(); f.c(Color("20262d")).box(Vector3(2.86,.78,.05),Vector3(0,0,-.04)).box(Vector3(.05,.10,.45),Vector3(-1.2,-.36,-.2)).box(Vector3(.05,.10,.45),Vector3(1.2,-.36,-.2)); f.node(holder,S[i][0],S[i][1])
 	for o in art: o["m"]=mat(o[1],.8)
-	turn(); hands(); if m and m.crew and m.crew.led: m.crew.led.face.art=art[0][0]
+	turn(); hands(); if m and m.crew and m.crew.led: m.crew.led.face.art=art[0][0]; m.crew.led.arts=art.map(func(o): return o[0])
 	night(world.night)
 func mat(t:Texture2D,e:float)->StandardMaterial3D:
 	var a=StandardMaterial3D.new(); a.albedo_texture=t; a.roughness=.6; a.emission_enabled=true; a.emission_texture=t; a.emission_energy_multiplier=0.0; a.set_meta("e",e); bands.append(a); return a
@@ -125,4 +125,5 @@ func _process(dt:float):
 	tm+=dt; turn_t+=dt; ex=lerpf(ex,world.ex.x if is_instance_valid(world) else .2,.1)
 	for c in cloth: c.set_shader_parameter("tm",tm); c.set_shader_parameter("ex",ex)
 	if turn_t>30.0 and art.size()>1: turn_t=0.0; turn()
+func pick(i:int)->Array: return [art[posmod(i,art.size())].a,art[posmod(i,art.size())][0]] if art.size() else [] # one board for one break
 func main_()->Dictionary: return real[0] if real.size() else {} # today's first sponsor, if there is one

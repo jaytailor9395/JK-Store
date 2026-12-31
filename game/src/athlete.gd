@@ -1,7 +1,7 @@
 class_name Athlete extends Node3D
 # One player's body: mesh, kit, animation, IK. No game rules in here.
 var skel:Skeleton3D; var ap:AnimationPlayer; var ik:ArmIK
-var body_mat:ShaderMaterial; var head_i:=0; var height:=1.0
+var body_mat:ShaderMaterial; var head_mat:ShaderMaterial; var head_i:=0; var height:=1.0
 static var _num_font:Font
 static var _cache:={}
 static func tex(p:String)->Texture2D:
@@ -21,7 +21,7 @@ func setup(body:String,head:int,kit:Array,number:String,pname:String,h:=1.0,look
 	var sk:float=SKIN[int(look.get("skin",2))]; body_mat.set_shader_parameter("skin",Vector3(t.r/typ.r,t.g/typ.g,t.b/typ.b)*sk); var hc:Color=HAIR[int(look.get("hair",0))]; var hk=1.0 if int(look.get("hair",0))>0 else 0.0; var hv=Vector3(hc.r,hc.g,hc.b)
 	_mesh("res://res/%s.res"%body,[body_mat])
 	var hm=ShaderMaterial.new(); hm.shader=load("res://shaders/head.gdshader"); hm.set_shader_parameter("base",tex("res://tex/h%d.png"%head)); hm.set_shader_parameter("nrm",tex("res://tex/h%d_n.png"%head))
-	hm.set_shader_parameter("tint",Vector3.ONE*sk); hm.set_shader_parameter("hairc",hv); hm.set_shader_parameter("hairk",hk); var mats=[hm]
+	head_mat=hm; hm.set_shader_parameter("tint",Vector3.ONE*sk); hm.set_shader_parameter("hairc",hv); hm.set_shader_parameter("hairk",hk); var mats=[hm]
 	if ResourceLoader.exists("res://tex/h%d_o.png"%head):
 		var om=ShaderMaterial.new(); om.shader=load("res://shaders/hair.gdshader"); om.set_shader_parameter("base",tex("res://tex/h%d_o.png"%head)); om.set_shader_parameter("hairc",hv); om.set_shader_parameter("hairk",hk); mats.append(om)
 	_mesh("res://res/h%d.res"%head,mats)
@@ -31,6 +31,9 @@ func setup(body:String,head:int,kit:Array,number:String,pname:String,h:=1.0,look
 	ik=ArmIK.new(); skel.add_child(ik)
 	if int(look.get("band",0))>0: headband(BAND[int(look.band)])
 	if number!="": body_mat.set_shader_parameter("num",NumTex.make(self,number,pname))
+func feel(sw:float,di:float): # sweat and soil
+	if body_mat: body_mat.set_shader_parameter("sweat",sw); body_mat.set_shader_parameter("dirt",di)
+	if head_mat: head_mat.set_shader_parameter("wet",.35+sw*.85)
 func headband(c:Color):
 	var a=BoneAttachment3D.new(); a.bone_name="Head"; skel.add_child(a); var m=MeshInstance3D.new(); var t=TorusMesh.new(); t.inner_radius=.098; t.outer_radius=.110; t.rings=28; t.ring_segments=8; m.mesh=t; var s=StandardMaterial3D.new(); s.albedo_color=c; s.roughness=.9; m.material_override=s; a.add_child(m)
 	var g=skel.get_bone_global_rest(Rig.bi["Head"]); m.transform=g.affine_inverse()*Transform3D(Basis(Vector3.RIGHT,deg_to_rad(-9)).scaled(Vector3(.84,2.3,1.06)),Vector3(0,1.722,.022))

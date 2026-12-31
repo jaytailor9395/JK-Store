@@ -46,3 +46,25 @@ static func stand(par:Node3D,w:float,h:float,y:float): # steel frame and legs of
 	var a=Prop.new(); a.c(Color("20262d"))
 	for s in [-1.0,1.0]: a.box(Vector3(.10,h+.2,.12),Vector3(s*(w*.5+.05),0,-.02)); a.box(Vector3(.12,y,.12),Vector3(s*w*.36,-h*.5-y*.5,-.10)); a.box(Vector3(w+.2,.10,.12),Vector3(0,s*(h*.5+.05),-.02))
 	a.box(Vector3(w,h,.04),Vector3(0,0,-.07)); a.node(par)
+# ---------- water, glucose, snacks: origin where the hand holds it, neck or bite towards +y
+static func item(par:Node3D,k:String)->MeshInstance3D:
+	var a=Prop.new()
+	match k:
+		"water": a.c(Color("bfe6f5")).tube(Vector3(0,-.12,0),Vector3(0,.07,0),.033,.033,12).c(Color("2a7fd0")).tube(Vector3(0,-.045,0),Vector3(0,.03,0),.0338,.0338,12,false).c(Color("bfe6f5")).tube(Vector3(0,.07,0),Vector3(0,.105,0),.033,.014,12).c(Color("1f5fbf")).tube(Vector3(0,.105,0),Vector3(0,.128,0),.015,.015,10)
+		"glucose": a.c(Color("ffb02e")).tube(Vector3(0,-.055,0),Vector3(0,.042,0),.027,.034,14).c(Color("fff1cf")).tube(Vector3(0,.042,0),Vector3(0,.066,0),.034,.036,14,false).c(Color("ff8a1e")).tube(Vector3(0,.040,0),Vector3(0,.043,0),.033,.033,14)
+		"snack":
+			for i in 5:
+				var t=i/5.0; var u=(i+1)/5.0; var p0=Vector3(.030*sin(t*PI),-.075+t*.16,0); var p1=Vector3(.030*sin(u*PI),-.075+u*.16,0)
+				a.c(Color("f4d21f") if i<3 else Color("fff3c4")).tube(p0,p1,lerpf(.012,.019,sin(clampf(t+.1,0,1)*PI)),lerpf(.012,.019,sin(clampf(u+.1,0,1)*PI)),8)
+			a.c(Color("3b2a12")).tube(Vector3(0,-.092,0),Vector3(0,-.074,0),.005,.008,6)
+	return a.node(par)
+static func crate(par:Node3D,p:Vector3)->Node3D: # a crate of bottles, glasses and bananas
+	var g=Node3D.new(); g.position=p; par.add_child(g); var a=Prop.new(); a.c(Color("c8321a"))
+	for s in [-1.0,1.0]: a.box(Vector3(.50,.05,.02),Vector3(0,.05,s*.16)).box(Vector3(.50,.05,.02),Vector3(0,.17,s*.16)).box(Vector3(.02,.05,.32),Vector3(s*.25,.05,0)).box(Vector3(.02,.05,.32),Vector3(s*.25,.17,0))
+	for x in [-1.0,1.0]:
+		for z in [-1.0,1.0]: a.box(Vector3(.03,.20,.03),Vector3(x*.245,.10,z*.155))
+	a.box(Vector3(.50,.02,.32),Vector3(0,.015,0)); a.node(g)
+	for i in 5: var b=item(g,"water"); b.position=Vector3(-.19+i*.085,.15,-.07)
+	for i in 3: var b=item(g,"glucose"); b.position=Vector3(-.18+i*.10,.085,.07)
+	for i in 2: var b=item(g,"snack"); b.position=Vector3(.13+i*.05,.10,.07); b.rotation=Vector3(.4,i*.5,1.2)
+	return g

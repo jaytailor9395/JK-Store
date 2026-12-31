@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert_wrap, specular_disabled;
 // a supporter's flag: the pole swings from the hands, the cloth ripples more towards its free end
+#include "res://shaders/cut.gdshaderinc"
 uniform vec3 c1 : source_color = vec3(0.05,0.45,0.5); uniform vec3 c2 : source_color = vec3(0.95,0.65,0.15); uniform vec3 c3 : source_color = vec3(1.0);
 uniform sampler2D emb : source_color, hint_default_transparent, filter_linear_mipmap; uniform float useemb = 0.0; uniform float ex = 0.2; uniform float tm = 0.0; uniform float wind = 1.0;
 varying float cl; varying float dk;
@@ -11,6 +12,8 @@ void vertex(){
 	p.y+=0.05*ex*abs(sin(t*1.7)); VERTEX=p;
 }
 void fragment(){
+	vec3 cw=(INV_VIEW_MATRIX*vec4(VERTEX,1.0)).xyz; if(!IN_SHADOW_PASS && cut_out(cw,FRAGCOORD.xy)) discard;
+
 	vec3 c=vec3(0.42,0.30,0.18);
 	if(cl>0.5){ // plain field, one slanted band, a volleyball in the middle
 		vec2 q=(UV-vec2(0.5))*vec2(1.5,1.0); c=c1; if(abs(q.x*0.55+q.y)<0.17) c=c2; float d=length(q);

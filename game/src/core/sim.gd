@@ -365,6 +365,7 @@ func contact():
 		emit({"e":"hit","kind":ty,"p":p.i,"pos":c,"v":sp,"q":q,"dv":pr.get("dv","")}); assign(tm); return
 	# second touch: set
 	p.stats.set+=1; do_set(p,q,ty,c)
+func tight(tm:int)->bool: var g=set_target(); return maxi(score[tm],score[1-tm])>=g-3 and absi(score[tm]-score[1-tm])<=2
 func hitters(tm:int)->Dictionary:
 	var o={}
 	if cnt(tm)<6: # small teams: whoever is free goes to his side
@@ -396,7 +397,8 @@ func do_set(p:Ply,q:float,ty:String,c:Vector3):
 			var a=rad_to_deg(atan2(m.x,m.y))
 			ch="L" if a<-35 and a>-140 else "R" if a>35 and a<140 else "M" if absf(a)<=35 else "B"
 	if ch=="" or not hs.has(ch):
-		var ws={"L":0.40,"M":0.26 if good else 0.0,"R":0.24,"B":0.12 if good else 0.04}; var tot=0.0
+		var ws={"L":0.40,"M":0.26 if good else 0.0,"R":0.24,"B":0.12 if good else 0.04}; var tot=0.0; var hot=tight(tm)
+		for k in hs: var z=pl[hs[k]]; ws[k]*=clampf((0.55+0.6*z.sta-0.45*z.hand)*(1.0+(0.16 if hot else 0.07)*(z.stats.kill-z.stats.err)),0.25,2.4) # fresh arms and whoever is scoring get the ball, more so when it matters
 		for k in hs: tot+=ws[k]
 		var r=rng.randf()*tot; ch=""
 		for k in hs:
@@ -484,13 +486,13 @@ func do_attack(p:Ply,q:float,ty:String,pr:Dictionary):
 	elif kd=="roll": # soft topspin over the block, drops deep
 		var s=Vector3(-side(tm)*7.5,0,0); var T=arc_T(c.y,R,maxf(c.y,NET)+lerpf(1.25,0.85,q))*0.93; launch(clear_net(c,to,T,lerpf(0.10,0.62,q),s),s); last_kind="tip"; emit({"e":"hit","kind":"roll","p":p.i,"pos":c,"v":bv.length(),"q":q,"h":h})
 	else:
-		var sp=(lerpf(11.0,18.5,q)+p.pw*3.0)*lerpf(0.88,1.0,(p.eff()-0.74)/0.26)*power_k; var s=Vector3(-side(tm)*lerpf(3,9,q),0,0); var T=d/sp; var v=solve(c,to,T,s); var need=NET+lerpf(-0.05,0.17,minf(1,q*1.6))
+		var sp=(lerpf(11.0,18.5,q)+p.pw*3.0)*lerpf(0.88,1.0,(p.eff()-0.74)/0.26)*power_k*(1.0-0.06*p.hand); var s=Vector3(-side(tm)*lerpf(3,9,q),0,0); var T=d/sp; var v=solve(c,to,T,s); var need=NET+lerpf(-0.05,0.17,minf(1,q*1.6))
 		for k in 18:
 			if net_y(c,v,s)>need: break
 			T*=1.055; v=solve(c,to,T,s)
 		launch(v,s); emit({"e":"hit","kind":"spike","p":p.i,"pos":c,"v":bv.length(),"q":q,"h":h})
 	if tip and p.act=="spike": act(p,"tip",0.68) # the arm slows down at the last moment
-	attack["done"]=true; attack["launch"]=t; attack["by"]=p.i; attack["blocked"]=false; attack["pierce"]=clampf((q-0.72)/0.28,0.0,1.0)*(1.0 if h else 0.55); p.busy=t+0.75; poss=opp; tire(p,0.034)
+	attack["done"]=true; attack["launch"]=t; attack["by"]=p.i; attack["blocked"]=false; attack["pierce"]=clampf((q-0.72)/0.28,0.0,1.0)*(1.0 if h else 0.55); p.busy=t+0.75; poss=opp; tire(p,0.034); if aches and kd=="spike": p.hand=minf(1.0,p.hand+0.05+maxf(0.0,bv.length()-15.0)*0.012)
 	if drs and foul(p.i,"net",0.012+(0.03 if absf(c.z)<0.42 else 0.0)): return
 	arrange_after_attack(tm); assign(opp)
 func arrange_after_attack(tm:int):
@@ -504,7 +506,7 @@ func choose_target(p:Ply,c:Vector3)->Array:
 	for o0 in [Vector2(-3.6,7.6),Vector2(3.6,7.6),Vector2(0,8.2),Vector2(-3.7,5.0),Vector2(3.7,5.0),Vector2(0.0,5.0),Vector2(-2.2,2.2),Vector2(2.2,2.2),Vector2(0,2.8)]:
 		var o=Vector2(o0.x*HW/4.5,o0.y*HL/9.0); var wp=w(opp,o.x,o.y); var md=9.0
 		for i0 in on[opp]:
-			var q=pl[i0]; md=minf(md,q.pos.distance_to(wp)+(0.6 if front(q.i) and q.busy>t else 0.0))
+			var q=pl[i0]; md=minf(md,q.pos.distance_to(wp)+(0.6 if front(q.i) and q.busy>t else 0.0)+(1.0-q.eff())*3.0)
 		for kd in (["tip"] if o0.y<3.0 else ["spike","roll"]):
 			var v=md*(1.0 if kd=="spike" else 0.55)
 			if kd=="spike":
@@ -513,6 +515,7 @@ func choose_target(p:Ply,c:Vector3)->Array:
 					if absf(nx-bx)<0.5: v-=1.6
 			elif kd=="tip": v-=0.9
 			else: v+=-1.35+0.55*maxi(0,wall-1)
+			if kd!="spike": v+=0.7*p.hand+0.6*maxf(0.0,0.4-p.sta) # a burning palm or empty legs: place it instead of hitting it
 			v+=gauss(lerpf(1.6,0.45,sk))
 			if v>bv2: bv2=v; best=o; bk=kd
 	return [best,bk]
@@ -550,8 +553,12 @@ func st_aim():
 		p.tgt=base_pos(server,"serve")
 		if u.charge_t<0 and t-ph_t>8.0: u.charge_t=t-0.55; release(server)
 	elif t>auto_serve_t:
-		var sk=skill[p.team]; var a=Vector2(rng.randf_range(-3.4,3.4)*HW/4.5,rng.randf_range(5.6,8.0)*HL/9.0)
-		begin_toss(clampf(gauss(0.12)+0.35+p.srv*0.4,0.1,0.95),a,serve_type(server),lerpf(1.45,0.80,sk)*(1.25 if serve_type(server) else 1.0))
+		var sk=skill[p.team]; var a=Vector2(rng.randf_range(-3.4,3.4)*HW/4.5,rng.randf_range(5.6,8.0)*HL/9.0); var o=1-p.team; var g=set_target(); var safe=score[o]>=g-1 or streak[o]>=3; var bold=not safe and score[p.team]-score[o]>=3; var js=serve_type(server) and not safe
+		if rng.randf()<0.35+0.4*sk: # serve at whoever finds it hardest right now
+			var worst=-1; var wv=-9.0
+			for i in on[o]: var q=pl[i]; var v=(0.0 if not front(i) else -0.5)+(1.0-q.rec)+(1.0-q.sta)*0.8+q.knee*0.8+rng.randf()*0.5; if v>wv: wv=v; worst=i
+			if worst>=0: var l=loc(o,pl[worst].pos); a=Vector2(clampf(l.x,-3.6,3.6)*HW/4.5,clampf(l.y,5.0,8.0)); a.x=clampf(a.x,-HW+0.7,HW-0.7)
+		begin_toss(clampf(gauss(0.12)+0.35+p.srv*0.4+(0.10 if bold else -0.12 if safe else 0.0),0.1,0.95),a,js,lerpf(1.45,0.80,sk)*(1.25 if js else 1.0)*(0.82 if safe else 1.0))
 func power_now(i:=-2)->float: # charge meter goes up and comes back
 	var c=(I(server) if i==-2 else I(i)).charge_t
 	if c<0: return 0.0
@@ -619,7 +626,7 @@ func start_dive(p:Ply,c:Vector3,T:float,k:="dive"):
 	var d=Vector2(c.x,c.z)-p.pos; var L=d.length(); d=d/L if L>0.05 else fwd(p.team); p.yaw=atan2(d.x,d.y); T=maxf(T,0.12)
 	if k=="dive" and L<1.25: k="sprawl" # short and low: lunge and slide on the chest
 	var rch={"dive":0.95,"sprawl":0.80,"pancake":1.28}[k]; var go=clampf(L-rch,0.0,{"dive":1.7,"sprawl":0.6,"pancake":1.75}[k]); if not plan.is_empty() and plan.get("p",-1)==p.i: plan["dv"]=k
-	p.lunge=d*go/T; p.lunge_t=T; act(p,k,0.32-minf(0.32,T),1.0); p.busy=t+T+{"dive":1.15,"sprawl":0.78,"pancake":1.22}[k]; p.vel=Vector2.ZERO; tire(p,0.045); emit({"e":"dive","p":p.i,"k":k})
+	p.lunge=d*go/T; p.lunge_t=T; act(p,k,0.32-minf(0.32,T),1.0); p.busy=t+T+{"dive":1.15,"sprawl":0.78,"pancake":1.22}[k]; p.vel=Vector2.ZERO; tire(p,0.045); p.knee=minf(1.0,p.knee+(0.15 if aches else 0.0)); emit({"e":"dive","p":p.i,"k":k})
 func st_toss():
 	var p=pl[server]; var i=toss_info
 	if t>=i.rel and held>=0:
@@ -686,11 +693,11 @@ func try_block(a:Vector3,q:Vector3):
 		var v=bv; var s=side(tm); bp=c; attack.fresh=true; last_team=tm; last_p=b.p; last_kind="block"; touches=0; rally_len+=1
 		if qb>0.62: # stuffed straight down
 			bv=Vector3(v.x*0.35+dx*5.0,-rng.randf_range(4.5,8.5),-s*absf(v.z)*rng.randf_range(0.28,0.5)); attack["stuff"]=true; bp.z=-s*0.16
-			launch(bv); emit({"e":"hit","kind":"block","p":b.p,"pos":c,"v":v.length(),"q":qb,"stuff":true}); assign(1-tm)
+			launch(bv); sting(b.p,v.length()); emit({"e":"hit","kind":"block","p":b.p,"pos":c,"v":v.length(),"q":qb,"stuff":true}); assign(1-tm)
 		elif qb>0.30: # slowed down, playable
-			bv=Vector3(v.x*0.4+dx*6.0,rng.randf_range(2.6,4.6),s*absf(v.z)*rng.randf_range(0.14,0.34)); bp.z=s*0.22; launch(bv); emit({"e":"hit","kind":"block","p":b.p,"pos":c,"v":v.length(),"q":qb,"stuff":false}); assign(tm)
+			bv=Vector3(v.x*0.4+dx*6.0,rng.randf_range(2.6,4.6),s*absf(v.z)*rng.randf_range(0.14,0.34)); bp.z=s*0.22; launch(bv); sting(b.p,v.length()); emit({"e":"hit","kind":"block","p":b.p,"pos":c,"v":v.length(),"q":qb,"stuff":false}); assign(tm)
 		else: # off the hands and out
-			bv=Vector3(signf(dx+gauss(0.05))*rng.randf_range(4,8),rng.randf_range(2.0,5.0),s*absf(v.z)*rng.randf_range(0.3,0.6)); bp.z=s*0.22; launch(bv); emit({"e":"hit","kind":"block","p":b.p,"pos":c,"v":v.length(),"q":qb,"stuff":false,"tool":true}); assign(tm)
+			bv=Vector3(signf(dx+gauss(0.05))*rng.randf_range(4,8),rng.randf_range(2.0,5.0),s*absf(v.z)*rng.randf_range(0.3,0.6)); bp.z=s*0.22; launch(bv); sting(b.p,v.length()); emit({"e":"hit","kind":"block","p":b.p,"pos":c,"v":v.length(),"q":qb,"stuff":false,"tool":true}); assign(tm)
 		return
 func run_plan():
 	if plan.is_empty() or not plan.has("p") or plan.type=="none": return
@@ -784,6 +791,7 @@ func end_rally(win:int,why:String,kp:int,redo:=false):
 	if so:
 		var q=rot[win]; q.push_back(q.pop_front()); emit({"e":"rotate","team":win})
 	serving=win
+	for p in pl: p.zip=maxf(0.0,p.zip-1.0); p.slowt=maxf(0.0,p.slowt-1.0)
 	for p in pl: p.eye=-1; p.hurt=false; p.fast=0.4; p.tgt=p.pos; p.t_jump=-1.0 if not p.air() else p.t_jump
 	set_over=setend
 	if mend: ph=OVER
@@ -860,10 +868,19 @@ func swap_in(slot:int,bi:int)->bool:
 	if not ph in [DEAD,SETUP,BREAK] or subs[tm]<=0 or bi<0 or bi>=bench[tm].size() or seats.has(slot): return false
 	var b=bench[tm][bi]
 	for k in Ply.SWAP:
-		var o=p.get(k); p.set(k,b.get(k,{"sta":1.0,"stats":{"kill":0,"block":0,"ace":0,"dig":0,"set":0,"err":0},"look":{},"cele":"cheer","nm":""}.get(k,o))); b[k]=o
+		var o=p.get(k); p.set(k,b.get(k,{"hand":0.0,"knee":0.0,"zip":0.0,"sta":1.0,"stats":{"kill":0,"block":0,"ace":0,"dig":0,"set":0,"err":0},"look":{},"cele":"cheer","nm":""}.get(k,o))); b[k]=o
 	subs[tm]-=1; emit({"e":"sub","p":slot,"name":p.name,"out":b.name}); return true
+var aches:=true # a hard smash stings the palm, a dive scrapes the knees; water and rest help
+func sting(i:int,v:float): if aches: pl[i].hand=minf(1.0,pl[i].hand+0.02+maxf(0.0,v-14.0)*0.006)
+func refresh(tm:int,k:String): # what the team takes in a break: water, glucose or a snack
+	for i in on[tm]:
+		var p=pl[i]
+		match k:
+			"water": p.sta=minf(1.0,p.sta+0.14); p.hand*=0.45; p.knee*=0.55
+			"glucose": p.sta=minf(1.0,p.sta+0.07); p.zip=6.0
+			"snack": p.sta=minf(1.0,p.sta+0.05); p.slowt=10.0
 func tire(p:Ply,a:float):
-	if stamina and not tut: p.sta=maxf(0.0,p.sta-a*lerpf(1.15,0.85,p.spd))
+	if stamina and not tut: p.sta=maxf(0.0,p.sta-a*lerpf(1.15,0.85,p.spd)*(0.72 if p.slowt>0.0 else 1.0))
 var stamina:=true; var drs:=false; var dyn:=false; var noscore:=false; var smash2:=false; var no_block:=false; var power_k:=1.0; var jump_k:=1.0
 var touts:=[2,2]; var reviews:=[2,2]; var subs:=[6,6]; var streak:=[0,0]; var bench:=[[],[]]; var brk:={}; var brk_len:=[18.0,12.0]; var coach:=[1.25,1.0]
 var last_call:={}; var missed:=[]; var track:=PackedVector3Array(); var set_over:=false; var ai_look:=false; var wait_until:=0.0
@@ -897,8 +914,8 @@ func move_players():
 			if plan.get("p",-1)==p.i and holding(): continue
 		p.vel=p.vel.move_toward(want,15.0*DT if want.length()>0.1 else 22.0*DT)
 		if p.act=="spike" and p.t_jump<0: p.vel=want
-		if stamina and ph==RALLY and not tut: p.sta=maxf(0.0,p.sta-p.vel.length()*DT*0.0011)
-		elif stamina: p.sta=minf(1.0,p.sta+0.006*DT)
+		if stamina and ph==RALLY and not tut: p.sta=maxf(0.0,p.sta-p.vel.length()*DT*0.0011*(0.72 if p.slowt>0.0 else 1.0))
+		elif stamina: p.sta=minf(1.0,p.sta+0.006*DT); p.hand=maxf(0.0,p.hand-0.006*DT); p.knee=maxf(0.0,p.knee-0.004*DT)
 		if p.lunge_t>0: p.lunge_t-=DT; p.pos+=p.lunge*DT
 		elif p.down() and not free: p.pos+=p.lunge*maxf(0.0,0.25+p.lunge_t)*DT; p.lunge_t-=DT; p.vel=Vector2.ZERO
 		else: p.pos+=p.vel*DT

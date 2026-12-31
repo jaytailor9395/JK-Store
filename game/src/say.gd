@@ -66,7 +66,7 @@ func coach(c:int,i:int,db:=-1.0):
 	if not sfx.on or (sfx.talk.playing or busy()) and not i in [0,1,6,7,8]: return
 	var k="k%d_%d"%[c,i]; var a=get_(st()+"/"+k); if a: sfx.play_(sfx.talk,a,db,1.0); sfx.said=Time.get_ticks_msec()*.001; show(Txt.t("coach"),tx(k))
 func player(k:String,p:Vector3,who:=0,db:=2.0)->float: # one of the players, from where he stands
-	var a=get_(st()+"/"+(k if who%2==0 or not k.begins_with("p_") else "q_"+k.substr(2))); if a==null: return 0.0
-	sfx.play3(a,p+Vector3.UP*1.6,db,[1.0,1.0,1.06,.95,.97,1.05][who%6]); return a.get_length()
+	var a=get_(st()+"/"+(["p_","q_","r_","s_"][who%4]+k.substr(2) if k.begins_with("p_") else k)); if a==null: return 0.0
+	sfx.play3(a,p+Vector3.UP*1.6,db,[1.0,1.0,1.0,1.0,1.03,.98][who%6]); return a.get_length()
 func shout(n:String,db:=-7.0): var a=get_("n/%s/z_%s"%[lg(),n]); if a and sfx.on: sfx.play_(sfx.crowd[sfx.ci],a,db,randf_range(.97,1.05)); sfx.ci=(sfx.ci+1)%sfx.crowd.size()
 func crowd(i:int,db:=-7.0): var a=get_(st()+"/w_%d"%i); if a and sfx.on: sfx.play_(sfx.crowd[sfx.ci],a,db,1.0); sfx.ci=(sfx.ci+1)%sfx.crowd.size()
