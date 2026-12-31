@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 630384 Realtime: 630384
+
+** MEMINFO in pid 3746 [com.jk.volleyball.test] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   677657   677556        0        0   681660   775184   696833    65644
+  Dalvik Heap     1731     1528        0        0     9252     4983     2492     2491
+ Dalvik Other     1525     1484        0        0     2276                           
+        Stack      532      532        0        0      540                           
+       Ashmem       27        0        0        0      592                           
+    Other dev       17        0       16        0      328                           
+     .so mmap    43258     1812    39200        0    80128                           
+    .jar mmap     1472        0        0        0    36572                           
+    .apk mmap      407        0       60        0     2040                           
+    .ttf mmap      272        0      236        0      548                           
+    .dex mmap       19        0        0        0      892                           
+    .oat mmap      519        0        0        0    12192                           
+    .art mmap     1460      656        0        0    29516                           
+   Other mmap       19        4        0        0      904                           
+      Unknown     7539     7532        0        0     8360                           
+        TOTAL   736454   691104    39512        0   865800   780167   699325    68135
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     2184                          38768
+         Native Heap:   677556                         681660
+                Code:    41316                         132432

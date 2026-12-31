@@ -1,0 +1,57 @@
+--------- beginning of main
+12-31 16:22:15.276 D/GodotActivity( 3746): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 16:22:15.276 D/GodotActivity( 3746): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 16:22:15.305 V/GodotActivity( 3746): Creating new Godot fragment instance.
+12-31 16:22:15.616 V/Godot   ( 3746): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 16:22:15.616 V/Godot   ( 3746): Initializing Godot plugin registry
+12-31 16:22:15.718 V/Godot   ( 3746): Godot native layer initialization completed: true
+12-31 16:22:15.950 V/Godot   ( 3746): Godot native layer setup completed
+12-31 16:22:16.152 V/Godot   ( 3746): OnInitRenderView: GodotFragment{43d6d6} (fe8b58d5-784e-4014-9ccb-cde37b84603d id=0x7f070033)
+12-31 16:22:16.163 D/Godot   ( 3746): Render view should be transparent: false
+12-31 16:22:16.163 D/Godot   ( 3746): usesVulkan(): false
+12-31 16:22:16.163 D/Godot   ( 3746): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 16:22:16.163 D/Godot   ( 3746): 			renderer: gl_compatibility (ProjectSettings)
+12-31 16:22:16.264 V/Godot   ( 3746): OnStart: GodotFragment{43d6d6} (fe8b58d5-784e-4014-9ccb-cde37b84603d id=0x7f070033)
+12-31 16:22:16.269 V/Godot   ( 3746): OnResume: GodotFragment{43d6d6} (fe8b58d5-784e-4014-9ccb-cde37b84603d id=0x7f070033)
+12-31 16:22:16.533 I/godot   ( 3746): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 16:22:18.744 I/godot   ( 3746): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-31 16:22:18.753 I/godot   ( 3746): 
+12-31 16:22:19.283 V/Godot   ( 3746): OnGodotSetupCompleted
+12-31 16:22:19.739 V/Godot   ( 3746): OnGodotMainLoopStarted
+12-31 16:22:20.403 I/godot   ( 3746): JKPATCH no patch for this version
+12-31 16:22:21.550 I/godot   ( 3746): screen load
+12-31 16:22:41.711 I/godot   ( 3746): screen home
+12-31 16:22:46.297 I/godot   ( 3746): TOUR start helper=true
+12-31 16:22:46.299 I/godot   ( 3746): TOUR ip 10.0.2.16 link ''
+12-31 16:22:59.515 I/godot   ( 3746): TOUR probe widget ok note ok
+12-31 16:23:13.391 I/godot   ( 3746): TOUR page modes
+12-31 16:23:13.531 I/godot   ( 3746): screen page
+12-31 16:23:16.991 I/godot   ( 3746): TOUR page locker
+12-31 16:23:20.792 I/godot   ( 3746): TOUR page pass
+12-31 16:23:24.432 I/godot   ( 3746): TOUR page settings
+12-31 16:23:29.030 I/godot   ( 3746): TOUR match
+12-31 16:23:30.769 I/godot   ( 3746): screen match
+12-31 16:23:37.861 I/godot   ( 3746): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 16:23:45.564 I/godot   ( 3746): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 16:23:53.039 I/godot   ( 3746): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 16:23:55.090 I/godot   ( 3746): fps 10.3 scale 0.30 score [0, 0] phase 1
+12-31 16:23:57.094 I/godot   ( 3746): fps 9.9 scale 0.30 score [0, 0] phase 1
+12-31 16:23:59.169 I/godot   ( 3746): fps 9.7 scale 0.30 score [0, 0] phase 1
+12-31 16:24:01.258 I/godot   ( 3746): fps 9.4 scale 0.30 score [0, 0] phase 1
+12-31 16:24:03.294 I/godot   ( 3746): fps 9.8 scale 0.30 score [0, 0] phase 1
+12-31 16:24:05.320 I/godot   ( 3746): fps 9.9 scale 0.30 score [0, 0] phase 2
+12-31 16:24:07.391 I/godot   ( 3746): fps 10.2 scale 0.30 score [0, 0] phase 3
+12-31 16:24:09.448 I/godot   ( 3746): fps 9.7 scale 0.30 score [2, 1] phase 6
+12-31 16:24:11.517 I/godot   ( 3746): fps 10.2 scale 0.30 score [2, 1] phase 6
+12-31 16:24:13.564 I/godot   ( 3746): fps 10.3 scale 0.30 score [2, 1] phase 6
+12-31 16:24:15.651 I/godot   ( 3746): fps 10.5 scale 0.30 score [2, 1] phase 6
+12-31 16:24:16.057 I/godot   ( 3746): screen result
+12-31 16:24:16.865 I/godot   ( 3746): TOUR result after 23 s, state result, score [[2, 1]]
+12-31 16:24:25.291 I/godot   ( 3746): TOUR card file true
+12-31 16:24:25.343 I/godot   ( 3746): TOUR gallery true
+12-31 16:24:25.357 I/godot   ( 3746): TOUR share true
+12-31 16:24:25.360 V/Godot   ( 3746): OnPause: GodotFragment{43d6d6} (fe8b58d5-784e-4014-9ccb-cde37b84603d id=0x7f070033)
+12-31 16:25:06.989 I/godot   ( 3746): TOUR shared
+12-31 16:25:11.721 I/godot   ( 3746): screen home
+12-31 16:25:25.973 I/godot   ( 3746): TOUR ROOM JJDY4
+12-31 16:25:26.037 I/godot   ( 3746): screen lobby
