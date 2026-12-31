@@ -61,6 +61,7 @@ public final class ProfileActivity extends PageActivity {
         showCard();
         if (edit) editor();
         TextView send = button("Card share karo", true);
+        send.setBackground(box(R.color.accent, 26));
         send.setOnClickListener(v -> { buzz(v); send(); });
         body.addView(send, lp(MATCH, dp(52), 0, 20, 18, 20, 4));
 
@@ -70,7 +71,7 @@ public final class ProfileActivity extends PageActivity {
         for (int i = 0; i < now.length; i++) if (now[i] >= Shelf.GOAL[i]) won++;
         LinearLayout r1 = row(), r2 = roomDp() >= 600 ? r1 : row();
         stat(r1, R.drawable.ic_star, Ledger.points(this), "Points", 4);
-        stat(r1, R.drawable.ic_update, have, "Installed apps", 0);
+        stat(r1, R.drawable.ic_update, have, "JK apps", 0);
         stat(r2, R.drawable.ic_fire, Ledger.streak(this), "Din lagataar", 5);
         stat(r2, R.drawable.ic_trophy, won, "Badge", 1);
         body.addView(r1, lp(MATCH, WRAP, 0, 15, 8, 15, 0));

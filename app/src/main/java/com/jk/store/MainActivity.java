@@ -946,8 +946,8 @@ public final class MainActivity extends BaseActivity {
             list.addView(part(0, true, 96), lp(MATCH, WRAP, 0, 20, 5, 20, 5));
             LinearLayout mix = row(), side = column();
             mix.addView(part(2, false, 230), lp(0, MATCH, 1, 5, 5, 5, 5));
-            side.addView(part(3, false, 118), lp(MATCH, 0, 1, 5, 5, 5, 5));
-            side.addView(part(1, false, 118), lp(MATCH, 0, 1, 5, 5, 5, 5));
+            side.addView(part(3, false, 118), lp(MATCH, WRAP, 1, 5, 5, 5, 5));
+            side.addView(part(1, false, 118), lp(MATCH, WRAP, 1, 5, 5, 5, 5));
             mix.addView(side, lp(0, WRAP, 1, 0, 0, 0, 0));
             list.addView(mix, lp(MATCH, WRAP, 0, 15, 0, 15, 0));
             LinearLayout line = null;
@@ -985,7 +985,7 @@ public final class MainActivity extends BaseActivity {
                 g.setStroke(dp(2), getColor(TINT[PART_TONE[n]]));
                 dot.setBackground(g);
                 LinearLayout.LayoutParams p = lp(dp(26), dp(26), 0, 0, 0, 0, 0);
-                p.rightMargin = -dp(7);
+                p.rightMargin = i < 3 ? -dp(7) : 0;
                 r.addView(dot, p);
             }
             c.addView(r, c.getChildCount() - 1, lp(WRAP, WRAP, 0, 0, 12, 0, 0));

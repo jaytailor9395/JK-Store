@@ -104,7 +104,11 @@ sh("input keyevent 4")
 # icon badalna: app band na ho, bahar jaate hi lage, naye icon se khule
 home()
 part("Dikhawat")
-find_tap("Kaala")
+for _ in range(20):  # upar "Kaala" theme bhi hai, isliye pehle icon wali jagah tak
+    if 'text="Store ka icon"' in xml() and len(re.findall('text="Tiranga"', xml())):
+        break
+    swipe(.5, .7, .5, .45)
+tap_text("Tiranga")
 time.sleep(2)
 shot("e-icon-chuna")
 want("Store ka icon", "icon chunne ke baad app khuli rahi")
@@ -115,11 +119,11 @@ time.sleep(9)
 print("baad me", now(), 'icon_want' in pref("jk"))
 if "icon_want" in pref("jk"):
     bad.append("bahar jaane par icon nahi laga")
-start()
-time.sleep(4)
+home()
+time.sleep(3)
 want("My apps", "naye icon se app khuli")
-part("Dikhawat")
-find_tap("Laal") if False else None
+if "com.jk.store.IconFlag" not in now():
+    bad.append("naya icon launcher me nahi")
 alive()
 
 # maintenance
