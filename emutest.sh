@@ -21,15 +21,16 @@ G=0; QUICK=1
   grep -aq "TOUR done\|no guest came" emu/log.txt && break
 done
 # an invitation link opened from another app
-adb shell am force-stop $P; sleep 2; adb shell am start -W -a android.intent.action.VIEW -d "jkvb://room/ABCDE" | tee emu/link.txt; sleep 14; shot link
+adb shell am force-stop $P; sleep 2; adb shell am start -W -a android.intent.action.VIEW -d "jkvb://room/ABCDE" | tee emu/link.txt; sleep 25; shot link
 # the same invitation as a web link, in Chrome, the way WhatsApp opens it
 top(){ adb shell dumpsys activity activities | grep -a "topResumedActivity\|ResumedActivity:" | head -2 | tee -a emu/web.txt; }
+L(){ for i in $(seq 1 $2); do grep -aq "$1" emu/log.txt && return; sleep 1; done; echo "never: $1" >> emu/web.txt; }
 web(){ adb shell "am start -a android.intent.action.VIEW -p com.android.chrome -d 'https://jaytailor9395.github.io/vb/?r=$1'" >> emu/web.txt; }
 echo "chrome --disable-fre --no-first-run --no-default-browser-check" > ccl; adb push ccl /data/local/tmp/chrome-command-line; adb shell am set-debug-app --persistent com.android.chrome; adb shell dumpsys package com.android.chrome | grep -m1 versionName > emu/web.txt
 adb shell am force-stop $P; adb shell settings put system user_rotation 0; sleep 3
-echo "== closed game, page opens it by itself?" >> emu/web.txt; web KLMNP; sleep 6; shot web1; sleep 8; shot web2; top
-if ! tail -2 emu/web.txt | grep -q volleyball; then echo "== tap the button" >> emu/web.txt; for k in 1 2 3; do adb shell uiautomator dump /sdcard/u.xml >/dev/null; B=$(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep -a "રૂમ ખોલો" | grep -o 'bounds="[^"]*"' | head -1 | grep -o '[0-9]*' | tr '\n' ' '); [ -n "$B" ] && break; sleep 4; done; echo "button $B" >> emu/web.txt; set -- $B; [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 14; shot web3; top; fi
-echo "== game already open, second link" >> emu/web.txt; adb shell am force-stop com.android.chrome; web QRSTU; sleep 14; shot web4; top
+echo "== closed game, page opens it by itself?" >> emu/web.txt; web KLMNP; sleep 6; shot web1; L 'LINK room KLMNP' 90; top; sleep 4; shot web2
+if ! tail -2 emu/web.txt | grep -q volleyball; then echo "== tap the button" >> emu/web.txt; for k in 1 2 3; do adb shell uiautomator dump /sdcard/u.xml >/dev/null; B=$(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep -a "રૂમ ખોલો" | grep -o 'bounds="[^"]*"' | head -1 | grep -o '[0-9]*' | tr '\n' ' '); [ -n "$B" ] && break; sleep 4; done; echo "button $B" >> emu/web.txt; set -- $B; [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); L 'LINK room KLMNP' 90; shot web3; top; fi
+echo "== game already open, second link" >> emu/web.txt; adb shell am force-stop com.android.chrome; L 'screen page' 60; (timeout 150 godot --headless --path game -s tools/ci_room.gd -- host QRSTU rtc 140 > emu/host.txt 2>&1 &); sleep 12; web QRSTU; L 'LINK room QRSTU' 40; sleep 8; shot web4; L 'screen match' 40; sleep 12; shot web6; top; grep -a "connected\|score" emu/host.txt >> emu/web.txt
 grep -a "LINK room" emu/log.txt >> emu/web.txt
 adb shell content query --uri content://media/external/images/media --projection _display_name:relative_path | grep -i "jk" > emu/gallery.txt
 adb shell dumpsys meminfo $P | head -40 > emu/mem.txt || true
