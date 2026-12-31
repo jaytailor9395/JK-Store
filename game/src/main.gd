@@ -1,5 +1,5 @@
 extends Node
-var world:World; var court:Court; var mv:MatchView; var sim:Sim; var hud:Hud; var sfx:Sfx; var ui:CanvasLayer; var scr:Control; var show_n:Node3D; var show_cam:Camera3D; var state:="load"; var t:=0.0; var gate:=[]; var opp_i:=0; var fps_t:=0.0; var fps_n:=0; var scale3d:=1.0; var lo:=.5; var cap:=1.0; var slow_n:=0; var good_n:=0; var relight:=false; var seen_state:=""; var slot:=-1; var intro_t:=-1.0; var veil:ColorRect; var pending:=[]; var soc:Social; var guard:Gate
+var world:World; var court:Court; var mv:MatchView; var sim:Sim; var hud:Hud; var sfx:Sfx; var ui:CanvasLayer; var scr:Control; var show_n:Node3D; var show_cam:Camera3D; var state:="load"; var t:=0.0; var gate:=[]; var opp_i:=0; var fps_t:=0.0; var fps_n:=0; var scale3d:=1.0; var lo:=.5; var cap:=1.0; var slow_n:=0; var good_n:=0; var relight:=false; var seen_state:=""; var slot:=-1; var intro_t:=-1.0; var veil:ColorRect; var pending:=[]; var soc:Social; var guard:Gate; var crew:Crew; var ads:Ads; var fest:Fest
 func _ready():
 	Cfg.load_()
 	if OS.has_feature("emu"): Cfg.d.wx=3
@@ -7,7 +7,7 @@ func _ready():
 	ui=CanvasLayer.new(); ui.layer=5; add_child(ui); sfx=Sfx.new(); add_child(sfx); sfx.on=Cfg.d.snd
 	Prog.P(); my_seed(); pg=Pages.new(); pg.m=self; add_child(pg); soc=Social.new(); soc.m=self; add_child(soc); pg.club=Club.new(); pg.club.m=self; pg.club.pg=pg; add_child(pg.club); guard=Gate.new(); guard.m=self; add_child(guard); Phone.front(true); media=Media.new(); media.m=self; add_child(media)
 	splash(); await get_tree().create_timer(.4).timeout; first_scale()
-	world=World.new(hour(),quality()); add_child(world); await get_tree().process_frame; court=Court.new(); add_child(court); court.build(); build_gate(); await get_tree().process_frame; sfx.attach(world); Style.apply(court,world); showcase(); get_weather(); get_week(); await get_tree().create_timer(.6).timeout; home()
+	world=World.new(hour(),quality()); add_child(world); await get_tree().process_frame; step(.7); await get_tree().process_frame; court=Court.new(); add_child(court); court.build(); build_gate(); await get_tree().process_frame; sfx.attach(world); Style.apply(court,world); step(.8); await get_tree().process_frame; press(); step(.9); await get_tree().process_frame; showcase(); get_weather(); get_week(); await get_tree().create_timer(.5).timeout; await open_home()
 	if OS.has_feature("emu") and not by_link: var tr=Tour.new(); tr.m=self; add_child(tr); tr.go()
 func quality()->int:
 	if OS.has_feature("emu"): return 0
@@ -52,13 +52,18 @@ func clear():
 func screen()->Control:
 	clear(); scr=Control.new(); scr.set_anchors_preset(Control.PRESET_FULL_RECT); scr.theme=Theme.new(); ui.add_child(scr); return scr
 func put(c:Control,l:float,tp:float,r:float,b:float,ol:=0.0,ot:=0.0,or_:=0.0,ob:=0.0): c.anchor_left=l; c.anchor_top=tp; c.anchor_right=r; c.anchor_bottom=b; c.offset_left=ol; c.offset_top=ot; c.offset_right=or_; c.offset_bottom=ob; scr.add_child(c)
-func splash():
-	var s=screen(); var bg=ColorRect.new(); bg.color=Color("0b2f36"); put(bg,0,0,1,1); var g=TextureRect.new(); g.texture=load("res://ui/splash.png"); g.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; g.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED; put(g,0,0,1,1)
-	var l=UI.lab(Txt.t("loading"),24,Color(1,1,1,.85)); l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; put(l,0,1,1,1,0,-122,0,-84); var j=HBoxContainer.new(); j.alignment=BoxContainer.ALIGNMENT_CENTER; j.add_theme_constant_override("separation",10); var ic=TextureRect.new(); ic.texture=load("res://ui/jkstore.png"); ic.custom_minimum_size=Vector2(34,34); ic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; j.add_child(ic); j.add_child(UI.lab("JK Store",24)); put(j,0,1,1,1,0,-74,0,-36); var tm=UI.lab(Txt.p("નિયમો  •  પ્રાઇવસી","नियम  •  प्राइवेसी"),15,Color(1,1,1,.7),500); tm.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; put(tm,0,1,1,1,0,-34,0,-8)
+var spl
+func splash(): # boot.gd has already put the picture up; a test that starts here makes its own
+	spl=Engine.get_meta("spl") if Engine.has_meta("spl") and is_instance_valid(Engine.get_meta("spl")) else null
+	if spl==null: var c=CanvasLayer.new(); c.layer=20; add_child(c); spl=load("res://src/spl.gd").new(); c.add_child(spl)
+	spl.ln=[Txt.t("gp"),Txt.p("વોલીબોલ","वॉलीबॉल")]; spl.foot=Txt.p("નિયમો  •  પ્રાઇવસી","नियम  •  प्राइवेसी"); spl.goal=.55
+func step(k:float):
+	if is_instance_valid(spl): spl.goal=k; spl.k=maxf(spl.k,k-.12)
 # ---------- 3D front page
 var show_view:=""; var show_first:=-1; var show_spin:=false; var show_a:Array[Athlete]=[]; var show_yaw:=0.0
 func showcase(first:=-1):
 	if show_n: show_n.queue_free()
+	if hub_n and is_instance_valid(hub_n): hub_n.queue_free(); hub_n=null
 	show_first=first; show_a.clear(); show_n=Node3D.new(); add_child(show_n); var L=Cfg.d.line; var me=int(Cfg.d.me) if first<0 else first; var ids=[me]
 	for i in L:
 		if i!=me and ids.size()<3: ids.append(i)
@@ -67,32 +72,55 @@ func showcase(first:=-1):
 		if k==0: a.ik.look_w=.5; a.ik.look=Vector3(0,1.7,14)
 		elif first>=0: a.visible=false
 	var kl=OmniLight3D.new(); kl.position=Vector3(-1.2,2.6,8.4); kl.omni_range=9.0; kl.light_energy=lerpf(.55,2.0,world.night); kl.light_color=Color(1,.93,.84); kl.light_specular=.3; show_n.add_child(kl)
-	show_cam=Camera3D.new(); show_cam.fov=38; show_cam.far=400; show_n.add_child(show_cam); show_cam.make_current(); court.ballp.position=Vector3(1.75,.108,6.3); court.mark.visible=false; court.aim.visible=false; world.excite(.2,.2); sfx.ambience(world.night>.5,false); Style.apply(court,world)
+	show_cam=Camera3D.new(); show_cam.fov=38; show_cam.far=400; show_n.add_child(show_cam); show_cam.make_current(); court.ballp.position=Vector3(1.75,.108,6.3) if first>=0 or state!="load" and state!="home" else Vector3(.66,.108,5.05); court.mark.visible=false; court.aim.visible=false; world.excite(.2,.2); sfx.ambience(world.night>.5,false); Style.apply(court,world)
 func show_play(c:String): # try a celebration on the player at the front
 	if show_a.size() and is_instance_valid(show_a[0]): var a=show_a[0].ap; a.play(c,.2); a.queue("idle")
 func show_look(dt:float): # where the front-page camera stands: the team, one player, the ball, the net, the whole court
+	if state=="home" and hub and is_instance_valid(hub):
+		if fly>=0.0:
+			fly+=minf(dt,.05); ball_shot(fly)
+			if fly>2.1: fly=-1.0
+		else: var H=hub.cam(); show_cam.look_at_from_position(H[0],H[1]); show_cam.fov=H[2]
+		cam_q=show_cam.position; cam_l=cam_q-show_cam.basis.z*4.0
+		if hub_n.has_meta("me"): hub_n.get_meta("me").rotation.y=.55+sin(t*.5)*.7
+		return
+	if fly>=0.0: fly=-1.0; court.ballp.position=Vector3(.66,.108,5.05)
 	var a=sin(t*.16)*.28; var p=Vector3(.35+a*2.2,1.42,9.0); var l=Vector3(.35+a*.3,1.18,4.4); var f=38.0
 	match show_view:
 		"player": p=Vector3(-.05,1.45,8.9); l=Vector3(.05,1.05,5.6); f=36.0; show_yaw+=dt*(4.2 if show_spin else 0.0)
 		"ball": p=Vector3(1.40+a*.15,.50,7.75); l=Vector3(1.38+a*.15,.13,6.3); f=26.0
+		"fest": p=Vector3(a*3.0,2.1,10.2); l=Vector3(a*2.0,5.2,-9.0); f=60.0
 		"net": p=Vector3(-1.5+a,2.3,6.6); l=Vector3(-3.0,1.4,0); f=48.0
 		"court": p=Vector3(-7.5+a*2,8.6,14.5); l=Vector3(-7.0,-1.0,0); f=52.0
 	if show_view!="player": show_yaw=0.0
 	if show_yaw>TAU+.05: show_yaw=0.0; show_spin=false
 	if show_a.size() and is_instance_valid(show_a[0]): show_a[0].rotation.y=show_yaw+(.12 if show_view=="player" else 0.0)
-	for k in show_a.size(): if is_instance_valid(show_a[k]): show_a[k].visible=(show_first<0 or k==0) and not show_view in ["net","court","ball"]
+	for k in show_a.size(): if is_instance_valid(show_a[k]): show_a[k].visible=(show_first<0 or k==0) and not show_view in ["net","court","ball","fest"]
 	cam_l=cam_l.lerp(l,1.0-exp(-5.0*dt)) if cam_l!=Vector3.ZERO else l; cam_q=cam_q.lerp(p,1.0-exp(-5.0*dt)) if cam_q!=Vector3.ZERO else p; show_cam.look_at_from_position(cam_q,cam_l); show_cam.fov=lerpf(show_cam.fov,f,1.0-exp(-5.0*dt))
 var cam_q:=Vector3.ZERO; var cam_l:=Vector3.ZERO; var pg:Pages; var media:Media; var surat_wx:=0
+var hub:Hub; var hub_n:Node3D; var fly:=-1.0
+func open_home(): # the painted ball turns into the real one, then the camera draws back to the court
+	if guard.shut()!="":
+		home()
+		if is_instance_valid(spl): spl.done()
+		return
+	home(); hub.open_(); fly=0.0; ball_shot(0.0); await get_tree().process_frame; await get_tree().process_frame
+	if is_instance_valid(spl): spl.done()
+func ball_shot(k:float): # k 0: the ball fills the ring of the opening picture exactly; 1: it lies at the player's feet
+	var f=38.0; var c=Vector3(1.02,1.62,7.35); var t=tan(deg_to_rad(f*.5)); var d=.108/(.170*2.0*t); var a=Vector3(.66,.108,5.05); var u=clampf((k-.62)/.85,0,1); var fall=u*u; var x=c.lerp(a,smoothstep(0.0,1.0,u)); x.y=lerpf(c.y,a.y,fall)
+	if u>=1.0: var w=clampf((k-1.47)/.55,0,1); x=a+Vector3(0,.42*4.0*w*(1.0-w),0)
+	court.ballp.position=x; court.ball.rotation=Vector3(.5,.7,.2)+Vector3(k*3.6,k*1.2,0)*clampf(1.6-k*.5,0,1); var e=smoothstep(.55,1.75,k); var H=hub.cam(); var p0=c+Vector3(0,0,d); var l0=p0+Vector3(0,-(.10*2.0*t)*d,-d); show_cam.look_at_from_position(p0.lerp(H[0],e),l0.lerp(H[1],e)); show_cam.fov=lerpf(f,H[2],e)
+func stage(): # what stands round the court only while nobody is playing: the coach, the prize table, you on a small round stage
+	hub_n=Node3D.new(); add_child(hub_n); var c=Athlete.new(); hub_n.add_child(c); c.setup_coach(int(Cfg.d.coach)); c.position=Vector3(6.7,0,3.35); c.rotation.y=-PI/2+.12; c.ap.play("talk"); Prizes.build(hub_n,Vector3(-6.5,0,6.6),PI/2)
+	var me=int(Cfg.d.me); var d=GD.ply(me,"OP"); var a=Athlete.new(); hub_n.add_child(a); a.setup("b0",d.head,GD.home_kit(),d.num,d.nm,d.h,d.look); a.position=Vector3(-3.3,.10,1.2); a.rotation.y=.55; a.ap.play("idle"); var q=Prop.new(); q.c(Color("f7f3ea")).tube(Vector3(0,0,0),Vector3(0,.10,0),.62,.60,28).c(Color("0e7c86")).tube(Vector3(0,.0,0),Vector3(0,.06,0),.64,.64,28); q.node(hub_n,Vector3(-3.3,0,1.2)); hub_n.set_meta("me",a)
+	for lq in [[Vector3(-4.6,2.5,6.3),5.5],[Vector3(-1.9,2.6,3.6),5.0],[Vector3(4.9,2.5,4.0),5.0]]: var l=OmniLight3D.new(); l.position=lq[0]; l.omni_range=lq[1]; l.light_energy=lerpf(.55,1.7,world.night); l.light_color=Color(1,.92,.80); l.light_specular=.4; hub_n.add_child(l)
 func home():
 	if guard.shut()!="": guard.page(); return
 	state="home"; get_tree().paused=false; show_view=""
 	if not show_n or show_first>=0: showcase()
-	sfx.music(Cfg.d.mus); var s=screen(); var v=VBoxContainer.new(); v.add_theme_constant_override("separation",10); var a=UI.lab(club(),58 if club().length()<14 else 44,UI.WHITE,800); a.add_theme_constant_override("outline_size",14); a.add_theme_color_override("font_outline_color",Color(0,0,0,.45)); a.custom_minimum_size=Vector2(0,70); a.vertical_alignment=VERTICAL_ALIGNMENT_BOTTOM; v.add_child(a); var b=UI.lab(Txt.p("વોલીબોલ","वॉलीबॉल"),42,UI.AMB,800); b.add_theme_constant_override("outline_size",12); b.add_theme_color_override("font_outline_color",Color(0,0,0,.45)); v.add_child(b)
-	var p=UI.btn(Txt.t("play"),func(): sfx.click(); setup_screen() if int(Cfg.d.tut)>0 else ask_tutor(),40,UI.RED); p.custom_minimum_size=Vector2(436,84); v.add_child(p); var g=pg.grid(v,2); g.add_theme_constant_override("h_separation",10); g.add_theme_constant_override("v_separation",9); var dk=Color(.05,.10,.14,.88); var tl=Color(.045,.40,.44,.92)
-	for q in [[Txt.p("રમત ના પ્રકાર","खेल के तरीके"),"star",pg.modes,tl],[Txt.p("રૂમ","रूम"),"room",pg.room_page,tl],[Txt.t("team"),"shirt",team_screen,dk],[Txt.p("ડિઝાઇન","डिज़ाइन"),"mix",func(): pg.locker(),dk],[Txt.p("JK પાસ","JK पास"),"gift",func(): pg.jkpass(),dk],[Txt.p("રેકોર્ડ","रिकॉर्ड"),"trophy",func(): pg.stats(),dk],[Txt.p("શીખો","सीखो"),"target",pg.drills,dk],[Txt.p("ક્લાન, મિત્રો","क्लान, दोस्त"),"hands",func(): pg.club.hub(),tl],[Txt.t("settings"),"gear",func(): settings_screen(home),dk]]: g.add_child(pg.card(q[0],"",q[1],q[2],62,str(soc.unread()) if q[1]=="hands" and soc.unread()>0 else "",q[3]))
-	g.add_child(pg.card(Txt.p("દુનિયા ની યાદી","दुनिया की सूची"),"","table",func(): pg.club.hub(2),62,"",dk))
-	put(v,0,0,0,1,54,34,490,0); var bd=pg.badge(); put(bd,1,0,1,0,-420,22,-22,104); bd.grow_horizontal=Control.GROW_DIRECTION_BEGIN
-	var j=HBoxContainer.new(); j.add_theme_constant_override("separation",8); var ic=TextureRect.new(); ic.texture=load("res://ui/jkstore.png"); ic.custom_minimum_size=Vector2(28,28); ic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; j.add_child(ic); j.add_child(UI.lab("JK Store",20,Color(1,1,1,.85))); put(j,1,1,1,1,-150,-48,-20,-16)
+	if not hub_n or not is_instance_valid(hub_n): stage()
+	hub_n.visible=true; sfx.music(Cfg.d.mus); var s=screen(); hub=Hub.new(); hub.m=self; s.add_child(hub); var bd=pg.badge(); put(bd,1,0,1,0,-420,18,-22,100); bd.grow_horizontal=Control.GROW_DIRECTION_BEGIN
+	var top=HBoxContainer.new(); top.add_theme_constant_override("separation",10); put(top,0,0,0,0,24,18,300,84); var gb=pg.icon_btn("gear",func(): settings_screen(home)); top.add_child(gb); top.add_child(pg.icon_btn("horn",func(): settings_screen(home,1))); var j=HBoxContainer.new(); j.add_theme_constant_override("separation",8); var ic=TextureRect.new(); ic.texture=load("res://ui/jkstore.png"); ic.custom_minimum_size=Vector2(26,26); ic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; ic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED; j.add_child(ic); j.add_child(UI.lab("JK Store",19,Color(1,1,1,.85))); top.add_child(j)
 	var c=Prog.login()
 	if c>0: pg.note(Txt.p("આજે આવ્યા એના %d સિક્કા","आज आने के %d सिक्के")%c); Cfg.save()
 	pg.greet(); push_widget(); soc.card(); soc.touch("clan"); soc.touch("top"); if soc.ready_me(): soc.sync()
@@ -100,8 +128,14 @@ func home():
 	check_link()
 func row(v:VBoxContainer,k:String,c:Control):
 	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",18); var l=UI.lab(Txt.t(k),24,Color(1,1,1,.78)); l.custom_minimum_size=Vector2(190,44); l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; h.add_child(l); c.size_flags_horizontal=Control.SIZE_EXPAND_FILL; h.add_child(c); v.add_child(h)
-func card(title:String,back:Callable)->VBoxContainer:
-	pg.back_to=back; var s=screen(); var sh=ColorRect.new(); sh.color=Color(.02,.05,.07,.55); put(sh,0,0,1,1); var p=UI.panel(); put(p,0,0,1,1,60,26,-60,-26); var o=VBoxContainer.new(); o.add_theme_constant_override("separation",12); p.add_child(o); var h=HBoxContainer.new(); var b=UI.btn("‹  "+Txt.t("back"),func(): sfx.click(); back.call(),24,Color(1,1,1,.10)); h.add_child(b); var l=UI.lab(title,34,UI.WHITE,800); l.size_flags_horizontal=Control.SIZE_EXPAND_FILL; l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; h.add_child(l); var z=Control.new(); z.custom_minimum_size=Vector2(130,0); h.add_child(z); o.add_child(h); return o
+func card(title:String,back:Callable)->VBoxContainer: # every page: a sheet with the court's white lines on it, title on the left behind a slanted stripe
+	pg.back_to=back
+	if hub_n and is_instance_valid(hub_n): hub_n.visible=false
+	var s=screen(); var sh=ColorRect.new(); sh.color=Color(.02,.05,.07,.50); put(sh,0,0,1,1); var p=UI.sheet(); put(p,0,0,1,1,44,18,-44,-18); var o=VBoxContainer.new(); o.add_theme_constant_override("separation",12); p.add_child(o); o.add_child(head(title,back)); return o
+func head(title:String,back:Callable,z:=36)->Control:
+	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",18); var b=UI.btn("‹  "+Txt.t("back"),func(): sfx.click(); back.call(),23,UI.TEAL)
+	for k in ["normal","hover","pressed"]: (b.get_theme_stylebox(k) as StyleBoxFlat).skew=Vector2(.18,0)
+	h.add_child(b); var st=UI.Stripe.new(); st.custom_minimum_size=Vector2(20,44); h.add_child(st); var l=UI.lab(title,z,UI.WHITE,800); l.size_flags_horizontal=Control.SIZE_EXPAND_FILL; l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; l.clip_text=true; h.add_child(l); return h
 var by_link:=false
 func linked(cd:String):
 	by_link=true; pg.stop_scan()
@@ -147,22 +181,9 @@ func choose(i:int):
 var set_tab:=0
 func settings_screen(back:Callable,tab:=-1):
 	if tab>=0: set_tab=tab
-	var v=card(Txt.t("settings"),func(): Cfg.save(); back.call()); var oo=[Txt.t("off"),Txt.t("on")]; var re=func(): settings_screen(back)
-	pg.tabs(v,[Txt.p("ચિત્ર","चित्र"),Txt.p("અવાજ","आवाज़"),Txt.p("રમત","खेल"),Txt.p("કંટ્રોલ","कंट्रोल"),Txt.p("ફોન","फ़ोन")],set_tab,func(i): settings_screen(back,i))
-	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",30); var two=func(): var a=VBoxContainer.new(); a.size_flags_horizontal=Control.SIZE_EXPAND_FILL; a.add_theme_constant_override("separation",10); h.add_child(a); return a
-	match set_tab:
-		0:
-			row(v,"lang",UI.chips(["ગુજરાતી","हिन्दी"],0 if Cfg.d.lang=="gu" else 1,func(i): Cfg.d.lang="gu" if i==0 else "hi"; Txt.lang=Cfg.d.lang; sfx.click(); re.call())); row(v,"gfx",UI.chips([Txt.t("auto"),Txt.t("low"),Txt.t("med"),Txt.t("high")],int(Cfg.d.gfx)+1,func(i): Cfg.d.gfx=i-1; sfx.click(); regfx())); row(v,"cam",UI.chips([Txt.t("near"),Txt.t("mid"),Txt.t("far"),Txt.t("side")],int(Cfg.d.cam),func(i): Cfg.d.cam=i; sfx.click(); set_mv("cam_mode",i))); row(v,"rcam",UI.chips([Txt.t("auto"),Txt.t("c_corner"),Txt.t("c_spider"),Txt.t("c_orbit"),Txt.t("c_line"),Txt.t("c_hero"),Txt.t("c_net"),Txt.t("c_back")],int(Cfg.d.rcam),func(i): Cfg.d.rcam=i; sfx.click(); set_mv("rep_sel",i),19)); v.add_child(h); var a=two.call(); var b=two.call()
-			row(a,"rep",UI.chips(oo,1 if Cfg.d.rep else 0,func(i): Cfg.d.rep=i==1; sfx.click(); set_mv("replays",Cfg.d.rep and clock<0.0 and not room))); row(b,"slow",UI.chips(oo,1 if Cfg.d.slow else 0,func(i): Cfg.d.slow=i==1; sfx.click(); set_mv("slowmo",1.0 if Cfg.d.slow and not room else 0.0))); pg.onoff(a,Txt.p("ઉપર થી નકશો","ऊपर से नक्शा"),"mini"); pg.onoff(b,Txt.p("રંગ ન ઓળખાય તો","रंग न पहचानो तो"),"cb",func(_x): showcase_if())
-		1:
-			v.add_child(h); var a=two.call(); var b=two.call(); row(a,"sound",UI.chips(oo,1 if Cfg.d.snd else 0,func(i): Cfg.d.snd=i==1; sfx.on=Cfg.d.snd; sfx.ambience(world.night>.5,mv!=null); sfx.click(); sfx.music(Cfg.d.mus and Cfg.d.snd and mv==null))); row(b,"music",UI.chips(oo,1 if Cfg.d.mus else 0,func(i): Cfg.d.mus=i==1; sfx.click(); sfx.music(Cfg.d.mus and mv==null)))
-			pg.onoff(a,Txt.p("કોમેન્ટરી","कमेंट्री"),"comm"); row(b,"vib",UI.chips(oo,1 if Cfg.d.vib else 0,func(i): Cfg.d.vib=i==1; sfx.click())); pg.opt(v,Txt.p("કોમેન્ટરી નો અવાજ","कमेंट्री की आवाज़"),"commv",[Txt.p("ભારે","भारी"),Txt.p("સાદો","सादी"),Txt.p("જોશીલો","जोशीली")],func(_i): sfx.said=-9.0; sfx.comm([2,4,16][randi()%3],true)); pg.opt(v,Txt.p("મેદાન નો અવાજ","मैदान की आवाज़"),"spk",[Txt.p("સાદો","सादा"),Txt.p("ઢોલ નગારા","ढोल नगाड़े"),Txt.p("શાંત","शांत")],func(i): if i==1: sfx.cr("dhol_hit",-4)); pg.opt(v,Txt.t("coach"),"coach",[Txt.p("શાંત સર","शांत सर"),Txt.p("કડક સર","कड़क सर"),Txt.p("મસ્તીખોર","मस्तीख़ोर")],func(i): sfx.coach(i,2,0.0); set_coach(i))
-		2:
-			v.add_child(h); var a=two.call(); var b=two.call(); pg.onoff(a,Txt.p("થાક લાગે","थकान लगे"),"sta"); pg.onoff(b,Txt.p("થાક ની પટ્ટી","थकान की पट्टी"),"stab"); pg.onoff(a,Txt.p("રીવ્યૂ (DRS)","रिव्यू (DRS)"),"drs"); pg.onoff(b,Txt.p("પવન થી બોલ ખસે","हवा से बॉल हटे"),"windk"); pg.onoff(a,Txt.p("કોચ ની સલાહ","कोच की सलाह"),"tips",Callable(),190); row(b,"hints",UI.chips(oo,1 if Cfg.d.hints else 0,func(i): Cfg.d.hints=i==1; sfx.click())); pg.onoff(v,Txt.p("સુરત નું સાચું હવામાન","सूरत का असली मौसम"),"realwx",func(on): if on: get_weather())
-			if sim and mv: pg.text(v,Txt.p("થાક, રીવ્યૂ અને પવન આગળ ની મેચ થી બદલાશે.","थकान, रिव्यू और हवा अगले मैच से बदलेंगे।"),18,Color(1,1,1,.6),1)
-		3:
-			row(v,"sens",UI.chips([Txt.t("slowv"),Txt.t("midv"),Txt.t("fastv")],int(Cfg.d.sens),func(i): Cfg.d.sens=i; sfx.click())); row(v,"joy",UI.chips([Txt.t("on"),Txt.t("joy_off")],0 if Cfg.d.joy else 1,func(i): Cfg.d.joy=i==0; sfx.click(); if sim: sim.auto_aim=not Cfg.d.joy)); row(v,"b2",UI.chips([Txt.t("on"),Txt.t("b2_off")],0 if Cfg.d.b2 else 1,func(i): Cfg.d.b2=i==0; sfx.click())); row(v,"swap",UI.chips([Txt.t("left"),Txt.t("right")],1 if Cfg.d.swap else 0,func(i): Cfg.d.swap=i==1; sfx.click())); row(v,"bsz",UI.chips([Txt.t("small"),Txt.t("midv"),Txt.t("big")],int(Cfg.d.bsz),func(i): Cfg.d.bsz=i; sfx.click())); row(v,"ring",UI.chips(oo,1 if Cfg.d.ring else 0,func(i): Cfg.d.ring=i==1; sfx.click())); var j=Input.get_connected_joypads(); pg.text(v,(Txt.p("કંટ્રોલર જોડાયેલું છે: ","कंट्रोलर जुड़ा है: ")+Input.get_joy_name(j[0])) if j.size() else Txt.p("બ્લૂટૂથ કંટ્રોલર ફોન સાથે જોડો એટલે સીધું ચાલશે. A મારો, B બીજું બટન.","ब्लूटूथ कंट्रोलर फ़ोन से जोड़ो तो सीधे चलेगा। A मारो, B दूसरा बटन।"),19,Color(1,1,1,.7),1)
-		4: pg.phone_page(v,back)
+	Setp.build(self,back,set_tab)
+func led_live(): # live pictures on the big screen: only where the phone has power to spare
+	if crew and crew.led: crew.led.go_live(Cfg.d.get("ledlive",true) and mv!=null and world.quality>=2 and int(Cfg.d.down)<1 and not OS.has_feature("emu"))
 func showcase_if():
 	if not mv: showcase()
 func set_coach(i:int):
@@ -175,7 +196,12 @@ func first_scale(): scale3d=res_scale(); cap=scale3d; lo=maxf(.36,scale3d*.62); 
 func regfx():
 	if mv: return
 	relight=false; first_scale()
-	var h=world.hour; world.queue_free(); world=World.new(h,quality()); add_child(world); move_child(world,0); sfx.attach(world); Style.apply(court,world); Style.ground(world); world.set_teams(GD.home_kit(),GD.home_kit())
+	var h=world.hour; world.queue_free(); world=World.new(h,quality()); add_child(world); move_child(world,0); sfx.attach(world); Style.apply(court,world); Style.ground(world); world.set_teams(GD.home_kit(),GD.home_kit()); press()
+func press(): # the people with cameras, the boards and banners
+	if crew: crew.queue_free()
+	if ads: ads.queue_free()
+	if fest: fest.queue_free()
+	fest=Fest.new(); fest.world=world; fest.m=self; add_child(fest); crew=Crew.new(); crew.world=world; crew.m=self; add_child(crew); crew.led.src=self; ads=Ads.new(); ads.m=self; ads.world=world; add_child(ads); get_tree().create_timer(4.0).timeout.connect(func(): if ads: ads.fetch())
 # ---------- match
 func stepper(d:Dictionary,k:String,lo_:int,hi_:int,quick:Array)->HBoxContainer: # any number the player likes
 	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",8); var l=UI.lab(str(int(d[k])),30,UI.AMB,800); l.custom_minimum_size=Vector2(54,44); l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; var set_=func(x:int): d[k]=clampi(x,lo_,hi_); l.text=str(int(d[k])); sfx.click()
@@ -187,11 +213,15 @@ func ask_tutor(): # first time only
 	var y=UI.btn(Txt.t("tyes"),func(): sfx.click(); start_tutor(),32,UI.RED); y.custom_minimum_size=Vector2(300,78); h.add_child(y); var n=UI.btn(Txt.t("tno"),func(): sfx.click(); Cfg.d.tut=1; Cfg.save(); setup_screen(),28,Color(1,1,1,.12)); n.custom_minimum_size=Vector2(300,78); h.add_child(n); var z2=Control.new(); z2.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(z2)
 var tutor:Tutor; var drill:Drill
 func drop_match():
+	if sfx.say: sfx.say.hush()
 	if show_n: show_n.queue_free()
-	show_n=null
+	if hub_n and is_instance_valid(hub_n): hub_n.queue_free()
+	show_n=null; hub_n=null
+	if hud and is_instance_valid(hud) and hud.wall: hud.wall.queue_free()
 	for x in [tutor,drill,mv,hud]:
 		if x and is_instance_valid(x): x.queue_free()
 	tutor=null; drill=null; mv=null; hud=null; reset_rules()
+	if crew and crew.led: crew.led.go_live(false)
 func reset_rules(): Sim.NET=2.43; Sim.HW=4.5; Sim.HL=9.0; Sim.G=9.81; court.size_to(2.43,4.5); Style.ground(world)
 func start_tutor():
 	clear(); sfx.music(false); drop_match(); spec=base_spec(); clock=-1.0; sim=Sim.new(); sim.human=0; sim.windows=1.8; sim.stamina=false; sim.start(GD.home_team(GD.best_line()),GD.away_team(.4,5),{"seed":3}); var ak=Style.away_kit(GD.TEAMS[1].c)
@@ -239,13 +269,17 @@ func start_match(sp:={}):
 	var wk=int(S.wx) if int(S.wx)>0 else (surat_wx if surat_wx>0 and Cfg.d.get("realwx",true) and int(Cfg.d.time)==0 else World.auto_weather(world.hour,randf())); world.set_weather(wk); sfx.wx=wk; sim.wet=1.0 if wk==3 else 0.0; sim.auto_aim=not Cfg.d.joy and not room
 	if S.wind or Cfg.d.windk and wk in [3,5]: sim.wind=Vector3.RIGHT.rotated(Vector3.UP,float(S.get("wdir",randf()*TAU)))*(2.2 if S.wind else 1.5 if wk==5 else .6)
 	world.set_teams(hk1,ak,true); crowd0=World.crowd_base(world.hour,wk); world.crowd_set(crowd0); mpc=[0,0]; clock=float(S.clock) if S.clock>0.0 else -1.0; perfect_n=0; smax=0.0; vmax=0.0; jl={}; over_done=false; clips=[]
-	mv=MatchView.new(); add_child(mv); mv.flip=sim.human==1; mv.setup(sim,hk1,ak,court); mv.rep_sel=int(Cfg.d.rcam); mv.night=world.night; mv.cam_mode=int(Cfg.d.cam); mv.replays=Cfg.d.rep and S.clock<=0.0 and not S.casual and not room; mv.blob_a=.62 if world.night>.4 and world.quality<2 else .34; mv.slowmo=1.0 if Cfg.d.slow and not room else 0.0; mv.event.connect(on_ev); mv.add_coach(int(Cfg.d.coach)); mv.show_marks=not S.watch
-	hud=Hud.new(); ui.add_child(hud); hud.sim=sim; hud.mv=mv; hud.opp=T.k; hud.na=na; hud.nb=nb; hud.okit=ak; hud.watch=S.watch; hud.wind_on=sim.wind.length()>.1; hud.clock=clock; hud.goal=goal_text(); hud.pause.connect(pause_menu); hud.act.connect(on_act); hud.skip.connect(on_skip); hud.angle.connect(func(): mv.next_angle(); sfx.click()); hud.keep_it.connect(func(): var c=mv.cur_clip; c["score"]=hud.keep if hud.keep.size()==2 else sim.score.duplicate(); c["who"]=sim.pl[c.focus].name if c.focus>=0 else ""; media.keep(c); sfx.one(sfx.ui,"good",-8))
+	mv=MatchView.new(); add_child(mv); mv.flip=sim.human==1; mv.setup(sim,hk1,ak,court); mv.rep_sel=int(Cfg.d.rcam); mv.night=world.night; mv.cam_mode=int(Cfg.d.cam); mv.replays=Cfg.d.rep and S.clock<=0.0 and not S.casual and not room; mv.blob_a=.62 if world.night>.4 and world.quality<2 else .34; mv.slowmo=1.0 if Cfg.d.slow and not room else 0.0; mv.event.connect(on_ev); mv.add_coach(int(Cfg.d.coach)); mv.show_marks=not S.watch; mv.drama=Drama.new(); mv.drama.mv=mv; mv.drama.m=self; mv.add_child(mv.drama)
+	hud=Hud.new(); ui.add_child(hud); hud.sim=sim; hud.mv=mv; hud.sayer=sfx.say; hud.wall=Wall.new(); hud.wall.mv=mv; ui.add_child(hud.wall); ui.move_child(hud.wall,hud.get_index()); hud.opp=T.k; hud.na=na; hud.nb=nb; hud.okit=ak; hud.watch=S.watch; hud.wind_on=sim.wind.length()>.1; hud.clock=clock; hud.goal=goal_text(); hud.pause.connect(pause_menu); hud.act.connect(on_act); hud.skip.connect(on_skip); hud.angle.connect(func(): mv.next_angle(); sfx.click()); hud.keep_it.connect(func(): var c=mv.cur_clip; c["score"]=hud.keep if hud.keep.size()==2 else sim.score.duplicate(); c["who"]=sim.pl[c.focus].name if c.focus>=0 else ""; media.keep(c); sfx.one(sfx.ui,"good",-8))
 	if room: room.view(mv,hud)
-	state="match"; hk=""; intro_t=0.0; mv.intro=1.0; hud.intro=true; sim.ph_t=sim.t+6.5; street.start(); sfx.ambience(world.night>.5,true); sfx.cr("dhol_hit",-3); sfx.cr("chant",-5); world.excite(.9,.3); Cfg.d.played=int(Cfg.d.played)+1
+	state="match"; hk=""; intro_t=0.0; mv.intro=1.0; hud.intro=true; sim.ph_t=sim.t+6.5; street.start(); led_live(); sfx.ambience(world.night>.5,true); sfx.cr("dhol_hit",-3); sfx.cr("chant",-5); world.excite(.9,.3); Cfg.d.played=int(Cfg.d.played)+1
 	if S.get("quick",false): intro_t=99.0
+	var sp0=ads.main_() if ads else {}
+	if not sp0.is_empty() and ads.art.size(): hud.spon=sp0; hud.spon_tx=ads.art[0][0]; hud.spon_t=6.0
 	get_tree().create_timer(1.2).timeout.connect(func():
 		if state=="match": sfx.comm(0,true))
+	if not sp0.is_empty(): get_tree().create_timer(4.6).timeout.connect(func():
+		if state=="match": sfx.comm_k("spon"))
 # ---------- rooms
 func hook(r:Room): room=r; r.m=self; add_child(r); r.changed.connect(func(): if state=="lobby": pg.lobby()); r.closed.connect(room_closed); r.go.connect(func(sp): start_match(sp))
 func make_room(): var r=Room.new(); hook(r); r.create(); pg.lobby()
@@ -262,6 +296,7 @@ func on_skip():
 	if hud.intro:
 		if not room: intro_t=99.0
 	elif hud.cine: mv.stop_cine()
+	elif hud.drama!="": mv.drama.skip()
 	elif hud.rvk!="": 
 		if not room: mv.rv.t=maxf(mv.rv.t,5.4 if mv.rv.t<5.4 else 99.0)
 	else: mv.stop_replay()
@@ -287,6 +322,19 @@ func on_act(k:String,i:int):
 		"emote":
 			if room: room.act("emote",i)
 			else: emote(sim.ctl if sim.ctl>=0 else sim.on[0][0],i)
+		"words":
+			var me_=sim.ctl if sim.ctl>=0 else sim.on[tm][0]
+			if i<12:
+				var code=100+Say.ST.find(Say.st())*100+i
+				if room: room.act("emote",code)
+				else: emote(me_,code)
+			else: hud.bubble(me_,hud.wlist()[i],3.2); mv.emote(me_,"wave"); media.play_own(i-12)
+		"tapli","pat":
+			var D=mv.drama
+			if D and D.bad>=0 and not D.on and sim.ctl>=0:
+				D.used["btn%d"%int(D.bad_t)]=1; mv.stop_replay()
+				if k=="tapli": D.tapli(sim.ctl,D.bad)
+				else: D.praise(sim.ctl,D.bad)
 		"review": review_pick()
 		"timeout":
 			if room: room.act("timeout",0)
@@ -296,6 +344,9 @@ func on_act(k:String,i:int):
 		"mic":
 			if room: room.mic(i==1)
 func emote(p:int,i:int):
+	if i>=100: # a ready line, in the speaker's own way of talking
+		var st=clampi(i/100-1,0,5); var k="m_%d"%(i%100); hud.bubble(p,Say.tx(k,Say.ST[st]),3.0); mv.emote(p,["thumb","wave","fist","yes","flex","laugh","wave","shrug","salute","no","flex","namaste"][clampi(i%100,0,11)]); var a=Say.get_(Say.ST[st]+"/"+k); if a: sfx.play3(a,mv.ath[p].position+Vector3.UP*1.6,3.0,[1.0,.95,1.06][p%3])
+		return
 	mv.emote(p,Style.EMOTE[clampi(i,0,7)]); sfx.cr("cheer_mid",-16)
 	if not room and sim.human==0 and randf()<.6: # somebody across the net answers
 		var q=sim.on[1][randi()%sim.on[1].size()]; get_tree().create_timer(1.1).timeout.connect(func():
@@ -326,7 +377,7 @@ func sub_screen(sel:=-1):
 	var who_=sel if sel>=0 else tired
 	for j in sim.bench[tm].size():
 		var q=sim.bench[tm][j]; var r=StaRow.new(); r.num=q.num; r.nm=q.name; r.role=q.role; r.sta=q.get("sta",1.0); r.custom_minimum_size=Vector2(0,62); r.disabled=who_<0; b.add_child(r); r.pressed.connect(func():
-			if sim.swap_in(who_,j): sfx.coach(int(Cfg.d.coach),6); sfx.comm(11,true)
+			if sim.swap_in(who_,j): sfx.coach(int(Cfg.d.coach),6); get_tree().create_timer(2.2).timeout.connect(func(): sfx.comm(11,true))
 			close_ov())
 	var x=UI.btn(Txt.t("resume"),func(): sfx.click(); close_ov(),26,UI.RED); x.size_flags_horizontal=Control.SIZE_SHRINK_CENTER; x.custom_minimum_size=Vector2(300,58); v.add_child(x)
 func close_ov(): clear(); state="match"; mv.paused=false; hud.visible=true; if sim.ph==Sim.BREAK: break_screen()
@@ -354,9 +405,9 @@ func coach_tip()->String:
 	return Txt.p("સરસ રમો છો. આમ જ ચાલુ રાખો.","बढ़िया खेल रहे हो। ऐसे ही जारी रखो।") if d>=0 else Txt.p("બે પોઇન્ટ ની જ વાત છે. ભેગા થઈ ને બોલો!","दो पॉइंट की बात है। मिलकर आवाज़ दो!")
 func break_screen():
 	if state!="match" or sim.ph!=Sim.BREAK: return
-	var tm=maxi(sim.human,0); var s=screen(); var p=UI.panel(Color(.03,.07,.10,.88)); put(p,1,0,1,1,-470,70,-24,-24); var v=VBoxContainer.new(); v.add_theme_constant_override("separation",12); p.add_child(v); var k=sim.brk.kind; var l=UI.lab(Txt.p("સેટ પૂરો","सेट पूरा") if k=="set" else Txt.p("ટાઇમ આઉટ","टाइम आउट"),36,UI.WHITE,800); l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; v.add_child(l)
-	var c=UI.lab("",64,UI.AMB,800); c.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; v.add_child(c); var tick=Timer.new(); tick.wait_time=.1; tick.autostart=true; s.add_child(tick); tick.timeout.connect(func(): c.text=str(maxi(0,ceili(sim.brk.get("end",0.0)-sim.t))))
-	var a=UI.lab(Txt.t("coach")+":",20,Color(1,1,1,.7)); v.add_child(a); var tp=UI.lab(coach_tip(),25,UI.WHITE); tp.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; tp.custom_minimum_size=Vector2(380,0); v.add_child(tp); var z=Control.new(); z.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(z)
+	var tm=maxi(sim.human,0); var s=screen(); var p=UI.sheet(Color(.03,.10,.125,.93)); put(p,1,0,1,1,-470,84,-20,-14); var v=VBoxContainer.new(); v.add_theme_constant_override("separation",7); p.add_child(v); var k=sim.brk.kind; var l=UI.lab(Txt.p("સેટ પૂરો","सेट पूरा") if k=="set" else Txt.p("ટાઇમ આઉટ","टाइम आउट"),32,UI.WHITE,800); l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; v.add_child(l)
+	var c=UI.lab("",48,UI.AMB,800); c.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; v.add_child(c); var tick=Timer.new(); tick.wait_time=.1; tick.autostart=true; s.add_child(tick); tick.timeout.connect(func(): c.text=str(maxi(0,ceili(sim.brk.get("end",0.0)-sim.t))))
+	var a=UI.lab(Txt.t("coach")+":",20,Color(1,1,1,.7)); v.add_child(a); var tp=UI.lab(coach_tip(),23,UI.WHITE); tp.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; tp.custom_minimum_size=Vector2(380,0); v.add_child(tp); var z=Control.new(); z.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(z)
 	for i in sim.on[tm]: var q=sim.pl[i]; var r=HBoxContainer.new(); var n=UI.lab(q.name,19); n.custom_minimum_size=Vector2(120,0); r.add_child(n); var b=ProgressBar.new(); b.show_percentage=false; b.value=q.sta*100; b.custom_minimum_size=Vector2(0,10); b.size_flags_horizontal=Control.SIZE_EXPAND_FILL; b.size_flags_vertical=Control.SIZE_SHRINK_CENTER; b.add_theme_stylebox_override("background",UI.sb(Color(0,0,0,.4),5,0)); b.add_theme_stylebox_override("fill",UI.sb(Style.good() if q.sta>.55 else Color("ffd34d") if q.sta>.3 else Style.bad(),5,0)); r.add_child(b); if sim.stamina: v.add_child(r)
 	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",12); v.add_child(h)
 	if sim.bench[tm].size()>0 and sim.subs[tm]>0 and not room: h.add_child(UI.btn(Txt.t("a_sub"),func(): sfx.click(); sub_screen(),25,UI.TEAL))
@@ -409,9 +460,8 @@ func on_ev(e:Dictionary):
 				hud.pop(Txt.t("pancake"),UI.AMB,p+Vector3.UP*1.2,48); world.excite(.8,.8); sfx.cr("cheer_mid",-6)
 				if state=="match" and randf()<.6: sfx.comm(6)
 			if e.has("to") and ours.call(e.p):
-				var nm=sim.pl[e.to].name
-				for i in 14:
-					if GD.HOME[i][0]==nm and randf()<.45: sfx.cr("call%d"%i,-7)
+				if randf()<.40: sfx.say.shout(sim.pl[e.to].name)
+				elif randf()<.12: sfx.say.player("p_set",mv.ath[e.p].position,e.p,-4.0)
 			if hud and e.p==sim.ctl: hud.buzz(22 if e.kind in ["spike","block"] else 10)
 		"floor": sfx.v("floor",e.pos,clampf(-4+e.v*.4,-4,4))
 		"net": sfx.at("net",e.pos,0.0)
@@ -430,36 +480,43 @@ func on_ev(e:Dictionary):
 				if e.lab=="perfect": sfx.one(sfx.ui,"perfect",-10)
 				elif e.lab=="great": sfx.one(sfx.ui,"good",-13)
 		"point": on_point(e)
-		"foul": sfx.at("whistle2",Vector3(-6.1,3,0),1.0); sfx.comm(17 if e.kind=="net" else 18,true)
-		"review": sfx.at("whistle2",Vector3(-6.1,3,0),0.0); hud.banner(Txt.t("rv_ask"),hud.na if e.team==0 else hud.nb,UI.AMB.darkened(.2),1.4); sfx.comm(12,true); sfx.heat=.3
+		"foul": sfx.at("whistle2",Vector3(-6.1,3,0),1.0); sfx.say.call_("net" if e.kind=="net" else "foot",func(): sfx.comm(17 if e.kind=="net" else 18,true))
+		"review": sfx.at("whistle2",Vector3(-6.1,3,0),0.0); hud.banner(Txt.t("rv_ask"),hud.na if e.team==0 else hud.nb,UI.AMB.darkened(.2),1.4); sfx.say.hush(); sfx.say.call_("rev",func(): sfx.comm(12,true)); sfx.heat=.3
 		"rv": hud.rvk=e.get("kind","") if e.on else ""; world.excite(.2,.2)
 		"rvtick": if randi()%6==0: sfx.one(sfx.ui,"ui",-22)
 		"verdict":
-			var ok=e.res=="over"; var a=(Txt.t("in" if e["in"] else "out") if e.line and e.kind=="line" else Txt.t("rv_over" if ok else "rv_stands")); hud.banner(a,Txt.t("rv_"+e.res),UI.TEAL if (e["in"] if e.kind=="line" else ok) else UI.RED,2.2); sfx.comm(13 if ok else 15 if e.res=="umpire" else 14,true); sfx.cr("cheer_big" if (ok and e.team==U) else "ohh",-4)
+			var ok=e.res=="over"; var a=(Txt.t("in" if e["in"] else "out") if e.line and e.kind=="line" else Txt.t("rv_over" if ok else "rv_stands")); hud.banner(a,Txt.t("rv_"+e.res),UI.TEAL if (e["in"] if e.kind=="line" else ok) else UI.RED,2.2); sfx.say.umpire([Say.st()+"/u_"+("in" if e["in"] else "out")] if e.line and e.kind=="line" else [],"",Callable()); sfx.say.umpire([Say.st()+"/u_"+("rvok" if ok else "rvno")],Say.tx("u_"+("rvok" if ok else "rvno")),func(): sfx.comm(13 if ok else 15 if e.res=="umpire" else 14,true)); sfx.cr("cheer_big" if (ok and e.team==U) else "ohh",-4)
 		"break":
 			for i in 2: sfx.cr("whistle_long" if false else "cheer_mid",-12)
-			if e.kind=="timeout": hud.banner(Txt.p("ટાઇમ આઉટ","टाइम आउट"),hud.na if e.team==0 else hud.nb,UI.TEAL,1.8); sfx.comm(10,true)
+			if e.kind=="timeout": hud.banner(Txt.p("ટાઇમ આઉટ","टाइम आउट"),hud.na if e.team==0 else hud.nb,UI.TEAL,1.8); sfx.say.call_("tout",func(): sfx.comm(10,true))
 			get_tree().create_timer(3.2 if e.kind=="timeout" else 1.6).timeout.connect(func():
 				if mv and sim and sim.ph==Sim.BREAK: sfx.coach(int(Cfg.d.coach),randi()%2,1.0))
 			if not spec.watch: break_screen()
 		"resume":
 			if state in ["match","sub"]: clear(); state="match"; mv.paused=false; hud.visible=true
 			sfx.at("whistle",Vector3(-6.1,3,0),0.0)
-		"sub": hud.banner(Txt.p("બદલી","बदली"),"%s  →  %s"%[e.out,e.name],UI.TEAL,2.0)
-		"time": hud.banner(Txt.p("સમય પૂરો!","समय पूरा!"),"%d - %d"%[sim.score[0],sim.score[1]],UI.AMB.darkened(.15),2.4); sfx.at("whistle_long",Vector3(-6.1,3,0),2.0); sim.sets=[1,0] if e.win==0 else [0,1]; sim.set_scores=[sim.score.duplicate()]; over_wait()
+		"sub": hud.banner(Txt.p("બદલી","बदली"),"%s  →  %s"%[e.out,e.name],UI.TEAL,2.0); sfx.say.call_("sub")
+		"time": hud.banner(Txt.p("સમય પૂરો!","समय पूरा!"),"%d - %d"%[sim.score[0],sim.score[1]],UI.AMB.darkened(.15),2.4); sfx.at("whistle_long",Vector3(-6.1,3,0),2.0); sfx.say.call_("timeup"); sim.sets=[1,0] if e.win==0 else [0,1]; sim.set_scores=[sim.score.duplicate()]; over_wait()
 		"firework": sfx.fire()
 		"clip":
 			var c=e.c; c["score"]=(hud.keep if hud.keep.size()==2 else sim.score).duplicate(); c["who"]=sim.pl[c.focus].name if c.focus>=0 else ""; clips.append(c); if clips.size()>12: clips.pop_front()
 		"setup":
 			hud.keep=[]; hud.goal=goal_text()
-			if sim.noscore or clock>=0.0: return
+			if sim.noscore: return
+			var xt=""; var sc0:int=sim.score[sim.serving]; var sc1:int=sim.score[1-sim.serving]
+			if clock>=0.0:
+				if sc0+sc1>0: sfx.say.score(sc0,sc1)
+				return
 			for h in 2:
 				var tg=sim.set_target(); var s=sim.score
 				if s[h]>=tg-1 and s[h]>s[1-h]:
 					var mp=sim.sets[h]==sim.best_of/2
 					if mp and state=="match" and Cfg.d.rep and mpc[h]<2 and not room: mpc[h]+=1; mv.start_cine(sim.server)
 					hud.banner(Txt.t("matchpt" if mp else "setpt"),hud.na if h==0 else hud.nb,UI.AMB.darkened(.15),2.9 if mp else 1.5)
-					if not (mp and sfx.comm(19)): sfx.one(sfx.voice,"v_matchpoint" if mp else "v_setpoint",-5)
+					xt="matchp" if mp else "setp"
+			if e.get("first",false) or sc0+sc1==0: sfx.say.umpire([Say.st()+"/u_play"],Say.tx("u_play"))
+			elif not sfx.say.busy(): sfx.say.score(sc0,sc1,xt)
+			if xt=="matchp" and randf()<.6: get_tree().create_timer(3.4).timeout.connect(func(): sfx.comm(19))
 		"replay":
 			hud.replay=e.on; hud.kept=false; hud.can_keep=state=="match"
 			if e.on: sfx.heat=.6
@@ -470,6 +527,7 @@ func on_point(e:Dictionary):
 	var who=sim.pl[e.p].name if e.p>=0 and e.why in ["kill","ace","block","tool"] else ""; var plus="  +2" if e.get("pts",1)>1 else ""
 	hud.banner(Txt.t(e.why)+plus,(who if who!="" else (Txt.t("point")+": "+(hud.na if e.win==0 else hud.nb))),UI.TEAL if w else UI.RED,2.1)
 	if e.set_end or e.match_end: hud.keep=e.score
+	fest.point(w); crew.shoot(5 if w else 3); crew.led.say({"ace":"ACE!","block":"BLOCK!","kill":"SMASH!","out":"OUT","serve_out":"OUT"}.get(e.why,Txt.t("point")),1.5)
 	if w:
 		sfx.cr("cheer_big",0.0 if sfx.pack()<2 else -9.0); world.excite(1.0,.15); sfx.heat=1.0
 		if (e.rally>8 or randf()<[.25,.85,.0][sfx.pack()]) and sfx.pack()<2: sfx.cr("dhol_hit",-4)
@@ -484,21 +542,25 @@ func on_point(e:Dictionary):
 	elif s[0]==s[1] and s[0]>=5: cm=9
 	elif absi(lead)>=4 and randf()<.4: cm=7 if lead>0 else 8
 	if e.match_end: cm=16
-	var vv={"ace":"v_ace","block":"v_block","kill":"v_kill","out":"v_out","serve_out":"v_out"}.get(e.why,""); if e.rally>=12: vv="v_rally"
-	var m=mv; get_tree().create_timer(.75).timeout.connect(func():
+	var m=mv; var uk={"out":"out","serve_out":"out","tool":"tool","ace":"ace"}.get(e.why,"point"); var tk=("gp" if club()==Txt.t("gp") or spec.has("gp2") else "") if e.win==0 else str(GD.TEAMS[opp_i].k) if not spec.has("gp2") else ""
+	var K=[] if e.get("late",false) or e.why in ["net","foot"] else [Say.st()+"/u_"+uk]
+	if tk!="" and not room and (uk!="point" or randf()<.7): K.append(Say.team(tk))
+	if e.match_end: K.append(Say.st()+"/u_over")
+	elif e.set_end: K.append(Say.st()+"/u_setover")
+	get_tree().create_timer(.55).timeout.connect(func():
 		if m!=mv or not mv: return
-		var done=cm>=0 and randf()<(1.0 if e.match_end else .55) and sfx.comm(cm)
-		if not done and vv!="" and (w or vv in ["v_out","v_rally"]) and randf()<.6 and not sfx.talk.playing: sfx.one(sfx.voice,vv,-5))
+		sfx.say.umpire(K,(Say.tx("u_"+uk)+"  "+(hud.na if e.win==0 else hud.nb)) if K.size() else "",func():
+			if m==mv and mv and cm>=0 and randf()<(1.0 if e.match_end else .72): sfx.comm(cm,e.match_end,who if cm in [2,3,4,5] else "")))
 	if randf()<.45: get_tree().create_timer(2.0).timeout.connect(func():
 		if m==mv and mv: sfx.coach(int(Cfg.d.coach),(2 if w else 4)+randi()%2,-4.0))
-	elif w and randf()<.35: get_tree().create_timer(1.9).timeout.connect(func(): sfx.cr("chant",-8))
+	elif randf()<.5: get_tree().create_timer(1.9).timeout.connect(func(): sfx.say.crowd([0,1,2,4][randi()%4] if w else 3,-7))
 	var pr=float(maxi(e.score[0],e.score[1]))/maxf(1.0,minf(25,sim.set_target())); world.crowd_set(crowd0+(1.0-crowd0)*clampf(pr*.7+.18*(sim.sets[0]+sim.sets[1]),0,1)*(.45 if sim.wet>0 else 1.0)); hud.goal=goal_text()
 	if Cfg.d.tips and not e.set_end and not e.match_end and not spec.watch and randf()<.33: hud.say_tip(coach_tip())
 	if e.match_end:
 		if w: mv.party(world.night)
 		over_wait()
 	elif e.set_end: get_tree().create_timer(2.2).timeout.connect(func():
-		if m==mv and mv and sim.set_scores.size(): hud.banner(Txt.t("setwon" if w else "setlost"),"%d - %d"%[sim.set_scores[-1][0],sim.set_scores[-1][1]],UI.TEAL if w else UI.RED,2.2); sfx.one(sfx.voice,"v_set",-5))
+		if m==mv and mv and sim.set_scores.size(): hud.banner(Txt.t("setwon" if w else "setlost"),"%d - %d"%[sim.set_scores[-1][0],sim.set_scores[-1][1]],UI.TEAL if w else UI.RED,2.2); sfx.cr("cheer_mid",-6))
 func over_wait(): # let the last replay and the winners' moment play out
 	if over_done: return
 	over_done=true; var m=mv; await get_tree().create_timer(4.6).timeout
@@ -545,12 +607,12 @@ func result():
 			if r=="champion": mv.party(1.0)
 		if spec.mode=="cup" and extra!="": prog_out.push_front(["text",extra,0])
 	if room: prog_out.append_array(room.finished(w))
-	Cfg.save(); sfx.one(sfx.voice,"v_win" if w else "v_lose",-3); sfx.cr("cheer_big" if w else "cheer_mid",-2)
+	Cfg.save(); sfx.say.crowd(1 if w else 3,-4.0); sfx.cr("cheer_big" if w else "cheer_mid",-2)
 	if w: sfx.cr("chant",-6)
-	sfx.music(Cfg.d.mus); result_page(w,best,br)
+	media.autokeep(best); sfx.music(Cfg.d.mus); result_page(w,best,br)
 	if Cfg.d.note and not Cfg.d.askn: Cfg.d.askn=true; Cfg.save(); Phone.ask_notify() # once, after the first match
 func result_page(w:bool,best:int,br:float):
-	var U=us(); var s=screen(); var sh=ColorRect.new(); sh.color=Color(.02,.05,.07,.45); put(sh,0,0,1,1); var p=UI.panel(); put(p,0,0,1,1,56,14,-56,-14); var v=VBoxContainer.new(); v.add_theme_constant_override("separation",6); p.add_child(v); var top=HBoxContainer.new(); top.alignment=BoxContainer.ALIGNMENT_CENTER; top.add_theme_constant_override("separation",16); v.add_child(top); top.add_child(Style.emb_node(Cfg.d.emb,58)); var l=UI.lab(Txt.t("won" if w else "lost"),44,UI.AMB if w else UI.WHITE,800); top.add_child(l); var ss=""
+	var U=us(); var s=screen(); var sh=ColorRect.new(); sh.color=Color(.02,.05,.07,.45); put(sh,0,0,1,1); var p=UI.sheet(); put(p,0,0,1,1,44,12,-44,-12); var v=VBoxContainer.new(); v.add_theme_constant_override("separation",6); p.add_child(v); var top=HBoxContainer.new(); top.alignment=BoxContainer.ALIGNMENT_CENTER; top.add_theme_constant_override("separation",16); v.add_child(top); top.add_child(Style.emb_node(Cfg.d.emb,58)); var l=UI.lab(Txt.t("won" if w else "lost"),44,UI.AMB if w else UI.WHITE,800); top.add_child(l); var ss=""
 	for q in sim.set_scores: ss+="%d-%d   "%[q[0],q[1]]
 	var m=UI.lab("%s  %d - %d  %s     (%s)"%[hud.na,sim.sets[0],sim.sets[1],hud.nb,ss.strip_edges()],24); m.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; m.size_flags_vertical=Control.SIZE_EXPAND_FILL; top.add_child(m)
 	var two=HBoxContainer.new(); two.add_theme_constant_override("separation",22); two.alignment=BoxContainer.ALIGNMENT_CENTER; v.add_child(two); var vl=UI.lab(Txt.t("vote"),19,UI.AMB); vl.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -572,8 +634,8 @@ func result_page(w:bool,best:int,br:float):
 	elif spec.mode=="cup": B.append([Txt.p("આગળ","आगे"),func(): leave(); pg.cup(),UI.RED,230])
 	else: B.append([Txt.t("again"),func(): start_match(spec_again()),UI.RED,230])
 	B.append([Txt.t("home"),func(): leave(),UI.TEAL,150])
-	if clips.size(): B.append([Txt.p("હાઇલાઇટ","हाइलाइट"),func(): media.reel(w,best,br),UI.TEAL,190])
-	B.append([Txt.p("સ્કોરકાર્ડ શેર","स्कोरकार्ड शेयर"),func(): media.scorecard(w,best,br),UI.TEAL,240])
+	if clips.size(): B.append([Txt.p("હાઇલાઇટ","हाइलाइट"),func(): media.reel(w,best,br),UI.TEAL,170]); B.append([Txt.p("વિડિયો શેર","वीडियो शेयर"),func(): media.reel_film(w,best,br),UI.TEAL,190])
+	B.append([Txt.p("રિઝલ્ટ શેર","रिज़ल्ट शेयर"),func(): media.scorecard(w,best,br),UI.TEAL,190])
 	for b in B: var c:Callable=b[1]; var x=UI.btn(b[0],func(): sfx.click(); c.call(),26,b[2]); x.custom_minimum_size=Vector2(b[3],58); h.add_child(x)
 var voted:=false; var hk:=""; var crowd0:=1.0; var mpc:=[0,0]
 func _process(dt:float):
@@ -602,6 +664,7 @@ func adapt(dt:float): # keep it smooth: lower the 3D resolution first, then the 
 	if OS.has_feature("emu"): print("fps %.1f scale %.2f score %s phase %d"%[f,scale3d,str(sim.score),sim.ph]); return
 	if f<50:
 		slow_n+=1; good_n=0
+		if crew and crew.led.live: crew.led.go_live(false); return # the first thing to let go
 		if slow_n<2 and f>40: return
 		if scale3d>lo+.01: cap=scale3d-.04; scale3d=maxf(lo,scale3d*clampf(f/56.0,.72,.93)); slow_n=0
 		elif slow_n>3 and f<44 and int(Cfg.d.gfx)<0 and int(Cfg.d.down)<2: Cfg.d.down=int(Cfg.d.down)+1; Cfg.save(); slow_n=-999; relight=true

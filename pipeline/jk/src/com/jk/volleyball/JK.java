@@ -15,7 +15,7 @@ public class JK {
   public static String save(Activity a,String path,String name,String mime){
     try{
       if(Build.VERSION.SDK_INT<29) return "old";
-      ContentValues v=new ContentValues(); v.put("_display_name",name); v.put("mime_type",mime); v.put("relative_path","Pictures/JK Volleyball"); ContentResolver r=a.getContentResolver(); Uri u=r.insert(Uri.parse("content://media/external/images/media"),v); copy(new FileInputStream(path),r.openOutputStream(u)); return "ok";
+      ContentValues v=new ContentValues(); v.put("_display_name",name); v.put("mime_type",mime); boolean vid=mime.startsWith("video/"); v.put("relative_path",vid?"Movies/JK Volleyball":"Pictures/JK Volleyball"); ContentResolver r=a.getContentResolver(); Uri u=r.insert(Uri.parse(vid?"content://media/external/video/media":"content://media/external/images/media"),v); copy(new FileInputStream(path),r.openOutputStream(u)); return "ok";
     }catch(Throwable t){ return ""+t; }
   }
   public static String link(Activity a){

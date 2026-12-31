@@ -1,4 +1,5 @@
 class_name World extends Node3D
+signal lit(k:float)
 # Govind Park common plot: ground, homes, trees, people, light for any hour of the day
 var sun:DirectionalLight3D; var env:Environment; var sky:ShaderMaterial; var mats:={}; var crowd_m:=[]; var spots:=[]; var bulbs:MultiMeshInstance3D; var ex:=Vector3.ZERO; var ex_t:=Vector3.ZERO; var hour:=17.0; var night:=0.0; var tm:=0.0; var quality:=2; var lamp_mat:StandardMaterial3D; var crowd_n:=0; var bulb_mat:StandardMaterial3D
 static var _noon:=12.7
@@ -67,7 +68,7 @@ func apply_time(h:float):
 	for k in S: sky.set_shader_parameter(k,S[k])
 	env.ambient_light_energy=lerpf(1.2,2.05,gold)*lerpf(1.0,3.2,night); env.tonemap_exposure=lerpf(1.02,1.16,gold)*lerpf(1.0,1.1,night)*(1.0+(.16 if wx in [2,3] else 0.0)*(1.0-night)); env.fog_light_color=hor; env.fog_light_energy=lerpf(.9,.6,night)
 	for s in spotsl: s.visible=night>.25; s.light_energy=lerpf(0.0,3.5 if quality>1 else 4.9,night)
-	lamp_mat.emission_energy_multiplier=lerpf(.2,9.0,night); bulb_mat.albedo_color=Color(1,1,1)*lerpf(.9,3.2,night); mats.facade.set_shader_parameter("night",night)
+	lit.emit(night); lamp_mat.emission_energy_multiplier=lerpf(.2,9.0,night); bulb_mat.albedo_color=Color(1,1,1)*lerpf(.9,3.2,night); mats.facade.set_shader_parameter("night",night)
 func crowd():
 	var J=JSON.parse_string(FileAccess.get_file_as_string("res://res/crowd.json")); var n=J.c.size(); var by=[]; by.resize(n)
 	for i in n: by[i]=[]

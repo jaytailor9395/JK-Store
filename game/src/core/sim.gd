@@ -784,7 +784,7 @@ func end_rally(win:int,why:String,kp:int,redo:=false):
 	if so:
 		var q=rot[win]; q.push_back(q.pop_front()); emit({"e":"rotate","team":win})
 	serving=win
-	for p in pl: p.fast=0.4; p.tgt=p.pos; p.t_jump=-1.0 if not p.air() else p.t_jump
+	for p in pl: p.eye=-1; p.hurt=false; p.fast=0.4; p.tgt=p.pos; p.t_jump=-1.0 if not p.air() else p.t_jump
 	set_over=setend
 	if mend: ph=OVER
 	elif setend: set_no+=1; score=[0,0]
@@ -909,6 +909,8 @@ func move_players():
 		# facing
 		var ty:float; var bd=Vector2(bp.x,bp.z)-p.pos
 		if ph==BREAK and p.pos.distance_to(p.tgt)<0.5: var hc=huddle(p.team)-p.pos; ty=atan2(hc.x,hc.y)
+		elif ph==DEAD and p.hurt: ty=p.yaw
+		elif ph==DEAD and p.eye>=0 and p.vel.length()<1.2: var ed=pl[p.eye].pos-p.pos; ty=atan2(ed.x,ed.y)
 		elif ph in [SETUP,IDLE,DEAD,OVER,BREAK]: ty=atan2(p.vel.x,p.vel.y) if p.vel.length()>0.6 else atan2(fwd(p.team).x,fwd(p.team).y)
 		elif plays and plan.has("f") and not free: ty=atan2(plan.f.x,plan.f.y)
 		elif p.act in ["spike","tip","block","serve","toss"] or p.down(): ty=p.yaw

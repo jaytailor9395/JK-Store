@@ -16,6 +16,8 @@ func run():
 	if st==3 and fr==at+110: snap("md_reel"); m.mv.done_clip=Callable(); m.mv.stop_replay(); m.leave(); m.pg.stats(4)
 	if st==3 and fr==at+130: snap("md_vault"); var L=m.media.ids(); print("vault ",L); if L.size(): m.media.play_kept(L[0]); 
 	if st==3 and fr==at+200: snap("md_kept"); m.mv.stop_replay()
-	if st==3 and fr==at+230: print("state ",m.state); var L=m.media.ids(); m.media.play_kept(L[0],true); st=4; at=fr
+	if st==3 and fr==at+230: print("state ",m.state); var L=m.media.ids(); m.media.play_kept(L[0],"gif"); st=4; at=fr
 	if st==4 and FileAccess.file_exists("user://share/play.gif") and fr>at+60 and m.state!="x": print("gif ",FileAccess.get_file_as_bytes("user://share/play.gif").size()," at ",fr-at); st=5; at=fr
-	if st==5 and fr==at+10: snap("md_gif"); quit()
+	if st==5 and fr==at+10: snap("md_gif"); m.leave(); DirAccess.remove_absolute("user://share/reel.mp4"); m.media.play_kept(m.media.ids()[0],"wide"); st=6; at=fr
+	if st==6 and m.media.film_pic!=null and Phone.raw==null and fr>at+30: print("film ",FileAccess.get_file_as_bytes("user://share/reel.mp4").size()/(960*540*3)," frames"); DirAccess.rename_absolute("user://share/reel.mp4","user://share/wide.rgb"); snap("md_film"); m.leave(); m.media.film_pic=null; m.media.play_kept(m.media.ids()[0],"tall"); st=7; at=fr
+	if st==7 and m.media.film_pic!=null and Phone.raw==null and fr>at+30: print("tall ",FileAccess.get_file_as_bytes("user://share/reel.mp4").size()/(960*540*3)," frames"); DirAccess.rename_absolute("user://share/reel.mp4","user://share/tall.rgb"); quit()

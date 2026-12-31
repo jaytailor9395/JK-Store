@@ -44,5 +44,9 @@ const D={
 "lang":["ભાષા","भाषा"],"gfx":["ગ્રાફિક્સ","ग्राफिक्स"],"auto":["ઓટો","ऑटो"],"low":["ઓછું","कम"],"med":["મધ્યમ","मध्यम"],"high":["વધારે","ज़्यादा"],"cam":["કેમેરા","कैमरा"],"near":["નજીક","पास"],"mid":["વચ્ચે","बीच"],"far":["દૂર","दूर"],"side":["બાજુ થી","साइड से"],"sound":["અવાજ","आवाज़"],"music":["ઢોલ","ढोल"],"on":["ચાલુ","चालू"],"off":["બંધ","बंद"],"rep":["રીપ્લે","रीप्ले"],"slow":["સ્લો મોશન","स्लो मोशन"],"vib":["વાઇબ્રેશન","वाइब्रेशन"],"ctl":["કંટ્રોલ","कंट्रोल"],"ctl_all":["આખી ટીમ","पूरी टीम"],"ctl_one":["મારો એક ખેલાડી","मेरा एक खिलाड़ी"],"credits":["શ્રેય","श्रेय"],"from":["તરફ થી","की ओर से"],"mine":["મારો ખેલાડી","मेरा खिलाड़ी"],
 "r_S":["સેટર","सेटर"],"r_OH":["આઉટસાઇડ","आउटसाइड"],"r_MB":["મિડલ","मिडिल"],"r_OP":["ઓપોઝિટ","ऑपोज़िट"],"a_pw":["તાકાત","ताकत"],"a_jmp":["કૂદકો","छलांग"],"a_spd":["ઝડપ","रफ़्तार"],"a_rec":["રિસીવ","रिसीव"],"a_st":["સેટ","सेट"],"a_blk":["બ્લોક","ब्लॉक"],"pick":["જગ્યા પર અડો, પછી ખેલાડી પસંદ કરો","जगह पर छुओ, फिर खिलाड़ी चुनो"],"best":["બેસ્ટ ટીમ","बेस्ट टीम"],"done":["બરાબર","ठीक है"],
 "s_kill":["સ્મેશ","स्मैश"],"s_block":["બ્લોક","ब्लॉक"],"s_ace":["એસ","एस"],"s_dig":["બચાવ","बचाव"],"mvp":["મેચ નો હીરો","मैच का हीरो"],"longest":["સૌથી લાંબી રૈલી","सबसे लंबी रैली"],"loading":["મેદાન તૈયાર થાય છે","मैदान तैयार हो रहा है"]}
-static func p(g:String,h:String)->String: return g if lang=="gu" else h
-static func t(k:String)->String: return D[k][0 if lang=="gu" else 1] if D.has(k) else k
+static var E:={}
+static func en(g:String)->String:
+	if E.is_empty(): E=JSON.parse_string(FileAccess.get_file_as_string("res://res/en.json"))
+	return E.get(g,g)
+static func p(g:String,h:String)->String: return g if lang=="gu" else h if lang=="hi" else en(g)
+static func t(k:String)->String: return p(D[k][0],D[k][1]) if D.has(k) else k

@@ -44,4 +44,8 @@ static func draw(c:CanvasItem,k:String,p:Vector2,r:float,a:=Color("f5a524"),w:=C
 			c.draw_circle(p,r*.72,w); c.draw_circle(p,r*.30,Color("0d1b26"))
 		"photo": F.call([Vector2(-1,-.5),Vector2(-.45,-.5),Vector2(-.25,-.8),Vector2(.25,-.8),Vector2(.45,-.5),Vector2(1,-.5),Vector2(1,.75),Vector2(-1,.75)],w); c.draw_circle(p+Vector2(0,.12)*r,r*.42,a)
 		"play": F.call([Vector2(-.55,-.85),Vector2(.9,0),Vector2(-.55,.85)],a)
+		"horn": F.call([Vector2(-.95,-.3),Vector2(-.5,-.3),Vector2(.1,-.8),Vector2(.1,.8),Vector2(-.5,.3),Vector2(-.95,.3)],a); c.draw_arc(p+Vector2(.12,0)*r,r*.42,-PI*.32,PI*.32,14,w,t,true); c.draw_arc(p+Vector2(.12,0)*r,r*.78,-PI*.32,PI*.32,18,w,t,true)
+		"mask": c.draw_circle(p,r*.92,a); c.draw_circle(p+Vector2(-.33,-.2)*r,r*.13,Color("0d1b26")); c.draw_circle(p+Vector2(.33,-.2)*r,r*.13,Color("0d1b26")); c.draw_arc(p+Vector2(0,.05)*r,r*.5,PI*.12,PI*.88,16,Color("0d1b26"),t*1.1,true)
+		"phone": F.call([Vector2(-.55,-1),Vector2(.55,-1),Vector2(.55,1),Vector2(-.55,1)],w); F.call([Vector2(-.42,-.76),Vector2(.42,-.76),Vector2(.42,.62),Vector2(-.42,.62)],Color("0d1b26")); c.draw_circle(p+Vector2(0,.81)*r,r*.10,a)
+		"pad": F.call([Vector2(-.95,-.45),Vector2(.95,-.45),Vector2(1.05,.6),Vector2(.55,.6),Vector2(.3,.2),Vector2(-.3,.2),Vector2(-.55,.6),Vector2(-1.05,.6)],w); L.call([Vector2(-.75,-.1),Vector2(-.25,-.1)],a); L.call([Vector2(-.5,-.33),Vector2(-.5,.13)],a); c.draw_circle(p+Vector2(.5,-.1)*r,r*.17,a)
 		"lock": c.draw_arc(p+Vector2(0,-.25)*r,r*.42,-PI,0,16,w,t,true); F.call([Vector2(-.62,-.2),Vector2(.62,-.2),Vector2(.62,.8),Vector2(-.62,.8)],w)

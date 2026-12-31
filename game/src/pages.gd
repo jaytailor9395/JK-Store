@@ -12,7 +12,9 @@ func row(v:Control,t:String,c:Control,w:=190):
 	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",16); var l=UI.lab(t,23,Color(1,1,1,.78)); l.custom_minimum_size=Vector2(w,42); l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; h.add_child(l); c.size_flags_horizontal=Control.SIZE_EXPAND_FILL; h.add_child(c); v.add_child(h)
 func opt(v:Control,t:String,k:String,L:Array,cb:=Callable(),w:=190,sz:=21): # a setting kept as a number
 	row(v,t,UI.chips(L,int(Cfg.d[k]),func(i): Cfg.d[k]=i; m.sfx.click(); if cb.is_valid(): cb.call(i),sz),w)
-func onoff(v:Control,t:String,k:String,cb:=Callable(),w:=190): row(v,t,UI.chips([Txt.t("off"),Txt.t("on")],1 if Cfg.d[k] else 0,func(i): Cfg.d[k]=i==1; m.sfx.click(); if cb.is_valid(): cb.call(i==1)),w)
+func onoff(v:Control,t:String,k:String,cb:=Callable(),w:=190): # one line, the ball switch at its end
+	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",12); h.size_flags_horizontal=Control.SIZE_EXPAND_FILL; var l=UI.lab(t,23,Color(1,1,1,.86)); l.size_flags_horizontal=Control.SIZE_EXPAND_FILL; l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; l.custom_minimum_size=Vector2(0,46); l.clip_text=true; h.add_child(l); var g=UI.Tog.new(); g.on=bool(Cfg.d.get(k,true)); h.add_child(g); v.add_child(h)
+	g.pressed.connect(func(): g.on=not g.on; Cfg.d[k]=g.on; m.sfx.click(); if cb.is_valid(): cb.call(g.on))
 func scroll(v:Control)->VBoxContainer:
 	var s=ScrollContainer.new(); s.size_flags_vertical=Control.SIZE_EXPAND_FILL; s.size_flags_horizontal=Control.SIZE_EXPAND_FILL; s.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED; v.add_child(s); var b=VBoxContainer.new(); b.size_flags_horizontal=Control.SIZE_EXPAND_FILL; b.add_theme_constant_override("separation",10); s.add_child(b); return b
 func text(v:Control,t:String,z:=22,c:=UI.WHITE,al:=0,wrap:=true)->Label:
@@ -40,7 +42,7 @@ func tier_name(i:int)->String: return [T("બ્રોન્ઝ","ब्रॉ�
 const TASK={"play":["%d મેચ રમો","%d मैच खेलो"],"kill":["%d સ્મેશ પોઇન્ટ","%d स्मैश पॉइंट"],"block":["%d બ્લોક પોઇન્ટ","%d ब्लॉक पॉइंट"],"ace":["%d એસ","%d एस"],"dig":["%d બચાવ","%d बचाव"],"win":["%d મેચ જીતો","%d मैच जीतो"],"rally":["%d ની રૈલી","%d की रैली"],"set":["%d સેટ આપો","%d सेट दो"],"perfect":["%d પરફેક્ટ","%d परफ़ेक्ट"]}
 const REC={"rally":["સૌથી લાંબી રૈલી","सबसे लंबी रैली",""],"spike":["સૌથી ઝડપી સ્મેશ","सबसे तेज़ स्मैश"," km/h"],"serve":["સૌથી ઝડપી સર્વ","सबसे तेज़ सर्व"," km/h"],"kills":["એક મેચ માં સ્મેશ","एक मैच में स्मैश",""],"blocks":["એક મેચ માં બ્લોક","एक मैच में ब्लॉक",""],"streak":["સળંગ જીત","लगातार जीत",""],"time":["૩ મિનિટ માં પોઇન્ટ","3 मिनट में पॉइंट",""],"d_serve":["સર્વ ડ્રિલ","सर्व ड्रिल","/100"],"d_smash":["સ્મેશ ડ્રિલ","स्मैश ड्रिल","/100"],"d_recv":["રિસીવ ડ્રિલ","रिसीव ड्रिल","/100"],"d_block":["બ્લોક ડ્રિલ","ब्लॉक ड्रिल","/100"]}
 const TROPHY={"first":["પહેલી જીત","पहली जीत"],"ten":["૧૦ જીત","10 जीत"],"fifty":["૫૦ જીત","50 जीत"],"smash100":["૧૦૦ સ્મેશ","100 स्मैश"],"smash500":["૫૦૦ સ્મેશ","500 स्मैश"],"wall50":["૫૦ બ્લોક","50 ब्लॉक"],"ace25":["૨૫ એસ","25 एस"],"dig200":["૨૦૦ બચાવ","200 बचाव"],"play100":["૧૦૦ મેચ","100 मैच"],"hard":["અઘરા માં જીત","कठिन में जीत"],"rally20":["૨૦ ની રૈલી","20 की रैली"],"streak5":["સળંગ ૫ જીત","लगातार 5 जीत"],"cup":["કપ જીત્યા","कप जीते"],"league":["લીગ જીત્યા","लीग जीते"],"clean":["સેટ ૦ થી જીત્યા","सेट 0 से जीते"],"daily7":["૭ દિવસ સળંગ","लगातार 7 दिन"],"friend":["મિત્ર સાથે રમ્યા","दोस्त के साथ खेले"],"drill":["ડ્રિલ માં ૭૦+","ड्रिल में 70+"]}
-func pr(D:Dictionary,k:String)->String: return D[k][0 if Txt.lang=="gu" else 1] if D.has(k) else k
+func pr(D:Dictionary,k:String)->String: return Txt.p(D[k][0],D[k][1]) if D.has(k) else k
 func prog_line(o:Array)->String:
 	match o[0]:
 		"xp": return "XP +%d"%o[2]
@@ -59,6 +61,14 @@ func prog_line(o:Array)->String:
 		"goalno": return T("લક્ષ્ય બાકી રહ્યું","लक्ष्य बाकी रहा")
 		"text": return str(o[1])
 	return ""
+func icon_btn(ic:String,cb:Callable,z:=58.0)->Button: # a round button with only a picture on it
+	var b=IcB.new(); b.ic=ic; b.custom_minimum_size=Vector2(z,z); b.pressed.connect(func(): m.sfx.click(); cb.call()); return b
+class IcB extends Button:
+	var ic:=""
+	func _ready():
+		focus_mode=Control.FOCUS_NONE; size_flags_vertical=Control.SIZE_SHRINK_BEGIN
+		for k in ["normal","hover","pressed"]: add_theme_stylebox_override(k,UI.sb(Color(.035,.105,.135,.90) if k!="pressed" else UI.TEAL,30,0,2,Color(1,1,1,.16)))
+	func _draw(): Icon.draw(self,ic,size*.5,size.x*.27)
 # ---------- modes
 class Card extends Button: # a big tappable card: title, one line under it, a small picture drawn by hand
 	var a:=""; var b:=""; var ic:=""; var c:=Color(1,1,1,.09); var tag:=""
@@ -226,7 +236,7 @@ class Swatch extends Button:
 const TABS=["ball","kit","court","net","light","trail","player","logo"]
 var ltab:=0; var pl_i:=0
 func side_card(title:String,back:Callable,w:=.62)->VBoxContainer: # a page that leaves the right side of the picture free
-	back_to=back; var s=m.screen(); var sh=ColorRect.new(); sh.color=Color(.02,.05,.07,.30); sh.mouse_filter=Control.MOUSE_FILTER_IGNORE; m.put(sh,0,0,w,1); var p=UI.panel(); m.put(p,0,0,w,1,24,18,-8,-18); var o=VBoxContainer.new(); o.add_theme_constant_override("separation",10); p.add_child(o); var h=HBoxContainer.new(); h.add_child(UI.btn("‹  "+Txt.t("back"),func(): m.sfx.click(); back.call(),22,Color(1,1,1,.10))); var l=UI.lab(title,31,UI.WHITE,800); l.size_flags_horizontal=Control.SIZE_EXPAND_FILL; l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; h.add_child(l); o.add_child(h); return o
+	back_to=back; var s=m.screen(); var sh=ColorRect.new(); sh.color=Color(.02,.05,.07,.30); sh.mouse_filter=Control.MOUSE_FILTER_IGNORE; m.put(sh,0,0,w,1); var p=UI.sheet(); m.put(p,0,0,w,1,20,14,-8,-14); var o=VBoxContainer.new(); o.add_theme_constant_override("separation",10); p.add_child(o); o.add_child(m.head(title,back,30)); return o
 func locker(tab:=-1):
 	if tab>=0: ltab=tab
 	m.state="page"; var k=TABS[ltab]; var v=side_card(T("ડિઝાઇન","डिज़ाइन"),func(): m.show_view=""; Cfg.save(); m.showcase(); m.home()); m.show_view={"court":"court","net":"net","light":"court","trail":"","ball":"ball"}.get(k,"player" if k=="player" else "")
@@ -280,10 +290,12 @@ func logo_page(v:Control):
 	var b=scroll(v); var shp=UI.chips([T("ઢાલ","ढाल"),T("ગોળ","गोल"),T("છ ખૂણા","छह कोने"),T("હીરો","हीरा")],int(e.sh),func(i): e.sh=i; m.sfx.click(); re.call(),19); row(b,T("આકાર","आकार"),shp,120)
 	row(b,T("નિશાન","निशान"),UI.chips([T("બોલ","बॉल"),T("તારો","तारा"),T("વીજળી","बिजली"),T("તાજ","ताज"),T("આગ","आग"),T("અક્ષર","अक्षर"),T("પર્વત","पर्वत"),T("દિલ","दिल")],int(e.sy),func(i): e.sy=i; m.sfx.click(); re.call(),19),120); row(b,T("અક્ષર","अक्षर"),edit(str(e.tx),3,func(t): e.tx=t.strip_edges(); re.call()),120); row(b,T("રંગ ૧","रंग 1"),colors(e.c1,func(c): e.c1=c; re.call()),120); row(b,T("રંગ ૨","रंग 2"),colors(e.c2,func(c): e.c2=c; re.call()),120); text(b,T("આ લોગો સ્કોર માં, તમારા ઝંડા પર અને સ્કોરકાર્ડ માં દેખાશે.","यह लोगो स्कोर में, आपके झंडों पर और स्कोरकार्ड में दिखेगा।"),18,Color(1,1,1,.65))
 # ---------- JK Pass
-var ptab:=0
+var ptab:=0; var pass_seen:=false
 func jkpass(tab:=-1):
 	if tab>=0: ptab=tab
-	m.state="page"; var v=m.card(T("JK પાસ: બધું ફ્રી","JK पास: सब फ़्री"),m.home); var d=P.P(); var got=P.settle(); got.append_array(P.s_claim().map(func(r): return ["season",r.k,r.v])); if got.size(): note(", ".join(got.map(func(o): return prog_line(o)))); Cfg.save()
+	m.state="page"
+	if tab<0 and P.season().id<1 and not pass_seen: pass_seen=true; ptab=1
+	var v=m.card(T("JK પાસ: બધું ફ્રી","JK पास: सब फ़्री"),m.home); var d=P.P(); var got=P.settle(); got.append_array(P.s_claim().map(func(r): return ["season",r.k,r.v])); if got.size(): note(", ".join(got.map(func(o): return prog_line(o)))); Cfg.save()
 	tabs(v,[T("આજ ના કામ","आज के काम"),T("સીઝન","सीज़न"),T("રેન્ક","रैंक"),T("મિત્ર લાવો","दोस्त लाओ")],ptab,func(i): jkpass(i))
 	match ptab:
 		0:
@@ -296,7 +308,7 @@ func jkpass(tab:=-1):
 			if P.weekend(): text(v,T("આજે શનિ-રવિ: બધી મેચ માં ડબલ XP","आज शनि-रवि: हर मैच में डबल XP"),22,UI.AMB,1)
 		1:
 			var s=P.season()
-			if s.id<1: sp(v); text(v,T("પહેલી સીઝન 1 જાન્યુઆરી 2027 થી","पहला सीज़न 1 जनवरी 2027 से"),30,UI.AMB,1); text(v,T("૩૬૫ દિવસ, ૫૦ પગથિયાં. સીઝન ના ખાસ બોલ, કપડાં અને લકીર ફરી ક્યારેય નહીં મળે.","365 दिन, 50 सीढ़ियाँ। सीज़न की ख़ास बॉल, कपड़े और लकीर फिर कभी नहीं मिलेंगे।"),23,UI.WHITE,1); sp(v); return
+			if s.id<1: return pass_soon(v)
 			text(v,"%s %d    %s"%[T("સીઝન","सीज़न"),s.id,T("%d દિવસ બાકી","%d दिन बाकी")%s.left],27,UI.AMB,1); var b=HBoxContainer.new(); b.add_theme_constant_override("separation",14); v.add_child(b); text(b,str(s.tier),26,UI.WHITE,0,false); b.add_child(bar(float(s.xp%P.S_STEP)/P.S_STEP if s.tier<50 else 1.0,0,UI.AMB,16)); text(b,str(mini(50,s.tier+1)),26,UI.WHITE,0,false)
 			var sc=ScrollContainer.new(); sc.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED; sc.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(sc); var h=HBoxContainer.new(); h.add_theme_constant_override("separation",10); h.size_flags_vertical=Control.SIZE_EXPAND_FILL; sc.add_child(h)
 			for i in range(1,51):
@@ -310,6 +322,31 @@ func jkpass(tab:=-1):
 			for i in 5: var t=P.TIERS[i]; var x=PanelContainer.new(); x.add_theme_stylebox_override("panel",UI.sb(Color(Color(t[2]),.85 if i==ti else .25),20,20,3 if i==ti else 0,Color.WHITE)); x.custom_minimum_size=Vector2(190,150); var y=VBoxContainer.new(); y.alignment=BoxContainer.ALIGNMENT_CENTER; x.add_child(y); text(y,tier_name(i),29,UI.WHITE if i!=ti else UI.NAVY,1,false); text(y,"%d +"%t[1],21,Color(1,1,1,.8) if i!=ti else UI.NAVY,1,false); h.add_child(x)
 			var nx=P.TIERS[mini(4,ti+1)][1]; text(v,"%s: %d%s"%[T("તમારા રેન્ક પોઇન્ટ","आपके रैंक पॉइंट"),int(d.rp),"" if ti==4 else T("    આગળ ના રેન્ક માટે %d બાકી","    अगले रैंक के लिए %d बाकी")%maxi(0,nx-int(d.rp))],25,UI.WHITE,1); text(v,"%s: %d"%[T("સળંગ જીત","लगातार जीत"),int(d.streak)],23,UI.AMB,1); text(v,T("જીતો તો +15 થી +40, હારો તો -12. એક વાર મળેલો રેન્ક જતો નથી.","जीतो तो +15 से +40, हारो तो -12। एक बार मिला रैंक जाता नहीं।"),20,Color(1,1,1,.7),1); sp(v)
 		3: refer(v)
+func pass_soon(v:Control): # before 1 January 2027: everything that is coming, to be looked at and tried today
+	var u=Time.get_unix_time_from_datetime_string("2027-01-01T00:00:00")-P.now(); var top=HBoxContainer.new(); top.add_theme_constant_override("separation",26); v.add_child(top); var a=VBoxContainer.new(); a.size_flags_horizontal=Control.SIZE_EXPAND_FILL; top.add_child(a); text(a,T("સીઝન ૧ આવી રહી છે","सीज़न 1 आ रहा है"),34,UI.WHITE,0,false); text(a,T("1 જાન્યુઆરી 2027 થી. રમવા નું ચાલુ કરો એટલે પગથિયાં ખૂલે. બધું ફ્રી.","1 जनवरी 2027 से। खेलना शुरू करो तो सीढ़ियाँ खुलें। सब फ़्री।"),21,Color(1,1,1,.8)); var cd=HBoxContainer.new(); cd.add_theme_constant_override("separation",8); top.add_child(cd); var lb=[]
+	for i in 3: var x=PanelContainer.new(); x.add_theme_stylebox_override("panel",UI.slant(UI.AMB,16,.14)); var y=VBoxContainer.new(); x.add_child(y); var l=UI.lab("",38,UI.NAVY,800); l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; y.add_child(l); var l2=UI.lab([T("દિવસ","दिन"),T("કલાક","घंटे"),T("મિનિટ","मिनट")][i],16,UI.NAVY); l2.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; y.add_child(l2); x.custom_minimum_size=Vector2(92,0); cd.add_child(x); lb.append(l)
+	var tick=func(): var z=maxf(0.0,Time.get_unix_time_from_datetime_string("2027-01-01T00:00:00")-P.now()); lb[0].text=str(int(z/86400.0)); lb[1].text=str(int(fmod(z,86400.0)/3600.0)); lb[2].text=str(int(fmod(z,3600.0)/60.0))
+	tick.call(); var tm=Timer.new(); tm.wait_time=5.0; tm.autostart=true; v.add_child(tm); tm.timeout.connect(tick); var b=scroll(v); b.add_child(UI.sect(T("ફક્ત સીઝન ૧ માં મળશે, પછી ક્યારેય નહીં","सिर्फ़ सीज़न 1 में, फिर कभी नहीं"))); var h=HBoxContainer.new(); h.add_theme_constant_override("separation",12); b.add_child(h)
+	for q in [["trail",Style.TRAIL,10],["ball",Style.BALL,25],["kit",Style.KIT,40]]:
+		var i=-1
+		for k in q[1].size():
+			if str(q[1][k][-1])==q[0]+"_s1": i=k
+		if i<0: continue
+		var c=HBoxContainer.new(); c.size_flags_horizontal=Control.SIZE_EXPAND_FILL; c.add_theme_constant_override("separation",10); h.add_child(c); var sw=Swatch.new(); sw.kind=q[0]; sw.d=q[1][i]; c.add_child(sw); var y=VBoxContainer.new(); y.alignment=BoxContainer.ALIGNMENT_CENTER; c.add_child(y); text(y,T("પગથિયું %d","सीढ़ी %d")%q[2],20,UI.AMB,0,false); y.add_child(UI.btn(T("જોઈ લો","देख लो"),func(): m.sfx.click(); try_on(q[0],i),20,UI.TEAL))
+	text(b,T("બાકી ના ૪૭ પગથિયે સિક્કા, અને છેલ્લે 1000 સિક્કા.","बाकी 47 सीढ़ियों पर सिक्के, और आख़िर में 1000 सिक्के।"),19,Color(1,1,1,.65)); b.add_child(UI.sect(T("2027 ના તહેવાર મેદાન માં","2027 के त्योहार मैदान में"))); var g=grid(b,2)
+	for f in Fest.F: var d=str(f[1]).split("-"); var e=str(f[2]).split("-"); g.add_child(card("%s"%T(f[3],f[4]),"%d/%d - %d/%d   %s"%[int(d[2]),int(d[1]),int(e[2]),int(e[1]),T(f[5],f[6])],f[7],func(): fest_look(f[0]),96))
+	text(b,T("તહેવાર પર અડો એટલે હમણાં જ મેદાન માં દેખાશે.","त्योहार छुओ तो अभी मैदान में दिखेगा।"),19,Color(1,1,1,.65),1); b.add_child(UI.sect(T("દર અઠવાડિયે","हर हफ़्ते"))); text(b,T("નવા કામ, ક્લાન ની પેટી, શનિ-રવિ ડબલ XP અને રેન્ક. આ બધું આજે પણ ચાલુ છે.","नए काम, क्लान की पेटी, शनि-रवि डबल XP और रैंक। ये सब आज भी चालू है।"),21)
+func looking(t:String,back:Callable): # the page steps aside so the thing itself can be seen
+	back_to=back; var s=m.screen(); var p=UI.sheet(); m.put(p,.5,1,.5,1,-330,-120,330,-20); var h=HBoxContainer.new(); h.add_theme_constant_override("separation",18); p.add_child(h); var l=UI.lab(t,26,UI.WHITE,800); l.size_flags_horizontal=Control.SIZE_EXPAND_FILL; l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; h.add_child(l); h.add_child(UI.btn(Txt.t("back"),func(): m.sfx.click(); back.call(),24,UI.RED))
+func try_on(k:String,i:int):
+	var o=Cfg.d["s_"+k]; Cfg.d["s_"+k]=i; m.showcase(); m.show_view="ball" if k in ["ball","trail"] else ""; Style.apply(m.court,m.world); looking(Style.nm({"ball":Style.BALL,"kit":Style.KIT,"trail":Style.TRAIL}[k][i]),func(): Cfg.d["s_"+k]=o; m.show_view=""; m.showcase(); jkpass(1)); Cfg.d["s_"+k]=o
+func fest_look(k:String):
+	Fest.look=k; var night=k in ["diwali","navratri"]; m.world.apply_time(20.6 if night else 17.0); m.showcase(); m.show_view="fest"; var f=Fest.info(k); looking(T(f[3],f[4]),func(): Fest.look=""; m.world.apply_time(m.hour()); m.show_view=""; m.showcase(); jkpass(1)); await get_tree().create_timer(.7).timeout
+	for i in 6:
+		if Fest.look!=k: return
+		m.fest.point(false)
+		if k=="diwali": m.sfx.fire()
+		await get_tree().create_timer(1.3).timeout
 func my_id()->String:
 	if Cfg.d.me_id=="": Cfg.d.me_id="%06d"%(randi()%1000000); Cfg.save()
 	return Cfg.d.me_id
@@ -389,6 +426,16 @@ func greet(): # birthday surprise, once a year
 	var d=P.date(); var k="%d/%d"%[d.day,d.month]
 	if Cfg.d.bday==k and str(P.P().bdone)!=str(d.year):
 		P.P().bdone=str(d.year); P.P().coins+=500; Cfg.save(); var l=UI.lab(T("હેપ્પી બર્થડે!  +500 સિક્કા","हैप्पी बर्थडे!  +500 सिक्के"),52,UI.AMB,800); l.add_theme_constant_override("outline_size",16); l.add_theme_color_override("font_outline_color",Color(0,0,0,.6)); l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; m.put(l,0,.5,1,.5,0,170,0,250); m.sfx.cr("cheer_big",-2); m.sfx.cr("dhol_hit",-2); var q=MatchView.new(); q.sim=null; m.show_n.add_child(q); q.event.connect(func(_e): m.sfx.fire()); q.party(1.0); for a in m.show_a: a.ap.play(["garba","dance1","dance2"][m.show_a.find(a)%3])
+func sponsors(): # who supports the ground, and how to join them
+	m.state="page"; var v=m.card(T("સ્પોન્સર","स्पॉन्सर"),m.home); var A=m.ads; var b=scroll(v); var g=grid(b,2)
+	for i in A.art.size():
+		var a=A.art[i].a; if not a.get("real",false): continue
+		var c=Button.new(); c.focus_mode=Control.FOCUS_NONE; c.icon=A.art[i][0]; c.expand_icon=true; c.custom_minimum_size=Vector2(0,230); c.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		for k in ["normal","hover","pressed"]: c.add_theme_stylebox_override(k,UI.sb(Color(1,1,1,.10),14,10))
+		var l=str(a.get("link","")); c.pressed.connect(func(): m.sfx.click(); if l.begins_with("https://"): OS.shell_open(l)); g.add_child(c)
+	if A.real.is_empty(): text(b,T("હજી કોઈ સ્પોન્સર નથી. પહેલું બોર્ડ તમારું હોઈ શકે!","अभी कोई स्पॉन्सर नहीं। पहला बोर्ड आपका हो सकता है!"),25,UI.AMB,1)
+	text(b,T("દુકાન, ક્લાસ, હોટલ કે ઇવેન્ટ ની જાહેરાત મેદાન માં દેખાય: બિલ્ડિંગ પર, મેદાન ની આસપાસ, મોટી સ્ક્રીન પર, પબ્લિક ના હાથ માં ઝંડા અને બેનર પર, અને મેચ શરૂ થાય ત્યારે.","दुकान, क्लास, होटल या इवेंट का विज्ञापन मैदान में दिखे: बिल्डिंग पर, मैदान के चारों ओर, बड़ी स्क्रीन पर, पब्लिक के हाथ के झंडे और बैनर पर, और मैच शुरू होते समय।"),22,Color(1,1,1,.85),1); text(b,T("રમત વચ્ચે ક્યારેય રોકાતી નથી, અને તમારા વિશે કોઈ માહિતી સ્પોન્સર ને જતી નથી.","खेल बीच में कभी नहीं रुकता, और आपके बारे में कोई जानकारी स्पॉन्सर को नहीं जाती।"),19,Color(1,1,1,.6),1)
+	var c=A.info.get("contact",{}); if c is Dictionary and str(c.get("link","")).begins_with("https://"): var x=UI.btn(T("જાહેરાત આપવી છે","विज्ञापन देना है"),func(): m.sfx.click(); OS.shell_open(str(c.link)),27,UI.RED); x.size_flags_horizontal=Control.SIZE_SHRINK_CENTER; v.add_child(x)
 func reminders(): # local reminders, made on the phone itself
 	for i in [1,2,3]: Phone.unremind(i)
 	if not Cfg.d.note: return

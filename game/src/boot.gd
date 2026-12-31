@@ -3,7 +3,7 @@ extends Node
 # script is loaded, so the version number stays the same and nobody has to install anything.
 # A patch that makes the game crash twice while opening is thrown away by itself. This file must not name any other class of the game.
 const BASE="https://raw.githubusercontent.com/jaytailor9395/JK-Store/main/store/com.jk.volleyball/patch/"; const DIR="user://patch/"
-var n:=0; var data:={}; var code:=0; var st:={}; var ui:CanvasLayer; var lab:Label; var bar:ProgressBar; var later:Button; var main:Node; var gone:=false; var log_:=""
+var n:=0; var data:={}; var code:=0; var st:={}; var ui:CanvasLayer; var spl; var later:Button; var main:Node; var gone:=false; var log_:=""
 func _ready():
 	Engine.set_meta("boot",self); code=int(ProjectSettings.get_setting("jk/code",0)); DirAccess.make_dir_recursive_absolute(DIR); splash()
 	st=read(DIR+"state.json"); if int(st.get("code",0))!=code: st={"code":code,"n":0,"tries":0,"bad":[]} # a new version starts clean
@@ -43,10 +43,10 @@ func look():
 	if int(d.n)<=int(st.n) or st.bad.any(func(x): return int(x)==int(d.n)): return
 	var f="%d-%d.pck"%[code,int(d.n)]; var q=HTTPRequest.new(); q.timeout=120.0; q.download_file=DIR+f+".part"; get_tree().root.add_child.call_deferred(q); await get_tree().process_frame; await get_tree().process_frame
 	if q.request(base+str(d.file).get_file())!=OK: q.queue_free(); return
-	bar.visible=true; lab.text=tr2("નાનો સુધારો આવે છે...","छोटा सुधार आ रहा है..."); var t0=Time.get_ticks_msec(); var done=[null]; q.request_completed.connect(func(res,c,_h,_b): done[0]=[res,c])
+	spl.info=tr2("નાનો સુધારો આવે છે...","छोटा सुधार आ रहा है...") if str(read("user://jkvb.json").get("lang","gu"))!="en" else "A small fix is coming..."; var t0=Time.get_ticks_msec(); var done=[null]; q.request_completed.connect(func(res,c,_h,_b): done[0]=[res,c])
 	var size=maxf(1.0,float(d.get("size",1)))
 	while done[0]==null and not gone:
-		bar.value=q.get_downloaded_bytes()/size; if Time.get_ticks_msec()-t0>4000: later.visible=true
+		spl.k=.35+.3*q.get_downloaded_bytes()/size; if Time.get_ticks_msec()-t0>4000: later.visible=true
 		await get_tree().process_frame
 	if done[0]==null: # "later": it finishes in the background and is used the next time
 		q.request_completed.connect(func(res,c,_h,_b): q.queue_free(); if res==0 and c==200: got(d,o,f)); return
@@ -60,11 +60,8 @@ func good():
 func say(t:String): log_=t; print("JKPATCH ",t)
 func tr2(g:String,h:String)->String: return h if str(read("user://jkvb.json").get("lang","gu"))=="hi" else g
 func start():
-	main=load("res://src/main.tscn").instantiate(); get_tree().root.add_child(main); get_tree().current_scene=main; await get_tree().process_frame; await get_tree().process_frame; ui.queue_free()
+	main=load("res://src/main.tscn").instantiate(); get_tree().root.add_child(main); get_tree().current_scene=main; later.visible=false; spl.info=""
 func splash():
-	ui=CanvasLayer.new(); ui.layer=4; add_child(ui); var bg=ColorRect.new(); bg.color=Color("0b2f36"); bg.set_anchors_preset(Control.PRESET_FULL_RECT); ui.add_child(bg); var g=TextureRect.new(); g.texture=load("res://ui/splash.png"); g.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; g.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED; g.set_anchors_preset(Control.PRESET_FULL_RECT); ui.add_child(g)
-	var f:FontFile=load("res://ui/g700.woff2").duplicate(); f.fallbacks=[load("res://ui/d700.woff2"),load("res://ui/l700.woff2")]; var v=VBoxContainer.new(); v.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM); v.grow_horizontal=Control.GROW_DIRECTION_BOTH; v.grow_vertical=Control.GROW_DIRECTION_BEGIN; v.offset_bottom=-86; v.offset_top=-196; v.alignment=BoxContainer.ALIGNMENT_END; v.add_theme_constant_override("separation",10); ui.add_child(v)
-	later=Button.new(); later.text=tr2("પછી","बाद में"); later.visible=false; later.add_theme_font_override("font",f); later.add_theme_font_size_override("font_size",22); later.custom_minimum_size=Vector2(160,48); later.size_flags_horizontal=Control.SIZE_SHRINK_CENTER; later.pressed.connect(func(): gone=true); v.add_child(later)
-	lab=Label.new(); lab.text=tr2("મેદાન તૈયાર થાય છે...","मैदान तैयार हो रहा है..."); lab.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; lab.add_theme_font_override("font",f); lab.add_theme_font_size_override("font_size",24); v.add_child(lab); bar=ProgressBar.new(); bar.max_value=1.0; bar.step=.001; bar.show_percentage=false; bar.custom_minimum_size=Vector2(420,10); bar.visible=false; v.add_child(bar)
-	var j=HBoxContainer.new(); j.alignment=BoxContainer.ALIGNMENT_CENTER; j.add_theme_constant_override("separation",10); var ic=TextureRect.new(); ic.texture=load("res://ui/jkstore.png"); ic.custom_minimum_size=Vector2(34,34); ic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; j.add_child(ic); var a=Label.new(); a.text="JK Store"; a.add_theme_font_override("font",f); a.add_theme_font_size_override("font_size",24); j.add_child(a); ui.add_child(j); j.anchor_right=1; j.anchor_top=1; j.anchor_bottom=1; j.offset_top=-74; j.offset_bottom=-36
-	var t=Label.new(); t.text=tr2("નિયમો  •  પ્રાઇવસી","नियम  •  प्राइवेसी"); t.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; t.add_theme_font_override("font",f); t.add_theme_font_size_override("font_size",15); t.modulate.a=.7; ui.add_child(t); t.anchor_right=1; t.anchor_top=1; t.anchor_bottom=1; t.offset_top=-34; t.offset_bottom=-8
+	# one picture from the first moment to the front page: see spl.gd
+	ui=CanvasLayer.new(); ui.layer=20; get_tree().root.add_child.call_deferred(ui); spl=load("res://src/spl.gd").new(); ui.add_child(spl); Engine.set_meta("spl",spl); var L=str(read("user://jkvb.json").get("lang","gu")); spl.ln=[tr2("ગોવિંદ પાર્ક","गोविंद पार्क") if L!="en" else "Govind Park",tr2("વોલીબોલ","वॉलीबॉल") if L!="en" else "Volleyball"]; spl.foot=tr2("નિયમો  •  પ્રાઇવસી","नियम  •  प्राइवेसी") if L!="en" else "Rules  •  Privacy"; spl.goal=.35
+	later=Button.new(); later.text=tr2("પછી","बाद में") if L!="en" else "Later"; later.visible=false; later.add_theme_font_size_override("font_size",22); later.custom_minimum_size=Vector2(160,46); later.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT); later.position-=Vector2(190,66); later.pressed.connect(func(): gone=true); ui.add_child(later)

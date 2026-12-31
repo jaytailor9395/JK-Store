@@ -45,3 +45,21 @@ static func others()->Array:
 	var j=JSON.parse_string(str(J().others(act()))); return j if j is Array else []
 static func from()->String: return str(J().from(act())) if ok() else ""
 static func pkg()->String: return str(J().pkg(act())) if ok() else ""
+# ---------- a film of a replay: the phone's own encoder does the work
+static var _v=null; static var raw:FileAccess
+static func film_ok()->bool: return ok() or OS.has_environment("FILM")
+static func film(path:String,w:int,h:int,fps:int,audio:String)->bool:
+	if ok():
+		if _v==null: _v=JavaClassWrapper.wrap("com.jk.volleyball.Vid")
+		var r=str(_v.open(ProjectSettings.globalize_path(path),w,h,fps,ProjectSettings.globalize_path(audio))); if r!="ok": print("film: ",r)
+		return r=="ok"
+	raw=FileAccess.open(path,FileAccess.WRITE); return raw!=null # on a computer: plain pictures, for the tests
+static func film_add(im:Image)->bool:
+	im.convert(Image.FORMAT_RGB8)
+	if ok():
+		var r=str(_v.frame(im.get_data())); if r!="ok": print("film: ",r)
+		return r=="ok"
+	raw.store_buffer(im.get_data()); return true
+static func film_end()->bool:
+	if ok(): var r=str(_v.close()); print("film end: ",r); return r=="ok"
+	raw.close(); raw=null; return true

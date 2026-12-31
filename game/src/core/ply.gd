@@ -4,6 +4,7 @@ var i:=0; var team:=0; var name:=""; var num:=""; var role:="OH"; var head:=0; v
 var spd:=0.6; var jmp:=0.6; var pw:=0.6; var rec:=0.6; var st:=0.6; var blk:=0.6; var srv:=0.6
 var pos:=Vector2.ZERO; var vel:=Vector2.ZERO; var yaw:=0.0; var tgt:=Vector2.ZERO; var fast:=1.0; var react:=0.0
 var y:=0.0; var vy:=0.0; var t_jump:=-1.0 # planned take-off time
+var eye:=-1; var hurt:=false # between rallies: who he is facing; sitting hurt
 var act:=""; var act_t0:=0.0; var act_sp:=1.0; var busy:=0.0 # animation clip, its start time, locked until
 var stance:="ready"; var lunge:=Vector2.ZERO; var lunge_t:=0.0
 var idx:=-1; var off:=false; var sta:=1.0; var look:={}; var cele:="cheer"; var who:="" # off: this place is empty; sta: stamina; who: person playing it in a room

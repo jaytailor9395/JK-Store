@@ -1,17 +1,26 @@
 class_name Hud extends Control
 # On-screen score, stick, buttons, timing ring and messages
 signal pause; signal skip; signal angle; signal act(k:String,i:int); signal keep_it
-var kept:=false; var can_keep:=false
+var kept:=false; var can_keep:=false; var drama:=""; var bub:={}; var words:=false; var wall:Wall; var spon:={}; var spon_tx:Texture2D; var spon_t:=0.0; var sayer
+func bubble(i:int,t:String,d:=2.2): bub[i]={"x":t,"t":d}
+func words_rect(i:int)->Rect2: var w=(size.x-120)/3.0; return Rect2(60+(i%3)*w+6,118+(i/3)*92,w-12,80)
+func wlist()->Array: # what can be said: twelve ready lines in the chosen way of speaking, then the player's own
+	var o=[]
+	for i in 12: o.append(Say.tx("m_%d"%i))
+	for x in Cfg.d.get("msgs",[]): o.append(str(x))
+	return o.slice(0,15)
 var na:=""; var nb:=""; var clock:=-1.0; var goal:=""; var tip:=""; var tip_t:=0.0; var wheel:=false; var rvk:=""; var keep:=[]; var watch:=false; var wind_on:=false; var netinfo:=""; var talk:=false; var mic:=false; var who:={} # who: person's name over each player in a room
 func acts()->Array: # small buttons between rallies: review, time-out, change, emote
 	var o=[]
-	if watch or tut or not sim or replay or intro or cine or rvk!="" or sim.ph==Sim.BREAK: return o
+	if watch or tut or not sim or replay or intro or cine or rvk!="" or sim.ph==Sim.BREAK or drama!="": return o
 	var tm=maxi(sim.human,0); var L=sim.last_call
 	if sim.ph in [Sim.DEAD,Sim.OVER] and sim.drs and sim.reviews[tm]>0 and L.has("undo") and not L.has("used") and L.get("win",tm)!=tm and sim.t-sim.ph_t<3.2: o.append(["review","%s %d"%[Txt.t("a_review"),sim.reviews[tm]],UI.AMB])
 	if sim.ph in [Sim.DEAD,Sim.SETUP]:
 		if sim.touts[tm]>0 and not sim.noscore and not sim.set_over: o.append(["timeout","%s %d"%[Txt.t("a_timeout"),sim.touts[tm]],Color(.035,.075,.11,.88)])
 		if sim.bench[tm].size()>0 and sim.subs[tm]>0 and sim.seats.is_empty(): o.append(["sub",Txt.t("a_sub"),Color(.035,.075,.11,.88)])
-	if sim.ph!=Sim.RALLY and sim.ph!=Sim.TOSS: o.append(["emote",Txt.t("a_emote"),Color(.035,.075,.11,.88)])
+	if sim.ph!=Sim.RALLY and sim.ph!=Sim.TOSS: o.append(["emote",Txt.t("a_emote"),Color(.035,.075,.11,.88)]); o.append(["words",Txt.p("બોલો","बोलो"),Color(.035,.075,.11,.88)])
+	var D=mv.drama if mv else null
+	if D and D.level()>0 and D.bad>=0 and sim.ph==Sim.DEAD and sim.t-D.bad_t<2.9 and sim.pl[D.bad].team==tm and D.bad!=sim.ctl and sim.ctl>=0 and not D.used.has("btn%d"%int(D.bad_t)): o.append(["tapli",Txt.p("ટપલી","टपली"),UI.AMB]); o.append(["pat",Txt.p("શાબાશ","शाबाश"),UI.TEAL])
 	return o
 func act_rect(i:int)->Rect2: return Rect2(size.x-176 if not Cfg.d.swap else 24.0,92+i*56,152,48)
 func wheel_pos(i:int)->Vector2: return Vector2(size.x*.5,size.y*.52)+Vector2.from_angle(-PI/2+TAU*i/8.0)*Vector2(230,175)
@@ -31,7 +40,12 @@ func _input(e:InputEvent):
 			if replay and can_keep and krect().grow(10).has_point(p):
 				if not kept: kept=true; keep_it.emit()
 				return
-			if replay or intro or cine or rvk!="": skip.emit(); return
+			if replay or intro or cine or rvk!="" or drama!="": skip.emit(); return
+			if words:
+				words=false; var W=wlist()
+				for i in W.size():
+					if words_rect(i).has_point(p): act.emit("words",i); return
+				return
 			if wheel:
 				wheel=false
 				for i in 8:
@@ -42,6 +56,7 @@ func _input(e:InputEvent):
 				if act_rect(i).grow(4).has_point(p):
 					buzz(12)
 					if AC[i][0]=="emote": wheel=true
+					elif AC[i][0]=="words": words=true
 					else: act.emit(AC[i][0],0)
 					return
 			if talk and p.distance_to(Vector2(size.x-112,44))<34: mic=not mic; act.emit("mic",1 if mic else 0); return
@@ -88,7 +103,11 @@ func _process(dt:float):
 	if not sim: return
 	lay(); var k=Vector2(Input.get_axis("ui_left","ui_right"),Input.get_axis("ui_down","ui_up")); var jv=Vector2(Input.get_joy_axis(0,JOY_AXIS_LEFT_X),-Input.get_joy_axis(0,JOY_AXIS_LEFT_Y)); k=jv if jv.length()>.2 else k; sim.mv=stick if stick!=Vector2.ZERO else k.limit_length(1); pulse=move_toward(pulse,0,dt*5); hint_t-=dt; tip_t-=dt; flash=move_toward(flash,0,dt*2.2)
 	for p in pops: p.t+=dt
-	pops=pops.filter(func(p): return p.t<1.0)
+	pops=pops.filter(func(p): return p.t<1.0); spon_t-=dt
+	for i in bub.keys():
+		bub[i].t-=dt
+		if bub[i].t<=0.0: bub.erase(i)
+	if wall: wall.open("replay" if replay else "review" if rvk!="" else "drama" if drama=="medical" else "break" if sim.ph==Sim.BREAK and not watch else "")
 	if ban.has("t"):
 		ban.t+=dt
 		if ban.t>ban.d: ban={}
@@ -108,11 +127,19 @@ func tx(p:Vector2,s:String,sz:int,c:Color,f:Font,al:=1,ol:=0): # al 0 left 1 cen
 func rr(r:Rect2,c:Color,rad:=14,bw:=0,bc:=Color.WHITE): draw_style_box(UI.sb(c,rad,0,bw,bc),r)
 func _draw():
 	if not sim: return
-	if intro: tx(Vector2(size.x-30,size.y-34),Txt.t("skip"),22,Color(1,1,1,.8),fm,2,6); return
+	if intro:
+		tx(Vector2(size.x-30,size.y-34),Txt.t("skip"),22,Color(1,1,1,.8),fm,2,6)
+		if spon_t>0.0 and spon_tx: # who pays for today's match
+			var a=clampf(spon_t*2.0,0,1); var e=1.0-pow(1.0-clampf((6.0-spon_t)/.5,0,1),3); var w=420.0; var q=Rect2(40-(1.0-e)*480,size.y-300,w,w*.5); rr(q.grow(8),Color(UI.WHITE,a),14); draw_texture_rect(spon_tx,q,false,Color(1,1,1,a)); rr(Rect2(q.position.x-8,q.position.y-54,330,40),Color(UI.AMB,a),10); tx(Vector2(q.position.x+157,q.position.y-26),Txt.p("આજ ની મેચ ના સ્પોન્સર","आज के मैच के स्पॉन्सर"),21,Color(UI.NAVY,a),fb)
+		captions(); return
 	if cine:
 		draw_rect(Rect2(0,0,size.x,64),Color(0,0,0,.9)); draw_rect(Rect2(0,size.y-64,size.x,64),Color(0,0,0,.9))
 		if ban.has("a"): draw_ban()
 		tx(Vector2(size.x-30,size.y-22),Txt.t("skip"),20,Color(1,1,1,.6),fm,2); return
+	if drama!="":
+		draw_rect(Rect2(0,0,size.x,14),Color(0,0,0,.85)); draw_rect(Rect2(0,size.y-60,size.x,60),Color(0,0,0,.80)); score_bar(); bubbles(); var nm={"medical":Txt.p("મેડિકલ ટાઇમ આઉટ","मेडिकल टाइम आउट")}.get(drama,"")
+		if nm!="": rr(Rect2(28,size.y-52,300,44),Color("1d8a4e"),12); rr(Rect2(44,size.y-34,20,8),UI.WHITE,2); rr(Rect2(50,size.y-40,8,20),UI.WHITE,2); tx(Vector2(192,size.y-22),nm,22,UI.WHITE,fb)
+		captions(); tx(Vector2(size.x-30,size.y-22),Txt.t("skip"),20,Color(1,1,1,.7),fm,2); return
 	if replay: draw_rect(Rect2(0,0,size.x,20),Color(0,0,0,.85)); draw_rect(Rect2(0,size.y-14,size.x,14),Color(0,0,0,.85))
 	if not tut: score_bar()
 	if rvk!="": review_view(); return
@@ -125,13 +152,16 @@ func _draw():
 		return
 	if watch: tx(Vector2(size.x/2,size.y-30),Txt.t("watching"),24,Color(1,1,1,.8),fm,1,6)
 	elif sim.ph!=Sim.BREAK: markers(); controls()
-	popups(); names(); extras()
+	popups(); names(); bubbles(); extras(); captions()
 	if ban.has("a"): draw_ban()
 	if hint_t>0.0 and hint!="": var a=clampf(hint_t*2,0,1); var s=Txt.t(hint); var w=fm.get_string_size(s,0,-1,24).x+44; rr(Rect2(size.x/2-w/2,104,w,44),Color(.03,.07,.10,.78*a),14); tx(Vector2(size.x/2,134),s,24,Color(1,1,1,a),fm)
+func fit(s:String,z:int,w:float)->int: # the biggest letters that go in
+	while z>12 and fb.get_string_size(s,0,-1,z).x>w: z-=1
+	return z
 func score_bar():
 	var cx=size.x/2; var y=14.0; var w=250.0; var kh=GD.home_kit(); rr(Rect2(cx-w-58,y,w*2+116,58),Color(.035,.075,.11,.86),18,1,Color(1,1,1,.12))
 	draw_colored_polygon(PackedVector2Array([Vector2(cx-w-46,y+10),Vector2(cx-w-38,y+10),Vector2(cx-w-38,y+48),Vector2(cx-w-46,y+48)]),kh[0]); draw_colored_polygon(PackedVector2Array([Vector2(cx+w+38,y+10),Vector2(cx+w+46,y+10),Vector2(cx+w+46,y+48),Vector2(cx+w+38,y+48)]),okit[0] if okit.size() else UI.RED)
-	Style.emblem(self,Vector2(cx-w-12,y+29),21,Cfg.d.emb); var z1=27 if na.length()<13 else 20; tx(Vector2(cx-w+16,y+38),na,z1,UI.WHITE,fb,0); tx(Vector2(cx+w+26,y+38),nb,27 if nb.length()<13 else 20,UI.WHITE,fb,2)
+	Style.emblem(self,Vector2(cx-w-12,y+29),21,Cfg.d.emb); tx(Vector2(cx-w+16,y+38),na,fit(na,27,w-118.0),UI.WHITE,fb,0); tx(Vector2(cx+w+26,y+38),nb,fit(nb,27,w-86.0),UI.WHITE,fb,2)
 	rr(Rect2(cx-86,y-2,172,62),UI.WHITE,14); var sc=keep if keep.size()==2 else sim.score; tx(Vector2(cx-44,y+45),str(sc[0]),46,UI.NAVY,fb); tx(Vector2(cx+44,y+45),str(sc[1]),46,UI.NAVY,fb); draw_line(Vector2(cx,y+10),Vector2(cx,y+48),Color(0,0,0,.18),2)
 	var sv=-1 if sim.serving==0 else 1; draw_circle(Vector2(cx+sv*100,y+29),7,UI.AMB)
 	if sim.best_of>1:
@@ -181,6 +211,7 @@ func names(): # in a room everybody sees who is who
 		if mv.cam.is_position_behind(p): continue
 		tx(scr(p),who[i],17,Color("ffe7ad") if i<6 else Color("ffc9bd"),fm,1,5)
 	for i in mv.emo:
+		if not Txt.D.has("e_"+mv.emo[i].c) or bub.has(i): continue
 		var p=mv.ath[i].position+Vector3.UP*2.45
 		if not mv.cam.is_position_behind(p): var q=scr(p); var s=Txt.t("e_"+mv.emo[i].c); var w=fb.get_string_size(s,0,-1,20).x+26; rr(Rect2(q.x-w/2,q.y-34,w,34),UI.WHITE,12); tx(q+Vector2(0,-10),s,20,UI.NAVY,fb)
 func extras():
@@ -193,20 +224,45 @@ func extras():
 		for p in sim.pl:
 			if not p.off: draw_circle(c+Vector2(p.pos.x,p.pos.y).clamp(Vector2(-5.2,-11),Vector2(5.2,11))*k,5.0 if p.i==sim.ctl else 3.6,UI.AMB if p.i==sim.ctl else GD.home_kit()[0].lightened(.25) if p.team==0 else (okit[0].lightened(.15) if okit.size() else UI.RED))
 		draw_circle(c+Vector2(clampf(sim.bp.x,-5.2,5.2),clampf(sim.bp.z,-11,11))*k,3.2+sim.bp.y*.35,Color(1,1,.75,.95)); y+=178
-	if sim.stamina and Cfg.d.stab and not tut:
+	if sim.stamina and Cfg.d.stab and not tut and sim.ph!=Sim.BREAK:
 		var tm=maxi(sim.human,0)
 		for i in sim.on[tm]: var p=sim.pl[i]; rr(Rect2(lx,y,84,20),Color(.035,.075,.11,.62),6); tx(Vector2(lx+6,y+16),p.num,15,UI.AMB if i==sim.ctl else UI.WHITE,fb,0); bar(Vector2(lx+30,y+8),48,p.sta); y+=23
 	if wind_on: var c=Vector2(size.x/2+400,44); var a=Vector2(sim.wind.x,sim.wind.z)*8.0; draw_circle(c,24,Color(.035,.075,.11,.75)); draw_line(c-a,c+a,Color("9fe0ff"),4,true); var n=a.normalized(); draw_colored_polygon(PackedVector2Array([c+a+n*7,c+a+Vector2(-n.y,n.x)*7,c+a-Vector2(-n.y,n.x)*7]),Color("9fe0ff"))
 	if tip_t>0.0 and tip!="": var a=clampf(tip_t*2,0,1); var w=fm.get_string_size(tip,0,-1,22).x+92; var r=Rect2(size.x/2-w/2,size.y-64,w,46); rr(r,Color(.03,.07,.10,.86*a),14,2,Color(UI.AMB,.7*a)); tx(Vector2(r.position.x+16,r.position.y+31),Txt.t("coach"),19,Color(UI.AMB,a),fb,0); tx(Vector2(r.end.x-16,r.position.y+31),tip,22,Color(1,1,1,a),fm,2)
 	if netinfo!="": tx(Vector2(24,size.y-14),netinfo,15,Color(1,1,1,.6),fm,0,4)
+	if words: word_sheet()
 	if wheel:
 		draw_rect(Rect2(Vector2.ZERO,size),Color(0,0,0,.45)); tx(Vector2(size.x*.5,size.y*.52+10),Txt.t("a_emote"),30,UI.AMB,fb,1,6)
 		for i in 8: var q=wheel_pos(i); draw_circle(q,58,Color(.05,.12,.16,.95)); ring(q,57,Color(1,1,1,.4),2.5); tx(q+Vector2(0,8),Txt.t("e_"+Style.EMOTE[i]),22,UI.WHITE,fb)
+func folds(s:String,z:int,w:float)->Array: # words into lines
+	var L=[]; var c=""
+	for q in s.split(" "):
+		var n=q if c=="" else c+" "+q
+		if fb.get_string_size(n,0,-1,z).x>w and c!="": L.append(c); c=q
+		else: c=n
+	L.append(c); return L
+func bubbles(): # speech bubbles over the players
+	for i in bub:
+		if i<0 or i>=mv.ath.size(): continue
+		var p=mv.ath[i].bone_pos("Head")+Vector3.UP*.34
+		if mv.cam.is_position_behind(p): continue
+		var q=scr(p); var a=clampf(bub[i].t*4.0,0,1); var L=folds(bub[i].x,22,250.0); var w=0.0
+		for s in L: w=maxf(w,fb.get_string_size(s,0,-1,22).x)
+		w+=34; var h=L.size()*28+18; var x=clampf(q.x-w*.5,12,size.x-w-12); var y=clampf(q.y-h-12,86,size.y-h-80); rr(Rect2(x,y,w,h),Color(UI.WHITE,a),16); var tq=clampf(q.x,x+24,x+w-24); draw_colored_polygon(PackedVector2Array([Vector2(tq-10,y+h-2),Vector2(tq+10,y+h-2),Vector2(tq,y+h+13)]),Color(UI.WHITE,a))
+		for k in L.size(): tx(Vector2(x+w*.5,y+30+k*28),L[k],22,Color(UI.NAVY,a),fb)
+func captions(): # what the umpire, the commentator or the coach is saying
+	if not Cfg.d.get("subt",true) or sayer==null or sayer.cap_t<=0.0 or sayer.cap=="": return
+	var a=clampf(sayer.cap_t*3.0,0,1); var s=sayer.cap; var z=21; var w1=fm.get_string_size(sayer.cap_who,0,-1,16).x+20; var w=minf(fb.get_string_size(s,0,-1,z).x,size.x-w1-60); var y=size.y-(24.0 if drama!="" or intro else 78.0 if tip_t>0.0 else 26.0); var x=(size.x-w-w1-(300.0 if sim.ph==Sim.BREAK else 0.0))*.5; rr(Rect2(x-10,y-27,w+w1+22,38),Color(.02,.06,.09,.72*a),12); tx(Vector2(x,y-2),sayer.cap_who,16,Color(UI.AMB,a),fm,0); draw_string(fb,Vector2(x+w1,y),s,0,size.x-w1-60,z,Color(1,1,1,a))
 func review_view():
 	draw_rect(Rect2(0,size.y-86,size.x,86),Color(.02,.05,.08,.88)); rr(Rect2(28,size.y-68,300,50),UI.AMB,12); tx(Vector2(178,size.y-34),Txt.t("rv_"+rvk),27,UI.NAVY,fb); var f=mv.rv_frame()
 	if f!="": tx(Vector2(size.x/2,size.y-34),"%s %s"%[Txt.t("frame"),f],26,UI.WHITE,fb)
 	tx(Vector2(size.x-30,size.y-34),Txt.t("skip"),20,Color(1,1,1,.7),fm,2)
 	if ban.has("a"): draw_ban()
+func word_sheet():
+	draw_rect(Rect2(Vector2.ZERO,size),Color(.01,.05,.07,.72)); tx(Vector2(size.x*.5,92),"%s: %s"%[Txt.p("બોલો","बोलो"),Style.nm(Say.NAMES[Say.ST.find(Say.st())])],30,UI.AMB,fb); var W=wlist()
+	for i in W.size():
+		var q=words_rect(i); rr(q,Color(.05,.14,.18,.96) if i<12 else Color(.30,.17,.05,.96),14,1,Color(1,1,1,.25)); var L=folds(W[i],21,q.size.x-26)
+		for k in mini(2,L.size()): tx(q.get_center()+Vector2(0,8+(k-(mini(2,L.size())-1)*.5)*27),L[k],21,UI.WHITE,fb)
 func say_tip(s:String,t:=5.0): tip=s; tip_t=t
 func popups():
 	for p in pops:

@@ -9,7 +9,7 @@ const TRAIL=[["સફેદ","सफ़ेद","ffedbf",1],["પીળી","प�
 const CELE=[["fist","મુઠ્ઠી","मुट्ठी",1],["cheer1","કૂદકો","छलांग",1],["cheer3","હાથ ઊંચા","हाथ ऊपर",1],["thumb","અંગૂઠો","अंगूठा",1],["flex","બાવડાં","डोले",2],["namaste","નમસ્તે","नमस्ते",2],["garba","ગરબા","गरबा",3],["plane","વિમાન","विमान",5],["pointname","નામ બતાવો","नाम दिखाओ",7],["salute","સલામ","सलाम",9],["arrow","તીર","तीर",11],["dance1","ડાન્સ ૧","डांस 1",13],["dance2","ડાન્સ ૨","डांस 2",17],["dance3","ડાન્સ ૩","डांस 3",21],["laugh","હસવું","हँसी",24]]
 const EMOTE=["thumb","clap","wave","namaste","flex","garba","laugh","shrug"]
 const EMB_SH=["shield","circle","hex","diamond"]; const EMB_SY=["ball","star","bolt","crown","flame","GP","peak","heart"]
-static func nm(L:Array)->String: return L[0] if Txt.lang=="gu" else L[1]
+static func nm(L:Array)->String: return Txt.p(L[0],L[1])
 static func names(T:Array)->Array: return T.map(func(q): return nm(q))
 static func pick(T:Array,k:String)->Array: return T[clampi(int(Cfg.d.get(k,0)),0,T.size()-1)]
 static func home_kit()->Array:

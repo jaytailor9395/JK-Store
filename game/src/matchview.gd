@@ -51,6 +51,7 @@ func do_coach(dt:float):
 		var c=["talk","shout","talk2"][coach_i]
 		if co_clip!=c: co_clip=c; coach.ap.play(c,0.3)
 	elif co_t<=0.0 and not co_clip in ["idle","think"]: co_clip="idle" if randf()<.6 else "think"; coach.ap.play(co_clip,0.35)
+var drama:Drama
 var blob:MultiMesh; var blob_a:=.32
 func blobs(): # soft contact shadow under every player and the ball
 	var g=Gradient.new(); g.set_color(0,Color(0,0,0,1)); g.set_color(1,Color(0,0,0,0)); g.add_point(.45,Color(0,0,0,.55)); var tx=GradientTexture2D.new(); tx.gradient=g; tx.fill=GradientTexture2D.FILL_RADIAL; tx.fill_from=Vector2(.5,.5); tx.fill_to=Vector2(1.0,.5); tx.width=64; tx.height=64
@@ -103,6 +104,7 @@ func contacts(): # where the hands should be
 		var p=sim.pl[b.p]
 		if p.act=="block": cp[b.p]={"pc":Vector3(clampf(sim.bp.x,p.pos.x-0.35,p.pos.x+0.35),p.reach()+p.y+0.02,-0.12*sim.side(p.team)),"tc":p.act_t0+0.62,"ty":"block"}
 func on_ev(e:Dictionary):
+	if drama: drama.note(e)
 	match e.e:
 		"hit":
 			var v=e.get("v",5.0)
@@ -120,6 +122,7 @@ func on_ev(e:Dictionary):
 			var ld=line_d(court.ballp.position); var good=e.why in ["ace","block"] or e.rally>=9 or (ld<0.40 and e.why in ["kill","out","serve_out","tool"]) or (e.why=="kill" and randf()<0.45) or e.match_end; want_rep=replays and good and not (sim.last_call.get("type","")!="line" and e.why in ["net","foot"])
 			clip_t=sim.t+0.7 if good and not e.get("redo",false) else -1.0; clip_rally=e.rally; rep_focus=e.p; rep_why=e.why; mpt=false; ump_act="u_left" if e.win==0 else "u_right"; ump_go()
 			cheer(e.win,e.p)
+			if drama and not e.get("late",false) and drama.after(e): want_rep=false
 		"whistle": ump_act="u_serve"; ump_go()
 		"setup": celebrate={}; ts_goal=1.0; hl.clear()
 	event.emit(e)
@@ -131,7 +134,8 @@ func cheer(win:int,st:int):
 	star=st if st>=0 and sim.pl[st].team==win else sim.on[win][0]
 	for i in 12:
 		var tm=sim.pl[i].team; celebrate[i]=(["fist","cheer1","cheer2","clap","fist","cheer3"][randi()%6] if tm==win else ["sad","angry","shake","idle"][randi()%4])
-		if i==star and tm==win: celebrate[i]=sim.pl[i].cele if ath[i].ap.has_animation(sim.pl[i].cele) else "fist"
+		if tm==win and Fest.now()=="navratri" and randf()<.7: celebrate[i]="garba"
+		if i==star and tm==win and Fest.now()!="navratri": celebrate[i]=sim.pl[i].cele if ath[i].ap.has_animation(sim.pl[i].cele) else "fist"
 func draw(a:Dictionary,b:Dictionary,k:float,dt:float):
 	var t=lerpf(a.t,b.t,k); var bp:Vector3=a.b.lerp(b.b,k); if a.b.distance_to(b.b)>2.0: bp=b.b
 	for i in ath.size():
@@ -194,6 +198,8 @@ func camera(dt:float):
 	if intro>0.0: return
 	if cine>=0.0: do_cine(dt); return
 	if not rv.is_empty(): do_rv(dt); return
+	if drama and drama.on:
+		var kz=1.0-exp(-4.0*dt); cam_p=cam_p.lerp(drama.cam_p,kz); cam_t=cam_t.lerp(drama.cam_t,1.0-exp(-6.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,38.0,kz); return
 	if sim.ph==Sim.BREAK: # slow walk around our huddle
 		brk_cam+=dt; var hc=sim.huddle(1 if flip else 0); var an=(PI if flip else 0.0)+0.5+brk_cam*0.16; var hp=Vector3(hc.x,1.12,hc.y)+Vector3(cos(an),0,-sin(an))*1.35; cam_p=cam_p.lerp(hp+Vector3(sin(an)*4.0,0.9,cos(an)*4.0),1.0-exp(-3.0*dt)); cam_t=cam_t.lerp(hp,1.0-exp(-5.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,42.0,1.0-exp(-3*dt)); return
 	if sim.ph==Sim.OVER and rep_focus>=0 and sim.t-sim.ph_t>1.3 and celebrate.size()>0: # walk around the hero of the last point
@@ -273,11 +279,13 @@ func do_rv(dt:float):
 func party(night_:float):
 	for k in 3:
 		var p=CPUParticles3D.new(); p.position=Vector3([-3.5,0,3.5][k],5.5,1.5); p.amount=90; p.lifetime=5.0; p.explosiveness=.35; p.emission_shape=CPUParticles3D.EMISSION_SHAPE_BOX; p.emission_box_extents=Vector3(2.2,.4,2.5); p.direction=Vector3.DOWN; p.spread=40; p.gravity=Vector3(0,-.9,0); p.initial_velocity_min=.3; p.initial_velocity_max=1.4; p.angular_velocity_min=-240; p.angular_velocity_max=240; p.angle_max=360; var q=QuadMesh.new(); q.size=Vector2(.075,.045); p.mesh=q; var g=Gradient.new(); g.colors=PackedColorArray([Color("f5a524"),Color("c8321a"),Color("0e7c86"),Color("fff4dc"),Color("ff4f9a")]); g.offsets=PackedFloat32Array([0,.25,.5,.75,1]); g.interpolation_mode=Gradient.GRADIENT_INTERPOLATE_CONSTANT; p.color_initial_ramp=g; var m=StandardMaterial3D.new(); m.vertex_color_use_as_albedo=true; m.cull_mode=BaseMaterial3D.CULL_DISABLED; m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; q.material=m; add_child(p)
-	if night_<.35: return
-	for k in 7:
-		await get_tree().create_timer(.25+randf()*.55).timeout
-		if not is_inside_tree(): return
-		var p=CPUParticles3D.new(); p.position=Vector3(randf_range(-9,9),randf_range(10,15),randf_range(-24,-14)); p.amount=110; p.one_shot=true; p.lifetime=1.7; p.explosiveness=1.0; p.emission_shape=CPUParticles3D.EMISSION_SHAPE_SPHERE; p.emission_sphere_radius=.1; p.direction=Vector3.UP; p.spread=180; p.gravity=Vector3(0,-2.6,0); p.initial_velocity_min=5.0; p.initial_velocity_max=6.6; p.damping_min=2.2; p.damping_max=2.8; var s=SphereMesh.new(); s.radius=.07; s.height=.14; s.radial_segments=6; s.rings=3; var m=StandardMaterial3D.new(); m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; m.vertex_color_use_as_albedo=true; m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; m.blend_mode=BaseMaterial3D.BLEND_MODE_ADD; s.material=m; p.mesh=s; var c=Color.from_hsv(randf(),.65,1.0); var g=Gradient.new(); g.set_color(0,c*2.2); g.set_color(1,Color(c,0.0)); p.color_ramp=g; add_child(p); p.emitting=true; event.emit({"e":"firework"}); p.finished.connect(p.queue_free)
+	if night_>=.35: sparks(self)
+static func sparks(host:Node3D,n:=7):
+	for k in n:
+		if not is_instance_valid(host) or not host.is_inside_tree(): return
+		await host.get_tree().create_timer(.25+randf()*.55).timeout
+		if not is_instance_valid(host) or not host.is_inside_tree(): return
+		var p=CPUParticles3D.new(); p.position=Vector3(randf_range(-9,9),randf_range(10,15),randf_range(-24,-14)); p.amount=110; p.one_shot=true; p.lifetime=1.7; p.explosiveness=1.0; p.emission_shape=CPUParticles3D.EMISSION_SHAPE_SPHERE; p.emission_sphere_radius=.1; p.direction=Vector3.UP; p.spread=180; p.gravity=Vector3(0,-2.6,0); p.initial_velocity_min=5.0; p.initial_velocity_max=6.6; p.damping_min=2.2; p.damping_max=2.8; var s=SphereMesh.new(); s.radius=.07; s.height=.14; s.radial_segments=6; s.rings=3; var m=StandardMaterial3D.new(); m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; m.vertex_color_use_as_albedo=true; m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; m.blend_mode=BaseMaterial3D.BLEND_MODE_ADD; s.material=m; p.mesh=s; var c=Color.from_hsv(randf(),.65,1.0); var g=Gradient.new(); g.set_color(0,c*2.2); g.set_color(1,Color(c,0.0)); p.color_ramp=g; host.add_child(p); p.emitting=true; if host.has_signal("event"): host.emit_signal("event",{"e":"firework"}); p.finished.connect(p.queue_free)
 # ---------- replay
 static func line_d(p:Vector3)->float: # how close to a line the ball landed
 	return minf(absf(absf(p.x)-Sim.HW),absf(absf(p.z)-Sim.HL)) if absf(p.x)<Sim.HW+0.6 and absf(p.z)<Sim.HL+0.6 else 9.0
