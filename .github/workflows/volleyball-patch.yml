@@ -1,0 +1,81 @@
+name: JK Volleyball patch
+# PATCH (nano sudharo): version e j rahe, game khulta j jate ave. Sirf haath se: Actions > JK Volleyball patch > Run workflow.
+# Pehla branch jk-volleyball ma sudharo ane patches/<code>-<n>.json (shu badlyu: gu, hi, en) muko. Workflow release vala code sathe sarkhavi ne khali badlayeli file nu patch banave.
+on:
+  workflow_dispatch:
+    inputs:
+      try_only:
+        description: "yes = khali banavi ne tapaso, kai mukvu nahi (kamchalau chavi)"
+        default: "no"
+      base:
+        description: "khali rakho. (khali tapas mate: kaya commit sathe sarkhavvu)"
+        default: ""
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: volleyball-release
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      V: 4.6.1
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: jk-volleyball, fetch-depth: 0 }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: main, path: store }
+      - name: Kayu patch
+        id: p
+        env:
+          BASE_IN: ${{ inputs.base }}
+        run: |
+          code=$(sed -n 's/^code=//p' game/project.godot)
+          note=$(ls patches/"$code"-*.json 2>/dev/null | sort -t- -k2 -n -V | tail -1); [ -n "$note" ] || { echo "::error::patches/$code-1.json nathi. Pehla shu badlyu e lakho."; exit 1; }
+          n=$(basename "$note" .json); n=${n#*-}
+          base="$BASE_IN"; [ -n "$base" ] || base=$(awk -v c="$code" '$1==c{print $2}' store/store/com.jk.volleyball/patch/base.txt 2>/dev/null)
+          [ -n "$base" ] && git cat-file -e "$base^{commit}" || { echo "::error::version $code release thayu nathi, etle patch na bane"; exit 1; }
+          # aa badlav patch thi na jay: Java, permission, native bhag. E mate navu version joie
+          bad=$(git diff --name-only "$base" HEAD -- pipeline/jk/src pipeline/jk/post.py game/webrtc game/src/boot.gd game/src/boot.tscn | head -5)
+          [ -z "$bad" ] || { echo "::error::aa badlav patch thi na jay, navu version banavo: $bad"; exit 1; }
+          git show "$base:game/project.godot" | grep -q "^code=$code$" || { echo "::error::version code badlayo che: aa patch nathi, navu version che"; exit 1; }
+          { echo "code=$code"; echo "n=$n"; echo "note=$note"; echo "base=$base"; } >> "$GITHUB_OUTPUT"; echo "version $code, patch $n, base $base"
+      - name: Godot
+        run: |
+          B=https://github.com/godotengine/godot/releases/download/$V-stable
+          curl -sfL -o g.zip $B/Godot_v$V-stable_linux.x86_64.zip && echo "a76fd0fe1d44a2dd6c065b6f7b434ad75f5593c07bda3d3017f8304f2d069acbcf0f39cb5d0976f0434b56e9ea852032ddbcbdb7e0ce1c75a47e1dacb6794bd7  g.zip" | sha512sum -c - && unzip -q g.zip && sudo mv Godot_v$V-stable_linux.x86_64 /usr/local/bin/godot && rm g.zip
+      - name: Farak nu patch
+        run: |
+          git worktree add -q old "${{ steps.p.outputs.base }}"
+          for d in old/game game; do godot --headless --path $d --import > import.log 2>&1 || true; done
+          godot --headless --path old/game --export-pack Android "$PWD/base.pck" 2>&1 | grep -E "^ERROR|SCRIPT" | head -5 || true
+          godot --headless --path game --export-patch Android "$PWD/p.pck" --patches "$PWD/base.pck" 2>&1 | grep -E "^ERROR|SCRIPT" | head -5 || true
+          ls -la base.pck p.pck
+      - name: Sahi (JK_SIGNING)
+        if: inputs.try_only != 'yes'
+        env:
+          JK_SIGNING: ${{ secrets.JK_SIGNING }}
+        run: |
+          pass="${JK_SIGNING%%:*}"; echo "::add-mask::$pass"; printf '%s' "${JK_SIGNING#*:}" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/jk.p12"
+          P="$pass" openssl pkcs12 -in "$RUNNER_TEMP/jk.p12" -nodes -nocerts -passin env:P -out "$RUNNER_TEMP/k.pem" 2>/dev/null || P="$pass" openssl pkcs12 -legacy -in "$RUNNER_TEMP/jk.p12" -nodes -nocerts -passin env:P -out "$RUNNER_TEMP/k.pem"
+      - name: Kamchalau chavi
+        if: inputs.try_only == 'yes'
+        run: openssl genrsa -out "$RUNNER_TEMP/k.pem" 2048 2>/dev/null
+      - name: Patch ane history
+        run: |
+          python3 pipeline/patch.py ${{ steps.p.outputs.code }} ${{ steps.p.outputs.n }} p.pck "$RUNNER_TEMP/k.pem" store/store/com.jk.volleyball/patch "${{ steps.p.outputs.note }}" > "$RUNNER_TEMP/line.json"; rm -f "$RUNNER_TEMP/k.pem"
+          python3 - "$RUNNER_TEMP/line.json" <<'P'
+          import json, sys
+          p = "store/store/com.jk.volleyball/history.json"; d = json.load(open(p, encoding="utf-8")); x = json.load(open(sys.argv[1], encoding="utf-8"))
+          d["patches"] = [x] + [q for q in d.get("patches", []) if (q["code"], q["n"]) != (x["code"], x["n"])]
+          json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1); print(x)
+          P
+          ls -la store/store/com.jk.volleyball/patch
+      - name: JK Store ma muko
+        if: inputs.try_only != 'yes'
+        run: |
+          cd store; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store && git commit -qm "JK Volleyball ${{ steps.p.outputs.code }} patch ${{ steps.p.outputs.n }}" && git pull -q --rebase origin main && git push -q origin HEAD:main
+          gh workflow run catalog.yml --ref main
