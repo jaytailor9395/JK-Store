@@ -50,6 +50,7 @@ func shoot(): # after every drawn picture
 		if hold_==0: hold_=Time.get_ticks_usec()
 		cap.clear_buffer(); return
 	if hold_>0: hole+=Time.get_ticks_usec()-hold_; hold_=0
+	if n==0: t0=Time.get_ticks_usec(); hole=0; cap.clear_buffer() # the clock starts with the first picture, so the film has no black beginning
 	var us=now(); var a=cap.get_frames_available()
 	if a>0:
 		var b=cap.get_buffer(a).to_byte_array(); if not fake: R().sound(b,maxi(0,us-int(a*1000000.0/AudioServer.get_mix_rate())))
