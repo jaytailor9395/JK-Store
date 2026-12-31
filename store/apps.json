@@ -723,9 +723,9 @@
   },
   {
    "package": "com.jk.store",
-   "label": "JK Store",
-   "versionCode": 8,
-   "versionName": "1.0.7",
+   "name": "JK Store",
+   "versionCode": 9,
+   "versionName": "1.0.8",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -741,15 +741,42 @@
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
    ],
-   "size": 580732,
-   "sha256": "d4f77b317d60fec91212896e45075d2a04a76bea55ce25dffee960d0f9ba4252",
-   "name": "JK Store",
-   "assetId": 947465443,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.7/JK-Store.apk",
-   "updated": "2026-12-26T16:36:05Z",
-   "whatsNew": "JK Store 1.0.7\r\n- APK check ab app ke andar: file asli hai ya nakli, turant pata\r\n- Download link bhi paste karke jaancho, JK Store ka hai ya nahi\r\n- Home aur My apps par alag card, icon dabaye rakhne par bhi",
+   "size": 588332,
+   "sha256": "86aadeb1c5ed042f57a64964869bbdea0710ae0b7040a388a306ec32a7e415a2",
+   "label": "JK Store",
+   "assetId": 979266638,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.8/JK-Store.apk",
+   "updated": "2026-12-31T17:16:20Z",
+   "whatsNew": "- History ab do alag list me: Updates (naya version) aur Patches (chhota sudhar)\n- Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru",
    "downloads": 165,
    "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "- History ab do alag list me: Updates (naya version) aur Patches (chhota sudhar)\n- Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru",
+     "updated": "2026-12-31T17:16:20Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.8/JK-Store.apk",
+     "assetId": 979266638,
+     "versionCode": 9,
+     "versionName": "1.0.8",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 588332,
+     "sha256": "86aadeb1c5ed042f57a64964869bbdea0710ae0b7040a388a306ec32a7e415a2"
+    },
     {
      "package": "com.jk.store",
      "label": "JK Store",
@@ -982,7 +1009,7 @@
     "store/com.jk.store/screenshots/8.jpg?v=9e282a7c",
     "store/com.jk.store/screenshots/9.jpg?v=071a5158"
    ],
-   "deltaKey": "dd48d29c60b2-d4f77b317d60",
+   "deltaKey": "d4f77b317d60-86aadeb1c5ed",
    "patches": []
   }
  ],
