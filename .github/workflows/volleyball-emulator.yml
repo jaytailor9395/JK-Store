@@ -6,12 +6,15 @@ on:
       gpu:
         description: Emulator graphics driver
         default: swangle_indirect
+      part:
+        description: "all = akhi game no feravo, new = patch, clan, mitro, suchna ane JK Store nu card"
+        default: all
 permissions:
   contents: write
 jobs:
   emu:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     env:
       V: 4.6.1
     steps:
@@ -40,7 +43,26 @@ jobs:
           godot --headless --path game --export-release AndroidX86 ../out/jkvb_x86.apk 2>&1 | tail -20
           mkdir -p pipeline/jk/dl && curl -sL -o pipeline/jk/dl/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar
           python3 pipeline/jk/post.py out/jkvb_x86.apk u.apk && $(ls -d $ANDROID_HOME/build-tools/3[4-6]* | tail -1)/apksigner sign --ks ~/t.keystore --ks-key-alias t --ks-pass pass:android --key-pass pass:android --min-sdk-version 24 --out jkvb_x86.apk u.apk && ls -la jkvb_x86.apk
+      - name: Trial patch, signed with the same key as this APK
+        if: inputs.part == 'new'
+        run: |
+          pip install -q websockets >/dev/null 2>&1 || true
+          CODE=$(sed -n 's/^code=//p' game/project.godot); mkdir -p srv && printf new > srv/tour.txt
+          godot --headless --path game --export-pack AndroidX86 ../base.pck 2>&1 | grep -E "^ERROR" | head -3 || true
+          cp -r game gp && sed -i 's/func history(i:=0,back:=Callable()):/func history(i:=0,back:=Callable()): # patched/; s/page(T("અપડેટ અને પેચ"/page("PATCHED "+T("અપડેટ અને પેચ"/' gp/src/club.gd && grep -c "PATCHED" gp/src/club.gd
+          godot --headless --path gp --export-patch AndroidX86 ../p1.pck --patches ../base.pck 2>&1 | grep -E "^ERROR" | head -3 || true
+          openssl pkcs12 -in ~/t.keystore -nodes -nocerts -passin pass:android -out k.pem 2>/dev/null
+          echo '{"v":"test","gu":["ટેસ્ટ પેચ"],"hi":["टेस्ट पैच"],"en":["Test patch"]}' > notes.json && python3 pipeline/patch.py $CODE 1 p1.pck k.pem srv notes.json && ls -la srv; rm -rf gp k.pem
+      - uses: actions/checkout@v4
+        if: inputs.part == 'new'
+        with:
+          ref: main
+          path: store
+      - name: JK Store test build
+        if: inputs.part == 'new'
+        run: cd store && gradle :app:assembleDebug --no-daemon -q 2>&1 | tail -5; ls -la app/build/outputs/apk/debug
       - name: Two copies over the real internet
+        if: inputs.part != 'new'
         run: |
           mkdir -p emu
           for k in rtc relay; do C=$(tr -dc 'A-HJ-NP-Z2-9' </dev/urandom | head -c5)
@@ -55,7 +77,7 @@ jobs:
           ram-size: 4096M
           disable-animations: false
           emulator-options: -no-window -gpu ${{ inputs.gpu }} -noaudio -no-boot-anim -camera-back none
-          script: bash emutest.sh
+          script: bash ${{ inputs.part == 'new' && 'emunew.sh' || 'emutest.sh' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
