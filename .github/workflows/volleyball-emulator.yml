@@ -7,7 +7,7 @@ on:
         description: Emulator graphics driver
         default: swangle_indirect
       part:
-        description: "all = akhi game no feravo, new = patch, clan, mitro, suchna ane JK Store nu card"
+        description: "all = akhi game no feravo, new = patch, clan, mitro, suchna ane JK Store nu card, film = home swipe, medical, masti, video"
         default: all
 permissions:
   contents: write
@@ -62,7 +62,7 @@ jobs:
         if: inputs.part == 'new'
         run: cd store && gradle :app:assembleDebug --no-daemon -q 2>&1 | tail -5; ls -la app/build/outputs/apk/debug
       - name: Two copies over the real internet
-        if: inputs.part != 'new'
+        if: inputs.part == 'all'
         run: |
           mkdir -p emu
           for k in rtc relay; do C=$(tr -dc 'A-HJ-NP-Z2-9' </dev/urandom | head -c5)
@@ -77,7 +77,7 @@ jobs:
           ram-size: 4096M
           disable-animations: false
           emulator-options: -no-window -gpu ${{ inputs.gpu }} -noaudio -no-boot-anim -camera-back none
-          script: bash ${{ inputs.part == 'new' && 'emunew.sh' || 'emutest.sh' }}
+          script: bash ${{ inputs.part == 'new' && 'emunew.sh' || inputs.part == 'film' && 'emufilm.sh' || 'emutest.sh' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
