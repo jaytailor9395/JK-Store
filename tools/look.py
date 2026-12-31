@@ -5,6 +5,9 @@ from xml.sax.saxutils import escape
 from phone import *
 
 fresh()
+start()
+time.sleep(3)
+popup()
 for k in ("mood", "z_story", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon"):
     setp("boolean", k, None)
 setp("int", "color", 0)
@@ -26,7 +29,8 @@ def tour(tag):
     shot(f"{tag}-4-settings")
     find_tap("Jaldi aayega") if S == "Settings" else None
     time.sleep(1.5)
-    want("Leaderboard", "Settings ka aakhri card") if S == "Settings" else None
+    if S == "Settings" and "SoonActivity" not in sh("dumpsys activity activities | grep -m3 -i resumed"):
+        bad.append("Settings ka aakhri card nahi khula")
     alive()
     home()
     tap_desc(P)
@@ -111,7 +115,7 @@ for _ in range(20):  # upar "Kaala" theme bhi hai, isliye pehle icon wali jagah 
     if 'text="Store ka icon"' in xml() and len(re.findall('text="Tiranga"', xml())):
         break
     swipe(.5, .7, .5, .45)
-tap_text("Tiranga")
+find_tap("Tiranga")
 time.sleep(2)
 shot("e-icon-chuna")
 want("Store ka icon", "icon chunne ke baad app khuli rahi")
