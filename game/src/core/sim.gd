@@ -54,7 +54,9 @@ var toss_info:={}
 var longest:=0; var netted:=false
 var auto_serve_t:=0.0
 
-func side(tm:int)->float: return 1.0 if tm==0 else -1.0
+var ends:=0 # 1 after an odd number of changes: the teams have swapped ends
+var switch_ends:=true
+func side(tm:int)->float: return 1.0 if (tm==0)==(ends==0) else -1.0
 func w(tm:int,lx:float,lz:float)->Vector2: return Vector2(lx,lz)*side(tm)
 func loc(tm:int,p:Vector2)->Vector2: return p*side(tm)
 func fwd(tm:int)->Vector2: return Vector2(0,-side(tm))
@@ -123,7 +125,7 @@ func clear_net(c:Vector3,to:Vector3,T:float,m:float,s:=Vector3.ZERO)->Vector3:
 	return v
 # ---------- match flow
 func start(home:Array,away:Array,opts:={}):
-	pl.clear(); bench=[opts.get("bench",[]),opts.get("bench2",[])]
+	pl.clear(); bench=[opts.get("bench",[]),opts.get("bench2",[])]; lib=[opts.get("lib",{}),opts.get("lib2",{})]; lib_at=[-1,-1]; ends=0
 	for tm in 2:
 		var L=home if tm==0 else away; on[tm]=[]
 		for k in 6:
@@ -150,7 +152,26 @@ func to_setup(first:=false):
 	bv=Vector3.ZERO; bs=Vector3.ZERO; held=server; poss=serving
 	serve_aim=Vector2(gauss(0.5),7.4*HL/9.0)
 	if human>=0: ctl=server if (serving==human and lock_p<0) else (lock_p if lock_p>=0 else rot[human][mini(5,rot[human].size()-1)])
-	emit({"e":"setup","server":server,"first":first})
+	libero(); emit({"e":"setup","server":server,"first":first})
+# ---------- the libero: in another shirt, he takes the middle blocker's place in the back row and never serves
+var lib:=[{},{}]; var lib_at:=[-1,-1]
+func libero():
+	for tm in 2:
+		if lib[tm].is_empty() or cnt(tm)<6: continue
+		var i=lib_at[tm]
+		if i>=0 and (front(i) or i==server): lib_put(tm,-1)
+		if lib_at[tm]<0:
+			for k in on[tm]:
+				if pl[k].role=="MB" and not front(k) and k!=server and not seats.has(k) and k!=lock_p: lib_put(tm,k); break
+func lib_put(tm:int,slot:int): # -1: the middle blocker comes back
+	var i=slot if slot>=0 else lib_at[tm]
+	if i<0: return
+	var p=pl[i]; var b=lib[tm]; var out=p.name; var on_=p.num
+	for k in Ply.SWAP+["role"]:
+		var o=p.get(k); p.set(k,b.get(k,fresh_(k,o))); b[k]=o
+	lib_at[tm]=slot; gate_in(p); emit({"e":"lib","p":i,"team":tm,"in":slot>=0,"name":p.name,"num":p.num,"out":out,"onum":on_})
+func fresh_(k:String,o): return {"hand":0.0,"knee":0.0,"zip":0.0,"sta":1.0,"stats":{"kill":0,"block":0,"ace":0,"dig":0,"set":0,"err":0},"look":{},"cele":"cheer","nm":""}.get(k,o)
+func gate_in(p:Ply): p.act=""; p.busy=0.0; p.pos=Vector2(HW+1.7,side(p.team)*HL*0.5+(0.5 if p.i%2==0 else -0.4)); p.vel=Vector2.ZERO; p.fast=0.85 # everybody comes on over the side line
 func base_pos(i:int,mode:String)->Vector2:
 	var p=pl[i]; var tm=p.team; var n=posn(i); var fr=n in [2,3,4]
 	if mode=="serve" and i==rot[tm][0]: return w(tm,2.2*HW/4.5,HL+(2.9 if serve_type(i) else 0.45))
@@ -162,15 +183,15 @@ func base_pos(i:int,mode:String)->Vector2:
 		return w(tm,b.x,b.y)
 	if mode=="serve" or mode=="def": # specialist positions once the ball is live
 		if fr:
-			var x={"OH":-2.9,"MB":0.0,"OP":2.9,"S":2.9}[p.role]
+			var x={"OH":-2.9,"MB":0.0,"OP":2.9,"S":2.9,"L":0.0}[p.role]
 			return w(tm,x,1.05)
-		var b2={"S":Vector2(2.9,6.0),"OP":Vector2(2.9,6.4),"OH":Vector2(0.0,7.5),"MB":Vector2(-3.0,6.2)}[p.role]
+		var b2={"S":Vector2(2.9,6.0),"OP":Vector2(2.9,6.4),"OH":Vector2(0.0,7.5),"MB":Vector2(-3.0,6.2),"L":Vector2(-3.0,6.2)}[p.role]
 		return w(tm,b2.x,b2.y)
 	if mode=="att": # hitters open up for the approach
 		if fr:
-			var a={"OH":Vector2(-3.7,3.9),"MB":Vector2(-0.4,2.9),"OP":Vector2(3.8,3.7),"S":Vector2(0.8,0.9)}[p.role]
+			var a={"OH":Vector2(-3.7,3.9),"MB":Vector2(-0.4,2.9),"OP":Vector2(3.8,3.7),"S":Vector2(0.8,0.9),"L":Vector2(-0.4,2.9)}[p.role]
 			return w(tm,a.x,a.y)
-		var c={"S":Vector2(0.8,0.9),"OP":Vector2(2.3,5.6),"OH":Vector2(-0.2,5.9),"MB":Vector2(-2.4,5.6)}[p.role]
+		var c={"S":Vector2(0.8,0.9),"OP":Vector2(2.3,5.6),"OH":Vector2(-0.2,5.9),"MB":Vector2(-2.4,5.6),"L":Vector2(-2.4,5.6)}[p.role]
 		return w(tm,c.x,c.y)
 	return p.pos
 const FEW:={ # smaller teams: where everybody stands to receive, to defend and to attack
@@ -222,7 +243,7 @@ func travel(p:Ply,tm:float)->float: # metres a player can cover in tm seconds
 func judge_out(tm:int)->bool:
 	var m=0.12; return absf(land.x)>HW+m or absf(land.z)>HL+m
 func crossing_side()->int: # which team's side the ball will come down on
-	return 0 if land.z>0 else 1
+	return 0 if land.z*side(0)>0 else 1
 func assign(tm:int): # decide who plays the ball next and how
 	plan={}
 	if ph!=RALLY: return
@@ -748,7 +769,7 @@ func run_spike(p:Ply,h:bool):
 		contact()
 	else: emit({"e":"miss","p":p.i}); plan={}
 func outcome(inn:bool)->Array: # who wins and why, if the ball is called in or out
-	var sd=0 if bp.z>0 else 1; var why=""; var win=1-sd; var kp=last_p
+	var sd=0 if bp.z*side(0)>0 else 1; var why=""; var win=1-sd; var kp=last_p
 	if inn: why="net" if netted and last_team==sd else "own" if last_team==sd else "ace" if last_kind=="serve" else "block" if last_kind=="block" else "kill"
 	else:
 		win=1-last_team; why="out"
@@ -810,9 +831,14 @@ func st_dead():
 				if last_call.get("type","")=="line" and last_call.in!=last_call.called and last_call.alt[0]==tm and rng.randf()<0.75: review(tm,"line"); return
 				if missed.any(func(f): return f.team!=tm) and rng.randf()<0.5: review(tm,missed[0].type); return
 			if touts[tm]>0 and not set_over and (streak[1-tm]>=4 or streak[1-tm]>=3 and score[1-tm]>=set_target()-3) and rng.randf()<0.7: timeout(tm); return
-	if t-ph_t>dead_time:
+	if t-ph_t>dead_time+(DRS_T if can_ask(human) else 0.0):
 		if set_over and not noscore: set_over=false; fresh_set(); start_break("set",0,brk_len[1])
 		else: to_setup()
+const DRS_T:=2.2
+func can_ask(tm:int)->bool: # is there something this team could have checked?
+	if tm<0 or not drs or reviews[tm]<=0 or not last_call.has("undo") or last_call.has("used") or last_call.get("win",tm)==tm: return false
+	return last_call.get("type","")!="line" or absf(last_call.get("m",9.0))<0.6 or missed.any(func(f): return f.team!=tm)
+func ask_left(tm:int)->float: return clampf(dead_time+DRS_T-0.1-(t-ph_t),0.0,9.0) if ph==DEAD and can_ask(tm) else 0.0
 func people(tm:int)->bool:
 	for i in seats:
 		if pl[i].team==tm: return true
@@ -840,12 +866,16 @@ func timeout(tm:int)->bool:
 	if not ph in [DEAD,SETUP] or touts[tm]<=0 or noscore or set_over: return false
 	touts[tm]-=1; streak=[0,0]; start_break("timeout",tm,brk_len[0]); return true
 func start_break(kind:String,tm:int,ln:float):
-	ph=BREAK; ph_t=t; brk={"kind":kind,"team":tm,"end":t+ln}; plan={}; attack={}; blockers=[]; held=-1; bp=Vector3(HW+1.2,R,0.8); bv=Vector3.ZERO
+	ph=BREAK; ph_t=t; brk={"kind":kind,"team":tm,"end":t+ln}; var was=ends; if kind=="set" and switch_ends and cnt(0)>1: ends=(set_no-1)%2
+	brk["turn"]=was!=ends; plan={}; attack={}; blockers=[]; held=-1; bp=Vector3(HW+1.2,R,0.8); bv=Vector3.ZERO
 	for tm2 in 2:
 		var n=cnt(tm2)
 		for k in n:
-			var p=pl[on[tm2][k]]; var a=TAU*(k+0.5)/(n+1)+PI*0.5; p.act=""; p.busy=0.0; p.fast=0.55; p.tgt=w(tm2,sin(a)*0.95,HL*0.55+cos(a)*0.95)
-	emit({"e":"break","kind":kind,"team":tm,"len":ln})
+			var p=pl[on[tm2][k]]; var a=TAU*(k+0.5)/(n+1)+PI*0.5; p.act=""; p.busy=0.0; p.fast=0.55; p.tgt=w(tm2,sin(a)*0.95,HL*0.55+cos(a)*0.95); p.via.clear()
+			if was!=ends: # round the posts to the other half, each team past its own post
+				var x=(HW+2.9)*side(tm2); p.fast=0.72; p.via=[Vector2(x,-side(tm2)*(2.6+k*0.35)),Vector2(x,side(tm2)*(2.2+k*0.2))]
+			elif kind=="rain": p.tgt=Vector2(HW+1.9+(k%2)*0.7,side(tm2)*(1.6+k*0.85)); p.fast=0.8 # off the ground, under the umbrellas
+	emit({"e":"break","kind":kind,"team":tm,"len":ln,"turn":was!=ends})
 func huddle(tm:int)->Vector2: return w(tm,0,HL*0.55)
 func st_break():
 	if t>=brk.end: end_break()
@@ -857,6 +887,7 @@ func end_break():
 	if brk.kind=="set":
 		for i in 2:
 			for b in bench[i]: b["sta"]=1.0
+	for p in pl: p.via.clear()
 	emit({"e":"resume"}); to_setup()
 func tired_one(tm:int)->int: # coach's advice: who should come off
 	var b=-1; var bs2=0.42
@@ -865,11 +896,11 @@ func tired_one(tm:int)->int: # coach's advice: who should come off
 	return b
 func swap_in(slot:int,bi:int)->bool:
 	var p=pl[slot]; var tm=p.team
-	if not ph in [DEAD,SETUP,BREAK] or subs[tm]<=0 or bi<0 or bi>=bench[tm].size() or seats.has(slot): return false
+	if not ph in [DEAD,SETUP,BREAK] or subs[tm]<=0 or bi<0 or bi>=bench[tm].size() or seats.has(slot) or lib_at[tm]==slot: return false
 	var b=bench[tm][bi]
 	for k in Ply.SWAP:
-		var o=p.get(k); p.set(k,b.get(k,{"hand":0.0,"knee":0.0,"zip":0.0,"sta":1.0,"stats":{"kill":0,"block":0,"ace":0,"dig":0,"set":0,"err":0},"look":{},"cele":"cheer","nm":""}.get(k,o))); b[k]=o
-	subs[tm]-=1; emit({"e":"sub","p":slot,"name":p.name,"out":b.name}); return true
+		var o=p.get(k); p.set(k,b.get(k,fresh_(k,o))); b[k]=o
+	subs[tm]-=1; gate_in(p); emit({"e":"sub","p":slot,"team":tm,"name":p.name,"num":p.num,"out":b.name,"onum":b.num}); return true
 var aches:=true # a hard smash stings the palm, a dive scrapes the knees; water and rest help
 func sting(i:int,v:float): if aches: pl[i].hand=minf(1.0,pl[i].hand+0.02+maxf(0.0,v-14.0)*0.006)
 func refresh(tm:int,k:String): # what the team takes in a break: water, glucose or a snack
@@ -897,11 +928,13 @@ func bounce():
 func move_players():
 	for p in pl:
 		if p.off: continue
-		var vm=lerpf(4.6,6.0,p.spd)*p.fast*p.eff(); var free=p.busy<=t; var want=Vector2.ZERO; var plays=not plan.is_empty() and plan.get("p",-1)==p.i
+		var vm=lerpf(4.6,6.0,p.spd)*p.fast*p.eff()*(1.0-0.09*wet*wet); var free=p.busy<=t; var want=Vector2.ZERO; var plays=not plan.is_empty() and plan.get("p",-1)==p.i
 		if p.act!="" and not free and not p.air() and p.act in ["bump","dig","set"]: want=(p.tgt-p.pos)*5.0; want=want.limit_length(vm*0.75) # small steps while playing the ball
 		elif p.act=="spike" and p.t_jump<0: want=((p.tgt-p.pos)/maxf(plan.get("tc",t+0.5)-0.38-t,0.08)).limit_length(5.5)
 		elif free and not p.air() and t>=p.react:
-			var d=p.tgt-p.pos; var L=d.length(); var ins=Vector2.ZERO
+			if p.via.size(): # walking round something
+				if p.pos.distance_to(p.via[0])<0.6: p.via.pop_front()
+			var d=(p.via[0] if p.via.size() else p.tgt)-p.pos; var L=d.length(); var ins=Vector2.ZERO
 			var mv=I(p.i).mv if is_h(p.i) else Vector2.ZERO
 			if is_h(p.i) and (ph==RALLY and not tut or free_move) and mv.length()>0.18 and not (plays and plan.type in ["spike","set"]): # stick control
 				ins=Vector2(mv.x,-mv.y)*side(p.team); want=ins*vm
@@ -914,6 +947,8 @@ func move_players():
 			if plan.get("p",-1)==p.i and holding(): continue
 		p.vel=p.vel.move_toward(want,15.0*DT if want.length()>0.1 else 22.0*DT)
 		if p.act=="spike" and p.t_jump<0: p.vel=want
+		if wet>0.5 and ph==RALLY and free and not tut and cnt(p.team)>1 and not plays and p.vel.length()>4.2 and rng.randf()<0.00022*wet*(0.5 if is_h(p.i) else 1.0): # the foot goes away on the mud
+			p.lunge=p.vel*0.55; p.lunge_t=0.35; act(p,"sprawl",0.0); p.busy=t+1.15; p.vel=Vector2.ZERO; emit({"e":"slip","p":p.i})
 		if stamina and ph==RALLY and not tut: p.sta=maxf(0.0,p.sta-p.vel.length()*DT*0.0011*(0.72 if p.slowt>0.0 else 1.0))
 		elif stamina: p.sta=minf(1.0,p.sta+0.006*DT); p.hand=maxf(0.0,p.hand-0.006*DT); p.knee=maxf(0.0,p.knee-0.004*DT)
 		if p.lunge_t>0: p.lunge_t-=DT; p.pos+=p.lunge*DT
@@ -925,12 +960,13 @@ func move_players():
 		if free and p.act!="": p.act=""
 		# facing
 		var ty:float; var bd=Vector2(bp.x,bp.z)-p.pos
-		if ph==BREAK and p.pos.distance_to(p.tgt)<0.5: var hc=huddle(p.team)-p.pos; ty=atan2(hc.x,hc.y)
+		if p.down() and not free: ty=p.yaw # lying or sliding: the body stays the way it fell
+		elif ph==BREAK and p.via.is_empty() and p.pos.distance_to(p.tgt)<0.5: var hc=huddle(p.team)-p.pos; ty=atan2(hc.x,hc.y)
 		elif ph==DEAD and p.hurt: ty=p.yaw
 		elif ph==DEAD and p.eye>=0 and p.vel.length()<1.2: var ed=pl[p.eye].pos-p.pos; ty=atan2(ed.x,ed.y)
 		elif ph in [SETUP,IDLE,DEAD,OVER,BREAK]: ty=atan2(p.vel.x,p.vel.y) if p.vel.length()>0.6 else atan2(fwd(p.team).x,fwd(p.team).y)
 		elif plays and plan.has("f") and not free: ty=atan2(plan.f.x,plan.f.y)
-		elif p.act in ["spike","tip","block","serve","toss"] or p.down(): ty=p.yaw
+		elif p.act in ["spike","tip","block","serve","toss"]: ty=p.yaw
 		elif p.vel.length()>3.0 and not is_back(p): ty=atan2(p.vel.x,p.vel.y)
 		elif p.team==serving and p.i!=server and (ph in [AIM,TOSS] or (ph==RALLY and bp.z*s>0.0 and last_team==p.team and rally_len<=1)): ty=atan2(fwd(p.team).x,fwd(p.team).y) # own serve: eyes on the net, not on the server
 		else: ty=atan2(bd.x,bd.y) if bd.length()>1.2 else atan2(fwd(p.team).x,fwd(p.team).y)

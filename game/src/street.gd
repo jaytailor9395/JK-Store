@@ -37,7 +37,14 @@ func put(n:String,p:Vector3,ry:=0.0,c:="white",dust:=.5,par:Node3D=null,plate:="
 	return g
 func sign_(tx:String,p:Vector3,ry:float,px:float,c:=Color("fff3d6"),par:Node3D=null)->Label3D: var l=Label3D.new(); l.text=tx; l.font=UiFont.f(800); l.font_size=96; l.pixel_size=px; l.modulate=c; l.outline_size=0; l.position=p; l.rotation.y=ry; l.shaded=false; (par if par else self).add_child(l); return l
 func rider(g:Node3D,n:String,kit:Array): # a person in the saddle
-	var a=Athlete.new(); g.add_child(a); a.setup("b0",[3,8][movers.size()%2],kit,"","",.98); a.position=Vector3(-.36 if n=="activa" else -.32,-.10,0); a.rotation.y=PI/2; a.ap.play("ride1" if n=="activa" else "ride2"); a.ap.seek(randf()*3.0); var at=BoneAttachment3D.new(); at.bone_name="Head"; a.skel.add_child(at); var h=MeshInstance3D.new(); var s=SphereMesh.new(); s.radius=.140; s.height=.285; s.radial_segments=22; s.rings=12; h.mesh=s; h.material_override=mat([Color("b01a14"),Color("16181c")][movers.size()%2],.12,.1); at.add_child(h); var gr=a.skel.get_bone_global_rest(Rig.bi["Head"]); h.transform=gr.affine_inverse()*Transform3D(Basis(),Vector3(0,1.735,-.004)); var v=MeshInstance3D.new(); var vs=SphereMesh.new(); vs.radius=.128; vs.height=.20; vs.radial_segments=20; vs.rings=8; v.mesh=vs; v.material_override=mat(Color(.03,.04,.05),.05,.2); at.add_child(v); v.transform=gr.affine_inverse()*Transform3D(Basis(),Vector3(0,1.715,.026))
+	var a=Athlete.new(); g.add_child(a); a.setup_coach([0,2][movers.size()%2]); a.position=Vector3(-.36 if n=="activa" else -.32,-.10,0); a.rotation.y=PI/2; a.ap.play("ride1" if n=="activa" else "ride2"); a.ap.seek(randf()*3.0); var at=BoneAttachment3D.new(); at.bone_name="Head"; a.skel.add_child(at); var h=MeshInstance3D.new(); var s=SphereMesh.new(); s.radius=.140; s.height=.285; s.radial_segments=22; s.rings=12; h.mesh=s; h.material_override=mat([Color("b01a14"),Color("16181c")][movers.size()%2],.12,.1); at.add_child(h); var gr=a.skel.get_bone_global_rest(Rig.bi["Head"]); h.transform=gr.affine_inverse()*Transform3D(Basis(),Vector3(0,1.735,-.004)); var v=MeshInstance3D.new(); var vs=SphereMesh.new(); vs.radius=.128; vs.height=.20; vs.radial_segments=20; vs.rings=8; v.mesh=vs; v.material_override=mat(Color(.03,.04,.05),.05,.2); at.add_child(v); v.transform=gr.affine_inverse()*Transform3D(Basis(),Vector3(0,1.715,.026))
+func driver(g:Node3D,k:int,run:=true): # at the bar of a rickshaw
+	var a=Athlete.new(); g.add_child(a); a.setup_coach(k); a.scale=Vector3.ONE*.92; a.position=Vector3(.08,-.05,0); a.rotation.y=PI/2; a.ap.play("ride1"); a.ap.seek(randf()*3.0,true); if not run: a.ap.pause()
+func fare(g:Node3D,L:Array): # people on the back seat
+	var J=JSON.parse_string(FileAccess.get_file_as_string("res://res/crowd.json")); var z=[[0.0],[-.27,.27],[-.36,0.0,.36]][L.size()-1]
+	for j in L.size():
+		var i=int(L[j]); var c=J.c[i]; var m=MeshInstance3D.new(); m.mesh=load("res://res/c%dl.res"%i); var mt=ShaderMaterial.new(); mt.shader=load("res://shaders/crowd.gdshader"); mt.set_shader_parameter("vp",ImageTexture.create_from_image(Image.create_from_data(int(c.n),int(J.fr)*3,false,Image.FORMAT_RGBAH,FileAccess.get_file_as_bytes("res://res/c%d_p.bin"%i)))); mt.set_shader_parameter("vn",load("res://tex/crowd/c%d_n.png"%i)); mt.set_shader_parameter("tex",load("res://tex/crowd/c%d.png"%i)); mt.set_shader_parameter("fr",float(J.fr)); mt.set_shader_parameter("fps",float(J.fps)); mt.set_shader_parameter("ex",Vector4(0,0,0,-1)); mt.set_shader_parameter("dim",.8); m.material_override=mt; m.position=Vector3(-.52,.50,z[j]); m.rotation.y=PI/2; m.scale=Vector3.ONE*.87; m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; g.add_child(m); fares.append(mt)
+var fares:=[]
 func build():
 	pl=JSON.parse_string(FileAccess.get_file_as_string("res://res/veh.json")); head=mat(Color(1,.97,.86),.2); head.emission_enabled=true; head.emission=Color(1,.93,.72); head.emission_energy_multiplier=0.0; lamp=head.duplicate(); var asp=ShaderMaterial.new(); road=asp; asp.shader=load("res://shaders/road.gdshader"); var r=MeshInstance3D.new(); var pm=PlaneMesh.new(); pm.size=Vector2(90,5.6); r.mesh=pm; r.material_override=asp; r.position=Vector3(0,.005,21.9); add_child(r); var yk=mat(Color("d9b13a"),.8); var bk=mat(Color(.12,.12,.13),.8)
 	for s in [-1,1]:
@@ -49,7 +56,7 @@ func build():
 	put("shed",Vector3(9.3,.0,18.05),0.0,"white",.35); sign_(Txt.p("પાર્કિંગ","पार्किंग"),Vector3(9.3,2.72,19.19),0.0,.0036); var S=[["activa","red"],["bike","black"],["activa","white"],["activa","blue"],["bike","maroon"],["activa","grey"],["bike","blue"],["activa","sand"],["bike","red"]]; var n=[4,7,9][q]
 	for i in n: put(S[i][0],Vector3(5.62+i*.82+sin(i*7.1)*.05,.07,18.02+sin(i*3.3)*.08),PI/2+sin(i*5.7)*.07,S[i][1],.55,null,"GJ05 %04d"%(1200+i*731) if q>1 else "")
 	# parked along the road
-	put("sedan",Vector3(-10.4,0,20.0),.01,"white",.6,null,"GJ05 2604"); put("hatch",Vector3(-15.4,0,19.98),-.015,"red",.7,null,"GJ05 1807"); put("rick",Vector3(16.4,0,24.02),PI+.03,"green",.5,null,"GJ05 5151")
+	put("sedan",Vector3(-10.4,0,20.0),.01,"white",.6,null,"GJ05 2604"); put("hatch",Vector3(-15.4,0,19.98),-.015,"red",.7,null,"GJ05 1807"); var pr=put("rick",Vector3(16.4,0,24.02),PI+.03,"green",.5,null,"GJ05 5151"); driver(pr,1,false); fare(pr,[22,21] if q>0 else [22])
 	if q>0: put("van",Vector3(20.6,0,23.95),PI,"silver",.75,null,"GJ05 4545"); put("muv",Vector3(-20.8,0,19.95),0.0,"grey",.5,null,"GJ05 1101"); put("rick",Vector3(12.9,0,24.06),PI-.05,"green",.6,null,"GJ05 0303")
 	if q>1: put("hatch",Vector3(-7.4,0,23.98),PI+.01,"blue",.55,null,"GJ05 1526"); put("activa",Vector3(-4.6,0,18.5),2.2,"white",.5,null,"GJ05 0726"); put("bike",Vector3(17.6,0,19.8),.05,"black",.6)
 	# watchman's room, notice board, plants, poles with wires
@@ -63,7 +70,7 @@ func build():
 	var sg=mat(Color("0e5a3a"),.6); cyl(self,.04,2.6,Vector3(-16.4,1.3,18.7),mat(Color(.62,.60,.56),.9)); box(self,Vector3(1.7,.55,.05),Vector3(-16.4,2.45,18.75),sg)
 	for sd in [1,-1]: sign_("ઉત્રાણ",Vector3(-16.4,2.45,18.75+sd*.03),0.0 if sd>0 else PI,.0036)
 	# passing by: a rickshaw, two riders, a family car
-	movers=[[put("rick",Vector3(-40,0,21.70),0.0,"green",.4,null,"GJ05 7272"),5.6,1]]
+	movers=[[put("rick",Vector3(-40,0,21.70),0.0,"green",.4,null,"GJ05 7272"),5.6,1]]; driver(movers[0][0],2); fare(movers[0][0],[22,21] if q>0 else [22])
 	if q>0: movers.append([put("activa",Vector3(40,0,22.75),PI,"red",.4),8.2,-1]); rider(movers[1][0],"activa",[Color("e8e4da"),Color("26324a"),Color("26324a"),Color(0,0,0,0)]); movers.append([put("bike",Vector3(-60,0,21.45),0.0,"black",.4),7.4,1]); rider(movers[2][0],"bike",[Color("1f5f8a"),Color("20242c"),Color("20242c"),Color(0,0,0,0)])
 	if q>1: movers.append([put("muv",Vector3(90,0,22.35),PI,"white",.35,null,"GJ05 9090"),6.6,-1])
 	merge(g,true); merge(self,false)
@@ -100,6 +107,7 @@ func _process(dt:float):
 		var v=movers[i][0]; var near=v.visible and absf(v.position.x)<34.0 and snd.on
 		if near!=eng[i].playing: eng[i].playing=near
 		if near and randf()<dt*.05: snd.at("horn%d"%[1,0,0,2][i],v.global_position+Vector3.UP,-9)
+	t+=dt; for f in fares: f.set_shader_parameter("tm",t)
 	for a in movers:
 		a[0].position.x+=dt*a[1]*a[2]
 		if a[0].position.x*a[2]>46.0: a[0].position.x=-(46.0+randf()*60.0)*a[2]

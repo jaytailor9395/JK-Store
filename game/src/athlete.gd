@@ -25,8 +25,6 @@ func setup(body:String,head:int,kit:Array,number:String,pname:String,h:=1.0,look
 	if ResourceLoader.exists("res://tex/h%d_o.png"%head):
 		var om=ShaderMaterial.new(); om.shader=load("res://shaders/hair.gdshader"); om.set_shader_parameter("base",tex("res://tex/h%d_o.png"%head)); om.set_shader_parameter("hairc",hv); om.set_shader_parameter("hairk",hk); mats.append(om)
 	_mesh("res://res/h%d.res"%head,mats)
-	var nm2=ShaderMaterial.new(); nm2.shader=hm.shader; nm2.set_shader_parameter("base",tex("res://tex/h9.png")); nm2.set_shader_parameter("nrm",tex("res://tex/h9_n.png"))
-	var t9=Rig.d.tones[9].tone; var u=Color8(int(t9[0]),int(t9[1]),int(t9[2])).srgb_to_linear(); nm2.set_shader_parameter("tint",Vector3(t.r/u.r,t.g/u.g,t.b/u.b)*sk); _mesh("res://res/neck.res",[nm2])
 	ap=AnimationPlayer.new(); add_child(ap); ap.root_node=ap.get_path_to(self); ap.add_animation_library("",Rig.lib); ap.playback_default_blend_time=0.15
 	ik=ArmIK.new(); skel.add_child(ik)
 	if int(look.get("band",0))>0: headband(BAND[int(look.band)])

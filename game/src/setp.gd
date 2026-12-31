@@ -21,14 +21,14 @@ static func build(m,back:Callable,tab:int):
 	var v0=m.card(Txt.t("settings"),func(): Cfg.save(); back.call()); var pg=m.pg; var h=HBoxContainer.new(); h.add_theme_constant_override("separation",28); h.size_flags_vertical=Control.SIZE_EXPAND_FILL; v0.add_child(h); var r=VBoxContainer.new(); r.add_theme_constant_override("separation",9); h.add_child(r); var re=func(): m.settings_screen(back,tab)
 	var gap=Control.new(); gap.custom_minimum_size=Vector2(0,8); r.add_child(gap)
 	for i in 5: var b=Nav.new(); b.a=[T("દેખાવ","दिखावट"),T("અવાજ, બોલી","आवाज़, बोली"),T("રમત","खेल"),T("કંટ્રોલ","कंट्रोल"),T("ફોન, મદદ","फ़ोन, मदद")][i]; b.ic=["photo","horn","ball","pad","phone"][i]; b.on=i==tab; r.add_child(b); b.pressed.connect(func(): m.sfx.click(); m.settings_screen(back,i))
-	var v=pg.scroll(h); v.add_theme_constant_override("separation",14); var oo=[Txt.t("auto"),Txt.t("low"),Txt.t("med"),Txt.t("high")]
+	var v=pg.scroll(h); v.add_theme_constant_override("separation",14); 
 	match tab:
 		0:
 			v.add_child(UI.sect(Txt.t("lang"))); v.add_child(UI.chips(["ગુજરાતી","हिन्दी","English"],["gu","hi","en"].find(Cfg.d.lang),func(i): Cfg.d.lang=["gu","hi","en"][i]; Txt.lang=Cfg.d.lang; m.sfx.click(); m.ads.build(); re.call(),25))
-			v.add_child(UI.sect(Txt.t("gfx"))); v.add_child(UI.chips(oo,int(Cfg.d.gfx)+1,func(i): Cfg.d.gfx=i-1; m.sfx.click(); m.regfx()))
+			v.add_child(UI.sect(Txt.t("gfx"))); gfx(m,v)
 			v.add_child(UI.sect(T("વિડિયો","वीडियो"))); pg.onoff(v,T("આખી મેચ નો વિડિયો: શરૂઆત થી અંત સુધી, JK Store ના નામ સાથે","पूरे मैच का वीडियो: शुरू से अंत तक, JK Store के नाम के साथ"),"recon"); pick(m,v,T("ક્વોલિટી","क्वालिटी"),"recq",Filmer.names(),func(_i): re.call()); var qq=clampi(int(Cfg.d.get("recq",1)),0,3); pg.text(v,T("15 મિનિટ ની મેચ = આશરે %d MB. 4K માં ફોન ગરમ થાય અને ગેમ ધીમી પડી શકે. રીપ્લે ના વિડિયો પણ આ જ ક્વોલિટી માં બને છે.","15 मिनट का मैच = लगभग %d MB। 4K में फ़ोन गरम हो सकता है और गेम धीमा पड़ सकता है। रीप्ले के वीडियो भी इसी क्वालिटी में बनते हैं।")%Filmer.mb(qq,15.0),17,Color(1,1,1,.55))
 			v.add_child(UI.sect(T("કેમેરા બટન","कैमरा बटन"))); pg.onoff(v,T("મેચ માં કેમેરા બટન: ફોટોગ્રાફર, ટીવી, હાથ માં કેમેરા, ઉપર થી, આંગળી થી","मैच में कैमरा बटन: फ़ोटोग्राफ़र, टीवी, हाथ का कैमरा, ऊपर से, उँगली से"),"camb")
-			v.add_child(UI.sect(Txt.t("cam"))); pick(m,v,T("મેચ માં","मैच में"),"cam",[Txt.t("near"),Txt.t("mid"),Txt.t("far"),Txt.t("side")],func(i): m.set_mv("cam_mode",i)); pick(m,v,Txt.t("rcam"),"rcam",[Txt.t("auto"),Txt.t("c_corner"),Txt.t("c_spider"),Txt.t("c_orbit"),Txt.t("c_line"),Txt.t("c_hero"),Txt.t("c_net"),Txt.t("c_back")],func(i): m.set_mv("rep_sel",i),0,18); var c=two(v)
+			v.add_child(UI.sect(Txt.t("cam"))); pick(m,v,T("મેચ માં","मैच में"),"cam",[Txt.t("near"),Txt.t("mid"),Txt.t("far"),Txt.t("side")],func(i): m.set_mv("cam_mode",i)); pick(m,v,T("રીપ્લે કેવી રીતે જોવો","रिप्ले कैसे देखना है"),"repv",[T("ગેમ નક્કી કરે","गेम तय करे"),T("4 કેમેરા સાથે","4 कैमरे साथ"),T("એક જ કેમેરા","एक ही कैमरा")]); pick(m,v,Txt.t("rcam"),"rcam",[Txt.t("auto"),Txt.t("c_corner"),Txt.t("c_spider"),Txt.t("c_orbit"),Txt.t("c_line"),Txt.t("c_hero"),Txt.t("c_net"),Txt.t("c_back")],func(i): m.set_mv("rep_sel",i),0,18); var c=two(v)
 			pg.onoff(c[0],Txt.t("rep"),"rep",func(on): m.set_mv("replays",on and m.clock<0.0 and not m.room)); pg.onoff(c[1],Txt.t("slow"),"slow",func(on): m.set_mv("slowmo",1.0 if on and not m.room else 0.0)); pg.onoff(c[0],T("ઘણા કેમેરા ના ચોરસ","कई कैमरों के चौकोर"),"wall"); pg.onoff(c[1],T("મોટી સ્ક્રીન પર લાઇવ","बड़ी स्क्रीन पर लाइव"),"ledlive",func(_o): m.led_live()); pg.onoff(c[0],T("ઉપર થી નકશો","ऊपर से नक्शा"),"mini"); pg.onoff(c[1],T("રંગ ન ઓળખાય તો","रंग न पहचानो तो"),"cb",func(_o): m.showcase_if())
 			pg.text(v,T("લાઇવ સ્ક્રીન જોરદાર ફોન માં જ ચાલુ થાય છે. ગેમ ધીમી પડે તો એ જાતે બંધ થાય.","लाइव स्क्रीन ताक़तवर फ़ोन में ही चलती है। गेम धीमा पड़े तो वह खुद बंद होती है।"),17,Color(1,1,1,.55))
 		1:
@@ -40,6 +40,7 @@ static func build(m,back:Callable,tab:int):
 		2:
 			v.add_child(UI.sect(T("મસ્તી","मस्ती"))); pick(m,v,T("ખેલાડી વચ્ચે ગુસ્સો, ટપલી, ધક્કો","खिलाड़ियों में ग़ुस्सा, टपली, धक्का"),"masti",[Txt.t("off"),T("ક્યારેક","कभी-कभी"),T("વારંવાર","बार-बार")]); pg.text(v,T("બધું મસ્તી માં. છેલ્લે હંમેશા ભાઈબંધી. ગુણ બદલાતા નથી.","सब मस्ती में। आख़िर में हमेशा दोस्ती। अंक नहीं बदलते।"),17,Color(1,1,1,.55)); v.add_child(UI.sect(T("મેચ ના નિયમ","मैच के नियम"))); var c=two(v)
 			pg.onoff(c[0],T("મેડિકલ ટાઇમ આઉટ","मेडिकल टाइम आउट"),"medi"); pg.onoff(c[0],T("ધૂળ, પરસેવો, દુખાવો","धूल, पसीना, दर्द"),"feel"); pg.onoff(c[1],T("વચ્ચે પાણી, ગ્લુકોઝ, કેળું","बीच में पानी, ग्लूकोज़, केला"),"paani"); pg.onoff(c[1],T("રીવ્યૂ (DRS)","रिव्यू (DRS)"),"drs"); pg.onoff(c[0],T("થાક લાગે","थकान लगे"),"sta"); pg.onoff(c[1],T("થાક ની પટ્ટી","थकान की पट्टी"),"stab"); pg.onoff(c[0],T("પવન થી બોલ ખસે","हवा से बॉल हटे"),"windk"); pg.onoff(c[1],T("સુરત નું સાચું હવામાન","सूरत का असली मौसम"),"realwx",func(on): if on: m.get_weather())
+			pg.onoff(c[0],T("લિબેરો (અલગ જર્સી)","लिबेरो (अलग जर्सी)"),"lib"); pg.onoff(c[1],T("સેટ પછી સાઇડ બદલો","सेट के बाद साइड बदलो"),"swe"); v.add_child(UI.sect(T("સ્કોર અને આંકડા","स्कोर और आँकड़े"))); pick(m,v,T("પોઇન્ટ ની પટ્ટી, ઝડપ, રોટેશન","पॉइंट की पट्टी, रफ़्तार, रोटेशन"),"brd",[T("માત્ર સ્કોર","सिर्फ़ स्कोर"),T("પોઇન્ટ ની વચ્ચે","पॉइंट के बीच"),T("કાયમ","हमेशा")])
 			v.add_child(UI.sect(T("મદદ","मदद"))); var e=two(v); pg.onoff(e[0],T("કોચ ની સલાહ","कोच की सलाह"),"tips"); pg.onoff(e[1],Txt.t("hints"),"hints")
 			if m.sim and m.mv: pg.text(v,T("થાક, રીવ્યૂ અને પવન આગળ ની મેચ થી બદલાશે.","थकान, रिव्यू और हवा अगले मैच से बदलेंगे।"),18,Color(1,1,1,.6))
 		3:
@@ -47,6 +48,12 @@ static func build(m,back:Callable,tab:int):
 			pg.onoff(c[0],T("જોયસ્ટિક (બંધ હોય તો નિશાન ગેમ લે)","जॉयस्टिक (बंद हो तो निशाना गेम ले)"),"joy",func(on): if m.sim: m.sim.auto_aim=not on); pg.onoff(c[1],T("નાનું બટન (બંધ હોય તો ડાઇવ આપોઆપ)","छोटा बटन (बंद हो तो डाइव अपने आप)"),"b2"); pg.onoff(c[0],Txt.t("ring"),"ring")
 			var j=Input.get_connected_joypads(); pg.text(v,(T("કંટ્રોલર જોડાયેલું છે: ","कंट्रोलर जुड़ा है: ")+Input.get_joy_name(j[0])) if j.size() else T("બ્લૂટૂથ કંટ્રોલર ફોન સાથે જોડો એટલે સીધું ચાલશે. A મારો, B બીજું બટન.","ब्लूटूथ कंट्रोलर फ़ोन से जोड़ो तो सीधे चलेगा। A मारो, B दूसरा बटन।"),19,Color(1,1,1,.7))
 		4: pg.phone_page(v,back)
+static func gfx(m,v:Control): # light is always there; what the phone's chip cannot do is shown, but cannot be chosen
+	var top=m.top_q(); var L=[T("લો (સ્મૂધ)","लो (स्मूद)"),T("મધ્યમ","मध्यम"),T("હાઇ","हाई")]; for i in 3: if i>top: L[i]=str(L[i])+"  ✕"
+	var c=UI.chips(L,m.quality(),func(i): if i<=top: Cfg.d.gfx=i; Cfg.d.down=0; m.sfx.click(); m.regfx()); v.add_child(c)
+	for i in 3: if i>top: c.get_child(i).disabled=true; c.get_child(i).modulate=Color(1,1,1,.42)
+	m.pg.text(v,(T("હંમેશા સ્મૂધ ચાલે એટલે ગેમ લો માં શરૂ થાય છે.","हमेशा स्मूद चले इसलिए गेम लो में शुरू होता है।")+("  "+T("✕ = તમારા ફોન માં સપોર્ટ નથી.","✕ = आपके फ़ोन में सपोर्ट नहीं।") if top<2 else "")),17,Color(1,1,1,.6)); var hz=Phone.hz()
+	pick(m,v,T("કેટલું સ્મૂધ (તમારી સ્ક્રીન: %d Hz)","कितना स्मूद (आपकी स्क्रीन: %d Hz)")%hz,"fps",[T("સૌથી સ્મૂધ, 120 FPS સુધી","सबसे स्मूद, 120 FPS तक"),T("60 FPS, બેટરી બચે","60 FPS, बैटरी बचे")],func(_i): m.slow_hz=false; m.rate())
 static func own(m,v:Control): # three lines of your own, with your own voice
 	m.pg.text(v,T("મેચ માં 'બોલો' દબાવો એટલે આ પણ દેખાશે. માઈક દબાવી ને તમારા કે મિત્ર ના અવાજ માં બોલો, ફરી દબાવો એટલે સચવાય. અવાજ આ ફોન માં જ રહે છે.","मैच में 'बोलो' दबाओ तो ये भी दिखेंगे। माइक दबाकर अपनी या दोस्त की आवाज़ में बोलो, फिर दबाओ तो सेव होगा। आवाज़ इसी फ़ोन में रहती है।"),17,Color(1,1,1,.6)); var L=Cfg.d.get("msgs",[])
 	for i in 3:

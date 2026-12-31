@@ -6,6 +6,17 @@ public class JK {
   static void copy(InputStream i, OutputStream o) throws IOException { byte[] b=new byte[65536]; int n; while((n=i.read(b))>0) o.write(b,0,n); i.close(); o.close(); }
   static int rid(Context c,String n,String t){ int i=c.getResources().getIdentifier(n,t,c.getPackageName()); return i!=0?i:c.getResources().getIdentifier(n,t,"com.godot.game"); } // the resource table keeps the engine's own package name
   static Uri uri(Context c,String path){ return Uri.parse("content://"+c.getPackageName()+".files/"+Uri.encode(new File(path).getName())); }
+  static String top="60";
+  /** The fastest picture rate of this screen at its present size, and asks the phone to use it (or the plain one, to save battery). */
+  public static String rate(final Activity a,final boolean fast){
+    try{
+      android.view.Display d=a.getWindowManager().getDefaultDisplay(); android.view.Display.Mode m=d.getMode(),best=m,calm=m;
+      for(android.view.Display.Mode x:d.getSupportedModes()) if(x.getPhysicalWidth()==m.getPhysicalWidth()&&x.getPhysicalHeight()==m.getPhysicalHeight()){ float r=x.getRefreshRate(); if(r>best.getRefreshRate()&&r<=121f||best.getRefreshRate()>121f&&r<=121f) best=x; if(Math.abs(r-60f)<Math.abs(calm.getRefreshRate()-60f)) calm=x; }
+      top=""+Math.round(best.getRefreshRate()); final android.view.Display.Mode w=fast?best:calm;
+      a.runOnUiThread(new Runnable(){ public void run(){ try{ android.view.WindowManager.LayoutParams p=a.getWindow().getAttributes(); if(p.preferredDisplayModeId!=w.getModeId()){ p.preferredDisplayModeId=w.getModeId(); p.preferredRefreshRate=w.getRefreshRate(); a.getWindow().setAttributes(p); } }catch(Throwable t){} } });
+      return top;
+    }catch(Throwable t){ return "0"; }
+  }
   public static String share(Activity a,String path,String mime,String text){
     try{
       Uri u=uri(a,path); Intent i=new Intent("android.intent.action.SEND"); i.setType(mime); i.putExtra("android.intent.extra.STREAM",u); i.putExtra("android.intent.extra.TEXT",text); i.setClipData(ClipData.newRawUri("",u)); i.addFlags(1);

@@ -4,7 +4,7 @@ var mv:MatchView; var m; var H:=[]; var held:={}; var given:=[false,false]; var 
 const KIND=["water","glucose","snack"]
 static func names(k:String)->String: return {"water":Txt.p("પાણી","पानी"),"glucose":Txt.p("ગ્લુકોઝ","ग्लूकोज़"),"snack":Txt.p("કેળું","केला")}[k]
 static func does(k:String)->String: return {"water":Txt.p("પગ તાજા, દુખાવો ઓછો","पैर ताज़ा, दर्द कम"),"glucose":Txt.p("6 પોઇન્ટ વધુ ઝડપ","6 पॉइंट ज़्यादा तेज़ी"),"snack":Txt.p("10 પોઇન્ટ ઓછો થાક","10 पॉइंट कम थकान")}[k]
-func home(i:int)->Vector3: return Vector3(Sim.HW+3.0,0,8.6 if i==0 else -8.6)
+func home(i:int)->Vector3: return Vector3(Sim.HW+3.0,0,8.6*mv.sim.side(i))
 func setup(v:MatchView,main):
 	mv=v; m=main; process_priority=21
 	for i in 2:

@@ -8,7 +8,7 @@ var eye:=-1; var hurt:=false # between rallies: who he is facing; sitting hurt
 var act:=""; var act_t0:=0.0; var act_sp:=1.0; var busy:=0.0 # animation clip, its start time, locked until
 var stance:="ready"; var lunge:=Vector2.ZERO; var lunge_t:=0.0
 var hand:=0.0; var knee:=0.0; var zip:=0.0; var slowt:=0.0 # a stinging palm, sore knees (0..1), and how long the glucose still works (points)
-var idx:=-1; var off:=false; var sta:=1.0; var look:={}; var cele:="cheer"; var who:="" # off: this place is empty; sta: stamina; who: person playing it in a room
+var via:=[]; var idx:=-1; var off:=false; var sta:=1.0; var look:={}; var cele:="cheer"; var who:="" # off: this place is empty; sta: stamina; who: person playing it in a room
 var stats:={"kill":0,"block":0,"ace":0,"dig":0,"set":0,"err":0}
 func down()->bool: return act in ["dive","pancake","sprawl"]
 func air()->bool: return y>0.001 or vy>0.0

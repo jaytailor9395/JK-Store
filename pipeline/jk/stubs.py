@@ -1,6 +1,6 @@
 import os,re
 S='''
-android.app.Activity abstract class extends android.content.Context | public android.content.Intent getIntent(); public void runOnUiThread(Runnable a); public void addContentView(android.view.View a,android.view.ViewGroup.LayoutParams b)
+android.app.Activity abstract class extends android.content.Context | public android.view.Window getWindow(); public android.view.WindowManager getWindowManager(); public android.content.Intent getIntent(); public void runOnUiThread(Runnable a); public void addContentView(android.view.View a,android.view.ViewGroup.LayoutParams b)
 android.os.Bundle class | @
 android.os.Process class | public static int myPid()
 android.app.Application class extends android.content.ContextWrapper | @public void registerActivityLifecycleCallbacks(ActivityLifecycleCallbacks a){} public interface ActivityLifecycleCallbacks{ void onActivityCreated(Activity a,android.os.Bundle b); void onActivityStarted(Activity a); void onActivityResumed(Activity a); void onActivityPaused(Activity a); void onActivityStopped(Activity a); void onActivitySaveInstanceState(Activity a,android.os.Bundle b); void onActivityDestroyed(Activity a); }
@@ -60,6 +60,9 @@ android.view.Surface class | public void release()
 android.view.View class | @
 android.view.ViewGroup abstract class extends android.view.View | @public static class LayoutParams{}
 android.widget.FrameLayout class extends android.view.ViewGroup | @public static class LayoutParams extends android.view.ViewGroup.LayoutParams{ public LayoutParams(int a,int b){} }
+android.view.Window abstract class | @public android.view.WindowManager.LayoutParams getAttributes(){return null;} public void setAttributes(android.view.WindowManager.LayoutParams a){}
+android.view.WindowManager interface | @Display getDefaultDisplay(); public static class LayoutParams extends ViewGroup.LayoutParams{ public int preferredDisplayModeId; public float preferredRefreshRate; }
+android.view.Display class | @public Mode[] getSupportedModes(){return null;} public Mode getMode(){return null;} public static class Mode{ public int getModeId(){return 0;} public int getPhysicalWidth(){return 0;} public int getPhysicalHeight(){return 0;} public float getRefreshRate(){return 0;} }
 android.database.Cursor interface | @boolean moveToFirst(); String getString(int a); void close();
 android.database.MatrixCursor class implements Cursor | public MatrixCursor(String[] a,int b); public void addRow(Object[] a); public boolean moveToFirst(); public String getString(int a); public void close()
 android.provider.Settings class | @

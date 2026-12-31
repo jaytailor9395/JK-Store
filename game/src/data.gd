@@ -27,6 +27,18 @@ static func bench(line:Array)->Array: # everybody who is not on court
 	for i in HOME.size():
 		if not i in line: var d=ply(i,HOME[i][4]); d["sta"]=1.0; d["stats"]={"kill":0,"block":0,"ace":0,"dig":0,"set":0,"err":0}; o.append(d)
 	return o
+static func libero(out:Array,_tm:int)->Dictionary: # the best receiver among those who are not in the six
+	var b=-1
+	for i in HOME.size():
+		if not i in out and HOME[i][4]!="MB" and (b<0 or HOME[i][8]>HOME[b][8]): b=i
+	if b<0: return {}
+	var d=ply(b,HOME[b][4]); d["role"]="L"; d["rec"]=minf(.98,d.rec+.08); d["sta"]=1.0; d["stats"]={"kill":0,"block":0,"ace":0,"dig":0,"set":0,"err":0}; return d
+static func away_lib(lv:float,team:Array)->Dictionary:
+	var hd=[14,15,16,17,18,19,20].filter(func(h): return not team.any(func(q): return q.head==h)); var nm=ONAMES.filter(func(n): return not team.any(func(q): return q.name==n)); var no=1+randi()%28
+	while team.any(func(q): return q.num==str(no)): no=1+randi()%28
+	var b=.42+lv*.4; var d={"name":nm[randi()%nm.size()],"num":str(no),"head":hd[randi()%hd.size()],"role":"L","body":"b1","h":.97,"sta":1.0,"stats":{"kill":0,"block":0,"ace":0,"dig":0,"set":0,"err":0}}
+	for k in ["spd","jmp","pw","rec","st","blk","srv"]: d[k]=clampf(b+randf_range(-.10,.12),.3,.95)
+	d.rec=minf(.97,b+.26); d.spd=minf(.95,b+.18); return d
 static func team_i(k:String)->int:
 	for i in TEAMS.size():
 		if TEAMS[i].k==k: return i

@@ -5,7 +5,7 @@ func _init():
 	for g in N:
 		var s=Sim.new(); s.human=-1; var a=[];var b=[]
 		for i in 6: a.append({"role":roles[i],"srv":0.4+0.1*i}); b.append({"role":roles[i],"srv":0.4+0.1*i})
-		s.start(a,b,{"seed":g+1}); var gd=0
+		var lb={"name":"L","num":"9","role":"L","rec":.8,"spd":.8,"jmp":.5,"pw":.4,"st":.6,"blk":.3,"srv":.4}; s.drs=true; s.start(a,b,{"seed":g+1,"lib":lb.duplicate(),"lib2":lb.duplicate()}); var gd=0
 		while s.ph!=Sim.OVER and gd<60*60*60:
 			s.step(); gd+=1
 			for e in s.ev:
@@ -18,6 +18,8 @@ func _init():
 					hits[k]=hits.get(k,0)+1; qs[k]=qs.get(k,0.0)+e.q; vs[k]=vs.get(k,0.0)+e.v
 					if e.has("ch"): ch[e.ch]=ch.get(e.ch,0)+1
 				elif e.e=="dive": ex["dive_"+e.k]=ex.get("dive_"+e.k,0)+1
+				elif e.e=="lib": ex["lib"]=ex.get("lib",0)+1
+				elif e.e=="break": ex["brk_"+e.kind+str(e.turn)]=ex.get("brk_"+e.kind+str(e.turn),0)+1
 				elif e.e=="wall": ex["triple"]=ex.get("triple",0)+1
 				elif e.e in ["miss","nochance","leave"]: hits[e.e]=hits.get(e.e,0)+1
 			s.ev.clear()

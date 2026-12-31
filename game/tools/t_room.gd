@@ -22,7 +22,7 @@ func run():
 		if role=="host":
 			r.create(road!="lan"); r.code="TEST7"; if road!="lan": r.ln.queue_free(); r.ln=null; r.start_link(); r.ln.open("TEST7",true)
 			else: r.ln.code="TEST7"; r.ln.rk=Safe.slow("TEST7")
-			r.opts.pts=5; r.opts.fill=fillv; m.pg.lobby()
+			r.opts.pts=int(OS.get_environment("PTS")) if OS.has_environment("PTS") else 5; r.opts.best=int(OS.get_environment("BEST")) if OS.has_environment("BEST") else r.opts.best; r.opts.fill=fillv; m.pg.lobby()
 		else:
 			r.code="TEST7"; r.start_link(); r.ln.no_lan=road!="lan"; r.ln.relay_only=road=="relay"; r.ln.join("TEST7"); m.pg.lobby()
 		return
@@ -32,7 +32,7 @@ func run():
 	if role=="guest" and st==2 and m.state=="match": st=3; print("guest in match after %.1fs by "%el(),m.room.ln.kind("H")); m.mv.event.connect(func(e): evn[e.e]=evn.get(e.e,0)+1; if e.e=="judge" and e.p==m.sim.ctl: log_.append(e.lab))
 	if st==3 and m.sim:
 		bot2(); var s=m.sim; var sc="%s %s"%[s.score,s.sets]
-		if sc!=lastsc: lastsc=sc; print(role," t %.2f score %s"%[s.t,sc])
+		if sc!=lastsc: lastsc=sc; print(role," t %.2f score %s ends %d side %.0f pos0 %.1f lib %s wet %.2f book %d"%[s.t,sc,s.ends,s.side(0),s.pl[0].pos.y,str(s.lib_at),s.wet,m.book.pts.size() if m.book else -1])
 		if role=="guest" and m.room and fr%30==0: delays.append(m.room.delay)
 		if s.ph==Sim.RALLY and shotn<3 and s.t-s.ph_t>1.0 and s.score[0]+s.score[1]>=shotn: save("rm_%s_%d"%[role,shotn]); shotn+=1
 		if m.state=="result": save("rm_%s_res"%role); st=4; began=fr

@@ -89,6 +89,7 @@ func _process(dt:float):
 				ft[i][f]=true; if sp<.45: continue
 				var yw=p.yaw if sp<1.0 else lerp_angle(p.yaw,atan2(p.vel.x,p.vel.y),.0 if sp<2.6 else .5); var fw=Vector3(sin(yw),0,cos(yw)); var g=b+fw*.075; mark("print",g,yw+(.10 if f==0 else -.10),Vector2(.135,.31),clampf(.55+sp*.10,.55,1.0),1.0 if f==1 else -1.0)
 				if sp>3.0 and (world.quality>0 or i==s.ctl): dust(g-fw*.10,clampf((sp-2.4)*.17,.12,.55),-fw*.5)
+				if mv.wetness>.3 and sp>1.2 and randf()<mv.wetness*(.75 if world.quality>0 else .35): mv.fx.splash(g,clampf(sp*.15,.2,.9))
 				if step_t<=0.0 and sfx.on and (i==s.ctl or p.team==0 and randf()<.4 or randf()<.15): step_t=.085; sfx.at("step%d"%(randi()%6),g,-15.0+minf(sp,5.5)*1.5+(3.0 if i==s.ctl else 0.0),1.0 if world.wx!=3 else .85)
 	if pad.L.size(): # draw only the new marks: the old ones stay in the picture
 		if not busy: busy=true; pad.queue_redraw(); vp.render_target_update_mode=SubViewport.UPDATE_ONCE; clean.call_deferred()

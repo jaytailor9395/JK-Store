@@ -14,7 +14,7 @@ Sounds and music: made for this game. Under the crowd, birds, crickets, rain and
 Gate, cars, rickshaw and bikes: modelled for this game.
 Voices: made by computer with Kokoro-82M by hexgrad (Apache License 2.0) and eSpeak NG for pronunciation. No real person's voice was copied. The Surati, Kathiyawadi and Adivasi lines were written for this game; corrections from people who speak them are welcome.
 Sponsors: boards, flags and banners on the ground belong to the sponsors named on them.
-Fonts: Baloo Bhai 2, Baloo 2, Teko (SIL Open Font License).
+Fonts: Baloo Bhai 2, Baloo 2, Teko (SIL Open Font License). A few signs (arrows, ticks) come from DejaVu Sans (Bitstream Vera licence; DejaVu changes are in the public domain).
 
 ઓનલાઇન રૂમ / ऑनलाइन रूम
 webrtc-native (Godot Engine contributors, MIT), libdatachannel and libjuice (Paul-Louis Ageneau, MPL 2.0), usrsctp (BSD 3-Clause), libsrtp (Cisco, BSD 3-Clause), Mbed TLS (Apache 2.0), plog (Sergey Podobry, MIT). Full licence texts are inside the app under webrtc/.

@@ -8,7 +8,7 @@ func _init(): set_anchors_preset(PRESET_FULL_RECT); mouse_filter=MOUSE_FILTER_IG
 func _ready():
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT); tx=load("res://ui/ball.png"); store=load("res://ui/jkstore.png")
 	for w in [800,700]:
-		var a:FontFile=load("res://ui/g%d.woff2"%w).duplicate(); a.fallbacks=[load("res://ui/d%d.woff2"%w),load("res://ui/l%d.woff2"%w)]
+		var a:FontFile=load("res://ui/g%d.ttf"%w); a.fallbacks=[load("res://ui/d%d.ttf"%w),load("res://ui/l%d.ttf"%w)]
 		if w==800: f8=a
 		else: f7=a
 	bg=ColorRect.new(); bg.set_anchors_preset(PRESET_FULL_RECT); bg.mouse_filter=MOUSE_FILTER_IGNORE; var s=Shader.new(); s.code=SH; mt=ShaderMaterial.new(); mt.shader=s; bg.material=mt; add_child(bg); face=Control.new(); face.set_anchors_preset(PRESET_FULL_RECT); face.mouse_filter=MOUSE_FILTER_IGNORE; add_child(face); face.draw.connect(paint)

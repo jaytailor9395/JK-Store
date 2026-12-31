@@ -123,7 +123,7 @@ func film(L:Array,tall:bool,back:Callable)->bool:
 			sp.done(); sp.open_=.05
 		var wm=m.media.mark(); wm.position=Vector2(14,14); ui.add_child(wm); var lt=Media.Lower.new(); lt.a=str(c.get("who","")) if str(c.get("who",""))!="" else Txt.t(c.why); lt.b=Txt.t(c.why); lt.s="%s  %d - %d  %s"%[m.hud.na,int(c.get("score",[0,0])[0]),int(c.get("score",[0,0])[1]),m.hud.nb]; lt.n="%d / %d"%[ci+1,L.size()] if L.size()>1 else ""; ui.add_child(lt); lt.position=Vector2(14,ui.size.y-106); lt.size=Vector2(minf(660.0,ui.size.x-28),88); if is_instance_valid(sp): ui.move_child(sp,-1)
 		var wl:Wall=null
-		if not tall and Cfg.d.get("wall",true): wl=Wall.new(); wl.mv=mv; ui.add_child(wl); wl.open("replay")
+		if not tall and Cfg.d.get("wall",true): wl=Wall.new(); wl.mv=mv; wl.film=true; ui.add_child(wl); wl.open("replay")
 		if is_instance_valid(sp): ui.move_child(sp,-1)
 		var f=0
 		while mv.rep.size()>0 and f<(70 if OS.has_feature("emu") else 215) and ok and not (mv.rep_i>mv.rep_land+34):

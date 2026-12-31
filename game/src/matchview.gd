@@ -21,15 +21,36 @@ func setup(s:Sim,home_kit:Array,away_kit:Array,c:Court):
 		ath.append(body(p)); anims.append({"c":"","t0":-1.0}); cp.append({})
 	cam=Camera3D.new(); cam.fov=fov; cam.near=0.08; cam.far=400; add_child(cam); cam.make_current()
 	ump=Athlete.new(); add_child(ump); ump.setup("b0",21,[Color("e9eef2"),Color("1d2733"),Color("1d2733"),Color(0,0,0,0)],"","",0.98); ump.position=Vector3(-6.15,1.32,0); ump.rotation.y=PI/2
-	prev=snap(); cur=prev; blobs()
+	prev=snap(); cur=prev; blobs(); fx=Fx.new(); add_child(fx); my_end(); stash=[null,null]
+	for tm in 2: # the libero waits on the side line
+		if sim.lib[tm].is_empty() or sim.cnt(tm)<6: continue
+		var q=Ply.new(); q.team=tm; q.body="b0" if tm==0 else "b1"
+		for k in sim.lib[tm]: q.set(k,sim.lib[tm][k])
+		stash[tm]=body(q); stash[tm].position=side_spot(tm); stash[tm].rotation.y=-PI/2; stash[tm].ap.play("idle")
+var fx:Fx; var stash:=[null,null]; var walkers:=[]
+static func lib_kit(k:Array)->Array: # the libero's shirt must be plainly another colour
+	var warm=k[0].h<.17 or k[0].h>.92 or k[0].s<.25; return [Color("1d7fd6"),Color("10233a"),Color("fff4dc"),Color("ffffff")] if warm else [Color("f2b81f"),Color("2a2118"),Color("ffffff"),Color("1b1b1b")]
+func side_spot(tm:int)->Vector3: return Vector3(Sim.HW+2.0,0,sim.side(tm)*Sim.HL*(.62 if tm==0 else .60))
+func my_end(): flip=sim.human>=0 and sim.side(sim.human)<0.0
+func walk_off(a:Athlete,tm:int,keep:bool): walkers.append({"a":a,"g":side_spot(tm)+Vector3(.3 if keep else 3.4,0,0),"keep":keep}); a.ap.play("walk",.2); a.ap.speed_scale=1.7; a.ik.lw=0.0; a.ik.rw=0.0; a.ik.look_w=0.0
+func do_walkers(dt:float): # the one who leaves goes over the side line on his own feet
+	for w in walkers.duplicate():
+		if not is_instance_valid(w.a): walkers.erase(w); continue
+		var d:Vector3=w.g-w.a.position; d.y=0.0
+		if d.length()<.12:
+			walkers.erase(w)
+			if w.keep: w.a.ap.play("idle",.25); w.a.ap.speed_scale=1.0; w.a.rotation.y=-PI/2
+			else: w.a.queue_free()
+			continue
+		w.a.position+=d.normalized()*minf(2.4*dt,d.length()); w.a.position.y=0.0; w.a.rotation.y=lerp_angle(w.a.rotation.y,atan2(d.x,d.z),1.0-exp(-9.0*dt))
 func body(p:Ply)->Athlete:
-	var a=Athlete.new(); add_child(a); a.setup(p.body,p.head,kits[p.team],p.num,p.nm if p.nm!="" else p.name,p.h,p.look)
+	var a=Athlete.new(); add_child(a); a.setup(p.body,p.head,kits[p.team] if p.role!="L" else lib_kit(kits[p.team]),p.num,p.nm if p.nm!="" else p.name,p.h,p.look)
 	if p.off: a.visible=false; a.ap.active=false
 	return a
 # ---------- coach, emotes, breaks
 var coach:Athlete; var coach_i:=0; var co_clip:=""; var co_t:=0.0; var emo:={}; var brk_cam:=0.0
 func add_coach(i:int): coach_i=i; coach=Athlete.new(); add_child(coach); coach.setup_coach(i); coach.position=coach_home(); coach.rotation.y=-PI/2
-func coach_home()->Vector3: return Vector3(Sim.HW+2.35,0,Sim.HL*0.46)
+func coach_home()->Vector3: return Vector3(Sim.HW+2.35,0,Sim.HL*0.46*sim.side(0))
 func coach_do(c:String,t:=2.6): 
 	if coach: co_clip=c; co_t=t; coach.ap.play(c,0.25)
 func emote(i:int,c:String):
@@ -91,10 +112,18 @@ func _process(dt:float):
 	for k in emo.keys():
 		emo[k].t-=dt
 		if emo[k].t<=0.0: emo.erase(k)
-	draw(prev,cur,clampf(acc/Sim.DT,0,1),dt*ts); do_coach(dt*maxf(ts,.2)); camera(dt); clear_view(); marks()
+	draw(prev,cur,clampf(acc/Sim.DT,0,1),dt*ts); do_walkers(dt*maxf(ts,.2)); do_cup(); do_coach(dt*maxf(ts,.2)); camera(dt); clear_view(); marks()
 	court.tick(dt*ts,cam,sim.bv.length() if sim.ph in [Sim.RALLY,Sim.TOSS] else 0.0)
-	if want_rep and rv.is_empty() and sim.ph in [Sim.DEAD,Sim.OVER] and sim.t-sim.ph_t>1.15: want_rep=false; start_replay()
-	if clip_t>0.0 and sim.t>=clip_t: clip_t=-1.0; var c=grab(); if not c.is_empty(): clip_n+=1; event.emit({"e":"clip","c":c})
+	if want_rep and rv.is_empty() and sim.ph in [Sim.DEAD,Sim.OVER] and sim.t-sim.ph_t>1.7: want_rep=false; start_replay()
+	if clip_t>0.0 and sim.t>=clip_t: keep_last()
+var last_clip:={}; var clip_good:=false; var wetness:=0.0
+func keep_last(): # the last rally, for "watch again"; a good one also goes to the highlights
+	clip_t=-1.0; last_clip=grab()
+	if clip_good and not last_clip.is_empty(): clip_n+=1; event.emit({"e":"clip","c":last_clip})
+func can_again()->bool: return replays and not last_clip.is_empty() and rv.is_empty() and rep.is_empty() and not (drama and drama.on)
+func again():
+	if rep.size()>0: start_angle(); return
+	if can_again(): want_rep=false; play_clip(last_clip)
 func contacts(): # where the hands should be
 	var pn=sim.plan
 	if not pn.is_empty() and pn.get("started",false) and pn.has("p"):
@@ -108,23 +137,32 @@ func on_ev(e:Dictionary):
 	match e.e:
 		"hit":
 			var v=e.get("v",5.0)
+			if e.kind in ["spike","block"] or e.kind=="serve" and e.jump: fx.hit(e.pos,e.kind,v)
 			if e.kind=="spike": shake=clampf((v-13.0)/14.0,0.1,0.6); slow(0.32 if e.get("h",false) else 0.62,0.20 if e.get("h",false) else 0.16)
 			elif e.kind=="block" and e.get("stuff",false): shake=0.5; slow(0.35,0.25)
 			elif e.kind=="serve" and e.jump: shake=0.2
 			hl.append({"t":e.t,"p":e.p,"pos":e.pos,"k":e.kind}); if hl.size()>14: hl.pop_front()
 			bspin=Vector3(randf_range(-3,3),randf_range(-3,3),randf_range(-3,3)) if not e.kind in ["spike","roll"] else Vector3(-26.0*sim.side(sim.pl[e.p].team),2,0)
 		"net": court.hit_net(e.pos,e.v)
-		"sub": var o=ath[e.p]; ath[e.p]=body(sim.pl[e.p]); ath[e.p].position=o.position; ath[e.p].rotation=o.rotation; o.queue_free(); anims[e.p]={"c":"_","t0":-1.0}
+		"floor":
+			if e.v>5.0: fx.land(e.pos,e.v,Color(.35,1,.62) if e["in"] else Color(1,.42,.30))
+			if wetness>.35: fx.splash(e.pos,clampf(e.v/16.0,.3,1.0))
+		"foul": var q=ath[e.p].position; fx.fault(Vector3(q.x,2.25,signf(q.z)*.06) if e.kind=="net" else Vector3(q.x,.12,signf(q.z)*Sim.HL))
+		"sub": var o=ath[e.p]; ath[e.p]=body(sim.pl[e.p]); var sp=sim.pl[e.p].pos; ath[e.p].position=Vector3(sp.x,0,sp.y); ath[e.p].rotation=o.rotation; walk_off(o,sim.pl[e.p].team,false); anims[e.p]={"c":"_","t0":-1.0}; prev=snap(); cur=prev
+		"lib":
+			var o=ath[e.p]; var i=stash[e.team]
+			if i==null: i=body(sim.pl[e.p])
+			walkers=walkers.filter(func(w): return w.a!=i); ath[e.p]=i; stash[e.team]=o; walk_off(o,e.team,true); anims[e.p]={"c":"_","t0":-1.0}; prev=snap(); cur=prev
 		"review": want_rep=false; stop_replay(); start_rv(e)
-		"break": celebrate={}; want_rep=false; stop_replay(); brk_cam=0.0
+		"break": celebrate={}; want_rep=false; stop_replay(); brk_cam=0.0; if e.get("turn",false): my_end()
 		"point":
 			if e.get("redo",false): redo=e; event.emit(e); return
 			var ld=line_d(court.ballp.position); var good=e.why in ["ace","block"] or e.rally>=9 or (ld<0.40 and e.why in ["kill","out","serve_out","tool"]) or (e.why=="kill" and randf()<0.45) or e.match_end; want_rep=replays and good and not (sim.last_call.get("type","")!="line" and e.why in ["net","foot"])
-			clip_t=sim.t+0.7 if good and not e.get("redo",false) else -1.0; clip_rally=e.rally; rep_focus=e.p; rep_why=e.why; mpt=false; ump_act="u_left" if e.win==0 else "u_right"; ump_go()
+			clip_t=sim.t+0.7 if not e.get("redo",false) else -1.0; clip_good=good; clip_rally=e.rally; rep_focus=e.p; rep_why=e.why; mpt=false; ump_act="u_left" if e.win==0 else "u_right"; ump_go()
 			cheer(e.win,e.p)
 			if drama and not e.get("late",false) and drama.after(e): want_rep=false
 		"whistle": ump_act="u_serve"; ump_go()
-		"setup": celebrate={}; ts_goal=1.0; hl.clear()
+		"setup": celebrate={}; ts_goal=1.0; hl.clear(); my_end()
 	event.emit(e)
 func slow(s:float,h:float):
 	if slowmo<=0.0: return
@@ -140,7 +178,7 @@ func draw(a:Dictionary,b:Dictionary,k:float,dt:float):
 	var t=lerpf(a.t,b.t,k); var bp:Vector3=a.b.lerp(b.b,k); if a.b.distance_to(b.b)>2.0: bp=b.b
 	for i in ath.size():
 		if not ath[i].visible: continue
-		var x=ath[i]; var A=a.a[i]; var B=b.a[i]; var ps:Vector3=A[0].lerp(B[0],k); x.position=ps; x.rotation.y=lerp_angle(A[1],B[1],k)
+		var x=ath[i]; var A=a.a[i]; var B=b.a[i]; var ps:Vector3=A[0].lerp(B[0],k); x.position=ps; x.rotation.y=lerp_angle(A[1],B[1],k) if not (B[2] in ["dive","pancake","sprawl"] and dt>0) else lerp_angle(x.rotation.y,B[1],1.0-exp(-26.0*dt))
 		var an=anims[i]; var clip:String=B[2]; var ph=b.ph
 		if clip!="":
 			var want=(t-B[3])*B[4]
@@ -152,7 +190,7 @@ func draw(a:Dictionary,b:Dictionary,k:float,dt:float):
 			var v:Vector2=B[5]; var sp=v.length(); var yaw=B[1]; var f=Vector2(sin(yaw),cos(yaw)); var fw=v.dot(f); var rt=v.dot(Vector2(-f.y,f.x)); var c="idle"; var s=1.0
 			if sp<0.35:
 				c=B[6] if ph in [Sim.RALLY,Sim.TOSS,Sim.AIM] else "idle"
-				if ph in [Sim.DEAD,Sim.OVER]: c=celebrate.get(i,"idle")
+				if ph in [Sim.DEAD,Sim.OVER]: c=str(celebrate.get(i,"idle")).replace("cup","idle")
 				elif ph==Sim.BREAK: c="handsin" if sim.brk.get("end",0.0)-sim.t<2.9 else "huddle"
 				if emo.has(i) and not ph in [Sim.RALLY,Sim.TOSS]: c=emo[i].c
 				if b.h==i: c="serve_hold"
@@ -224,8 +262,12 @@ func camera(dt:float):
 	if not rv.is_empty(): do_rv(dt); return
 	if drama and drama.on:
 		var kz=1.0-exp(-4.0*dt); cam_p=cam_p.lerp(drama.cam_p,kz); cam_t=cam_t.lerp(drama.cam_t,1.0-exp(-6.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,38.0,kz); return
+	if sim.ph==Sim.BREAK and sim.brk.get("turn",false) and sim.pl.any(func(p): return not p.off and p.via.size()>0): # both teams walk round the posts to the other half
+		brk_cam+=dt; cam_p=cam_p.lerp(fl(Vector3(-1.6+brk_cam*.35,7.4,14.2)),1.0-exp(-1.8*dt)); cam_t=cam_t.lerp(fl(Vector3(1.6,.4,.6)),1.0-exp(-2.4*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,52.0,1.0-exp(-3*dt)); return
+	if sim.ph==Sim.BREAK and sim.brk.get("kind","")=="rain": # the water, and the men who push it away
+		brk_cam+=dt; var a=.5+brk_cam*.05; cam_p=cam_p.lerp(fl(Vector3(sin(a)*8.6-2.0,2.3,cos(a)*9.4+1.0)),1.0-exp(-1.6*dt)); cam_t=cam_t.lerp(fl(Vector3(-1.6,.5,1.0)),1.0-exp(-2.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,50.0,1.0-exp(-3*dt)); return
 	if sim.ph==Sim.BREAK: # slow walk around our huddle
-		brk_cam+=dt; var hc=sim.huddle(1 if flip else 0); var an=(PI if flip else 0.0)+0.5+brk_cam*0.16; var hp=Vector3(hc.x,1.12,hc.y)+Vector3(cos(an),0,-sin(an))*1.35; cam_p=cam_p.lerp(hp+Vector3(sin(an)*4.0,0.9,cos(an)*4.0),1.0-exp(-3.0*dt)); cam_t=cam_t.lerp(hp,1.0-exp(-5.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,42.0,1.0-exp(-3*dt)); return
+		brk_cam+=dt; var hc=sim.huddle(maxi(sim.human,0)); var an=(PI if flip else 0.0)+0.5+brk_cam*0.16; var hp=Vector3(hc.x,1.12,hc.y)+Vector3(cos(an),0,-sin(an))*1.35; cam_p=cam_p.lerp(hp+Vector3(sin(an)*4.0,0.9,cos(an)*4.0),1.0-exp(-3.0*dt)); cam_t=cam_t.lerp(hp,1.0-exp(-5.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,42.0,1.0-exp(-3*dt)); return
 	if sim.ph==Sim.OVER and rep_focus>=0 and sim.t-sim.ph_t>1.3 and celebrate.size()>0: # walk around the hero of the last point
 		var st=ath[star]; var an=sim.t*0.45; var hp=st.position+Vector3.UP*1.25; cam_p=cam_p.lerp(hp+Vector3(sin(an)*3.5,0.55,cos(an)*3.5),1.0-exp(-3.0*dt)); cam_t=cam_t.lerp(hp,1.0-exp(-5.0*dt)); cam.look_at_from_position(cam_p,cam_t,Vector3.UP); cam.fov=lerpf(cam.fov,40.0,1.0-exp(-3*dt)); return
 	if view>0: view_cam(dt); return
@@ -234,7 +276,7 @@ func camera(dt:float):
 	if sim.ctl>=0: px=fl(ath[sim.ctl].position).x
 	if m.has("side"): want=Vector3(13.8,5.2,clampf(b.z*0.35,-3,3)); look=Vector3(0,1.4+clampf(b.y,0,6)*0.12,b.z*0.45); m["f"]=46.0
 	else:
-		var sv=sim.server>=0 and sim.pl[sim.server].team==(1 if flip else 0) and sim.ph in [Sim.AIM,Sim.TOSS]
+		var sv=sim.server>=0 and sim.pl[sim.server].team==maxi(sim.human,0) and sim.ph in [Sim.AIM,Sim.TOSS]
 		want=Vector3(px*0.42+b.x*0.18,m.h+clampf(b.y-4.0,0,4)*0.12,m.z-(9.0-Sim.HL)*1.15+(1.6 if sv else 0.0)); look=Vector3(px*0.24+b.x*0.30,1.25+clampf(b.y-2.0,0,5)*0.26,-1.4)
 	want=fl(want); look=fl(look); cam_p=cam_p.lerp(want,1.0-exp(-3.2*dt)); cam_t=cam_t.lerp(look,1.0-exp(-5.0*dt)); shake*=exp(-7.0*dt)
 	if not m.has("side") and not flip: cam_p.z=minf(cam_p.z,m.z+1.6)
@@ -260,7 +302,7 @@ func start_cine(p:int):
 func stop_cine():
 	if cine<0.0: return
 	if fill: fill.queue_free(); fill=null
-	cine=-1.0; sim.hold=0.0; cam_p=Vector3(0,5,16.0); cam_t=Vector3(0,1.25,-1.4); event.emit({"e":"cine","on":false})
+	cine=-1.0; sim.hold=0.0; cam_p=fl(Vector3(0,5,16.0)); cam_t=fl(Vector3(0,1.25,-1.4)); event.emit({"e":"cine","on":false})
 func do_cine(dt:float):
 	cine+=dt; var a=ath[cine_p]; var s=sim.side(sim.pl[cine_p].team); var h=a.position+Vector3.UP*(1.60*a.height)
 	if cine<1.45:
@@ -270,18 +312,18 @@ func do_cine(dt:float):
 	else: stop_cine()
 	if fill: fill.global_position=cam.global_position+Vector3(0.5,0.7,0)
 # ---------- review: the recorded flight of the ball, frame by frame, down to the mark on the ground
-var rv:={}; var redo:={}; var rv_line:MeshInstance3D; var rv_spot:MeshInstance3D; var ghost:=Callable()
+var rv_until:=7.6; var rv_stay:=false; var rv:={}; var redo:={}; var rv_line:MeshInstance3D; var rv_spot:MeshInstance3D; var ghost:=Callable()
 func start_rv(e:Dictionary):
-	var P:PackedVector3Array=e.path; rv={"t":0.0,"e":e,"P":P.slice(maxi(0,P.size()-46)),"i":0.0,"f":0,"said":false}
+	var P:PackedVector3Array=e.path; rv={"t":0.0,"e":e,"P":P.slice(maxi(0,P.size()-46)),"i":0.0,"f":0,"said":false,"res":""}; rv_until=13.0 if rv_stay else 7.6; if rv_stay: sim.wait_until=sim.t+15.0
 	rv_line=MeshInstance3D.new(); rv_line.mesh=ImmediateMesh.new(); var m=StandardMaterial3D.new(); m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; m.vertex_color_use_as_albedo=true; m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; m.cull_mode=BaseMaterial3D.CULL_DISABLED; m.no_depth_test=true; rv_line.material_override=m; rv_line.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(rv_line)
 	rv_spot=MeshInstance3D.new(); var c=CylinderMesh.new(); c.top_radius=.108; c.bottom_radius=.108; c.height=.004; c.radial_segments=32; rv_spot.mesh=c; var s=StandardMaterial3D.new(); s.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; s.albedo_color=Style.good() if e["in"] else Style.bad(); s.albedo_color.a=.85; s.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; rv_spot.material_override=s; rv_spot.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(rv_spot); rv_spot.visible=false
 	event.emit({"e":"rv","on":true,"kind":e.kind})
 func end_rv():
 	if rv.is_empty(): return
-	rv={}; rv_line.queue_free(); rv_spot.queue_free(); cam_p=Vector3(0,5,15.0); cam_t=Vector3(0,1.2,-1.4); event.emit({"e":"rv","on":false})
+	rv={}; rv_line.queue_free(); rv_spot.queue_free(); cam_p=fl(Vector3(0,5,15.0)); cam_t=fl(Vector3(0,1.2,-1.4)); event.emit({"e":"rv","on":false})
 	if not redo.is_empty(): var e=redo; redo={}; cheer(e.win,e.p); e=e.duplicate(); e["redo"]=false; e["late"]=true; event.emit(e)
-	sim.wait_until=0.0; sim.ph_t=maxf(sim.t-sim.dead_time+2.2,sim.ph_t-6.0)
-func rv_frame()->String: return "%d / %d"%[int(rv.i)+1,rv.P.size()] if not rv.is_empty() and rv.e.line and rv.t>0.9 and rv.t<5.6 else ""
+	sim.wait_until=0.0; sim.ph_t=maxf(sim.t-sim.dead_time+1.6,sim.ph_t-6.0) if sim.ph==Sim.DEAD else sim.ph_t
+func rv_frame()->String: return "%d / %d"%[int(rv.i)+1,rv.P.size()] if not rv.is_empty() and rv.e.line and rv.t>0.9 else ""
 func do_rv(dt:float):
 	rv.t+=dt; var e=rv.e; var P=rv.P; var L:Vector3=e.pos; var u=clampf((rv.t-0.8)/4.2,0.0,1.0)
 	if e.kind=="line" or e.line and e.kind=="line":
@@ -298,8 +340,21 @@ func do_rv(dt:float):
 		var gap=clampf(absf(float(e.m)),0.0,3.0); var far=L+out*1.2+al*3.4+Vector3.UP*1.5; var near=L+out*(0.10+gap*0.55)+al*(0.62+gap*0.7)+Vector3.UP*(0.95+gap*0.85); var z=smoothstep(0.55,0.95,u); var cp=far.lerp(near,z); cam.look_at_from_position(cp,b.lerp(Vector3(L.x,0.0,L.z)+out*minf(gap*0.5,1.4)*signf(float(e.m)+.001),maxf(z,0.35)),Vector3.UP); cam.fov=lerpf(40.0,34.0,z)
 	else: # net touch or a foot on the line: go close to that player
 		var q=ath[clampi(e.p,0,11)].position; var sz=signf(q.z+.01); var a=0.5+u*1.1; var c=Vector3(q.x,1.9,0) if e.kind=="net" else Vector3(q.x,0.25,sz*Sim.HL); cam.look_at_from_position(c+Vector3(cos(a)*2.6,0.35 if e.kind=="net" else 0.5,sz*sin(a)*2.6),c,Vector3.UP); cam.fov=40.0; rv.i=0.0
+	if rv.t>5.4: rv.res=e.res
 	if rv.t>5.4 and not rv.said: rv.said=true; event.emit({"e":"verdict","res":e.res,"in":e["in"],"kind":e.kind,"m":e.m,"team":e.team,"line":e.line})
-	if rv.t>7.6: end_rv()
+	if rv.t>rv_until: end_rv()
+func rv_again(): # the whole check once more
+	if rv.is_empty() or not rv_stay: return
+	rv.t=0.35; rv.f=0; rv.i=0.0; rv.res=""; rv_spot.visible=false; sim.wait_until=sim.t+15.0
+# ---------- the cup goes up
+var cup_:Node3D; var cup_p:=-1
+func lift_cup(win:int):
+	if cup_ or not rep.is_empty(): return
+	cup_p=star if star>=0 and sim.pl[star].team==win else sim.on[win][0]; cup_=Node3D.new(); add_child(cup_); var g=StandardMaterial3D.new(); g.albedo_color=Color("f2b531"); g.metallic=.85; g.roughness=.24; Prizes.cup(cup_,Vector3.ZERO,.72,g); celebrate[cup_p]="cup"
+func do_cup(): # held high between both hands
+	if cup_==null: return
+	if star!=cup_p and star>=0 and sim.pl[star].team==sim.pl[cup_p].team: celebrate[cup_p]="clap"; ath[cup_p].ik.lw=0.0; ath[cup_p].ik.rw=0.0; cup_p=star; celebrate[star]="cup" # handed to the best player
+	var a=ath[cup_p]; var f=Vector3(sin(a.rotation.y),0,cos(a.rotation.y)); var u=smoothstep(0.0,1.2,sim.t-sim.ph_t-1.9); var sway=sin(sim.t*3.4)*.05; var h=a.position+f*lerpf(.36,.20,u)+Vector3.UP*(lerpf(1.05,1.86,u)+absf(sway))*a.height; var r=Vector3(-f.z,0,f.x); cup_.position=h+r*sway*.6; cup_.rotation=Vector3(0,a.rotation.y,sway*.8); a.ik.lt=h-r*.125+Vector3.UP*.10; a.ik.rt=h+r*.125+Vector3.UP*.10; a.ik.lw=.95; a.ik.rw=.95; cup_.visible=rep.is_empty()
 # ---------- winning side: confetti by day, fireworks after dark
 func party(night_:float):
 	for k in 3:

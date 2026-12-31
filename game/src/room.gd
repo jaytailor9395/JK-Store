@@ -1,7 +1,7 @@
 class_name Room extends Node
 # Friends together: one phone = one player. The host's phone runs the rules; every other phone shows exactly what the host's phone decided.
 signal changed; signal closed(why:String); signal go(spec:Dictionary); signal lost(on:bool); signal bot_(on:bool,i:int)
-const VER:=5
+const VER:=6
 var m; var host:=false; var code:=""; var ln:Link; var M:={}; var opts:={"pts":15,"best":1,"fill":0,"casual":false,"lev":1,"lock":false}; var me_c:="me"; var spec_now:={}; var seats:={}; var sim:Sim; var mv:MatchView; var hud:Hud; var playing:=false; var my_i:=-1; var status:=""; var vc:Voice; var heard:=0.0; var rtt:={}
 var tok:={}; var tk:=""; var ban:=[]; var bots:={}; var rc:={}; var i_bot:=false # rc: trying to come back; bots: friends whose place the computer is keeping warm
 func T(g:String,h:String)->String: return Txt.p(g,h)
@@ -101,7 +101,7 @@ func launch():
 			if c!="": seats[c]=t*6+k
 			teams[t].append(d); k+=1
 	var gp=not S[0].is_empty() and not S[1].is_empty() or opts.fill==1; var wx=int(Cfg.d.wx) if int(Cfg.d.wx)>0 else (m.surat_wx if m.surat_wx>0 else World.auto_weather(m.world.hour,randf()))
-	spec_now={"mode":"room","home":teams[0],"away":teams[1],"n":teams[0].size(),"n2":teams[1].size(),"seed":randi()%100000,"pts":opts.pts,"best":opts.best,"casual":opts.casual,"lev":opts.lev,"rank":false,"wx":wx,"time":int(Cfg.d.time),"wdir":randf()*TAU,"gp":gp,"k1":Style.home_kit().map(func(c): return c.to_html(false)),"k2":Style.away_kit(["c8321a","26324a","ffffff","ffffff"]).map(func(c): return c.to_html(false)),"ai2":S[1].is_empty()}; begin_all()
+	spec_now={"mode":"room","home":teams[0],"away":teams[1],"n":teams[0].size(),"n2":teams[1].size(),"seed":randi()%100000,"pts":opts.pts,"best":opts.best,"casual":opts.casual,"lev":opts.lev,"rank":false,"wx":wx,"rf":m.rain_force(),"hr":m.hour(),"time":int(Cfg.d.time),"wdir":randf()*TAU,"gp":gp,"k1":Style.home_kit().map(func(c): return c.to_html(false)),"k2":Style.away_kit(["c8321a","26324a","ffffff","ffffff"]).map(func(c): return c.to_html(false)),"ai2":S[1].is_empty()}; begin_all()
 func begin_all():
 	for c in ln.C: ln.send(c,{"t":"go","s":spec_now,"you":seats.get(c,-1),"M":M})
 	bots.clear(); my_i=seats.get("me",-1); playing=true; go.emit(spec_now)
@@ -119,7 +119,7 @@ func view(v:MatchView,h:Hud):
 	else:
 		remember(); v.ghost=ghost; h.down=press; h.up=lift; h.down2=ask.bind("p2")
 # ---------- host: rules -> friends
-var out:=[]; var sent_sig:=""; var snap_t:=0.0; const EV:=["hit","floor","net","dive","jump","wall","whistle","judge","point","foul","review","break","resume","sub","time","setup","toss","miss","nochance","leave","rotate","servetype"]
+var out:=[]; var sent_sig:=""; var snap_t:=0.0; const EV:=["slip","hit","floor","net","dive","jump","wall","whistle","judge","point","foul","review","break","resume","sub","time","setup","toss","miss","nochance","leave","rotate","servetype"]
 const ACTS:=["","bump","set","spike","block","serve","toss","dive","pancake","sprawl","tip","dig"]
 func on_sim(e:Dictionary):
 	if host and e.e in EV:
@@ -127,10 +127,13 @@ func on_sim(e:Dictionary):
 		out.append(x)
 func sig()->String: var p=sim.plan; return "%d|%d|%d|%s|%.3f|%s|%s|%s"%[sim.ph,sim.server,p.get("p",-1),p.get("type",""),p.get("tc",0.0),p.has("started"),sim.attack.get("done",false),sim.held]
 func full()->Dictionary:
-	var L=sim.last_call; var d={"sc":sim.score,"se":sim.sets,"sn":sim.set_no,"ss":sim.set_scores,"sv":sim.serving,"sr":sim.server,"ph":sim.ph,"pt":sim.ph_t,"he":sim.held,"tc":sim.touches,"po":sim.poss,"lt":sim.last_team,"lp":sim.last_p,"lk":sim.last_kind,"pl":sim.plan,"at":sim.attack,"bl":sim.blockers,"ro":sim.rot,"la":sim.land,"ld":sim.land_t,"ti":sim.toss_info,"rl":sim.rally_len,"lo":sim.longest,"br":sim.brk,"so":sim.set_over,"to":sim.touts,"rv":sim.reviews,"j":sim.seats[sim.server].jump if sim.seats.has(sim.server) else false}
+	var L=sim.last_call; var d={"sc":sim.score,"se":sim.sets,"sn":sim.set_no,"ss":sim.set_scores,"sv":sim.serving,"sr":sim.server,"ph":sim.ph,"pt":sim.ph_t,"he":sim.held,"tc":sim.touches,"po":sim.poss,"lt":sim.last_team,"lp":sim.last_p,"lk":sim.last_kind,"pl":sim.plan,"at":sim.attack,"bl":sim.blockers,"ro":sim.rot,"la":sim.land,"ld":sim.land_t,"ti":sim.toss_info,"rl":sim.rally_len,"lo":sim.longest,"br":sim.brk,"so":sim.set_over,"to":sim.touts,"rv":sim.reviews,"en":sim.ends,"li":sim.lib_at,"sk":sim.streak,"we":sim.wet,"j":sim.seats[sim.server].jump if sim.seats.has(sim.server) else false}
 	d["lc"]={"type":L.get("type",""),"win":L.get("win",0),"undo":1,"m":L.get("m",0.0)} if L.has("undo") else {}
 	if L.has("used"): d.lc["used"]=1
 	if sim.ph in [Sim.DEAD,Sim.OVER]: d["st"]=sim.pl.map(func(p): return p.stats)
+	return d
+func late_()->Dictionary: # for somebody who comes in the middle: the scorer's book as well
+	var d=full(); if m.book: d["bk"]=m.book.ro()
 	return d
 func after_step():
 	if not playing or not sim: return
@@ -253,12 +256,12 @@ func host_dict(c:String,d:Dictionary):
 					if ln.C.has(o): ln.kick(o)
 					if not M.has(o): break
 					var i=int(M[o].get("seat",-1)); d["tm"]=M[o].tm; d["p"]=M[o].p; M.erase(o); M[c]=d; tok[c]=key; tok.erase(o); d["at"]=Time.get_ticks_msec()
-					if playing and sim and i>=0: seats[c]=i; var u=Inp.new(); u.lag=.05; sim.seats[i]=u; tell_bot(i,false,label(d)); ln.send(c,{"t":"go","s":spec_now,"you":i,"M":M}); ln.send(c,["e",sim.t,[],full()])
+					if playing and sim and i>=0: seats[c]=i; var u=Inp.new(); u.lag=.05; sim.seats[i]=u; tell_bot(i,false,label(d)); ln.send(c,{"t":"go","s":spec_now,"you":i,"M":M}); ln.send(c,["e",sim.t,[],late_()])
 					push_lobby(); return
 			if opts.get("lock",false): ln.send(c,{"t":"bye","w":T("હોસ્ટે રૂમ ને તાળું માર્યું છે","होस्ट ने रूम को ताला लगाया है")}); return
 			if M.size()>=16: ln.send(c,{"t":"bye","w":T("રૂમ ભરાઈ ગયો છે","रूम भर गया है")}); return
 			tok[c]=Safe.rnd(12).hex_encode(); d["at"]=Time.get_ticks_msec(); d["p"]=some_free(clampi(int(d.p),0,13),c); d["tm"]=(0 if count(0)<=count(1) else 1) if count(0)+count(1)<12 else -1; d["n"]=str(d.n).substr(0,12); M[c]=d
-			if playing: d["tm"]=-1; ln.send(c,{"t":"go","s":spec_now,"you":-1,"M":M}); ln.send(c,["e",sim.t,[],full()]) # late: he can watch
+			if playing: d["tm"]=-1; ln.send(c,{"t":"go","s":spec_now,"you":-1,"M":M}); ln.send(c,["e",sim.t,[],late_()]) # late: he can watch
 			push_lobby(); m.sfx.one(m.sfx.ui,"good",-8)
 		"pick":
 			d=clean(d); if M.has(c) and free_p(int(d.p),c): M[c].p=int(d.p); M[c].d=d.d
@@ -360,6 +363,12 @@ func apply(d:Dictionary):
 	var k="%d|%.2f|%s|%d"%[s.plan.get("p",-1),s.plan.get("tc",0.0),str(s.attack.get("tc",0.0)),s.touches]
 	if k!=last_plan: last_plan=k; s.me.clear()
 	if d.has("st"): for i in 12: s.pl[i].stats=d.st[i]
+	s.ends=int(d.get("en",0)); s.streak=d.get("sk",[0,0]); s.wet=float(d.get("we",0.0)); var li=d.get("li",[-1,-1])
+	for tm in 2: # the liberos where the host has them
+		if int(li[tm])==s.lib_at[tm]: continue
+		if s.lib_at[tm]>=0: s.lib_put(tm,-1)
+		if int(li[tm])>=0: s.lib_put(tm,int(li[tm]))
+	if d.has("bk") and m.book: m.book.take(d.bk)
 # ---------- voices
 func mic(on:bool):
 	vc.talk(on)

@@ -59,9 +59,24 @@ func good():
 	if int(st.get("tries",0))>0: st.tries=0; keep()
 func say(t:String): log_=t; print("JKPATCH ",t)
 func tr2(g:String,h:String)->String: return h if str(read("user://jkvb.json").get("lang","gu"))=="hi" else g
+var want:=[] # pictures and meshes of the front page: read in the background, so the opening picture never stands still
 func start():
-	main=load("res://src/main.tscn").instantiate(); get_tree().root.add_child(main); get_tree().current_scene=main; later.visible=false; spl.info=""
+	get_tree().root.disable_3d=true; var S="res://src/main.tscn"; ResourceLoader.load_threaded_request(S,"",true); var L=FileAccess.get_file_as_string("res://res/pre.txt").split("\n",false); var i=0; var t0=Time.get_ticks_msec()
+	while true: # the scripts on one side thread, the pictures on others, a few at a time
+		var on=0
+		for q in want: if ResourceLoader.load_threaded_get_status(q)==ResourceLoader.THREAD_LOAD_IN_PROGRESS: on+=1
+		while i<L.size() and on<6:
+			if ResourceLoader.exists(L[i]) and ResourceLoader.load_threaded_request(L[i])==OK: want.append(L[i]); on+=1
+			i+=1
+		var pr=[]; var s=ResourceLoader.load_threaded_get_status(S,pr); spl.goal=maxf(spl.goal,.12+.38*float(i-on)/maxf(1.0,L.size()))
+		if s!=ResourceLoader.THREAD_LOAD_IN_PROGRESS and i>=L.size() and on==0 or Time.get_ticks_msec()-t0>30000: break
+		await get_tree().process_frame
+	var kept=[]
+	for q in want: kept.append(ResourceLoader.load_threaded_get(q))
+	Engine.set_meta("pre",kept); var ps=ResourceLoader.load_threaded_get(S); if ps==null: ps=load(S)
+	await get_tree().process_frame
+	main=ps.instantiate(); get_tree().root.add_child(main); get_tree().current_scene=main; later.visible=false; spl.info=""
 func splash():
 	# one picture from the first moment to the front page: see spl.gd
-	ui=CanvasLayer.new(); ui.layer=20; get_tree().root.add_child.call_deferred(ui); spl=load("res://src/spl.gd").new(); ui.add_child(spl); Engine.set_meta("spl",spl); var L=str(read("user://jkvb.json").get("lang","gu")); spl.ln=[tr2("ગોવિંદ પાર્ક","गोविंद पार्क") if L!="en" else "Govind Park",tr2("વોલીબોલ","वॉलीबॉल") if L!="en" else "Volleyball"]; spl.foot=tr2("નિયમો  •  પ્રાઇવસી","नियम  •  प्राइवेसी") if L!="en" else "Rules  •  Privacy"; spl.goal=.35
+	ui=CanvasLayer.new(); ui.layer=20; get_tree().root.add_child.call_deferred(ui); spl=load("res://src/spl.gd").new(); ui.add_child(spl); Engine.set_meta("spl",spl); var L=str(read("user://jkvb.json").get("lang","gu")); spl.ln=[tr2("ગોવિંદ પાર્ક","गोविंद पार्क") if L!="en" else "Govind Park",tr2("વોલીબોલ","वॉलीबॉल") if L!="en" else "Volleyball"]; spl.foot=tr2("નિયમો  •  પ્રાઇવસી","नियम  •  प्राइवेसी") if L!="en" else "Rules  •  Privacy"; spl.goal=.12
 	later=Button.new(); later.text=tr2("પછી","बाद में") if L!="en" else "Later"; later.visible=false; later.add_theme_font_size_override("font_size",22); later.custom_minimum_size=Vector2(160,46); later.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT); later.position-=Vector2(190,66); later.pressed.connect(func(): gone=true); ui.add_child(later)

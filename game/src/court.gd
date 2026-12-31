@@ -23,12 +23,21 @@ func build():
 	ar[Mesh.ARRAY_TEX_UV]=uv; (n.mesh as ArrayMesh).add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
 	var tape=mat(Color(.96,.95,.9),.75); tapem=tape; box(Vector3(9.9,.075,.022),Vector3(0,2.395,0),tape); box(Vector3(9.9,.05,.016),Vector3(0,1.46,0),tape)
 	for s in [-1,1]: box(Vector3(.55,.015,.015),Vector3(s*5.2,2.40,0),steel); box(Vector3(.55,.015,.015),Vector3(s*5.2,1.46,0),steel)
+	merge()
 	# ball
-	ballp=Node3D.new(); add_child(ballp); ball=MeshInstance3D.new(); var sm=SphereMesh.new(); sm.radius=.108; sm.height=.216; sm.radial_segments=32; sm.rings=16; ball.mesh=sm; bm=ShaderMaterial.new(); bm.shader=load("res://shaders/ball.gdshader"); bm.set_shader_parameter("tex",load("res://tex/ball.png")); bm.set_shader_parameter("nrm",load("res://tex/ball_n.png")); ball.material_override=bm; ballp.add_child(ball)
+	ballp=Node3D.new(); add_child(ballp); ball=MeshInstance3D.new(); var sm=SphereMesh.new(); sm.radius=.108; sm.height=.216; sm.radial_segments=28; sm.rings=14; ball.mesh=sm; bm=ShaderMaterial.new(); bm.shader=load("res://shaders/ball.gdshader"); bm.set_shader_parameter("tex",load("res://tex/ball.png")); bm.set_shader_parameter("nrm",load("res://tex/ball_n.png")); ball.material_override=bm; ballp.add_child(ball)
 	# landing ring
 	mark=MeshInstance3D.new(); var q=PlaneMesh.new(); q.size=Vector2(2.4,2.4); mark.mesh=q; mark_mat=ShaderMaterial.new(); mark_mat.shader=load("res://shaders/ring.gdshader"); mark.material_override=mark_mat; mark.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; mark.visible=false; add_child(mark)
 	aim=mark.duplicate(); aim.material_override=mark_mat.duplicate(); add_child(aim)
 	trail=MeshInstance3D.new(); trail.mesh=ImmediateMesh.new(); trail.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var tm=StandardMaterial3D.new(); tm.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; tm.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; tm.vertex_color_use_as_albedo=true; tm.cull_mode=BaseMaterial3D.CULL_DISABLED; tm.blend_mode=BaseMaterial3D.BLEND_MODE_ADD; trail.material_override=tm; add_child(trail)
+func merge(): # the net frame is fifty small parts: one draw for each colour instead of one for each part
+	var S={}
+	for c in netg.get_children():
+		if not c is MeshInstance3D or c.material_override is ShaderMaterial: continue
+		var m:StandardMaterial3D=c.material_override; var id=m.get_instance_id() if m in [padm,tapem,steelm] else m.albedo_color.to_html()
+		if not S.has(id): var st=SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); S[id]=[st,m]
+		S[id][0].append_from(c.mesh,0,c.transform); c.free()
+	for id in S: var i=MeshInstance3D.new(); i.mesh=S[id][0].commit(); i.material_override=S[id][1]; netg.add_child(i)
 func size_to(net:float,hw:float): # lower net or narrower court: the whole net frame follows
 	netg.scale=Vector3(1.0 if hw>4.4 else (hw+.95)/5.45,net/2.43,1.0)
 func hit_net(p:Vector3,v:float): shake=clampf(v/14.0,0.25,1.0); net_mat.set_shader_parameter("at",Vector2(p.x,p.y-1.93))

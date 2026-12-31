@@ -172,7 +172,7 @@ func film(L:Array,tall:bool,back:Callable): # plays the rallies step by step and
 		mv.play_clip(c); mv.rep_hold=true
 		if tall: mv.rep_mode="orbit" if c.why in ["kill","ace","block"] and ci%2==0 else "hero"; mv.start_angle()
 		mv.rep_i=maxf(mv.rep_i,float(mv.rep_hi-52)) if mv.rep_mode!="orbit" else mv.rep_i
-		if m.hud.wall: m.hud.wall.edge=640.0; Cfg.d.wall=Cfg.d.wall and not tall; m.hud.wall.open("" if tall else "replay")
+		if m.hud.wall: m.hud.wall.edge=640.0; m.hud.wall.film=true; Cfg.d.wall=Cfg.d.wall and not tall; m.hud.wall.open("" if tall else "replay")
 		var q=0
 		while mv.rep.size()>0 and q<170 and okk and not (mv.rep_i>mv.rep_land+34):
 			for u in 2:
@@ -182,7 +182,7 @@ func film(L:Array,tall:bool,back:Callable): # plays the rallies step by step and
 			if q==46 and film_pic==null: film_pic=ImageTexture.create_from_image(im)
 		mv.rep_hold=false; mv.done_clip=Callable(); mv.stop_replay()
 	vp.scaling_3d_scale=k3; Cfg.d.wall=wl
-	if m.hud and m.hud.wall: m.hud.wall.edge=0.0; m.hud.wall.open("")
+	if m.hud and m.hud.wall: m.hud.wall.edge=0.0; m.hud.wall.film=false; m.hud.wall.open("")
 	var ok2=Phone.film_end() and okk
 	if ok2 and n>20: done_card(path,"video/mp4","JK_Volleyball_%s.mp4"%stamp(),back)
 	else: m.pg.note(T("આ ફોન માં વિડિયો ન બન્યો","इस फ़ोन में वीडियो नहीं बना")); back.call()
