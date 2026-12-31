@@ -21,7 +21,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 54,
+   "downloads": 55,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -116,7 +116,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.10/JK-Car-Game.apk",
    "updated": "2026-12-26T15:52:17Z",
    "whatsNew": "All new sound.\r\n\r\n- Horns, trains, rain, thunder, animals, footsteps and many engines now come from real recordings\r\n- Each kind of vehicle has its own engine sound\r\n- Four new songs: Drive, Garba, Night and Tapi. Choose one in Settings, or keep All\r\n- Birds by day, crickets at night, cows and dogs near you\r\n- Rain on the roof when you are inside a vehicle\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are.",
-   "downloads": 149,
+   "downloads": 150,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -542,7 +542,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.6/JK-Ludo.apk",
    "updated": "2026-12-30T16:03:23Z",
    "whatsNew": "New in JK Ludo 1.0.6\r\n\r\n- Trophy 1, 2, 3 for whoever finishes, shown during the game, and who is ahead right now\r\n- Whom you captured, counted by colour, and dice rolls for every player\r\n- New capture effects: the token slides all the way back, the whole table shakes\r\n- New home effect, new big board, moving tokens and dice on the home screen\r\n- Best moments replay in 3D after the game, can be skipped\r\n- Full match details and who captured whom\r\n- My profile and 60 pictures in 5 groups\r\n- 72 emojis with names and sounds, reactions on messages\r\n- Private message, emoji and voice message to one player or to all\r\n- New custom rule: Six at the start\r\n\r\nVoice messages ask for the microphone only when you hold the button. Saved games stay.",
-   "downloads": 89,
+   "downloads": 90,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -1009,6 +1009,15 @@
  "festivals": [],
  "broadcast": [],
  "stories": [],
- "soon": [],
+ "soon": [
+  {
+   "id": "volleyball",
+   "name": "JK Volleyball",
+   "text": "Govind Park, Utran ke maidan me 6 vs 6 volleyball. Dosto ke saath room, clan aur replay.",
+   "date": "",
+   "image": "store/img/volleyball-soon.jpg?v=204d6e7b",
+   "app": "com.jk.volleyball"
+  }
+ ],
  "vote": {}
 }
