@@ -807,7 +807,7 @@ func st_dead():
 		for tm in 2:
 			if tm==human or people(tm): continue
 			if last_call.get("win",tm)!=tm and reviews[tm]>0:
-				if last_call.type=="line" and last_call.in!=last_call.called and last_call.alt[0]==tm and rng.randf()<0.75: review(tm,"line"); return
+				if last_call.get("type","")=="line" and last_call.in!=last_call.called and last_call.alt[0]==tm and rng.randf()<0.75: review(tm,"line"); return
 				if missed.any(func(f): return f.team!=tm) and rng.randf()<0.5: review(tm,missed[0].type); return
 			if touts[tm]>0 and not set_over and (streak[1-tm]>=4 or streak[1-tm]>=3 and score[1-tm]>=set_target()-3) and rng.randf()<0.7: timeout(tm); return
 	if t-ph_t>dead_time:

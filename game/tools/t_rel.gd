@@ -175,7 +175,9 @@ func scene(n:String):
 		"share":
 			cap.a=""
 		"end":
-			if on(0): m.scr.visible=false; Fest.look=""; m.world.apply_time(17.3); var s=load("res://src/spl.gd").new(); var c=CanvasLayer.new(); c.layer=30; m.add_child(c); c.add_child(s); s.ln=["JK Volleyball","JK Store પર"]; s.k=1.0; s.goal=1.0; s.info="ગુજરાતી  •  हिन्दी  •  English"; cap.a=""
+			if on(0) and m.scr: m.scr.visible=false
+			if on(0) and m.hud and is_instance_valid(m.hud): m.hud.visible=false
+			if on(0): Fest.look=""; m.world.apply_time(17.3); var s=load("res://src/spl.gd").new(); var c=CanvasLayer.new(); c.layer=30; m.add_child(c); c.add_child(s); s.ln=["JK Volleyball","JK Store પર"]; s.k=1.0; s.goal=1.0; s.info="ગુજરાતી  •  हिन्दी  •  English"; cap.a=""
 			cc(Vector3(0,3,9),Vector3(0,2,0),50.0)
 func run():
 	m.fps_t=0.0; m.fps_n=0; root.scaling_3d_scale=1.0
