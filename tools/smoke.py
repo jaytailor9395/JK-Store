@@ -9,7 +9,7 @@ def first(tag):
     shot(f"{tag}-splash")
     tap_text("Continue") or bad.append(tag + ": Continue nahi mila")
     time.sleep(4)
-    tap_text("Allow")
+    allow()
     time.sleep(1)
     popup()
     x = xml()
