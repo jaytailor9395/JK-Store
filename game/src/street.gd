@@ -86,9 +86,12 @@ func merge(par:Node3D,sh:bool): # one draw per colour instead of one per part
 func look(n:float,w:float):
 	road.set_shader_parameter("wet",w); head.emission_energy_multiplier=2.2*n; lamp.emission_energy_multiplier=3.0*n
 	for m in vm: m.set_shader_parameter("night",n); m.set_shader_parameter("wet",w)
+	if lit.is_empty() and n>.05: # the lamp by the gate, the one down the road, the tube light over the bikes
+		for q in [[Vector3(-7.4,5.6,20.4),13.0,3.0,Color(1,.80,.52)],[Vector3(13.5,5.6,23.2),14.0,3.2,Color(1,.80,.52)],[Vector3(8.8,2.55,18.6),6.5,1.5,Color(.86,.94,1)]]: var l=OmniLight3D.new(); l.position=q[0]; l.omni_range=q[1]; l.light_color=q[3]; l.set_meta("e",q[2]); l.shadow_enabled=false; l.omni_attenuation=1.2; add_child(l); lit.append(l)
+	for l in lit: l.visible=n>.05; l.light_energy=float(l.get_meta("e"))*n
 func start(): # the rickshaw goes by just before we turn into the gate
 	for i in movers.size(): movers[i][0].position.x=[-9.5,62.0,-62.0,95.0][i]
-var snd:Sfx; var eng:=[]
+var lit:=[]; var snd:Sfx; var eng:=[]
 func hear(s:Sfx): # every vehicle on the road carries its own engine, and now and then its horn
 	snd=s
 	for i in movers.size(): var p=AudioStreamPlayer3D.new(); p.stream=s.s[["v_rick","v_bike","v_bike","v_car"][i]]; p.unit_size=5.0; p.max_distance=60.0; p.volume_db=-6.0; p.attenuation_filter_cutoff_hz=4200.0; p.pitch_scale=[1.0,1.12,.86,1.0][i]; movers[i][0].add_child(p); p.position.y=.6; eng.append(p)

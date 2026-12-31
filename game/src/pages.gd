@@ -12,8 +12,12 @@ func row(v:Control,t:String,c:Control,w:=190):
 	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",16); var l=UI.lab(t,23,Color(1,1,1,.78)); l.custom_minimum_size=Vector2(w,42); l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; h.add_child(l); c.size_flags_horizontal=Control.SIZE_EXPAND_FILL; h.add_child(c); v.add_child(h)
 func opt(v:Control,t:String,k:String,L:Array,cb:=Callable(),w:=190,sz:=21): # a setting kept as a number
 	row(v,t,UI.chips(L,int(Cfg.d[k]),func(i): Cfg.d[k]=i; m.sfx.click(); if cb.is_valid(): cb.call(i),sz),w)
+func fit_text(l:Label,z:int): # long lines get smaller letters instead of being cut
+	var f=l.get_theme_font("font")
+	while z>14 and f.get_string_size(l.text,0,-1,z).x>l.size.x-2.0: z-=1
+	if l.get_theme_font_size("font_size")!=z: l.add_theme_font_size_override("font_size",z)
 func onoff(v:Control,t:String,k:String,cb:=Callable(),w:=190): # one line, the ball switch at its end
-	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",12); h.size_flags_horizontal=Control.SIZE_EXPAND_FILL; var l=UI.lab(t,23,Color(1,1,1,.86)); l.size_flags_horizontal=Control.SIZE_EXPAND_FILL; l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; l.custom_minimum_size=Vector2(0,46); l.clip_text=true; h.add_child(l); var g=UI.Tog.new(); g.on=bool(Cfg.d.get(k,true)); h.add_child(g); v.add_child(h)
+	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",12); h.size_flags_horizontal=Control.SIZE_EXPAND_FILL; var l=UI.lab(t,23,Color(1,1,1,.86)); l.size_flags_horizontal=Control.SIZE_EXPAND_FILL; l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; l.custom_minimum_size=Vector2(0,46); l.clip_text=true; h.add_child(l); var g=UI.Tog.new(); g.on=bool(Cfg.d.get(k,true)); h.add_child(g); v.add_child(h); l.resized.connect(fit_text.bind(l,23))
 	g.pressed.connect(func(): g.on=not g.on; Cfg.d[k]=g.on; m.sfx.tick(); if cb.is_valid(): cb.call(g.on))
 func scroll(v:Control)->VBoxContainer:
 	var s=ScrollContainer.new(); s.size_flags_vertical=Control.SIZE_EXPAND_FILL; s.size_flags_horizontal=Control.SIZE_EXPAND_FILL; s.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED; v.add_child(s); var b=VBoxContainer.new(); b.size_flags_horizontal=Control.SIZE_EXPAND_FILL; b.add_theme_constant_override("separation",10); s.add_child(b); return b

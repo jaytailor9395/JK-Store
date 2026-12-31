@@ -1,7 +1,7 @@
 extends "res://tools/apptest.gd"
 # Records trailer and reels from the real game. args: w|t (wide or tall) then scene names. PREV=1: only a few still pictures of each scene.
 var A; var tall:=false; var L:=[]; var i:=-1; var f:=0; var f0:=0; var cam:Camera3D; var cap:Cap; var prev:=false; var phase:=0; var ph0:=0; var D; var S; var look:=Vector3.ZERO
-const LEN={"open":150,"home":165,"rally":195,"voices":225,"scold":180,"medical":165,"review":135,"crew":108,"sponsor":120,"fest":150,"share":105,"end":105}
+const LEN={"gate":165,"feel":165,"water":185,"views":180,"break":120,"net":105,"film":105,"open":150,"home":165,"rally":195,"voices":225,"scold":180,"medical":165,"review":135,"crew":108,"sponsor":120,"fest":150,"share":105,"end":105}
 class Cap extends Control: # a slanted plate with big words, and a line under it
 	var a:=""; var b:=""; var t:=0.0; var top:=false; var out_:=99.0; var mid:=false; var who:=""
 	func set_(x:String,y:="",tp:=false,md:=false,w:=""): a=x; b=y; t=0.0; top=tp; out_=99.0; mid=md; who=w
@@ -34,18 +34,22 @@ func begin(n:String): # get ready without drawing; true when the scene can start
 func ready(n:String)->bool:
 	if phase==0:
 		phase=1; ph0=fr; Fest.look=""
-		if n in ["rally","scold","medical","review","voices"]:
+		if n in ["rally","scold","medical","review","voices","feel","water","views","break","net","film"]:
 			if m.mv==null or m.state!="match": match_({"wx":1,"time":3 if n!="rally" else 3})
 			else: S=m.sim; D=m.mv.drama
 			if m.hud:
 				m.hud.visible=true
 				if m.hud.wall: m.hud.wall.visible=true
-		elif n in ["home","crew","sponsor","fest"]:
+		elif n in ["home","crew","sponsor","fest","gate"]:
 			if m.mv: m.leave()
 			m.world.apply_time({"fest":17.0}.get(n,17.3)); m.world.set_weather(1); m.home(); m.hub.opening=false; m.hub.u=0.0; m.hub.goal=0; m.hub.fill(); m.fly=-1.0; m.show_n.visible=n=="home"; m.hub_n.visible=n=="home"
 		return false
 	if fr-ph0<20: return false
 	match n:
+		"feel","views","film": return S.ph==Sim.RALLY and S.rally_len>=2 or fr-ph0>3000
+		"water","break","net":
+			if S.ph==Sim.DEAD and S.t-S.ph_t>.4 and not D.on: m.mv.want_rep=false; m.mv.stop_replay(); return true
+			return fr-ph0>6000
 		"rally": return S.ph==Sim.RALLY and S.rally_len>=2 and S.last_team==1 or fr-ph0>3000
 		"scold","medical": 
 			if S.ph==Sim.DEAD and S.t-S.ph_t>.5 and not D.on and S.sets[0]+S.sets[1]==0 and S.score[0]<14: m.mv.want_rep=false; m.mv.stop_replay(); return true
@@ -56,6 +60,10 @@ func ready(n:String)->bool:
 		"voices": return S.ph in [Sim.DEAD,Sim.SETUP]
 	return true
 func on(n:int)->bool: return f==n
+func back_()->int: # the player furthest from the net, so that nothing stands before his face
+	var o=S.on[0][0]
+	for q in S.on[0]: if absf(S.pl[q].pos.y)>absf(S.pl[o].pos.y): o=q
+	return o
 func play(k:String,st:String):
 	var a=Say.get_(st+"/"+k)
 	if a: m.sfx.play_(m.sfx.talk,a,1.0,1.0)
@@ -96,6 +104,46 @@ func scene(n:String):
 				var a=m.mv.ath[S.on[0][5]]
 				if on(168): m.mv.emote(S.on[0][5],"flex")
 				var fw=Vector3(sin(a.rotation.y),0,cos(a.rotation.y)); cc(a.position+fw*2.6+Vector3(.5,1.5,0),a.position+Vector3(0,1.3,0),36.0)
+		"gate": # from the road, past the bikes, in through the gate
+			m.scr.visible=false
+			if on(0): m.street.start(); cap.set_("ગોવિંદ પાર્ક નો અસલી ગેટ","પાર્કિંગ, કાર, રિક્ષા, બાઇક",true)
+			if on(62): m.sfx.at("gate",Vector3(0,1.5,17.4),4.0)
+			for q in 2: m.gate[q].rotation.y=(1.0 if q==0 else -1.0)*smoothstep(60.0,108.0,f)*1.75
+			var K=[[0,Vector3(12.4,1.55,21.6),Vector3(4.6,1.05,18.3)],[52,Vector3(4.6,1.75,24.0),Vector3(-1.0,2.1,17.2)],[100,Vector3(0,1.8,21.2),Vector3(0,1.9,14)],[165,Vector3(-1.2,2.2,13.8),Vector3(0,1.6,4)]]
+			for q in 3:
+				if f>=K[q][0] and f<=K[q+1][0]: var u=smoothstep(K[q][0],K[q+1][0],f); cc(K[q][1].lerp(K[q+1][1],u),K[q][2].lerp(K[q+1][2],u),52.0)
+		"feel":
+			hide()
+			if on(0): cap.set_("ધૂળ, પગલાં, પરસેવો","મેદાન અસલી જેવું",true); D=m.mv.drama; m.set_meta("who",S.on[0][4])
+			if f<96:
+				var b=m.mv.court.ballp.position; var w=S.on[0][0]; var bd=99.0
+				for q in S.on[0]: var d2=Vector2(m.mv.ath[q].position.x-b.x,m.mv.ath[q].position.z-b.z).length(); if d2<bd: bd=d2; w=q
+				var g=m.mv.ath[w].position; look=g+Vector3(0,.55,0) if on(0) else look.lerp(g+Vector3(0,.55,0),.09); cc(look+Vector3(2.7*(1.0 if look.x>0.0 else -1.0),.02,3.1),look,36.0)
+			else:
+				if on(96): m.set_meta("who",back_()); if S.ph==Sim.RALLY: S.end_rally(0,"kill",int(m.get_meta("who")))
+				m.mv.want_rep=false
+				var w=int(m.get_meta("who")); var a=m.mv.ath[w]
+				if on(96): S.pl[w].sta=.12; S.pl[w].hand=.9; m.mv.emo[w]={"c":"handpain","t":4.0}; S.wait_until=S.t+6.0; cap.set_("સ્મેશ પછી હાથ દુખે","થાકે એટલે હાંફે",true); m.sfx.say.player("p_hand",a.position,w,4.0)
+				var fw=Vector3(sin(a.rotation.y+.45),0,cos(a.rotation.y+.45)); cc(a.position+fw*1.9+Vector3(0,1.45,0),a.position+Vector3(0,1.28,0),34.0)
+		"water":
+			hide()
+			if on(0): D=m.mv.drama; D.used.erase("water_at"); D.water(back_()); m.mv.cam.make_current(); cap.set_("વચ્ચે પાણી ની બોટલ","ગ્લુકોઝ અને નાસ્તો પણ")
+			if tall: m.mv.cam.fov=54.0
+		"views":
+			if on(0): m.mv.cam.make_current(); m.mv.set_view(1); m.hud.vname_t=2.0; cap.set_("કેમેરા તમારા હાથ માં","ફોટોગ્રાફર ની નજર થી",tall)
+			if on(62): m.mv.set_view(3); m.hud.vname_t=2.0; cap.set_("હાથ માં કેમેરા","",tall)
+			if on(122): m.mv.set_view(4); m.hud.vname_t=2.0; cap.set_("ઉપર થી આખું મેદાન","",tall)
+			if on(178): m.mv.set_view(0)
+		"break":
+			if on(0): m.mv.set_view(0); m.mv.cam.make_current(); S.timeout(0)
+			if on(44): cap.set_("દરેક સ્ક્રીન પર સ્પોન્સર","પાણી, ગ્લુકોઝ કે કેળું: તમે પસંદ કરો",true)
+			if on(118): S.brk.end=S.t
+		"net":
+			if on(0): m.mv.cam.make_current(); var r=Room.new(); r.m=m; r.playing=true; r.my_i=2; r.rc={"n":1}; m.room=r; m.net_lost(true); cap.set_("નેટ જાય? ફરી જોડાઓ","રૂમ ની વાત E2EE થી સુરક્ષિત",true)
+			if on(103): m.net_lost(false); var r=m.room; m.room=null; r.free()
+		"film":
+			if on(0): m.mv.set_view(0); m.mv.cam.make_current(); var w=m.media.mark(); w.name="wm"; w.position=Vector2(16,12); w.scale=Vector2(1.3,1.3); m.hud.add_child(w); cap.set_("આખી મેચ નો વિડિયો","HD થી 4K, JK Store ના નામ સાથે",false)
+			if on(103) and m.hud.has_node("wm"): m.hud.get_node("wm").queue_free()
 		"scold":
 			if on(0): var b=S.on[0][4]; D.scold(D.mate(b),b,true); cap.set_("ગુસ્સો, ટપલી, પછી ભાઈબંધી","મસ્તી વાળી ટીમ",tall); m.mv.cam.make_current()
 			if tall: m.mv.cam.fov=52.0

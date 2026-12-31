@@ -45,6 +45,8 @@ func lob(p:int,back:=false):
 func start_fly(from:Vector3,p:int,i:int,back:bool): var n=Prop.item(self,"water"); fly={"n":n,"a":from,"t":0.0,"p":p,"i":i,"back":back}
 func face_to(i:int,p:Vector3): var d=p-H[i].a.position; H[i].face=atan2(d.x,d.z)
 func _process(dt:float):
+	if mv and is_instance_valid(mv) and mv.cam and mv.cam.current: # nobody stands with his back in front of the lens
+		for h in H: h.a.visible=mv.cam.global_position.distance_to(h.a.global_position+Vector3(0,1.2,0))>2.6
 	if mv==null or not is_instance_valid(mv) or mv.sim==null or mv.paused: return
 	var s=mv.sim; var show=mv.rep.is_empty() and mv.rv.is_empty()
 	if s.ph==Sim.BREAK:

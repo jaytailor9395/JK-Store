@@ -69,7 +69,10 @@ func _process(dt:float):
 	if kind=="medical": # from in front of him: his face, the doctor at his side, the team behind
 		var P=mv.ath[who[0]].position; var yw=sim().pl[who[0]].yaw; var an=yw+lerpf(.62,1.02,t/len_); cam_t=Vector3(P.x,.66,P.z)+Vector3(sin(yw),0,cos(yw))*.45; cam_p=cam_t+Vector3(sin(an),0,cos(an))*3.5+Vector3(0,.95,0); return
 	if kind=="water": # his face, with the helper on the line behind him
-		var P=mv.ath[who[0]].position; var yw=sim().pl[who[0]].yaw; var sx=signf(sin(yw+.8)-sin(yw-.8)); var an=yw-.62*(sx if sx!=0.0 else 1.0)+t*.03; cam_t=Vector3(P.x,1.22,P.z)+Vector3(.35,0,0); cam_p=Vector3(P.x,1.55,P.z)+Vector3(sin(an),0,cos(an))*3.3; cam_p.x=clampf(cam_p.x,-7.6,7.6); return
+		var P=mv.ath[who[0]].position; var yw=sim().pl[who[0]].yaw; var sx=signf(sin(yw+.8)-sin(yw-.8)); var an=yw-.62*(sx if sx!=0.0 else 1.0)+t*.03; cam_t=Vector3(P.x,1.22,P.z)+Vector3(.35,0,0); cam_p=Vector3(P.x,1.55,P.z)+Vector3(sin(an),0,cos(an))*3.3; cam_p.x=clampf(cam_p.x,-7.6,7.6)
+		var sz=1.0 if P.z>=0.0 else -1.0
+		if cam_p.z*sz<.75: cam_p.z=.75*sz; cam_p.x=P.x+(2.9 if P.x<0.0 else -2.9) # never through the net
+		return
 	var a=mv.ath[who[0]].position; var b=mv.ath[who[1]].position if who.size()>1 else a; var c=(a+b)*.5; c.y=(.62 if kind=="medical" else 1.38); var d=b-a; d.y=0.0; var n=Vector3(-d.z,0,d.x).normalized() if d.length()>.2 else Vector3(0,0,1)
 	if n.z*side_<0: n=-n
 	var r=clampf(d.length()*.7+2.5,2.9,4.6) if kind!="medical" else 3.5; var q=c+n.rotated(Vector3.UP,sin(t*.22)*.35)*r+Vector3(0,.42 if kind!="medical" else 1.15,0); q.x=clampf(q.x,-8.0,8.0); cam_p=q; cam_t=c
@@ -114,6 +117,7 @@ func stare(a:int,b:int): # face to face through the net after a big block
 	at(2.5,func(): clip(b,"scold",1.4); line(b,"m_%d"%[5,10][randi()%2]); m.sfx.cr("ohh",-8))
 	at(3.9,func(): m.sfx.at("whistle2",Vector3(-6.1,3,0),0.0); m.sfx.say.call_("warn"))
 func water(p:int):
+	if not mv.has_meta("paani") or mv.get_meta("paani")==null: return
 	var s=sim(); var W=mv.get_meta("paani"); begin("water",[p],8.4,s.side(s.pl[p].team)); used["water_at"]=s.score[0]+s.score[1]; var P=s.pl[p]; go(p,P.pos,.3); P.eye=-1; W.throw_to(p); mv.emo[p]={"c":"tired","t":2.3}
 	at(.25,func(): line(p,"p_tired" if randf()<.5 else "p_water"))
 	at(1.9,func(): W.lob(p); mv.emo[p]={"c":"grab","t":1.2})

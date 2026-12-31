@@ -241,6 +241,16 @@ def songs():
     for i in range(0,len(t)-k,h):
         c=f[i+k//2];s=bp(x[i:i+k],c*.7,c*1.4,1)*w;o[i:i+k]+=s
     sv('wipe',yard(o*np.hanning(len(o))**.7,.5,.2),.5)
+# ---------- real recordings (public domain, ESC-50) laid under the things only the world itself can sound like
+def real():
+    R='/home/claude/g/snd_real/'; rms=lambda x:np.sqrt((x**2).mean())+1e-9
+    for n,a,b,lo,p in(('cheer_big',.75,.8,0,.95),('cheer_mid',.75,.75,0,.85),('ohh',.5,.9,0,.85),('crowd_bed',.7,.75,1,.6),('amb_day',.8,.65,1,.42),('amb_night',.8,.6,1,.36),('rain',.8,.5,1,.55),*[(f'step{i}',.55,.8,0,.5) for i in range(6)]):
+        x,s1=sf.read(R+n+'.ogg');y,s2=sf.read(O+n+'.ogg');x=x if x.ndim==1 else x.mean(1);x=resample(x,int(len(x)*SR/s1)) if s1!=SR else x
+        if lo: # a loop: the recording is laid end to end with soft joins until it is as long as ours
+            k=int(.8*SR);w=np.sin(np.linspace(0,np.pi/2,k));u=x.copy()
+            while len(u)<len(y)+k:v=x.copy();v[:k]=v[:k]*w+u[-k:]*w[::-1];u=np.concatenate([u[:-k],v])
+            z=u[:len(y)].copy();z[:k]=z[:k]*w+u[len(y):len(y)+k]*w[::-1];x=z
+        n_=max(len(x),len(y));x=np.pad(x,(0,n_-len(x)));y=np.pad(y,(0,n_-len(y)));o=x/rms(x)*a+y/rms(y)*b;(sv2 if lo else sv)(n,o,p)
 if __name__=='__main__':
-    a=sys.argv[1:] or['hits','ground','whistles','people','around','weather','songs']
+    a=sys.argv[1:] or['hits','ground','whistles','people','around','weather','songs','real']
     for k in a:people(throats()) if k=='people' else globals()[k]();print(k,flush=True)

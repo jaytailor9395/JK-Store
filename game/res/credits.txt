@@ -10,8 +10,9 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 
 Motion capture: the data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 
-Recorded sounds (crowd, clapping, birds, crickets, footsteps): public domain (CC0) clips from freesound.org, collected in ESC-50 by K. J. Piczak.
-Voices: made by computer with Indic-TTS by AI4Bharat, IIT Madras (MIT License, Copyright (c) 2023 AI4Bharat; the MIT text above applies). No real person's voice was copied. The Surati, Kathiyawadi and Adivasi lines were written for this game; corrections from people who speak them are welcome.
+Sounds and music: made for this game. Under the crowd, birds, crickets, rain and footsteps lie public domain (CC0) recordings from freesound.org, collected in ESC-50 by K. J. Piczak.
+Gate, cars, rickshaw and bikes: modelled for this game.
+Voices: made by computer with Kokoro-82M by hexgrad (Apache License 2.0) and eSpeak NG for pronunciation. No real person's voice was copied. The Surati, Kathiyawadi and Adivasi lines were written for this game; corrections from people who speak them are welcome.
 Sponsors: boards, flags and banners on the ground belong to the sponsors named on them.
 Fonts: Baloo Bhai 2, Baloo 2, Teko (SIL Open Font License).
 

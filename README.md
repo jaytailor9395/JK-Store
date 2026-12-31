@@ -11,7 +11,12 @@
 - Clan, friends, world list: `src/social.gd` (letters, locking, keys), `src/club.gd` (pages), `pipeline/jk/src/.../Mail.java` and `Post.java` (the check while the game is closed). Two copies: `tools/t_soc.gd -- a` and `-- b` with `MQ=ws://127.0.0.1:9001/mqtt` and `pipeline/broker.py`.
 - Maintenance, compulsory update, installed from JK Store: `src/gate.gd`.
 - The card for JK Store and the other JK games: `Social.card()` and `Card.java`; format in JK-Store `kit/game/README.md`.
-- Voices: `game/src/say.gd` picks the line and the way of speaking; the clips are `game/snd/say/<style>/`. `pipeline/say/lines.txt` has every line in six styles; change a line there and run `pipeline/say/gen.py` (needs AI4Bharat Indic-TTS).
+- Voices: `game/src/say.gd` picks the line and the way of speaking; the clips are `game/snd/say/<style>/`. `pipeline/say/lines.txt` has every line in six styles; change a line there and run `pipeline/say/gen.py` (needs Kokoro-82M ONNX, `kokoro_onnx`, eSpeak NG).
 - Sponsors: `game/src/ads.gd` reads `store/com.jk.volleyball/sponsors.json` from the JK-Store repo's main branch. Nothing in the game has to change for a new sponsor.
-- Films: `game/src/media.gd` draws the replay frame by frame, `pipeline/jk/src/com/jk/volleyball/Vid.java` makes the MP4. Trailer: `game/tools/t_rel.gd`.
 - English is `game/res/en.json`: Gujarati text to English text. A Gujarati text without an entry there shows in Gujarati.
+- Films: `game/src/filmer.gd` films the whole match and draws replay films; `pipeline/jk/src/com/jk/volleyball/Rec.java` takes the picture from the graphics chip to the phone's encoder (HD to 4K). `media.gd` and `Vid.java` are the fallback. Trailer: `game/tools/t_rel.gd`.
+- Room security: `game/src/safe.gd` (keys, locking, counters) and the handshake in `game/src/link.gd`. Check: `game/tools/t_safe.gd`. The host decides the rules, so a changed host phone can still cheat in its own room.
+- Reconnect and the computer keeping a seat: `game/src/room.gd` (`keep_seats`, `drop`, `retry`), the screen for it in `main.gd` (`net_lost`, `alone`). Check: `DROP=1` with `tools/t_room.gd`.
+- Dust, footprints, sweat and pain: `game/src/feel.gd`; water and snacks: `game/src/paani.gd`.
+- Gate, parking and vehicles: `pipeline/veh/` (Blender as a Python module) and `game/src/street.gd`.
+- Sounds and music: `pipeline/snd2.py` makes them all; a few lie on public-domain recordings (ESC-50).

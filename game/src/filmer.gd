@@ -14,6 +14,8 @@ static func fit(q:int,wide:float)->int: # the best this phone can do, not more t
 	while q>0 and R()!=null and not R().can(dims(q,wide).x,dims(q,wide).y): q-=1
 	return q
 static func mb(q:int,minutes:float)->int: return int((Q[q][1]+128)*60.0*minutes/8000.0)
+func _ready(): # the copy inside the game is only for sharing; the film itself is in the gallery
+	if FileAccess.file_exists(PATH): DirAccess.remove_absolute(PATH)
 func T(g:String,h:String)->String: return Txt.p(g,h)
 func start()->bool:
 	if on or busy or not able(): return false
