@@ -13,8 +13,12 @@ m=m.replace(A,A+'''
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="jkvb" android:host="room"/>
+                <data android:scheme="jkvb" android:host="clan"/>
+                <data android:scheme="jkvb" android:host="friend"/>
             </intent-filter>''')
 m=m.replace('</application>','''    <provider android:name="com.jk.volleyball.Files" android:authorities="%s.files" android:exported="false" android:grantUriPermissions="true"/>
+        <provider android:name="com.jk.volleyball.Card" android:authorities="%s.jk" android:exported="true"/>
+        <service android:name="com.jk.volleyball.Mail" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
         <receiver android:name="com.jk.volleyball.Remind" android:exported="false">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
         </receiver>
@@ -22,7 +26,9 @@ m=m.replace('</application>','''    <provider android:name="com.jk.volleyball.Fi
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/jk_widget_info"/>
         </receiver>
-    </application>'''%pk)
+    </application>'''%(pk,pk))
+if '<queries' not in m: m=m.replace('</manifest>','    <queries>\n    </queries>\n</manifest>') # the other JK games and JK Store: to see whether they are installed
+assert '</queries>' in m; m=m.replace('</queries>',''.join('    <package android:name="%s"/>\n    '%q for q in ['com.jk.store','com.jk.cricket','com.jk.ludo','com.jk.cargame'])+'</queries>',1)
 for p in ['INTERNET','ACCESS_NETWORK_STATE','ACCESS_WIFI_STATE','CHANGE_WIFI_MULTICAST_STATE','RECORD_AUDIO','MODIFY_AUDIO_SETTINGS','POST_NOTIFICATIONS','RECEIVE_BOOT_COMPLETED']:
     if 'permission.%s"'%p not in m: m=m.replace('</manifest>','    <uses-permission android:name="android.permission.%s"/>\n</manifest>'%p)
 m=m.replace('</manifest>','    <uses-feature android:name="android.hardware.microphone" android:required="false"/>\n</manifest>'); open(X+'/AndroidManifest.xml','w').write(m)

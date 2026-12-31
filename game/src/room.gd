@@ -4,7 +4,7 @@ signal changed; signal closed(why:String); signal go(spec:Dictionary)
 const VER:=4
 var m; var host:=false; var code:=""; var ln:Link; var M:={}; var opts:={"pts":15,"best":1,"fill":0,"casual":false,"lev":1}; var me_c:="me"; var spec_now:={}; var seats:={}; var sim:Sim; var mv:MatchView; var hud:Hud; var playing:=false; var my_i:=-1; var status:=""; var vc:Voice; var heard:=0.0; var rtt:={}
 func T(g:String,h:String)->String: return Txt.p(g,h)
-func mine()->Dictionary: var p=int(Cfg.d.me); var d=GD.ply(p,GD.HOME[p][4]); return {"n":str(Cfg.d.get("nick","")),"p":p,"id":m.pg.my_id(),"ref":str(Prog.P().refs[0]) if Prog.P().refs.size() else "","lv":Prog.level(),"rp":int(Prog.P().rp),"d":{"look":d.look,"h":d.h,"num":d.num,"nm":d.nm,"cele":d.cele},"v":VER}
+func mine()->Dictionary: var p=int(Cfg.d.me); var d=GD.ply(p,GD.HOME[p][4]); return {"n":str(Cfg.d.get("nick","")),"p":p,"id":m.pg.my_id(),"ref":str(Prog.P().refs[0]) if Prog.P().refs.size() else "","lv":Prog.level(),"rp":int(Prog.P().rp),"fc":str(Social.S().fc),"d":{"look":d.look,"h":d.h,"num":d.num,"nm":d.nm,"cele":d.cele},"v":VER}
 static func new_code()->String:
 	var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; var o=""
 	for i in 5: o+=A[randi()%A.length()]
@@ -286,7 +286,7 @@ func finished(won:bool): # remember who we played with; pay for a friend who cam
 	playing=false; var F=Prog.P().friends; var me_=m.pg.my_id(); var o=[]
 	for c in M:
 		var x=M[c]; if x.id==me_: continue
-		var f=F.get(x.id,{"n":"","g":0,"w":0,"lv":1,"rp":0,"paid":false}); f.n=label(x); f.g=int(f.g)+1; f.w=int(f.w)+(1 if won else 0); f.lv=int(x.get("lv",1)); f.rp=int(x.get("rp",0))
+		var f=F.get(x.id,{"n":"","g":0,"w":0,"lv":1,"rp":0,"paid":false}); f.n=label(x); f.g=int(f.g)+1; f.w=int(f.w)+(1 if won else 0); f.lv=int(x.get("lv",1)); f.rp=int(x.get("rp",0)); f["fc"]=Social.fix(str(x.get("fc","")))
 		if str(x.get("ref",""))==me_ and not f.paid: f.paid=true; Prog.P().coins+=200; o.append(["text",T("મિત્ર લાવ્યા: +200 સિક્કા","दोस्त लाए: +200 सिक्के"),0])
 		F[x.id]=f
 	if F.size()>0 and Prog.trophy("friend"): o.append(["trophy","friend",100])

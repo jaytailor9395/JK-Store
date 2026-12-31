@@ -33,6 +33,48 @@ public class JK {
   public static void lan(Activity a,boolean on){ // lets the phone hear "is there a room?" calls on the same WiFi
     try{ if(ml==null){ ml=((android.net.wifi.WifiManager)a.getApplicationContext().getSystemService("wifi")).createMulticastLock("jkvb"); ml.setReferenceCounted(false); } if(on) ml.acquire(); else ml.release(); }catch(Throwable t){}
   }
+  // ---------- patches: only a file signed with this very app's own key is accepted
+  public static String check(Activity a,String data,String sig){
+    try{
+      android.content.pm.PackageManager m=a.getPackageManager(); android.content.pm.Signature[] s=Build.VERSION.SDK_INT>=28?m.getPackageInfo(a.getPackageName(),0x08000000).signingInfo.getApkContentsSigners():m.getPackageInfo(a.getPackageName(),64).signatures;
+      byte[] b=android.util.Base64.decode(sig,0);
+      for(int i=0;i<s.length;i++){
+        java.security.PublicKey k=java.security.cert.CertificateFactory.getInstance("X.509").generateCertificate(new ByteArrayInputStream(s[i].toByteArray())).getPublicKey();
+        java.security.Signature v=java.security.Signature.getInstance(k.getAlgorithm().startsWith("EC")?"SHA256withECDSA":"SHA256withRSA"); v.initVerify(k); v.update(data.getBytes("UTF-8")); if(v.verify(b)) return "ok";
+      }
+      return "no";
+    }catch(Throwable t){ return ""+t; }
+  }
+  public static String from(Activity a){ try{ String s=a.getPackageManager().getInstallerPackageName(a.getPackageName()); return s==null?"":s; }catch(Throwable t){ return ""; } }
+  public static String pkg(Activity a){ return a.getPackageName(); }
+  // ---------- the other JK games on this phone, and our own card for them and for JK Store
+  static final String[] GAMES={"com.jk.cricket","com.jk.ludo","com.jk.cargame"};
+  public static String others(Activity a){
+    try{
+      JSONArray o=new JSONArray(); android.content.pm.PackageManager m=a.getPackageManager();
+      for(int i=0;i<GAMES.length;i++){
+        JSONObject x=new JSONObject(); x.put("pkg",GAMES[i]); boolean on=false;
+        try{ m.getPackageInfo(GAMES[i],0); on=true; }catch(Throwable t){}
+        x.put("on",on);
+        if(on) try{ android.database.Cursor c=a.getContentResolver().query(Uri.parse("content://"+GAMES[i]+".jk/profile"),null,null,null,null); if(c!=null){ if(c.moveToFirst()){ String j=c.getString(0); if(j!=null&&j.length()<60000) x.put("card",new JSONObject(j)); } c.close(); } }catch(Throwable t){}
+        o.put(x);
+      }
+      return o.toString();
+    }catch(Throwable t){ return "[]"; }
+  }
+  public static void card(Activity a,String json){ try{ sp(a).edit().putString("card",json).commit(); }catch(Throwable t){} }
+  // ---------- messages from friends while the game is closed
+  static volatile boolean front=false;
+  public static void front(boolean on){ front=on; }
+  public static void mail(Activity a,String json){
+    try{
+      sp(a).edit().putString("mail",json).commit(); android.app.job.JobScheduler j=(android.app.job.JobScheduler)a.getSystemService("jobscheduler"); boolean on=new JSONObject(json).optBoolean("on",false);
+      if(!on){ j.cancel(71); return; }
+      boolean have=false; Iterator q=j.getAllPendingJobs().iterator(); while(q.hasNext()) if(((android.app.job.JobInfo)q.next()).getId()==71) have=true;
+      if(!have) j.schedule(new android.app.job.JobInfo.Builder(71,new ComponentName(a,Mail.class)).setPeriodic(900000L).setRequiredNetworkType(1).setPersisted(true).build());
+    }catch(Throwable t){}
+  }
+  public static String mailed(Activity a){ try{ String s=sp(a).getString("told",""); return s==null?"":s; }catch(Throwable t){ return ""; } }
   // ---------- reminders made on the phone
   static PendingIntent pi(Context c,int id,String title,String text,long every){
     Intent i=new Intent(c,Remind.class); i.setAction("jk.remind."+id); i.putExtra("id",id); i.putExtra("title",title); i.putExtra("text",text); i.putExtra("every",every); return PendingIntent.getBroadcast(c,id,i,0x08000000|0x04000000);
@@ -47,10 +89,12 @@ public class JK {
   static void rearm(Context c){ // after the phone restarts
     for(int id=1;id<10;id++) try{ String s=sp(c).getString("r"+id,null); if(s==null) continue; String[] p=s.split("\\|",4); long at=Long.parseLong(p[0]); long ev=Long.parseLong(p[1]); long now=System.currentTimeMillis(); if(at<now){ if(ev==0) continue; while(at<now) at+=ev; } arm(c,id,at,ev,p[2],p[3]); }catch(Throwable t){}
   }
-  static void show(Context c,int id,String title,String text){
+  static void show(Context c,int id,String title,String text){ show(c,id,title,text,null); }
+  static void show(Context c,int id,String title,String text,String link){
     NotificationManager m=(NotificationManager)c.getSystemService("notification"); Notification.Builder b;
     if(Build.VERSION.SDK_INT>=26){ m.createNotificationChannel(new NotificationChannel("jk","JK Volleyball",3)); b=new Notification.Builder(c,"jk"); } else b=new Notification.Builder(c);
-    Intent o=c.getPackageManager().getLaunchIntentForPackage(c.getPackageName()); b.setSmallIcon(rid(c,"jk_ball","drawable")).setContentTitle(title).setContentText(text).setAutoCancel(true).setContentIntent(PendingIntent.getActivity(c,id,o,0x08000000|0x04000000)); m.notify(id,b.build());
+    Intent o=c.getPackageManager().getLaunchIntentForPackage(c.getPackageName()); if(link!=null){ o=new Intent("android.intent.action.VIEW",Uri.parse(link)); o.setPackage(c.getPackageName()); o.addFlags(0x10000000); }
+    b.setSmallIcon(rid(c,"jk_ball","drawable")).setContentTitle(title).setContentText(text).setAutoCancel(true).setContentIntent(PendingIntent.getActivity(c,id,o,0x08000000|0x04000000)); m.notify(id,b.build());
   }
   // ---------- home-screen widget
   public static void widget(Activity a,String json){

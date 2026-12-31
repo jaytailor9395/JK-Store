@@ -32,3 +32,16 @@ static func mic()->bool: # true when the microphone may be used now
 static func lan(on:bool):
 	if ok(): J().lan(act(),on)
 static func ip()->String: return str(J().ip(act())) if ok() else ""
+static func mail(d:Dictionary): # what the background check needs to know
+	if ok(): J().mail(act(),JSON.stringify(d))
+static func mailed()->String: return str(J().mailed(act())) if ok() else ""
+static func front(on:bool):
+	if ok(): J().front(on)
+static func front_(on:bool)->bool: front(on); return true
+static func card(d:Dictionary): # our card for JK Store and the other JK games
+	if ok(): J().card(act(),JSON.stringify(d))
+static func others()->Array:
+	if not ok(): return []
+	var j=JSON.parse_string(str(J().others(act()))); return j if j is Array else []
+static func from()->String: return str(J().from(act())) if ok() else ""
+static func pkg()->String: return str(J().pkg(act())) if ok() else ""

@@ -1,11 +1,11 @@
 extends Node
-var world:World; var court:Court; var mv:MatchView; var sim:Sim; var hud:Hud; var sfx:Sfx; var ui:CanvasLayer; var scr:Control; var show_n:Node3D; var show_cam:Camera3D; var state:="load"; var t:=0.0; var gate:=[]; var opp_i:=0; var fps_t:=0.0; var fps_n:=0; var scale3d:=1.0; var lo:=.5; var cap:=1.0; var slow_n:=0; var good_n:=0; var relight:=false; var seen_state:=""; var slot:=-1; var intro_t:=-1.0; var veil:ColorRect; var pending:=[]
+var world:World; var court:Court; var mv:MatchView; var sim:Sim; var hud:Hud; var sfx:Sfx; var ui:CanvasLayer; var scr:Control; var show_n:Node3D; var show_cam:Camera3D; var state:="load"; var t:=0.0; var gate:=[]; var opp_i:=0; var fps_t:=0.0; var fps_n:=0; var scale3d:=1.0; var lo:=.5; var cap:=1.0; var slow_n:=0; var good_n:=0; var relight:=false; var seen_state:=""; var slot:=-1; var intro_t:=-1.0; var veil:ColorRect; var pending:=[]; var soc:Social; var guard:Gate
 func _ready():
 	Cfg.load_()
 	if OS.has_feature("emu"): Cfg.d.wx=3
 	get_window().content_scale_factor=1.0; Engine.max_fps=60; get_tree().quit_on_go_back=false
 	ui=CanvasLayer.new(); ui.layer=5; add_child(ui); sfx=Sfx.new(); add_child(sfx); sfx.on=Cfg.d.snd
-	Prog.P(); my_seed(); pg=Pages.new(); pg.m=self; add_child(pg); media=Media.new(); media.m=self; add_child(media)
+	Prog.P(); my_seed(); pg=Pages.new(); pg.m=self; add_child(pg); soc=Social.new(); soc.m=self; add_child(soc); pg.club=Club.new(); pg.club.m=self; pg.club.pg=pg; add_child(pg.club); guard=Gate.new(); guard.m=self; add_child(guard); Phone.front(true); media=Media.new(); media.m=self; add_child(media)
 	splash(); await get_tree().create_timer(.4).timeout; first_scale()
 	world=World.new(hour(),quality()); add_child(world); await get_tree().process_frame; court=Court.new(); add_child(court); court.build(); build_gate(); await get_tree().process_frame; sfx.attach(world); Style.apply(court,world); showcase(); get_weather(); get_week(); await get_tree().create_timer(.6).timeout; home()
 	if OS.has_feature("emu") and not by_link: var tr=Tour.new(); tr.m=self; add_child(tr); tr.go()
@@ -84,16 +84,19 @@ func show_look(dt:float): # where the front-page camera stands: the team, one pl
 	cam_l=cam_l.lerp(l,1.0-exp(-5.0*dt)) if cam_l!=Vector3.ZERO else l; cam_q=cam_q.lerp(p,1.0-exp(-5.0*dt)) if cam_q!=Vector3.ZERO else p; show_cam.look_at_from_position(cam_q,cam_l); show_cam.fov=lerpf(show_cam.fov,f,1.0-exp(-5.0*dt))
 var cam_q:=Vector3.ZERO; var cam_l:=Vector3.ZERO; var pg:Pages; var media:Media; var surat_wx:=0
 func home():
+	if guard.shut()!="": guard.page(); return
 	state="home"; get_tree().paused=false; show_view=""
 	if not show_n or show_first>=0: showcase()
 	sfx.music(Cfg.d.mus); var s=screen(); var v=VBoxContainer.new(); v.add_theme_constant_override("separation",10); var a=UI.lab(club(),58 if club().length()<14 else 44,UI.WHITE,800); a.add_theme_constant_override("outline_size",14); a.add_theme_color_override("font_outline_color",Color(0,0,0,.45)); a.custom_minimum_size=Vector2(0,70); a.vertical_alignment=VERTICAL_ALIGNMENT_BOTTOM; v.add_child(a); var b=UI.lab(Txt.p("વોલીબોલ","वॉलीबॉल"),42,UI.AMB,800); b.add_theme_constant_override("outline_size",12); b.add_theme_color_override("font_outline_color",Color(0,0,0,.45)); v.add_child(b)
-	var p=UI.btn(Txt.t("play"),func(): sfx.click(); setup_screen() if int(Cfg.d.tut)>0 else ask_tutor(),40,UI.RED); p.custom_minimum_size=Vector2(436,84); v.add_child(p); var g=pg.grid(v,2); g.add_theme_constant_override("h_separation",10); g.add_theme_constant_override("v_separation",10); var dk=Color(.05,.10,.14,.88); var tl=Color(.045,.40,.44,.92)
-	for q in [[Txt.p("રમત ના પ્રકાર","खेल के तरीके"),"star",pg.modes,tl],[Txt.p("રૂમ","रूम"),"room",pg.room_page,tl],[Txt.t("team"),"shirt",team_screen,dk],[Txt.p("ડિઝાઇન","डिज़ाइन"),"mix",func(): pg.locker(),dk],[Txt.p("JK પાસ","JK पास"),"gift",func(): pg.jkpass(),dk],[Txt.p("રેકોર્ડ","रिकॉर्ड"),"trophy",func(): pg.stats(),dk],[Txt.p("શીખો","सीखो"),"target",pg.drills,dk],[Txt.t("settings"),"gear",func(): settings_screen(home),dk]]: g.add_child(pg.card(q[0],"",q[1],q[2],70,"",q[3]))
+	var p=UI.btn(Txt.t("play"),func(): sfx.click(); setup_screen() if int(Cfg.d.tut)>0 else ask_tutor(),40,UI.RED); p.custom_minimum_size=Vector2(436,84); v.add_child(p); var g=pg.grid(v,2); g.add_theme_constant_override("h_separation",10); g.add_theme_constant_override("v_separation",9); var dk=Color(.05,.10,.14,.88); var tl=Color(.045,.40,.44,.92)
+	for q in [[Txt.p("રમત ના પ્રકાર","खेल के तरीके"),"star",pg.modes,tl],[Txt.p("રૂમ","रूम"),"room",pg.room_page,tl],[Txt.t("team"),"shirt",team_screen,dk],[Txt.p("ડિઝાઇન","डिज़ाइन"),"mix",func(): pg.locker(),dk],[Txt.p("JK પાસ","JK पास"),"gift",func(): pg.jkpass(),dk],[Txt.p("રેકોર્ડ","रिकॉर्ड"),"trophy",func(): pg.stats(),dk],[Txt.p("શીખો","सीखो"),"target",pg.drills,dk],[Txt.p("ક્લાન, મિત્રો","क्लान, दोस्त"),"hands",func(): pg.club.hub(),tl],[Txt.t("settings"),"gear",func(): settings_screen(home),dk]]: g.add_child(pg.card(q[0],"",q[1],q[2],62,str(soc.unread()) if q[1]=="hands" and soc.unread()>0 else "",q[3]))
+	g.add_child(pg.card(Txt.p("દુનિયા ની યાદી","दुनिया की सूची"),"","table",func(): pg.club.hub(2),62,"",dk))
 	put(v,0,0,0,1,54,34,490,0); var bd=pg.badge(); put(bd,1,0,1,0,-420,22,-22,104); bd.grow_horizontal=Control.GROW_DIRECTION_BEGIN
 	var j=HBoxContainer.new(); j.add_theme_constant_override("separation",8); var ic=TextureRect.new(); ic.texture=load("res://ui/jkstore.png"); ic.custom_minimum_size=Vector2(28,28); ic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; j.add_child(ic); j.add_child(UI.lab("JK Store",20,Color(1,1,1,.85))); put(j,1,1,1,1,-150,-48,-20,-16)
 	var c=Prog.login()
 	if c>0: pg.note(Txt.p("આજે આવ્યા એના %d સિક્કા","आज आने के %d सिक्के")%c); Cfg.save()
-	pg.greet(); push_widget()
+	pg.greet(); push_widget(); soc.card(); soc.touch("clan"); soc.touch("top"); if soc.ready_me(): soc.sync()
+	pg.club.whats_new(); if Gate.boot(): Gate.boot().good()
 	check_link()
 func row(v:VBoxContainer,k:String,c:Control):
 	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",18); var l=UI.lab(Txt.t(k),24,Color(1,1,1,.78)); l.custom_minimum_size=Vector2(190,44); l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; h.add_child(l); c.size_flags_horizontal=Control.SIZE_EXPAND_FILL; h.add_child(c); v.add_child(h)
@@ -107,7 +110,14 @@ func linked(cd:String):
 	join_room.call_deferred(cd)
 func check_link(): # opened from an invitation
 	var lk=Phone.link()
+	if lk.begins_with("jkvb://clan/"): invited.call_deferred("c",Social.fix(lk.get_slice("/",3)))
+	if lk.begins_with("jkvb://friend/"): invited.call_deferred("f",Social.fix(lk.get_slice("/",3)))
 	if lk.begins_with("jkvb://room/"): var cd=lk.get_slice("/",3).to_upper().substr(0,5); if cd.length()==5: linked(cd)
+func invited(k:String,c:String): # a clan or friend link: ask first, then do it
+	if c=="": return
+	var C=pg.club; C.sure(Txt.p("ક્લાન માં જોડાવું છે?  %s","क्लान में जुड़ना है?  %s")%Social.show_code(c) if k=="c" else Txt.p("મિત્ર બનાવવા છે?  %s","दोस्त बनाना है?  %s")%Social.show_code(c),func(): soc.make_me(func():
+		if k=="c": C.join(c)
+		else: var r=soc.add(c); C.hub(1); pg.note(r if r!="" else Txt.p("વિનંતી મોકલી","अनुरोध भेजा"))),home)
 func push_widget(): # last score on the phone's home screen
 	var h=Cfg.d.hist; var a=h[0] if h.size() else {}; var d={"a":str(a.get("a",club())),"b":str(a.get("b","")),"s":" ".join(a.s.map(func(q): return "%d-%d"%[int(q[0]),int(q[1])])) if a.has("s") else "-","l":(Txt.p("જીત","जीत") if a.w else Txt.p("હાર","हार"))+"   "+str(a.d)+"   "+str(a.get("hero","")) if a.has("w") else Txt.p("પહેલી મેચ રમો","पहला मैच खेलो"),"h":"%s %d   %s   %s"%[Txt.p("લેવલ","लेवल"),Prog.level(),pg.tier_name(Prog.tier()),Txt.p("સળંગ જીત: %d","लगातार जीत: %d")%int(Prog.P().streak)]}; Phone.widget(d); pg.reminders()
 func setup_screen():
@@ -615,9 +625,9 @@ func _notification(w:int):
 			"vault": mv.stop_replay()
 			"reel": mv.done_clip=Callable(); mv.stop_replay(); state="result"; hud.visible=false; leave()
 			"result": leave()
-			"home": get_tree().quit()
-	elif w==NOTIFICATION_APPLICATION_RESUMED and state in ["home","page","setup","team","lobby","ask"] and pg: check_link()
-	elif w==NOTIFICATION_APPLICATION_PAUSED and state=="match" and mv and not hud.intro and not room: pause_menu()
+			"home","shut": get_tree().quit()
+	elif w==NOTIFICATION_APPLICATION_RESUMED and Phone.front_(true) and state in ["home","page","setup","team","lobby","ask"] and pg: check_link()
+	elif w==NOTIFICATION_APPLICATION_PAUSED and Phone.front_(false) and state=="match" and mv and not hud.intro and not room: pause_menu()
 class CourtPick extends Control:
 	signal pick(i:int)
 	var sel:=-1

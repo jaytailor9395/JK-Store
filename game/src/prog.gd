@@ -1,6 +1,6 @@
 class_name Prog
 # Everything earned by playing: XP, level, coins, rank, season, daily tasks, records, trophies, history. All free, all on the phone.
-const START={"xp":0,"coins":200,"rp":0,"streak":0,"seen":0.0,"cal":{"last":"","n":0},"day":{"d":"","q":{},"got":[],"ch":false},"week":{"w":"","q":{},"got":[]},"season":{"id":0,"xp":0,"got":[]},"rec":{},"tro":[],"life":{},"pl":{},"cup":{},"items":[],"friends":{},"refs":[],"bdone":""}
+const START={"xp":0,"coins":200,"rp":0,"streak":0,"seen":0.0,"cal":{"last":"","n":0},"day":{"d":"","q":{},"got":[],"ch":false},"week":{"w":"","q":{},"got":[]},"season":{"id":0,"xp":0,"got":[]},"rec":{},"tro":[],"life":{},"pl":{},"cup":{},"items":[],"friends":{},"refs":[],"bdone":"","wx":{"w":"","x":0},"jkg":[]}
 const TIERS=[["bronze",0,"b0713a"],["silver",300,"aebac4"],["gold",700,"e6b325"],["platinum",1300,"57c7c2"],["diamond",2200,"7aa8ff"]]
 static var skew:=0.0 # difference between the internet's clock and the phone's
 static var net_ok:=false
@@ -14,6 +14,10 @@ static func now()->float: # India time in seconds; setting the phone's date back
 static func date()->Dictionary: return Time.get_datetime_dict_from_unix_time(int(now()))
 static func dkey()->String: var d=date(); return "%04d-%02d-%02d"%[d.year,d.month,d.day]
 static func wkey()->String: return str(int((now()/86400.0+3.0)/7.0))
+static func wxp(add:=0)->int: # XP of this week
+	var w=P().wx
+	if str(w.w)!=wkey(): w.w=wkey(); w.x=0
+	w.x=int(w.x)+add; return int(w.x)
 static func weekend()->bool: return date().weekday in [0,6]
 static func level(x:=-1)->int:
 	var v=float(P().xp if x<0 else x); return int((1.0+sqrt(1.0+v/15.0))/2.0)
@@ -95,7 +99,7 @@ static func report(s:Sim,o:Dictionary)->Array:
 		var q=s.pl[i]; var L=p.pl.get(q.name,{"m":0,"w":0,"kill":0,"block":0,"ace":0,"dig":0,"set":0,"r":0.0}); L.m+=1; L.w+=1 if w else 0; L.r=float(L.r)+GD.rate(q.stats,w)
 		for k in T: T[k]+=int(q.stats[k]); L[k]=int(L[k])+int(q.stats[k])
 		p.pl[q.name]=L
-	var life=p.life
+	var xp0=int(p.xp); var life=p.life
 	for k in T: life[k]=int(life.get(k,0))+T[k]; count(k,T[k])
 	for k in [["play",1],["win",1 if w else 0],["rally",s.longest],["perfect",int(o.get("perfect",0))]]: count(k[0],k[1])
 	life["play"]=int(life.get("play",0))+1; life["win"]=int(life.get("win",0))+(1 if w else 0)
@@ -117,6 +121,7 @@ static func report(s:Sim,o:Dictionary)->Array:
 		if t[1] and trophy(t[0]): out.append(["trophy",t[0],100])
 	out.append_array(settle()); out.append_array(s_claim().map(func(r): return ["season",r.k,r.v]))
 	if level()>lv0: out.append(["level",str(level()),0]); p.coins+=50
+	wxp(int(p.xp)-xp0)
 	var d=date(); Cfg.d.hist.push_front({"d":"%d/%d"%[d.day,d.month],"t":"%02d:%02d"%[d.hour,d.minute],"a":o.get("na",""),"b":o.get("nb",""),"s":s.set_scores.duplicate(true),"w":w,"m":o.get("mode","vs"),"x":x,"hero":o.get("hero","")})
 	if Cfg.d.hist.size()>40: Cfg.d.hist.resize(40)
 	Cfg.save(); return out

@@ -1,0 +1,22 @@
+package com.jk.volleyball;
+import android.app.job.*; import android.content.*; import org.json.*; import java.util.*;
+/** About every 15 minutes (Android decides exactly when) looks whether a friend or the clan has written, and shows a notification. */
+public class Mail extends JobService {
+  volatile boolean stop=false;
+  public boolean onStartJob(final JobParameters p){
+    final JobService me=this; stop=false;
+    new Thread(new Runnable(){ public void run(){ try{ look(me); }catch(Throwable t){} if(!stop) me.jobFinished(p,false); } }).start();
+    return true;
+  }
+  public boolean onStopJob(JobParameters p){ stop=true; return false; }
+  static String look(Context c) throws Exception {
+    if(JK.front) return "open";
+    SharedPreferences sp=JK.sp(c); JSONObject o=new JSONObject(sp.getString("mail","{}")); if(!o.optBoolean("on",false)) return "off";
+    String told=sp.getString("told",""); HashSet seen=new HashSet(Arrays.asList((told+","+o.optString("seen","")).split(","))); List L=null;
+    for(int i=0;i<Post.HOSTS.length&&L==null;i++) try{ L=Post.fetch(Post.HOSTS[i],o); }catch(Exception e){}
+    if(L==null) return "no net";
+    long now=System.currentTimeMillis()/1000; List N=Post.sort(L,o,seen,now); StringBuilder t=new StringBuilder(told); int id=40;
+    for(int i=0;i<N.size();i++){ String[] n=(String[])N.get(i); t.append(t.length()>0?",":"").append(n[3]); if(n[0].length()>0&&id<45) JK.show(c,id++,n[0],n[1],n[2].length()>0?n[2]:null); }
+    String s=t.toString(); if(s.length()>4000) s=s.substring(s.indexOf(',',s.length()-3000)+1); sp.edit().putString("told",s).commit(); return "found "+N.size();
+  }
+}

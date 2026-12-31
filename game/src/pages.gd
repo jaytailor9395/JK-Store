@@ -1,6 +1,6 @@
 class_name Pages extends Node
 # All the menu pages around the match. m is the main node: it owns the screen, the world and the sounds.
-var m; const P=preload("res://src/prog.gd")
+var m; var club:Club; const P=preload("res://src/prog.gd")
 static func T(g:String,h:String)->String: return Txt.p(g,h)
 func sp(v:Control,big:=true)->Control:
 	var z=Control.new()
@@ -238,7 +238,7 @@ func locker(tab:=-1):
 	if k=="light": text(v,T("રાત ની મેચ માં દેખાશે.","रात के मैच में दिखेगी।"),19,Color(1,1,1,.7),1); if m.world.night<.5: m.world.apply_time(20.6)
 	elif m.world.night>.5 and World.now_hour()<18.0 and int(Cfg.d.time)!=4: m.world.apply_time(m.hour())
 	for i in A.size():
-		var b=Swatch.new(); b.kind=k; b.d=A[i]; b.on=int(Cfg.d["s_"+k])==i; var open=P.open(A,i); b.lock="" if open else (T("સીઝન ઇનામ","सीज़न इनाम") if A[i][-1] is String else T("લેવલ %d","लेवल %d")%int(A[i][-1])); g.add_child(b); b.pressed.connect(func():
+		var b=Swatch.new(); b.kind=k; b.d=A[i]; b.on=int(Cfg.d["s_"+k])==i; var open=P.open(A,i); b.lock="" if open else (T("સીઝન ઇનામ","सीज़न इनाम") if str(A[i][-1]).contains("_s") else {"ball_cricket":"JK Cricket","kit_ludo":"JK Ludo","trail_car":"JK Car Game"}.get(A[i][-1],"") if A[i][-1] is String else T("લેવલ %d","लेवल %d")%int(A[i][-1])); g.add_child(b); b.pressed.connect(func():
 			m.sfx.click()
 			if not open: note(T("મેચ રમો, XP ભેગા કરો એટલે ખૂલશે","मैच खेलो, XP जमा करो तो खुलेगा")); return
 			Cfg.d["s_"+k]=i; Style.apply(m.court,m.world); if k=="kit": m.showcase()
@@ -373,10 +373,10 @@ func restore(c:String)->bool:
 	for x in Cfg.d.line: l.append(int(x))
 	Cfg.d.line=l; Txt.lang=Cfg.d.lang; Cfg.save(); return true
 func phone_page(v:Control,back:Callable):
-	onoff(v,T("યાદ કરાવો","याद दिलाओ"),"note",func(on): if on: Phone.ask_notify(); reminders()); text(v,T("રોજ ની ચેલેન્જ અને સીઝન પૂરી થવા ની સૂચના આ ફોન પર જ બને છે.","रोज़ के चैलेंज और सीज़न ख़त्म होने की सूचना इसी फ़ोन पर बनती है।"),18,Color(1,1,1,.65)); var g=grid(v,2)
+	onoff(v,T("યાદ કરાવો","याद दिलाओ"),"note",func(on): if on: Phone.ask_notify(); reminders(); m.soc.sync()); text(v,T("રોજ ની ચેલેન્જ, સીઝન અને મિત્રો ના મેસેજ ની સૂચના.","रोज़ के चैलेंज, सीज़न और दोस्तों के मैसेज की सूचना।"),18,Color(1,1,1,.65)); var g=grid(v,2)
 	g.add_child(card(T("બેકઅપ કોડ કોપી કરો","बैकअप कोड कॉपी करो"),T("નવા ફોન માં બધું પાછું લાવવા","नए फ़ोन में सब वापस लाने को"),"up",func(): DisplayServer.clipboard_set(backup_code()); note(T("કોપી થયો. WhatsApp માં પોતાને મોકલી રાખો","कॉपी हुआ। WhatsApp पर खुद को भेज रखो")),92))
 	g.add_child(card(T("બેકઅપ પાછો લાવો","बैकअप वापस लाओ"),T("કોડ કોપી કરી ને અહીં અડો","कोड कॉपी करके यहाँ छुओ"),"swap",func(): var ok=restore(DisplayServer.clipboard_get()); note(T("બધું પાછું આવી ગયું","सब वापस आ गया") if ok else T("કોપી કરેલો કોડ બરાબર નથી","कॉपी किया कोड सही नहीं")); if ok: m.showcase_if(),92))
-	g.add_child(card(T("ભૂલ કે સૂચન મોકલો","ग़लती या सुझाव भेजो"),T("ફોન ની માહિતી સાથે","फ़ोन की जानकारी के साथ"),"book",feedback.bind(back),92)); g.add_child(card(T("જન્મદિવસ","जन्मदिन"),Cfg.d.bday if Cfg.d.bday!="" else T("તારીખ નાખો, એ દિવસે સરપ્રાઇઝ","तारीख़ डालो, उस दिन सरप्राइज़"),"gift",bday.bind(back),92)); var f=HBoxContainer.new(); f.alignment=BoxContainer.ALIGNMENT_CENTER; f.add_theme_constant_override("separation",16); v.add_child(f); f.add_child(UI.btn(Txt.t("credits"),func(): m.sfx.click(); m.credits(back),20,Color(1,1,1,.10))); text(f,"JK Volleyball %s"%ProjectSettings.get_setting("application/config/version"),18,Color(1,1,1,.5),0,false)
+	g.add_child(card(T("ભૂલ કે સૂચન મોકલો","ग़लती या सुझाव भेजो"),T("ફોન ની માહિતી સાથે","फ़ोन की जानकारी के साथ"),"book",feedback.bind(back),92)); g.add_child(card(T("જન્મદિવસ","जन्मदिन"),Cfg.d.bday if Cfg.d.bday!="" else T("તારીખ નાખો, એ દિવસે સરપ્રાઇઝ","तारीख़ डालो, उस दिन सरप्राइज़"),"gift",bday.bind(back),92)); var f=HBoxContainer.new(); f.alignment=BoxContainer.ALIGNMENT_CENTER; f.add_theme_constant_override("separation",16); v.add_child(f); f.add_child(UI.btn(Txt.t("credits"),func(): m.sfx.click(); m.credits(back),20,Color(1,1,1,.10))); f.add_child(UI.btn(T("અપડેટ અને પેચ","अपडेट और पैच"),func(): m.sfx.click(); club.history(0,func(): m.settings_screen(back,4)),20,UI.TEAL)); text(f,"JK Volleyball "+Gate.ver(),18,Color(1,1,1,.5),0,false)
 func feedback(back:Callable):
 	var v=m.card(T("ભૂલ કે સૂચન","ग़लती या सुझाव"),func(): m.settings_screen(back,4)); text(v,T("શું થયું એ લખો:","क्या हुआ लिखो:"),23); var e=TextEdit.new(); e.size_flags_vertical=Control.SIZE_EXPAND_FILL; e.wrap_mode=TextEdit.LINE_WRAPPING_BOUNDARY; e.add_theme_font_override("font",UiFont.f(500)); e.add_theme_font_size_override("font_size",24); e.context_menu_enabled=false; v.add_child(e)
 	for k in ["normal","focus"]: e.add_theme_stylebox_override(k,UI.sb(Color(1,1,1,.12),14,18,1,Color(1,1,1,.3)))
@@ -428,7 +428,7 @@ func lobby():
 	var R=m.room; if R==null: return room_page()
 	m.state="lobby"; var v=m.card(T("રૂમ ","रूम ")+R.code,func(): m.leave_room()); 
 	if not R.host and R.M.is_empty(): sp(v); text(v,R.status if R.status!="" else T("જોડાય છે...","जुड़ रहा है..."),32,UI.AMB,1); sp(v); return
-	var top=HBoxContainer.new(); top.alignment=BoxContainer.ALIGNMENT_CENTER; top.add_theme_constant_override("separation",14); v.add_child(top); text(top,R.code,44,UI.AMB,0,false); top.add_child(UI.btn(T("WhatsApp પર બોલાવો","WhatsApp पर बुलाओ"),func(): m.sfx.click(); Phone.whatsapp(invite(R.code)),23,Color("1f8a4c"))); top.add_child(UI.btn(T("કોપી","कॉपी"),func(): DisplayServer.clipboard_set(invite(R.code)); note(T("કોપી થયું","कॉपी हुआ")),21,Color(1,1,1,.12))); var mc=UI.btn(T("માઈક: ચાલુ","माइक: चालू") if R.vc.on else T("માઈક: બંધ","माइक: बंद"),func(): R.mic(not R.vc.on); m.sfx.click(); lobby(),21,UI.RED if R.vc.on else Color(1,1,1,.12)); top.add_child(mc)
+	var top=HBoxContainer.new(); top.alignment=BoxContainer.ALIGNMENT_CENTER; top.add_theme_constant_override("separation",14); v.add_child(top); text(top,R.code,44,UI.AMB,0,false); top.add_child(UI.btn(T("WhatsApp પર બોલાવો","WhatsApp पर बुलाओ"),func(): m.sfx.click(); Phone.whatsapp(invite(R.code)),23,Color("1f8a4c"))); top.add_child(UI.btn(T("મિત્ર ને બોલાવો","दोस्त को बुलाओ"),func(): m.sfx.click(); club.ask_in(),21,UI.TEAL)); top.add_child(UI.btn(T("કોપી","कॉपी"),func(): DisplayServer.clipboard_set(invite(R.code)); note(T("કોપી થયું","कॉपी हुआ")),21,Color(1,1,1,.12))); var mc=UI.btn(T("માઈક: ચાલુ","माइक: चालू") if R.vc.on else T("માઈક: બંધ","माइक: बंद"),func(): R.mic(not R.vc.on); m.sfx.click(); lobby(),21,UI.RED if R.vc.on else Color(1,1,1,.12)); top.add_child(mc)
 	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",16); h.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(h)
 	for tm in [0,1,-1]:
 		var a=VBoxContainer.new(); a.size_flags_horizontal=Control.SIZE_EXPAND_FILL; a.add_theme_constant_override("separation",7); h.add_child(a); text(a,(T("ગોવિંદ પાર્ક %d","गोविंद पार्क %d")%(tm+1)) if tm>=0 else T("જોવા વાળા","देखने वाले"),24,[UI.AMB,Color("ff9d7a"),Color(1,1,1,.7)][tm if tm>=0 else 2],1,false)

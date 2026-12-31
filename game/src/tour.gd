@@ -15,7 +15,23 @@ func _process(_d):
 		if tapw<0: tapw=randfn(0,.03)
 		if s.t>=i+tapw: m.hud.down.call(); tapw=-1.0
 	elif i<0: tapw=-1.0
+func plan()->String: # the test script says which walk to take
+	var r=HTTPRequest.new(); r.timeout=4.0; add_child(r); r.request("http://10.0.2.2:8123/tour.txt"); var a=await r.request_completed; return a[3].get_string_from_utf8().strip_edges() if a[1]==200 else "all"
+func until(f:Callable,s:float)->bool:
+	var t=0.0
+	while t<s: 
+		if f.call(): return true
+		await w(.5); t+=.5
+	return false
+func go_new(): # clan, friends, world list, patch, and the card for JK Store
+	Cfg.d.tut=1; say("version %s patch %d boot '%s'"%[Gate.ver(),Gate.patch(),Gate.boot().log_ if Gate.boot() else "-"]); Cfg.d.nick="EmuJay"; Prog.P().xp=2400; Prog.P().rp=360; Prog.P().life={"play":9,"win":6,"kill":31,"block":12,"ace":4,"dig":17}; Prog.wxp(900)
+	Cfg.d.hist=[{"d":"31/12","t":"18:05","a":"ગોવિંદ પાર્ક","b":"સનરાઇઝ","s":[[15,12],[15,9]],"w":true,"m":"vs","x":140,"hero":"JAY"},{"d":"30/12","t":"20:40","a":"ગોવિંદ પાર્ક","b":"અમરોલી","s":[[11,15]],"w":false,"m":"vs","x":60,"hero":"Asli"}]; m.soc.card()
+	var t0=Time.get_ticks_msec(); var S=Social.S(); m.soc.make_me(func(): say("key %d ms"%(Time.get_ticks_msec()-t0))); await until(func(): return m.soc.ready_me(),60.0); m.soc.clan_new("ગોવિંદ પાર્ક"); m.soc.set_top(true); m.pg.club.hub(0); say("SOC %s %s"%[S.fc,S.clan.c])
+	var a=await until(func(): return S.req.size()>0,100.0); say("request %s, brokers %d"%[a,m.soc.mq.up if m.soc.mq else -1]); if a: m.soc.add(S.req[0].f)
+	a=await until(func(): return S["in"].size()>0 and m.soc.members().size()>1,60.0); say("message %s members %d"%[S["in"][0].t if S["in"].size() else "none",m.soc.members().size()]); await w(3); say("SHOT clan"); await w(4); m.pg.club.hub(1); await w(2); say("SHOT friends"); await w(4)
+	m.pg.club.hub(2); await w(6); say("world count %s"%str(m.soc.top_d.get("count","-"))); say("SHOT world"); await w(4); m.pg.club.hub(3); await w(2); say("others %s"%str(m.soc.other)); say("SHOT games"); await w(4); m.pg.club.history(0,m.home); await w(3); say("SHOT history"); await w(4); m.home(); await w(2); say("NEWDONE")
 func go():
+	if await plan()=="new": go_new(); return
 	Cfg.d.tut=1; Cfg.d.wx=1; Cfg.d.time=3; Cfg.d.pts=3; Cfg.d.best=0; Cfg.d.lev=0; say("start helper=%s"%str(Phone.ok())); say("ip %s link '%s'"%[Phone.ip(),Phone.link()]); Phone.remind(7,"JK Volleyball","TOUR notice",12.0); if Phone.ok(): Phone.J().probe(Phone.act()); await w(2); say("probe %s"%str(Phone.J().probed()) if Phone.ok() else "no helper"); await w(2)
 	for q in [["modes",m.pg.modes],["locker",func(): m.pg.locker(1)],["pass",func(): m.pg.jkpass(0)],["settings",func(): m.settings_screen(m.home,2)]]: q[1].call(); say("page "+q[0]); await w(1)
 	on=true; m.start_match({"quick":true}); say("match"); var t=0.0; await w(6); get_viewport().disable_3d=true # this machine draws without a graphics card

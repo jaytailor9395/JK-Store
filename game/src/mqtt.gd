@@ -17,9 +17,13 @@ static func pk(h:int,b:PackedByteArray)->PackedByteArray:
 func sub(t:String):
 	subs.append(t)
 	for x in S: if x.ok: put_sub(x,t)
+func unsub(t:String):
+	if not t in subs: return
+	subs.erase(t); var b=PackedByteArray([0,9]); b.append_array(s16(t))
+	for x in S: if x.ok: x.ws.send(pk(0xA2,b))
 func put_sub(x:Dictionary,t:String): var b=PackedByteArray([0,1+subs.find(t)]); b.append_array(s16(t)); b.append(0); x.ws.send(pk(0x82,b))
-func pub(t:String,d:PackedByteArray,only:=-1)->bool:
-	var b=s16(t); b.append_array(d); var p=pk(0x30,b); var ok=false
+func pub(t:String,d:PackedByteArray,only:=-1,keep:=false)->bool: # keep: the broker holds the last one for whoever comes later
+	var b=s16(t); b.append_array(d); var p=pk(0x31 if keep else 0x30,b); var ok=false
 	for i in S.size(): if S[i].ok and (only<0 or only==i): ok=S[i].ws.send(p)==OK or ok
 	return ok
 func _process(dt:float):
@@ -57,4 +61,4 @@ func eat(x:Dictionary,i:int):
 			3: var L=b[0]<<8|b[1]; got.emit(b.slice(2,2+L).get_string_from_utf8(),b.slice(2+L),i)
 func close():
 	for x in S: if x.ws: x.ws.close()
-	S.clear()
+	S.clear(); up=0
