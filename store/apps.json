@@ -91,7 +91,8 @@
      "size": 226895,
      "url": "store/com.jk.calculator/delta/6e1967287d8a-4b1f0e20b699.jkp"
     }
-   ]
+   ],
+   "patches": []
   },
   {
    "package": "com.jk.cargame",
@@ -392,7 +393,8 @@
      "size": 6388243,
      "url": "store/com.jk.cargame/delta/96f5ccfcf699-8b76e7592b2c.jkp"
     }
-   ]
+   ],
+   "patches": []
   },
   {
    "package": "com.jk.cricket",
@@ -485,6 +487,38 @@
      "fromSha": "142fbfdce13a4a773c84b6ae3862d8059699aa8004a9b64efb59719a839f5643",
      "size": 255940,
      "url": "store/com.jk.cricket/delta/142fbfdce13a-228247700ada.jkp"
+    }
+   ],
+   "patches": [
+    {
+     "v": "1.0.1",
+     "code": 2,
+     "n": 2,
+     "date": "2026-12-30",
+     "en": [
+      "Maintenance screen: a match already running can be finished"
+     ],
+     "hi": [
+      "मेंटेनेंस स्क्रीन: चालू मैच पूरा खेल सकते हैं"
+     ],
+     "gu": [
+      "મેન્ટેનન્સ સ્ક્રીન: ચાલુ મેચ પૂરી રમી શકાય"
+     ]
+    },
+    {
+     "v": "1.0.1",
+     "code": 2,
+     "n": 1,
+     "date": "2026-12-27",
+     "en": [
+      "Whole game in English and Hindi too, with voices"
+     ],
+     "hi": [
+      "पूरा गेम अब अंग्रेज़ी और हिंदी में भी, आवाज़ के साथ"
+     ],
+     "gu": [
+      "આખી ગેમ હવે અંગ્રેજી અને હિન્દીમાં પણ, અવાજ સાથે"
+     ]
     }
    ]
   },
@@ -662,7 +696,30 @@
     "store/com.jk.ludo/screenshots/8.jpg?v=afb25928",
     "store/com.jk.ludo/screenshots/9.jpg?v=be9e2d84"
    ],
-   "deltaKey": "f3ed37b6a3b4-8fd86b8b0fdb"
+   "deltaKey": "f3ed37b6a3b4-8fd86b8b0fdb",
+   "patches": [
+    {
+     "v": "1.0.5",
+     "code": 6,
+     "n": 2,
+     "date": "2026-12-30",
+     "en": [
+      "Maintenance screen: a running game can always be finished",
+      "Team + Quick + Block: the game no longer gets stuck",
+      "The list of rules scrolls to the last rule"
+     ],
+     "hi": [
+      "मेंटेनेंस स्क्रीन: चालू गेम हमेशा पूरा खेल सकेंगे",
+      "टीम + झटपट + ब्लॉक नियम में गेम अब अटकेगा नहीं",
+      "नियमों की सूची आखिरी नियम तक नीचे जाती है"
+     ],
+     "gu": [
+      "મેન્ટેનન્સ સ્ક્રીન: ચાલુ ગેમ હંમેશા પૂરી રમી શકાશે",
+      "ટીમ + ઝડપી + બ્લોક નિયમમાં ગેમ હવે અટકશે નહીં",
+      "નિયમોની યાદી છેલ્લા નિયમ સુધી નીચે જાય છે"
+     ]
+    }
+   ]
   },
   {
    "package": "com.jk.store",
@@ -925,43 +982,8 @@
     "store/com.jk.store/screenshots/8.jpg?v=9e282a7c",
     "store/com.jk.store/screenshots/9.jpg?v=071a5158"
    ],
-   "deltaKey": "dd48d29c60b2-d4f77b317d60"
-  },
-  {
-   "package": "com.jk.volleyball",
-   "label": "JK Volleyball",
-   "versionCode": 1,
-   "versionName": "0.1-step1",
-   "minSdk": 24,
-   "abis": [],
-   "permissions": [],
-   "size": 227452,
-   "sha256": "5a2fe40ab2867c6d6ce31e365dd59950bb4da08b057e9484f9a06a4a65f9688b",
-   "name": "JK Volleyball",
-   "assetId": 973323249,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-step1-6/JK-Volleyball-Step1.apk",
-   "updated": "2026-12-30T18:20:44Z",
-   "whatsNew": "Debug build for playtesting (vs computer). Joystick + BUMP/SET/SMASH + SERVE + DIVE + Settings. Not signed for release — enable 'Install unknown apps' to install.",
-   "downloads": 34,
-   "history": [
-    {
-     "package": "com.jk.volleyball",
-     "label": "JK Volleyball",
-     "whatsNew": "Debug build for playtesting (vs computer). Joystick + BUMP/SET/SMASH + SERVE + DIVE + Settings. Not signed for release — enable 'Install unknown apps' to install.",
-     "updated": "2026-12-30T18:20:44Z",
-     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-step1-6/JK-Volleyball-Step1.apk",
-     "assetId": 973323249,
-     "versionCode": 1,
-     "versionName": "0.1-step1",
-     "minSdk": 24,
-     "abis": [],
-     "permissions": [],
-     "size": 227452,
-     "sha256": "5a2fe40ab2867c6d6ce31e365dd59950bb4da08b057e9484f9a06a4a65f9688b"
-    }
-   ],
-   "icon": "store/com.jk.volleyball/auto-icon.png?v=d03c7c4d",
-   "screenshots": []
+   "deltaKey": "dd48d29c60b2-d4f77b317d60",
+   "patches": []
   }
  ],
  "banners": [],
