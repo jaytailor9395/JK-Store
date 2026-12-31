@@ -2,7 +2,7 @@ package com.jk.volleyball;
 import java.io.*; import java.net.*; import java.util.*; import javax.crypto.*; import javax.crypto.spec.*; import java.security.*; import org.json.*;
 /** Reads the locked letters kept on a public broker (MQTT). Plain Java, no Android, so it can be tried on a computer too. */
 public class Post {
-  static String[] HOSTS={"broker.emqx.io:8883","broker.hivemq.com:8883","test.mosquitto.org:8886"};
+  static String[] HOSTS={"broker.hivemq.com:8883","test.mosquitto.org:8886"}; // only the ones that really keep a letter for later (emqx does not)
   static byte[] sha(String s) throws Exception { return MessageDigest.getInstance("SHA-256").digest(s.getBytes("UTF-8")); }
   static String topic(String code) throws Exception { byte[] b=sha("jkvb-t1"+code); StringBuilder o=new StringBuilder(); for(int i=0;i<10;i++) o.append(String.format("%02x",new Object[]{Integer.valueOf(b[i]&255)})); return o.toString(); }
   /** iv + AES-CBC + the first 16 bytes of an HMAC over both; null when it was not locked with this code */

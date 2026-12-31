@@ -13,10 +13,10 @@ public class Mail extends JobService {
     if(JK.front) return "open";
     SharedPreferences sp=JK.sp(c); JSONObject o=new JSONObject(sp.getString("mail","{}")); if(!o.optBoolean("on",false)) return "off";
     String told=sp.getString("told",""); HashSet seen=new HashSet(Arrays.asList((told+","+o.optString("seen","")).split(","))); List L=null; String why="";
-    for(int i=0;i<Post.HOSTS.length&&L==null;i++) try{ L=Post.fetch(Post.HOSTS[i],o); }catch(Exception e){ why+=" "+e; }
+    for(int i=0;i<Post.HOSTS.length;i++) try{ List q=Post.fetch(Post.HOSTS[i],o); if(L==null) L=new ArrayList(); L.addAll(q); }catch(Exception e){ why+=" "+e; } // every server may know something the others missed
     if(L==null) return "no net "+why;
     long now=System.currentTimeMillis()/1000; List N=Post.sort(L,o,seen,now); StringBuilder t=new StringBuilder(told); int id=40;
     for(int i=0;i<N.size();i++){ String[] n=(String[])N.get(i); t.append(t.length()>0?",":"").append(n[3]); if(n[0].length()>0&&id<45) JK.show(c,id++,n[0],n[1],n[2].length()>0?n[2]:null); }
-    String s=t.toString(); if(s.length()>4000) s=s.substring(s.indexOf(',',s.length()-3000)+1); sp.edit().putString("told",s).commit(); return "letters "+L.size()+", new "+N.size();
+    String s=t.toString(); if(s.length()>4000) s=s.substring(s.indexOf(',',s.length()-3000)+1); sp.edit().putString("told",s).commit(); return "letters "+L.size()+", new "+N.size()+why;
   }
 }
