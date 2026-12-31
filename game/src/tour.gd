@@ -52,11 +52,19 @@ func go_rec(): # the whole match as a film, the camera button, the bottle, repla
 		if L.is_empty(): break
 		var t0=Time.get_ticks_msec(); var fin=[false]; Cfg.d.recq=q[2]; m.state="gif"; m.media.film(L,q[1],func(): fin[0]=true); await w(2.0); await until(func(): return not m.get_viewport().disable_3d,300.0); await w(2.0); say("%s %d ms, %d bytes"%[q[0],Time.get_ticks_msec()-t0,FileAccess.get_file_as_bytes("user://share/reel.mp4").size()]); DirAccess.copy_absolute("user://share/reel.mp4","user://share/%s.mp4"%q[0]); say("SHOT "+q[0]); await w(4.0)
 	say("RECDONE")
+func go_diag(): # what the recorder sees and what the engine sees, side by side
+	Cfg.d.tut=1; await w(4); DirAccess.make_dir_recursive_absolute("user://share"); var P=ProjectSettings.globalize_path("user://share/self.mp4"); say("self %s"%Filmer.R().self(P))
+	var vp=SubViewport.new(); vp.size=Vector2i(640,360); vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS; m.add_child(vp); var c=ColorRect.new(); c.color=Color("2060c0"); c.size=Vector2(640,360); vp.add_child(c); var c2=ColorRect.new(); c2.color=Color("e08020"); c2.size=Vector2(320,360); vp.add_child(c2); var vt=SubViewport.new(); vt.transparent_bg=true; vt.size=Vector2i(640,360); vt.render_target_update_mode=SubViewport.UPDATE_ALWAYS; m.add_child(vt); var c3=c.duplicate(); vt.add_child(c3); var c4=c2.duplicate(); vt.add_child(c4); await w(1.5)
+	for q in [["plain",vp],["clear",vt],["screen",m.get_viewport()]]:
+		await RenderingServer.frame_post_draw; var v=q[1]; var im=v.get_texture().get_image(); var h=Filmer.tex(v); var a=[]; for u in [[.25,.25],[.5,.5],[.75,.75],[.125,.875]]: a.append(im.get_pixel(int(im.get_width()*u[0]),int(im.get_height()*(1.0-u[1]))).to_html(false))
+		say("diag %s tex %d size %s format %d engine %s >> %s"%[q[0],h,str(im.get_size()),im.get_format(),",".join(a),Filmer.R().diag(h,im.get_width(),im.get_height(),P)])
+	say("RECDONE")
 func go():
 	var pl=await plan()
 	if pl=="film": go_film(); return
 	if pl=="new": go_new(); return
 	if pl=="rec": go_rec(); return
+	if pl=="diag": go_diag(); return
 	Cfg.d.tut=1; Cfg.d.wx=1; Cfg.d.time=3; Cfg.d.pts=3; Cfg.d.best=0; Cfg.d.lev=0; say("start helper=%s"%str(Phone.ok())); say("ip %s link '%s'"%[Phone.ip(),Phone.link()]); Phone.remind(7,"JK Volleyball","TOUR notice",12.0); if Phone.ok(): Phone.J().probe(Phone.act()); await w(2); say("probe %s"%str(Phone.J().probed()) if Phone.ok() else "no helper"); await w(2)
 	for q in [["modes",m.pg.modes],["locker",func(): m.pg.locker(1)],["pass",func(): m.pg.jkpass(0)],["settings",func(): m.settings_screen(m.home,2)]]: q[1].call(); say("page "+q[0]); await w(1)
 	on=true; m.start_match({"quick":true}); say("match"); var t=0.0; await w(6); get_viewport().disable_3d=true # this machine draws without a graphics card
