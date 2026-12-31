@@ -1014,7 +1014,7 @@
   },
   {
    "package": "com.jk.volleyball",
-   "name": "JK Volleyball",
+   "label": "JK Volleyball",
    "versionCode": 70,
    "versionName": "0.7.0",
    "minSdk": 24,
@@ -1034,7 +1034,7 @@
    ],
    "size": 142559479,
    "sha256": "62b4978c5e465db02de9bf57b785137608fb822a68e5a96ab0ee44ce70cd9fad",
-   "label": "JK Volleyball",
+   "name": "JK Volleyball",
    "assetId": 979275118,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-0.7.0/JK-Volleyball.apk",
    "updated": "2026-12-31T17:18:14Z",
