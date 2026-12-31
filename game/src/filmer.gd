@@ -22,12 +22,22 @@ func start()->bool:
 	var s=m.get_viewport().get_visible_rect().size; var w=clampf(s.x/s.y,1.3,2.4); var q=fit(clampi(int(Cfg.d.get("recq",1)),0,3),w); size_=dims(q,w); DirAccess.make_dir_recursive_absolute("user://share"); if FileAccess.file_exists(PATH): DirAccess.remove_absolute(PATH)
 	if cap==null: cap=AudioEffectCapture.new(); cap.buffer_length=.7; AudioServer.add_bus_effect(0,cap)
 	cap.clear_buffer(); fake=R()==null
+	if not works(): m.pg.note(T("આ ફોન માં આખી મેચ નો વિડિયો નહીં બને","इस फ़ोन में पूरे मैच का वीडियो नहीं बनेगा")); return false
 	if not fake:
 		var free=int(R().room(ProjectSettings.globalize_path("user://")))
 		if free>=0 and free<mb(q,6.0)+300: m.pg.note(T("ફોન માં જગ્યા ઓછી છે. વિડિયો ન બન્યો.","फ़ोन में जगह कम है। वीडियो नहीं बना।")); return false
 		var r=str(R().open(ProjectSettings.globalize_path(PATH),size_.x,size_.y,fps,int(Q[q][1]),int(AudioServer.get_mix_rate()),"")); print("REC open ",size_," ",r)
 		if r!="ok": err=r; m.pg.note(T("આ ફોન માં વિડિયો ન બન્યો","इस फ़ोन में वीडियो नहीं बना")); return false
 	on=true; st="run"; t0=Time.get_ticks_usec(); hole=0; hold_=0; n=0; last=-1; lay=CanvasLayer.new(); lay.layer=70; m.add_child(lay); var h=HBoxContainer.new(); h.add_theme_constant_override("separation",10); h.position=Vector2(16,12); lay.add_child(h); h.add_child(m.media.mark()); RenderingServer.frame_post_draw.connect(shoot); return true
+static var sure:=-1
+static func works()->bool: # once for every phone: it films four coloured squares and looks at its own file. Only a phone that passes films this way
+	if R()==null: return true
+	if sure<0:
+		var k="%d|%s"%[Gate.code(),OS.get_model_name()]; var c=str(Cfg.d.get("recok",""))
+		if c==k+"|1": sure=1
+		else:
+			DirAccess.make_dir_recursive_absolute("user://share"); var r=str(R().self(ProjectSettings.globalize_path("user://share/try.mp4"))); print("REC self ",r); sure=1 if r.begins_with("ok") else 0; Cfg.d["recok"]="%s|%d"%[k,sure]; Cfg.save(); DirAccess.remove_absolute("user://share/try.mp4")
+	return sure==1
 func toggle():
 	if on: finish()
 	else: start()
@@ -88,7 +98,7 @@ func _notification(w:int): # the phone puts the game away: save what there is
 	if w==NOTIFICATION_APPLICATION_PAUSED and on: stop()
 # ---------- a replay film drawn picture by picture: real 1080, 1440 or 2160 lines, however slow the phone is
 func film(L:Array,tall:bool,back:Callable)->bool:
-	if R()==null and not OS.has_environment("REC"): return false
+	if R()==null and not OS.has_environment("REC") or not works(): return false
 	var q=fit(clampi(int(Cfg.d.get("recq",1)),0,3),16.0/9.0); var W=int(Q[q][0]*16/9); var H=int(Q[q][0]); if tall: var z=W; W=H; H=z
 	fake=R()==null; var au="user://share/reel.m4a"; DirAccess.make_dir_recursive_absolute("user://share"); var af=FileAccess.open(au,FileAccess.WRITE); af.store_buffer(FileAccess.get_file_as_bytes("res://res/reel.bin")); af.close(); var path="user://share/reel.mp4"
 	if not fake: var r=str(R().open(ProjectSettings.globalize_path(path),W,H,30,int(Q[q][1]*1.6),0,ProjectSettings.globalize_path(au))); print("REC film open ",W,"x",H," ",r); if r!="ok": return false
