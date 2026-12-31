@@ -94,12 +94,14 @@ func home():
 	var c=Prog.login()
 	if c>0: pg.note(Txt.p("આજે આવ્યા એના %d સિક્કા","आज आने के %d सिक्के")%c); Cfg.save()
 	pg.greet(); push_widget()
-	var lk=Phone.link() # opened from an invitation
-	if lk.begins_with("jkvb://room/"): var cd=lk.get_slice("/",3).to_upper().substr(0,5); if cd.length()==5: join_room.call_deferred(cd)
+	check_link()
 func row(v:VBoxContainer,k:String,c:Control):
 	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",18); var l=UI.lab(Txt.t(k),24,Color(1,1,1,.78)); l.custom_minimum_size=Vector2(190,44); l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER; h.add_child(l); c.size_flags_horizontal=Control.SIZE_EXPAND_FILL; h.add_child(c); v.add_child(h)
 func card(title:String,back:Callable)->VBoxContainer:
 	pg.back_to=back; var s=screen(); var sh=ColorRect.new(); sh.color=Color(.02,.05,.07,.55); put(sh,0,0,1,1); var p=UI.panel(); put(p,0,0,1,1,60,26,-60,-26); var o=VBoxContainer.new(); o.add_theme_constant_override("separation",12); p.add_child(o); var h=HBoxContainer.new(); var b=UI.btn("‹  "+Txt.t("back"),func(): sfx.click(); back.call(),24,Color(1,1,1,.10)); h.add_child(b); var l=UI.lab(title,34,UI.WHITE,800); l.size_flags_horizontal=Control.SIZE_EXPAND_FILL; l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; h.add_child(l); var z=Control.new(); z.custom_minimum_size=Vector2(130,0); h.add_child(z); o.add_child(h); return o
+func check_link(): # opened from an invitation
+	var lk=Phone.link()
+	if lk.begins_with("jkvb://room/"): var cd=lk.get_slice("/",3).to_upper().substr(0,5); if cd.length()==5: pg.stop_scan(); join_room.call_deferred(cd)
 func push_widget(): # last score on the phone's home screen
 	var h=Cfg.d.hist; var a=h[0] if h.size() else {}; var d={"a":str(a.get("a",club())),"b":str(a.get("b","")),"s":" ".join(a.s.map(func(q): return "%d-%d"%[int(q[0]),int(q[1])])) if a.has("s") else "-","l":(Txt.p("જીત","जीत") if a.w else Txt.p("હાર","हार"))+"   "+str(a.d)+"   "+str(a.get("hero","")) if a.has("w") else Txt.p("પહેલી મેચ રમો","पहला मैच खेलो"),"h":"%s %d   %s   %s"%[Txt.p("લેવલ","लेवल"),Prog.level(),pg.tier_name(Prog.tier()),Txt.p("સળંગ જીત: %d","लगातार जीत: %d")%int(Prog.P().streak)]}; Phone.widget(d); pg.reminders()
 func setup_screen():
@@ -607,6 +609,7 @@ func _notification(w:int):
 			"reel": mv.done_clip=Callable(); mv.stop_replay(); state="result"; hud.visible=false; leave()
 			"result": leave()
 			"home": get_tree().quit()
+	elif w==NOTIFICATION_APPLICATION_RESUMED and state in ["home","page","setup","team"] and pg: check_link()
 	elif w==NOTIFICATION_APPLICATION_PAUSED and state=="match" and mv and not hud.intro and not room: pause_menu()
 class CourtPick extends Control:
 	signal pick(i:int)

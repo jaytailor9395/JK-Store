@@ -41,7 +41,7 @@ func poll(p:MultiplayerPeer,k:String):
 		if d!=null: msg.emit("H" if not host else k+str(id),d)
 # ---------- host
 func open(c:String,online:=true):
-	host=true; code=c; en=ENetMultiplayerPeer.new()
+	host=true; code=c; Phone.lan(true); en=ENetMultiplayerPeer.new()
 	if en.create_server(PORT,16)!=OK: en=null; note.emit("nolan")
 	else: en.peer_connected.connect(func(id): C["L%d"%id]={"k":"L","id":id}; up.emit("L%d"%id)); en.peer_disconnected.connect(func(id): gone("L%d"%id))
 	udp=PacketPeerUDP.new(); udp.set_broadcast_enabled(true)
@@ -107,7 +107,7 @@ func signal_in(id:int,d:Dictionary):
 # ---------- guest
 func scan():
 	if ask: return
-	ask=PacketPeerUDP.new(); ask.set_broadcast_enabled(true); ask.bind(0,"0.0.0.0")
+	Phone.lan(true); ask=PacketPeerUDP.new(); ask.set_broadcast_enabled(true); ask.bind(0,"0.0.0.0")
 func join(c:String): host=false; code=c.to_upper().strip_edges(); my=2+randi()%2000000000; scan(); state="look"; tried=0.0; hello_t=0.0
 func join_lan(ip:String,port:int):
 	en=ENetMultiplayerPeer.new()
@@ -139,4 +139,4 @@ func close():
 	for p in [en,rtc]: if p: p.close()
 	if mq: mq.close()
 	for u in [udp,ask]: if u: u.close()
-	en=null; rtc=null; udp=null; ask=null; state=""; C.clear(); ice.clear(); queue_free()
+	Phone.lan(false); en=null; rtc=null; udp=null; ask=null; state=""; C.clear(); ice.clear(); queue_free()

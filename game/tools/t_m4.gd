@@ -6,9 +6,9 @@ func _init():
 	var a=OS.get_cmdline_user_args(); pre=a[0]; secs=float(a[1]); A=JSON.parse_string(a[2]) if a.size()>2 else {}
 func note(k:String,after:=0):
 	if not seen.has(k): seen[k]=fr+after
-	if seen[k]==fr: save(pre+"_"+k)
 func run():
 	if m.state=="load": return
+	for k in seen: if seen[k]==fr: save(pre+"_"+k)
 	if st==0: Cfg.d.lang=A.get("lang","gu"); Txt.lang=Cfg.d.lang; Cfg.d.tut=1; Cfg.d.cb=A.get("cb",false); Cfg.d.mini=A.get("mini",false); Cfg.d.lev=int(A.get("lev",0)); Cfg.d.best=0; Cfg.d.pts=int(A.get("pts",5)); Cfg.d.time=int(A.get("time",3)); Cfg.d.wx=int(A.get("wx",1)); auto=true; var s=A.get("spec",{}); s["quick"]=true; m.start_match(s); st=1; t0=fr; m.mv.event.connect(func(e): evs[e.e]=evs.get(e.e,0)+1); return
 	var s=m.sim
 	if m.state=="result":

@@ -29,4 +29,6 @@ static func link()->String: return str(J().link(act())) if ok() else ""
 static func mic()->bool: # true when the microphone may be used now
 	if OS.get_name()!="Android": return true
 	return OS.request_permission("RECORD_AUDIO")
+static func lan(on:bool):
+	if ok(): J().lan(act(),on)
 static func ip()->String: return str(J().ip(act())) if ok() else ""

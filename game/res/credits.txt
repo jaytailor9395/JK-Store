@@ -13,3 +13,7 @@ Motion capture: the data used in this project was obtained from mocap.cs.cmu.edu
 Recorded sounds (crowd, clapping, birds, crickets, footsteps): public domain (CC0) clips from freesound.org, collected in ESC-50 by K. J. Piczak.
 Voices: Piper text to speech, "rohan" Hindi voice, IIT Madras Indic TTS data.
 Fonts: Baloo Bhai 2, Baloo 2, Teko (SIL Open Font License).
+
+ઓનલાઇન રૂમ / ऑनलाइन रूम
+webrtc-native (Godot Engine contributors, MIT), libdatachannel and libjuice (Paul-Louis Ageneau, MPL 2.0), usrsctp (BSD 3-Clause), libsrtp (Cisco, BSD 3-Clause), Mbed TLS (Apache 2.0), plog (Sergey Podobry, MIT). Full licence texts are inside the app under webrtc/.
+Weather: Open-Meteo.com (CC BY 4.0). Coaches: Microsoft Rocketbox (MIT).

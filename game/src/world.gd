@@ -125,7 +125,13 @@ func build_flags(all:Array):
 func set_teams(a:Array,b:Array,away:=false):
 	for i in 2:
 		var k=[a,b][i]; flag_m[i].set_shader_parameter("c1",k[0]); flag_m[i].set_shader_parameter("c2",k[2] if k[2]!=Color.WHITE and k[2]!=Color("ffffff") else k[1]); flag_m[i].set_shader_parameter("c3",Color("fff4dc"))
-	flags[1].visible=away
+	flags[1].visible=away; var e=Cfg.d.emb; var k0=JSON.stringify(e)
+	if k0!=emb_k: # the club's own sign on our supporters' flags
+		emb_k=k0
+		if emb_vp and is_instance_valid(emb_vp): emb_vp.queue_free()
+		var own=not (int(e.sh)==0 and int(e.sy)==0 and e.c1=="0e7c86" and e.c2=="f5a524"); flag_m[0].set_shader_parameter("useemb",1.0 if own else 0.0)
+		if own: var tx=Style.emb_tex(self,e.duplicate()); emb_vp=get_child(get_child_count()-1); flag_m[0].set_shader_parameter("emb",tx)
+var emb_k:=""; var emb_vp:Node
 # ---------- weather: 1 clear, 2 cloud, 3 rain, 4 fog, 5 wind
 static func auto_weather(h:float,rn:float)->int:
 	var d=doy(); var mon=int(d/30.45)+1

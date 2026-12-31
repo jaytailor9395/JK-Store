@@ -28,6 +28,10 @@ public class JK {
       return best;
     }catch(Throwable t){ return ""; }
   }
+  static android.net.wifi.WifiManager.MulticastLock ml;
+  public static void lan(Activity a,boolean on){ // lets the phone hear "is there a room?" calls on the same WiFi
+    try{ if(ml==null){ ml=((android.net.wifi.WifiManager)a.getApplicationContext().getSystemService("wifi")).createMulticastLock("jkvb"); ml.setReferenceCounted(false); } if(on) ml.acquire(); else ml.release(); }catch(Throwable t){}
+  }
   // ---------- reminders made on the phone
   static PendingIntent pi(Context c,int id,String title,String text,long every){
     Intent i=new Intent(c,Remind.class); i.setAction("jk.remind."+id); i.putExtra("id",id); i.putExtra("title",title); i.putExtra("text",text); i.putExtra("every",every); return PendingIntent.getBroadcast(c,id,i,0x08000000|0x04000000);
