@@ -11,7 +11,7 @@ adb logcat -G 16M; adb logcat -c; adb logcat -v time godot:V Godot:V GodotActivi
 adb shell am start -W -n $P/com.godot.game.GodotAppLauncher | tee emu/start.txt || true
 sleep 12; adb shell pidof $P || { echo died >> emu/start.txt; sleep 15; adb shell am start -W -n $P/com.godot.game.GodotAppLauncher; }
 shot(){ adb exec-out screencap -p > emu/$1.png; }
-G=0; QUICK=1
+G=0; QUICK=0
 [ $QUICK = 1 ] || for i in $(seq 1 75); do
   sleep 5; shot $(printf %02d $i)
   if [ $G = 0 ] && grep -aq "TOUR ROOM" emu/log.txt; then G=1; C=$(grep -a "TOUR ROOM" emu/log.txt | head -1 | sed 's/.*ROOM \([A-Z0-9]*\).*/\1/'); echo "room $C" > emu/room.txt; (timeout 130 godot --headless --path game -s tools/ci_room.gd -- guest $C rtc 110 > emu/guest.txt 2>&1 &); fi
