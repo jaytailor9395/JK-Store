@@ -3,7 +3,9 @@ extends "res://tools/t_rel.gd"
 var kq:=-1; var seen_:=false
 func _init(): super(); LEN.merge({"smash8":150,"ace8":135,"block8":155,"board8":115,"stats8":150,"rain8":170,"food8":115,"rick8":95,"line8":135,"cup8":120,"drs8":150})
 const MM=["smash8","ace8","block8","board8","stats8","line8","rain8","cup8","drs8"]
-func ready(n:String)->bool:
+func ready(n:String)->bool: # waiting for the right moment goes four times as fast
+	var ok=ready_(n); Engine.time_scale=1.0 if ok or fr-ph0<30 else 4.0; return ok
+func ready_(n:String)->bool:
 	if not n.ends_with("8"): return super(n)
 	if phase==0:
 		phase=1; ph0=fr; Fest.look=""; kq=-1; seen_=false
@@ -24,15 +26,15 @@ func ready(n:String)->bool:
 	match n:
 		"smash8":
 			S.skill[1]=.02
-			return S.ph==Sim.RALLY and S.poss==0 and S.touches==1 and S.rally_len>=1 or fr-ph0>9000
+			return S.ph==Sim.RALLY and S.poss==0 and S.touches==2 and S.rally_len>=2 or fr-ph0>9000
 		"ace8":
 			S.skill[1]=0.0
 			return S.ph==Sim.TOSS and S.serving==0 or fr-ph0>12000
 		"block8":
 			seen_=str(m.mv.last_clip.get("why",""))=="block"
 			return seen_ and S.ph==Sim.DEAD and S.t-S.ph_t>.5 and m.mv.can_again() or fr-ph0>20000
-		"board8","stats8","line8","cup8": return S.ph==Sim.DEAD and S.t-S.ph_t>.3 and S.score[0]+S.score[1]>={"board8":6,"stats8":14,"line8":0,"cup8":0}[n] or fr-ph0>16000
-		"drs8": return S.ph==Sim.DEAD and S.t-S.ph_t>.6 and S.last_call.get("type","")=="line" and absf(S.last_call.m)<.8 or fr-ph0>12000
+		"board8","stats8","line8","cup8": return S.ph==Sim.DEAD and S.t-S.ph_t>.3 and S.score[0]+S.score[1]>={"board8":6,"stats8":9,"line8":0,"cup8":0}[n] or fr-ph0>16000
+		"drs8": return S.ph==Sim.DEAD and S.t-S.ph_t>.6 and S.last_call.get("type","")=="line" and absf(S.last_call.m)<1.2 or fr-ph0>12000
 		"rain8":
 			if m.megh: m.megh.lvl=.93; S.wet=.93
 			return S.ph==Sim.RALLY and S.rally_len>=2 or fr-ph0>9000
@@ -45,6 +47,9 @@ func scene(n:String):
 		"smash8":
 			if on(0): say_("સ્મેશ, એસ, બ્લોક, ડાઇવ","નવી મોટી એનિમેશન")
 			if on(62): cap.out_=cap.t+.2
+			if S.ph==Sim.RALLY and S.last_kind=="spike" and S.last_team==0: # nobody gets this one
+				S.plan.clear()
+				for q in S.on[1]: S.pl[q].fast=.2
 		"ace8":
 			if S.ph==Sim.RALLY and S.last_kind=="serve":
 				S.plan.clear()
