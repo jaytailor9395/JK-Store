@@ -16,7 +16,10 @@ func _process(_d):
 		if s.t>=i+tapw: m.hud.down.call(); tapw=-1.0
 	elif i<0: tapw=-1.0
 func plan()->String: # the test script says which walk to take
-	var r=HTTPRequest.new(); r.timeout=4.0; add_child(r); r.request("http://10.0.2.2:8123/tour.txt"); var a=await r.request_completed; return a[3].get_string_from_utf8().strip_edges() if a[1]==200 else "all"
+	for i in 3: # the first pictures can take many seconds here
+		var r=HTTPRequest.new(); r.timeout=30.0; add_child(r); r.request("http://10.0.2.2:8123/tour.txt"); var a=await r.request_completed; r.queue_free()
+		if a[1]==200: return a[3].get_string_from_utf8().strip_edges()
+	return "all"
 func until(f:Callable,s:float)->bool:
 	var t=0.0
 	while t<s: 

@@ -1,7 +1,7 @@
 extends "res://tools/t_rel.gd"
 # the scenes that are new in 0.8.0; everything else comes from t_rel.gd
 var kq:=-1; var seen_:=false
-func _init(): super(); LEN.merge({"smash8":150,"ace8":135,"block8":140,"board8":115,"stats8":150,"rain8":170,"food8":115,"rick8":95,"line8":135,"cup8":120,"drs8":150})
+func _init(): super(); LEN.merge({"smash8":150,"ace8":135,"block8":155,"board8":115,"stats8":150,"rain8":170,"food8":115,"rick8":95,"line8":135,"cup8":120,"drs8":150})
 const MM=["smash8","ace8","block8","board8","stats8","line8","rain8","cup8","drs8"]
 func ready(n:String)->bool:
 	if not n.ends_with("8"): return super(n)
@@ -29,7 +29,7 @@ func ready(n:String)->bool:
 			S.skill[1]=0.0
 			return S.ph==Sim.TOSS and S.serving==0 or fr-ph0>12000
 		"block8":
-			if S.ph==Sim.DEAD and S.last_kind=="block" and S.t-S.ph_t<.4: seen_=true
+			seen_=str(m.mv.last_clip.get("why",""))=="block"
 			return seen_ and S.ph==Sim.DEAD and S.t-S.ph_t>.5 and m.mv.can_again() or fr-ph0>20000
 		"board8","stats8","line8","cup8": return S.ph==Sim.DEAD and S.t-S.ph_t>.3 and S.score[0]+S.score[1]>={"board8":6,"stats8":14,"line8":0,"cup8":0}[n] or fr-ph0>16000
 		"drs8": return S.ph==Sim.DEAD and S.t-S.ph_t>.6 and S.last_call.get("type","")=="line" and absf(S.last_call.m)<.8 or fr-ph0>12000
@@ -50,10 +50,10 @@ func scene(n:String):
 				S.plan.clear()
 				for q in S.on[1]: S.pl[q].fast=0.2
 		"block8":
-			if on(0): m.mv.again()
+			if on(0): m.mv.again(); m.mv.rep_mode="net"; m.mv.start_angle(); m.mv.rep_mode="net"
 			var c=m.mv.last_clip
 			if not seen_ or kq<0: kq=0
-			if on(int(LEN[n]*.32)): m.hud.gx.play("block",{"w":Txt.p("બ્લોક!","ब्लॉक!"),"n":S.pl[S.on[0][2]].nm,"num":str(S.pl[S.on[0][2]].num),"c":m.team_c(0)})
+			if on(int(LEN[n]*.50)): m.hud.gx.play("block",{"w":Txt.p("બ્લોક!","ब्लॉक!"),"n":S.pl[S.on[0][2]].nm,"num":str(S.pl[S.on[0][2]].num),"c":m.team_c(0)})
 			if on(LEN[n]-2): m.mv.stop_replay()
 		"board8":
 			if on(0): S.wait_until=S.t+6.0; say_("નવો સ્કોરબોર્ડ અને સ્પીડ ગન","દરેક પોઇન્ટ, 3 ટચ, શોટ નો નકશો")
@@ -89,7 +89,8 @@ func scene(n:String):
 		"food8":
 			m.scr.visible=false
 			if on(0): cap.set_("દાણા-ચણા, વેફર, પોપકોર્ન","મેચ જોતાં જોતાં નાસ્તો",true)
-			var u=smoothstep(10.0,95.0,float(f)); cc(Vector3(7.3,1.55,9.4).lerp(Vector3(8.9,1.5,10.4),u),Vector3(11.0,1.08,12.6).lerp(Vector3(8.7,1.15,13.9),u),46.0)
+			var u=smoothstep(10.0,95.0,float(f)); if tall: u=.50+u*.5
+			cc(Vector3(7.3,1.55,9.4).lerp(Vector3(8.9,1.5,10.4),u),Vector3(11.0,1.08,12.6).lerp(Vector3(8.7,1.15,13.9),u),46.0)
 		"rick8":
 			m.scr.visible=false
 			if on(0): m.street.start(); cap.set_("રિક્ષા માં ડ્રાઇવર અને સવારી","ગોવિંદ પાર્ક બહાર નો રસ્તો",true)
