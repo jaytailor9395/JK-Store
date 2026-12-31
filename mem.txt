@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 619282 Realtime: 619282
+
+** MEMINFO in pid 5123 [com.jk.volleyball.test] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   621991   621912        0        0   624504   720244   637100    72327
+  Dalvik Heap     1523     1368        0        0     5756     4770     2401     2369
+ Dalvik Other     1192     1144        0        0     2032                           
+        Stack      528      528        0        0      540                           
+       Ashmem        8        0        0        0       20                           
+    Other dev       36        0       36        0      248                           
+     .so mmap    43635     1908    38568        0    82572                           
+    .jar mmap      928        0        0        0    20644                           
+    .apk mmap      986        0       36        0    24296                           
+    .dex mmap     5141     5140        0        0     5212                           
+    .oat mmap     1014        0        4        0    15252                           
+    .art mmap     1511      816        0        0    19960                           
+   Other mmap       46       36        0        0      860                           
+      Unknown     2263     2248        0        0     2724                           
+        TOTAL   680802   635100    38644        0   680802   725014   639501    74696
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     2184                          25716
+         Native Heap:   621912                         624504
+                Code:    45660                         148100
+               Stack:      528                            540
