@@ -1,0 +1,44 @@
+import os,re
+S='''
+android.app.Activity abstract class extends android.content.Context | public android.content.Intent getIntent()
+android.app.AlarmManager class | public void set(int a,long b,PendingIntent c); public void setInexactRepeating(int a,long b,long c,PendingIntent d); public void cancel(PendingIntent a)
+android.app.PendingIntent class | public static PendingIntent getBroadcast(android.content.Context a,int b,android.content.Intent c,int d); public static PendingIntent getActivity(android.content.Context a,int b,android.content.Intent c,int d)
+android.app.NotificationManager class | public void createNotificationChannel(NotificationChannel a); public void notify(int a,Notification b)
+android.app.NotificationChannel class | public NotificationChannel(String a,CharSequence b,int c)
+android.app.Notification class | @public static class Builder{ public Builder(android.content.Context a,String b){} public Builder(android.content.Context a){} public Builder setSmallIcon(int a){return null;} public Builder setContentTitle(CharSequence a){return null;} public Builder setContentText(CharSequence a){return null;} public Builder setAutoCancel(boolean a){return null;} public Builder setContentIntent(PendingIntent a){return null;} public Notification build(){return null;} }
+android.content.Context abstract class | public abstract SharedPreferences getSharedPreferences(String a,int b); public abstract String getPackageName(); public abstract Object getSystemService(String a); public abstract ContentResolver getContentResolver(); public abstract android.content.pm.PackageManager getPackageManager(); public abstract android.content.res.Resources getResources(); public abstract void startActivity(Intent a); public abstract java.io.File getFilesDir()
+android.content.Intent class | public Intent(String a); public Intent(Context a,Class b); public Intent setType(String a); public Intent putExtra(String a,android.os.Parcelable b); public Intent putExtra(String a,String b); public Intent putExtra(String a,int b); public Intent putExtra(String a,long b); public void setClipData(ClipData a); public Intent addFlags(int a); public static Intent createChooser(Intent a,CharSequence b); public String getDataString(); public Intent setData(android.net.Uri a); public Intent setAction(String a); public String getAction(); public int getIntExtra(String a,int b); public String getStringExtra(String a)
+android.content.SharedPreferences interface | @String getString(String a,String b); Editor edit(); interface Editor{ Editor putString(String a,String b); Editor remove(String a); boolean commit(); }
+android.content.ClipData class | public static ClipData newRawUri(CharSequence a,android.net.Uri b)
+android.content.ContentValues class | public ContentValues(); public void put(String a,String b)
+android.content.ContentResolver abstract class | public final android.net.Uri insert(android.net.Uri a,ContentValues b); public final java.io.OutputStream openOutputStream(android.net.Uri a) throws java.io.FileNotFoundException
+android.content.BroadcastReceiver abstract class | public abstract void onReceive(Context a,Intent b)
+android.content.ComponentName class | public ComponentName(Context a,Class b)
+android.content.ContentProvider abstract class | public final Context getContext(); public abstract boolean onCreate(); public abstract String getType(android.net.Uri a); public android.os.ParcelFileDescriptor openFile(android.net.Uri a,String b) throws java.io.FileNotFoundException; public abstract android.database.Cursor query(android.net.Uri a,String[] b,String c,String[] d,String e); public abstract android.net.Uri insert(android.net.Uri a,ContentValues b); public abstract int delete(android.net.Uri a,String b,String[] c); public abstract int update(android.net.Uri a,ContentValues b,String c,String[] d)
+android.content.pm.PackageManager abstract class | public abstract android.content.Intent getLaunchIntentForPackage(String a)
+android.content.res.Resources class | public int getIdentifier(String a,String b,String c)
+android.net.Uri abstract class implements android.os.Parcelable | public static Uri parse(String a); public static String encode(String a); public abstract String getLastPathSegment()
+android.os.Parcelable interface | @
+android.os.Build class | @public static class VERSION{ public static final int SDK_INT=Integer.parseInt("1"); }
+android.os.ParcelFileDescriptor class implements Parcelable | public static ParcelFileDescriptor open(java.io.File a,int b) throws java.io.FileNotFoundException
+android.appwidget.AppWidgetManager class | public static AppWidgetManager getInstance(android.content.Context a); public int[] getAppWidgetIds(android.content.ComponentName a); public void updateAppWidget(int[] a,android.widget.RemoteViews b)
+android.appwidget.AppWidgetProvider class extends android.content.BroadcastReceiver | public void onReceive(android.content.Context a,android.content.Intent b); public void onUpdate(android.content.Context a,AppWidgetManager b,int[] c)
+android.widget.RemoteViews class implements android.os.Parcelable | public RemoteViews(String a,int b); public void setTextViewText(int a,CharSequence b); public void setOnClickPendingIntent(int a,android.app.PendingIntent b)
+android.database.Cursor interface | @
+android.database.MatrixCursor class implements Cursor | public MatrixCursor(String[] a,int b); public void addRow(Object[] a)
+android.provider.Settings class | @
+org.json.JSONObject class | public JSONObject(String a) throws JSONException; public String optString(String a,String b)
+org.json.JSONException class extends Exception | @
+'''
+for l in S.strip().split('\n'):
+    h,b=l.split(' | '); q,k=h.split(' ',1); pk,n=q.rsplit('.',1); m=re.match(r'(abstract class|class|interface)(.*)',k); os.makedirs('stub/'+pk.replace('.','/'),exist_ok=True)
+    if b.strip().startswith('@'): body=b.strip()[1:]
+    else:
+        body=''
+        for f in b.split('; '):
+            f=f.strip()
+            if ' abstract ' in f: body+=f+';\n'; continue
+            t=f.replace('public ','').replace('static ','').replace('final ',''); r=t.split(' ')[0]; ctor=t.startswith(n+'(')
+            v='' if ctor or r=='void' else 'return 0;' if r in('int','long') else 'return false;' if r=='boolean' else 'return null;'
+            body+=f+'{'+v+'}\n'
+    open('stub/'+pk.replace('.','/')+'/'+n+'.java','w').write('package %s;\npublic %s %s%s{\n%s}\n'%(pk,m.group(1),n,m.group(2),body))

@@ -8,19 +8,29 @@ const HOME=[
 	["Neel","11",8,0.97,"S",.86,.58,.50,.78,.86,.50,.62],["Ankit","15",9,1.02,"MB",.64,.78,.72,.56,.50,.80,.56],["Hiren","13",10,1.01,"OP",.66,.74,.82,.60,.55,.70,.74],["Krish","15",11,0.98,"OH",.84,.70,.68,.82,.62,.54,.64],
 	["Montu","2",12,0.99,"S",.76,.60,.56,.74,.82,.56,.68],["Pratik","22",13,1.03,"MB",.60,.80,.80,.52,.48,.84,.60]]
 const TEAMS=[ # key, kit colours, body
-	{"k":"amroli","c":["C8321A","26324A","ffffff","ffffff"]},{"k":"motavarachha","c":["2b3f9e","f2c12e","ffffff","ffffff"]},{"k":"katargam","c":["e27a16","1d1d22","ffffff","ffffff"]},{"k":"adajan","c":["5a2a82","f0f0f0","f0b429","ffffff"]},{"k":"rander","c":["1f8a4c","f4f4f0","f2c21b","ffffff"]},{"k":"dabholi","c":["20242c","c8321a","ffffff","ffffff"]}]
+	{"k":"amroli","c":["C8321A","26324A","ffffff","ffffff"]},{"k":"motavarachha","c":["2b3f9e","f2c12e","ffffff","ffffff"]},{"k":"katargam","c":["e27a16","1d1d22","ffffff","ffffff"]},{"k":"adajan","c":["5a2a82","f0f0f0","f0b429","ffffff"]},{"k":"rander","c":["1f8a4c","f4f4f0","f2c21b","ffffff"]},{"k":"dabholi","c":["20242c","c8321a","ffffff","ffffff"]},
+	{"k":"sunrise","c":["f08a1d","5a1d0a","ffe08a","ffffff"]},{"k":"kiritnagar","c":["2f6db0","ffffff","0d1b36","ffffff"]},{"k":"devikrupa","c":["b01e4a","f2d9a0","ffffff","ffffff"]},{"k":"kosad","c":["3d7a2a","1a2a12","ffffff","ffffff"]}]
 const ONAMES=["Vicky","Raju","Bhavin","Kano","Jigo","Chintan","Lalo","Darshan","Mitul","Tejas","Bharat","Sagar","Kalpesh","Nikul"]
 static func kit(c:Array)->Array: return [Color(c[0]),Color(c[1]),Color(c[2]),Color(c[3])]
-static func home_kit()->Array: return kit(["0E7C86","16283c","F5A524","ffffff"])
+static func home_kit()->Array: return Style.home_kit()
 static func ply(i:int,role:String)->Dictionary:
-	var p=HOME[i]; var d={"name":p[0],"num":p[1],"head":p[2],"h":p[3],"role":role,"spd":p[5],"jmp":p[6],"pw":p[7],"rec":p[8],"st":p[9],"blk":p[10],"srv":p[11],"body":"b0"}
+	var p=HOME[i]; var d={"name":p[0],"num":p[1],"head":p[2],"h":p[3],"role":role,"spd":p[5],"jmp":p[6],"pw":p[7],"rec":p[8],"st":p[9],"blk":p[10],"srv":p[11],"body":"b0"}; var L=Cfg.d.looks.get(str(i),{}); d["look"]=L; d["h"]=float(L.get("h",p[3])); d["num"]=str(L.get("num",p[1])); d["nm"]=str(L.get("nm",p[0])); d["cele"]=L.get("cele",["pointname","fist","cheer1","garba","flex","cheer3","plane","dance1","thumb","salute","arrow","cheer1","namaste","fist"][i%14]); d["idx"]=i
 	if role!=p[4]: # out of position costs a little
 		for k in ["pw","rec","st","blk"]: d[k]*=0.9
 	return d
 static func home_team(line:Array)->Array:
 	var o=[]
-	for i in 6: o.append(ply(line[i],ROLES[i]))
+	for i in line.size(): o.append(ply(line[i],ROLES[i]))
 	return o
+static func bench(line:Array)->Array: # everybody who is not on court
+	var o=[]
+	for i in HOME.size():
+		if not i in line: var d=ply(i,HOME[i][4]); d["sta"]=1.0; d["stats"]={"kill":0,"block":0,"ace":0,"dig":0,"set":0,"err":0}; o.append(d)
+	return o
+static func team_i(k:String)->int:
+	for i in TEAMS.size():
+		if TEAMS[i].k==k: return i
+	return 0
 static func away_team(lv:float,sd:int)->Array:
 	var r=RandomNumberGenerator.new(); r.seed=sd; var o=[]; var hd=[14,15,16,17,18,19,20]; var nm=ONAMES.duplicate(); var used=[]
 	for i in 6:

@@ -1,5 +1,5 @@
 class_name UI
-const NAVY=Color("0d1b26"); const TEAL=Color("0E7C86"); const AMB=Color("F5A524"); const RED=Color("C8321A"); const WHITE=Color("f7f3ea")
+const NAVY=Color("0d1b26"); static var TEAL:=Color("0E7C86"); static var AMB:=Color("F5A524"); const RED=Color("C8321A"); const WHITE=Color("f7f3ea")
 static func sb(c:Color,r:=16,pad:=14,bw:=0,bc:=Color.WHITE)->StyleBoxFlat:
 	var s=StyleBoxFlat.new(); s.bg_color=c; s.set_corner_radius_all(r); s.content_margin_left=pad; s.content_margin_right=pad; s.content_margin_top=pad*.5; s.content_margin_bottom=pad*.5; s.set_border_width_all(bw); s.border_color=bc; s.anti_aliasing=true; return s
 static func lab(t:String,sz:=24,c:=WHITE,w:=700)->Label:

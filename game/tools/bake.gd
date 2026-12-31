@@ -12,22 +12,23 @@ func v2(b:PackedByteArray)->PackedVector2Array:
 func _init():
 	var W="/home/claude/g/work/"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://res"))
-	var J=JSON.parse_string(FileAccess.get_file_as_string(W+"mesh.json"))
-	var f=FileAccess.open(W+"mesh.bin",FileAccess.READ)
-	for nm in J.meshes:
-		var im=ImporterMesh.new()
-		for s in J.meshes[nm].s:
-			f.seek(int(s.o)); var nv=int(s.nv); var ni=int(s.ni)
-			var a=[];a.resize(Mesh.ARRAY_MAX)
-			a[Mesh.ARRAY_VERTEX]=v3(rd(f,nv*12)); a[Mesh.ARRAY_NORMAL]=v3(rd(f,nv*12)); a[Mesh.ARRAY_TEX_UV]=v2(rd(f,nv*8)); a[Mesh.ARRAY_TEX_UV2]=v2(rd(f,nv*8))
-			a[Mesh.ARRAY_BONES]=rd(f,nv*16).to_int32_array(); a[Mesh.ARRAY_WEIGHTS]=rd(f,nv*16).to_float32_array(); a[Mesh.ARRAY_INDEX]=rd(f,ni*4).to_int32_array()
-			var c=PackedColorArray(); c.resize(nv)
-			for i in nv: c[i]=Color(a[Mesh.ARRAY_NORMAL][i].z*0.5+0.5,0,0)
-			a[Mesh.ARRAY_COLOR]=c
-			var st=SurfaceTool.new(); st.create_from_arrays(a); st.generate_tangents(); a=st.commit_to_arrays()
-			im.add_surface(Mesh.PRIMITIVE_TRIANGLES,a,[],{},null,s.kind)
-		im.generate_lods(45,60,[])
-		var m=im.get_mesh(); ResourceSaver.save(m,"res://res/%s.res"%nm,ResourceSaver.FLAG_COMPRESS)
+	var J=JSON.parse_string(FileAccess.get_file_as_string(W+"mesh.json")); var f:FileAccess; var all:=0
+	for src in ["mesh","mesh2"]:
+		var J2=JSON.parse_string(FileAccess.get_file_as_string(W+src+".json")); f=FileAccess.open(W+src+".bin",FileAccess.READ); all+=J2.meshes.size()
+		for nm in J2.meshes:
+			var im=ImporterMesh.new()
+			for s in J2.meshes[nm].s:
+				f.seek(int(s.o)); var nv=int(s.nv); var ni=int(s.ni)
+				var a=[];a.resize(Mesh.ARRAY_MAX)
+				a[Mesh.ARRAY_VERTEX]=v3(rd(f,nv*12)); a[Mesh.ARRAY_NORMAL]=v3(rd(f,nv*12)); a[Mesh.ARRAY_TEX_UV]=v2(rd(f,nv*8)); a[Mesh.ARRAY_TEX_UV2]=v2(rd(f,nv*8))
+				a[Mesh.ARRAY_BONES]=rd(f,nv*16).to_int32_array(); a[Mesh.ARRAY_WEIGHTS]=rd(f,nv*16).to_float32_array(); a[Mesh.ARRAY_INDEX]=rd(f,ni*4).to_int32_array()
+				var c=PackedColorArray(); c.resize(nv)
+				for i in nv: c[i]=Color(a[Mesh.ARRAY_NORMAL][i].z*0.5+0.5,0,0)
+				a[Mesh.ARRAY_COLOR]=c
+				var st=SurfaceTool.new(); st.create_from_arrays(a); st.generate_tangents(); a=st.commit_to_arrays()
+				im.add_surface(Mesh.PRIMITIVE_TRIANGLES,a,[],{},null,s.kind)
+			im.generate_lods(45,60,[])
+			var m=im.get_mesh(); ResourceSaver.save(m,"res://res/%s.res"%nm,ResourceSaver.FLAG_COMPRESS)
 	var A=JSON.parse_string(FileAccess.get_file_as_string(W+"anim.json")); f=FileAccess.open(W+"anim.bin",FileAccess.READ)
 	var lib=AnimationLibrary.new(); var bones=A.bones; var nb=bones.size(); var meta={}
 	for nm in A.clips:
@@ -42,4 +43,4 @@ func _init():
 	ResourceSaver.save(lib,"res://res/anims.res",ResourceSaver.FLAG_COMPRESS)
 	var o={"bones":bones,"par":A.par,"rest":J.meshes.b0.rest,"marks":meta,"tones":J.heads}
 	var w=FileAccess.open("res://res/rig.json",FileAccess.WRITE); w.store_string(JSON.stringify(o)); w.close()
-	print("baked ",J.meshes.size()," meshes ",A.clips.size()," clips"); quit()
+	print("baked ",all," meshes ",A.clips.size()," clips"); quit()

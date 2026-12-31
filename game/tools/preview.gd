@@ -12,7 +12,9 @@ func _init():
 	var K1=[Color("0E7C86"),Color("26324A"),Color("F5A524"),Color.WHITE]; var K2=[Color("C8321A"),Color("26324A"),Color("ffffff"),Color.WHITE]
 	var i=0
 	for s in a.slice(4): # clip:time:x:z:yaw:head:body:jump
-		var q=s.split(":"); var at=Athlete.new(); root3.add_child(at); at.setup(q[6],int(q[5]),K1 if q[6]=="b0" else K2,str(26+i),["JAY","Dhruv","Parth","Mohit","Asli","Meet","Harshil","Sunny","Neel","Ankit","Hiren","Krish","Montu","Pratik"][i%14])
+		var q=s.split(":"); var at=Athlete.new(); root3.add_child(at)
+		if q[6][0]=="k": at.setup_coach(int(q[6].substr(1)))
+		else: at.setup(q[6],int(q[5]),K1 if q[6]=="b0" else K2,str(26+i),["JAY","Dhruv","Parth","Mohit","Asli","Meet","Harshil","Sunny","Neel","Ankit","Hiren","Krish","Montu","Pratik"][i%14])
 		at.position=Vector3(float(q[2]),float(q[7]) if q.size()>7 else 0.0,float(q[3])); at.rotation_degrees.y=float(q[4]); at.ap.play(q[0]); at.ap.seek(float(q[1]),true); at.ap.speed_scale=0; i+=1
 func _process(_d):
 	fr+=1

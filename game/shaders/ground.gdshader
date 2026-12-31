@@ -4,17 +4,18 @@ uniform sampler2D tex : source_color, repeat_enable, filter_linear_mipmap_anisot
 uniform sampler2D nrm : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D lm : filter_linear;
 uniform vec3 lines : source_color = vec3(0.93,0.92,0.87);
-uniform float wet = 0.0; uniform float tm = 0.0;
+uniform float wet = 0.0; uniform float tm = 0.0; uniform vec2 hs = vec2(4.5,9.0); uniform vec4 tin : source_color = vec4(1.0,1.0,1.0,0.0); uniform vec4 tout : source_color = vec4(1.0,1.0,1.0,0.0);
 varying vec3 wp;
 void vertex(){ wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
 float seg(vec2 p, vec2 a, vec2 b, float w){ vec2 q=abs(p-(a+b)*0.5)-abs(b-a)*0.5; return max(q.x,q.y)-w; }
 void fragment(){
 	vec2 p=wp.xz; vec3 a=texture(tex,UV).rgb; vec3 b=texture(tex,UV*0.37+vec2(0.31,0.17)).rgb; vec3 c=mix(a,b,0.42);
 	// play wears the soil: smoother and a little lighter inside the court
-	float inn=smoothstep(1.2,-1.5,max(abs(p.x)-4.6,abs(p.y)-9.2)); c=mix(c,c*vec3(1.13,1.09,1.03)+vec3(0.018,0.012,0.0),inn*0.8);
-	float d=1e3; d=min(d,seg(p,vec2(-4.475,-9.0),vec2(-4.475,9.0),0.025)); d=min(d,seg(p,vec2(4.475,-9.0),vec2(4.475,9.0),0.025));
-	d=min(d,seg(p,vec2(-4.5,-8.975),vec2(4.5,-8.975),0.025)); d=min(d,seg(p,vec2(-4.5,8.975),vec2(4.5,8.975),0.025)); d=min(d,seg(p,vec2(-4.5,0.0),vec2(4.5,0.0),0.025));
-	d=min(d,seg(p,vec2(-4.5,3.0),vec2(4.5,3.0),0.025)); d=min(d,seg(p,vec2(-4.5,-3.0),vec2(4.5,-3.0),0.025));
+	float inn=smoothstep(1.2,-1.5,max(abs(p.x)-hs.x-0.1,abs(p.y)-hs.y-0.2)); c=mix(c,c*vec3(1.13,1.09,1.03)+vec3(0.018,0.012,0.0),inn*0.8);
+	{ // painted or matted courts: the soil's grain stays visible under the colour
+		float lu=dot(a,vec3(0.3,0.5,0.2)); float box=max(abs(p.x)-hs.x,abs(p.y)-hs.y); float fe=max(fwidth(box),0.01); float ii=smoothstep(fe,-fe,box); float oo=(1.0-ii)*smoothstep(1.55,1.35,box);
+		c=mix(c,tin.rgb*(0.55+1.35*lu),tin.a*ii); c=mix(c,tout.rgb*(0.55+1.35*lu),tout.a*oo); }
+	vec2 q0=abs(p); float d=min(max(abs(q0.x-hs.x+0.025),q0.y-hs.y),max(abs(q0.y-hs.y+0.025),q0.x-hs.x)); d=min(d,max(q0.y,q0.x-hs.x)); if(hs.y>8.0) d=min(d,max(abs(q0.y-3.0),q0.x-hs.x)); d-=0.025;
 	float w=max(fwidth(d),0.004); float wear=smoothstep(0.18,0.62,texture(tex,p*0.9).g*1.35+texture(tex,p*0.13).g*0.25);
 	float ln=smoothstep(w,-w*0.4,d-0.012+0.02*(1.0-texture(tex,p*2.3).g))*mix(0.55,0.97,wear);
 	c=mix(c,lines*(0.72+0.4*a.g),ln);
