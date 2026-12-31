@@ -1,0 +1,22 @@
+== film_tall
+stream|codec_name=h264|width=720|height=1280|duration=4.966667|nb_frames=149
+stream|codec_name=aac|duration=4.945896|nb_frames=214
+[Parsed_volumedetect_0 @ 0x7f1de4002000] mean_volume: -16.1 dB
+[Parsed_volumedetect_0 @ 0x7f1de4002000] max_volume: -3.6 dB
+== film_wide
+stream|codec_name=h264|width=1280|height=720|duration=4.966667|nb_frames=149
+stream|codec_name=aac|duration=4.945896|nb_frames=214
+[Parsed_volumedetect_0 @ 0x7efddc002000] mean_volume: -16.1 dB
+[Parsed_volumedetect_0 @ 0x7efddc002000] max_volume: -3.6 dB
+== match
+stream|codec_name=aac|duration=55.124172|nb_frames=2374
+stream|codec_name=h264|width=1600|height=720|duration=54.548522|nb_frames=440
+[Parsed_volumedetect_0 @ 0x7fd88c002000] mean_volume: -17.4 dB
+[Parsed_volumedetect_0 @ 0x7fd88c002000] max_volume: 0.0 dB
+== reel
+stream|codec_name=h264|width=720|height=1280|duration=4.966667|nb_frames=149
+stream|codec_name=aac|duration=4.945896|nb_frames=214
+[Parsed_volumedetect_0 @ 0x7f0730002000] mean_volume: -16.1 dB
+[Parsed_volumedetect_0 @ 0x7f0730002000] max_volume: -3.6 dB
+== self
+stream|codec_name=h264|width=1280|height=720|duration=0.533333|nb_frames=16

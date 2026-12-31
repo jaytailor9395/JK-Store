@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 197881 Realtime: 197881
+
+** MEMINFO in pid 4857 [com.jk.volleyball.test] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   648771   648736        0        0   652044   732004   658216    63163
+  Dalvik Heap     2997     2896        0        0    10916     5530     2765     2765
+ Dalvik Other     1314     1260        0        0     2056                           
+        Stack      688      688        0        0      692                           
+       Ashmem       29        0        0        0      604                           
+    Other dev       59        0       56        0      384                           
+     .so mmap    42727     2044    38044        0    80028                           
+    .jar mmap      795        0        0        0    28628                           
+    .apk mmap      344        0        4        0     1800                           
+    .ttf mmap        5        0        0        0       36                           
+    .dex mmap        7        0        0        0      804                           
+    .oat mmap      436        0        0        0    13756                           
+    .art mmap      864      500        0        0    27056                           
+   Other mmap       14        8        0        0      908                           
+      Unknown     7526     7524        0        0     8084                           
+        TOTAL   706576   663656    38104        0   827796   737534   660981    65928
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     3396                          37972
+         Native Heap:   648736                         652044
+                Code:    40092                         125164
