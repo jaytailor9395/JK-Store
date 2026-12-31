@@ -1,0 +1,3 @@
+never: SHOT film_wide
+never: SHOT film_tall
+never: SHOT film_full

@@ -1,0 +1,110 @@
+--------- beginning of main
+12-31 14:17:30.687 D/GodotActivity( 4868): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 14:17:30.690 D/GodotActivity( 4868): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 14:17:30.698 V/GodotActivity( 4868): Creating new Godot fragment instance.
+12-31 14:17:30.845 V/Godot   ( 4868): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 14:17:30.845 V/Godot   ( 4868): Initializing Godot plugin registry
+12-31 14:17:30.885 V/Godot   ( 4868): Godot native layer initialization completed: true
+12-31 14:17:31.182 V/Godot   ( 4868): Godot native layer setup completed
+12-31 14:17:31.192 V/Godot   ( 4868): OnInitRenderView: GodotFragment{81f848c} (01a0aed7-13ef-456b-b263-ddc9d4b4ae8a id=0x7f070033)
+12-31 14:17:31.201 D/Godot   ( 4868): Render view should be transparent: false
+12-31 14:17:31.201 D/Godot   ( 4868): usesVulkan(): false
+12-31 14:17:31.201 D/Godot   ( 4868): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 14:17:31.201 D/Godot   ( 4868): 			renderer: gl_compatibility (ProjectSettings)
+12-31 14:17:31.294 V/Godot   ( 4868): OnStart: GodotFragment{81f848c} (01a0aed7-13ef-456b-b263-ddc9d4b4ae8a id=0x7f070033)
+12-31 14:17:31.301 V/Godot   ( 4868): OnResume: GodotFragment{81f848c} (01a0aed7-13ef-456b-b263-ddc9d4b4ae8a id=0x7f070033)
+12-31 14:17:31.822 I/godot   ( 4868): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 14:17:33.313 I/godot   ( 4868): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-31 14:17:33.322 I/godot   ( 4868): 
+12-31 14:17:33.645 V/Godot   ( 4868): OnGodotSetupCompleted
+12-31 14:17:33.802 V/Godot   ( 4868): OnGodotMainLoopStarted
+12-31 14:17:34.227 I/godot   ( 4868): JKPATCH no patch for this version
+12-31 14:17:35.267 I/godot   ( 4868): screen load
+12-31 14:17:52.305 I/godot   ( 4868): screen home
+12-31 14:17:55.452 I/godot   ( 4868): TOUR HOME helper=true can hd 1 full 1 2k 0 4k 0
+12-31 14:18:28.453 I/godot   ( 4868): REC open (1600, 720) ok
+12-31 14:18:29.460 E/godot   ( 4868): WARNING: Failed to load cached shader, recompiling.
+12-31 14:18:29.460 E/godot   ( 4868):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-31 14:18:29.960 I/godot   ( 4868): screen match
+12-31 14:18:34.685 I/godot   ( 4868): TOUR SHOT open
+12-31 14:18:40.009 I/godot   ( 4868): TOUR SHOT gate
+12-31 14:19:00.300 I/godot   ( 4868): fps 7.6 scale 0.30 score [0, 0] phase 1
+12-31 14:19:06.208 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 14:19:11.933 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 14:19:18.195 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 14:19:23.248 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 14:19:28.391 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 14:19:33.552 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 2
+12-31 14:19:38.583 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 3
+12-31 14:19:44.029 I/godot   ( 4868): fps 7.7 scale 0.30 score [0, 0] phase 3
+12-31 14:19:46.382 I/godot   ( 4868): TOUR SHOT play
+12-31 14:19:50.277 I/godot   ( 4868): fps 7.6 scale 0.30 score [0, 0] phase 4
+12-31 14:19:55.944 I/godot   ( 4868): fps 7.8 scale 0.30 score [0, 0] phase 4
+12-31 14:20:01.941 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 14:20:02.371 I/godot   ( 4868): TOUR SHOT photo
+12-31 14:20:07.859 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 14:20:13.441 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 14:20:16.596 I/godot   ( 4868): TOUR SHOT tv
+12-31 14:20:19.154 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 14:20:24.850 I/godot   ( 4868): fps 7.6 scale 0.30 score [0, 0] phase 4
+12-31 14:20:29.892 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 14:20:30.615 I/godot   ( 4868): TOUR SHOT hand
+12-31 14:20:35.382 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 14:20:40.089 I/godot   ( 4868): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 14:20:43.144 I/godot   ( 4868): TOUR SHOT top
+12-31 14:20:44.339 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 5
+12-31 14:20:48.731 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 5
+12-31 14:20:53.468 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 5
+12-31 14:20:55.210 I/godot   ( 4868): TOUR SHOT free
+12-31 14:20:58.675 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 5
+12-31 14:21:03.759 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 5
+12-31 14:21:08.677 I/godot   ( 4868): fps 7.6 scale 0.30 score [1, 0] phase 5
+12-31 14:21:11.242 I/godot   ( 4868): TOUR SHOT water
+12-31 14:21:13.506 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 5
+12-31 14:21:18.455 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 5
+12-31 14:21:23.441 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 5
+12-31 14:21:28.999 I/godot   ( 4868): fps 7.6 scale 0.30 score [1, 0] phase 1
+12-31 14:21:34.429 I/godot   ( 4868): fps 7.7 scale 0.30 score [1, 0] phase 1
+12-31 14:21:39.907 I/godot   ( 4868): fps 7.4 scale 0.30 score [1, 0] phase 1
+12-31 14:21:45.175 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 1
+12-31 14:21:50.774 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 1
+12-31 14:21:56.536 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 2
+12-31 14:22:02.231 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 2
+12-31 14:22:07.533 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 3
+12-31 14:22:13.088 I/godot   ( 4868): fps 7.7 scale 0.30 score [1, 0] phase 4
+12-31 14:22:18.645 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 4
+12-31 14:22:23.966 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 4
+12-31 14:22:30.530 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 4
+12-31 14:22:36.702 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 0] phase 4
+12-31 14:22:42.211 I/godot   ( 4868): fps 7.6 scale 0.30 score [1, 0] phase 4
+12-31 14:22:49.967 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 1] phase 7
+12-31 14:22:57.186 I/godot   ( 4868): fps 7.7 scale 0.30 score [1, 1] phase 7
+12-31 14:22:59.885 I/godot   ( 4868): TOUR SHOT break
+12-31 14:23:03.760 I/godot   ( 4868): fps 7.5 scale 0.30 score [1, 1] phase 7
+12-31 14:23:10.084 I/godot   ( 4868): fps 7.6 scale 0.30 score [1, 1] phase 7
+12-31 14:23:15.965 I/godot   ( 4868): fps 7.6 scale 0.30 score [1, 1] phase 1
+12-31 14:23:20.457 I/godot   ( 4868): TOUR rec run frames 815 fps 3.0
+12-31 14:23:21.756 I/godot   ( 4868): fps 7.5 scale 0.30 score [7, 2] phase 6
+12-31 14:23:27.827 I/godot   ( 4868): fps 7.8 scale 0.30 score [7, 2] phase 6
+12-31 14:23:33.626 I/godot   ( 4868): fps 7.7 scale 0.30 score [7, 2] phase 6
+12-31 14:23:34.438 I/godot   ( 4868): screen result
+12-31 14:23:39.376 I/godot   ( 4868): TOUR SHOT result
+12-31 14:23:49.959 I/godot   ( 4868): TOUR SHOT end
+12-31 14:23:53.524 I/godot   ( 4868): REC close ok 907 frames 907 seconds 325 (1600, 720) 
+12-31 14:23:54.162 I/godot   ( 4868): REC gallery true
+12-31 14:23:56.673 I/godot   ( 4868): TOUR match film 28882558 bytes
+12-31 14:23:56.675 I/godot   ( 4868): TOUR clips 2
+12-31 14:23:56.954 I/godot   ( 4868): REC film open 1280x720 ok
+12-31 14:24:00.291 I/godot   ( 4868): screen gif
+12-31 14:29:49.281 I/godot   ( 4868): REC film close ok 256 256
+12-31 14:29:54.379 I/godot   ( 4868): TOUR film_wide 357698 ms, 10276990 bytes
+12-31 14:29:54.392 I/godot   ( 4868): TOUR SHOT film_wide
+12-31 14:30:04.163 I/godot   ( 4868): REC film open 720x1280 ok
+12-31 14:35:14.662 I/godot   ( 4868): REC film close ok 256 256
+12-31 14:35:21.005 I/godot   ( 4868): TOUR film_tall 317091 ms, 10725128 bytes
+12-31 14:35:21.017 I/godot   ( 4868): TOUR SHOT film_tall
+12-31 14:35:31.364 I/godot   ( 4868): REC film open 1920x1080 ok
+12-31 14:39:57.559 I/godot   ( 4868): REC film close ok 203 203
+12-31 14:40:02.178 I/godot   ( 4868): TOUR film_full 271079 ms, 17659343 bytes
+12-31 14:40:02.196 I/godot   ( 4868): TOUR SHOT film_full
+12-31 14:40:12.180 I/godot   ( 4868): TOUR RECDONE
