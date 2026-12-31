@@ -45,8 +45,8 @@ The old WebView APK is no longer listed in JK Store; a "coming soon" card is the
 - Android 14 emulator: menus, match, result, share sheet, gallery, reminder, an online room against another computer, and the invitation link opened in Chrome: it opened the game and joined a real room by itself. The widget's look was drawn there, but it was not placed on a home screen
 - 0.5.0 on the Android 14 emulator, with a friend on another computer over the real internet: a patch came and went on by itself, clan, friend request, message, room call, a notification while the game was closed, and the game's card with its matches in JK Store
 - A patch that crashes the game twice throws itself out; a patch with a wrong signature or a broken file is refused
-- 0.6.0 (work build) on the Android 14 emulator: opening, front page, settings, a match with medical time-out and push, a replay made into an MP4 in both shapes, saved in the gallery, share sheet opened
-- 0.6.0: every mode again to its result; two copies in one WiFi room ended with the same score. Rooms over the internet and clans were checked on 0.5.0, not again on 0.6.0
+- 0.6.0 on the Android 14 emulator: opening, front page, settings, a match to its result, medical time-out and push, a replay made into an MP4 in both shapes, saved in the gallery, share sheet, a room over the real internet with another computer, the invitation link, a patch, clan and friend messages. It stayed open on the first start, on a fresh install, and when letter size and dark mode were changed while it was open
+- 0.6.0: every mode again to its result; two copies in one WiFi room ended with the same score
 - JK Store 1.0.8 on Android 7 and 15: updates and patches as two lists
 - **Not checked yet:** a real phone (speed, heat, touch, sound), two real phones in one room, the microphone (voice chat and own line), a Bluetooth controller, and nobody has listened to all the voices
 
