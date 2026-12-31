@@ -115,6 +115,8 @@ public final class ProfileActivity extends PageActivity {
             }
         });
         c.addView(name, MATCH, dp(52));
+        // keyboard khulte hi likhne ki jagah aur card ka naam dono dikhein
+        name.setOnFocusChangeListener((v, on) -> { if (on) for (int wait : new int[] {350, 800}) body.postDelayed(() -> { if (!isDestroyed() && name.hasFocus()) scroll.smoothScrollTo(0, Math.max(0, c.getTop() - dp(130))); }, wait); });
         LinearLayout colors = row();
         for (int i = 0; i < FACES.length; i++) {
             int n = i;

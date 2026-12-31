@@ -68,6 +68,8 @@ for _ in range(8):
 else:
     bad.append("Wi-Fi par trailer khud nahi chala")
 shot("11-trailer")
+if size()[0] > size()[1]:  # chaudi screen: trailer ke neeche ke button Install patti se upar laao
+    swipe(.5, .7, .5, .45)
 one = film()
 swipe(.5, .8, .5, .2)
 swipe(.5, .8, .5, .2)
