@@ -20,9 +20,12 @@ static func away_kit(c:Array)->Array: # never two teams in the same colour; colo
 	var a=[Color(c[0]),Color(c[1]),Color(c[2]),Color(c[3])]; var h=home_kit()
 	if Cfg.d.cb: return [Color("ffd400"),Color("111111"),Color("111111"),Color("111111")] if h[0].get_luminance()<.45 else [Color("10243f"),Color("10243f"),Color("ffd400"),Color("ffffff")]
 	var d=absf(a[0].r-h[0].r)+absf(a[0].g-h[0].g)+absf(a[0].b-h[0].b)
-	if d>=.55: return a
+	if d>=.55:
+		if near(a[1],h[0]) and near(a[0],h[1]): a[1]=Color("f1f1ec") if a[0].get_luminance()<.6 else Color("16283c") # the same two colours the other way round
+		return a
 	var e=absf(a[1].r-h[0].r)+absf(a[1].g-h[0].g)+absf(a[1].b-h[0].b); var b=a[1] if e>=.55 else Color("f1f1ec") if h[0].get_luminance()<.6 else Color("16283c") # clash: their second colour, or plain white or navy
 	return [b,b.darkened(.35),a[2] if absf(a[2].get_luminance()-b.get_luminance())>.25 else Color("f5a524"),Color.WHITE if b.get_luminance()<.5 else Color("0d1b26")]
+static func near(a:Color,b:Color)->bool: return absf(a.r-b.r)+absf(a.g-b.g)+absf(a.b-b.b)<.55
 static func good()->Color: return Color("4db8ff") if Cfg.d.cb else Color("35f08a")
 static func bad()->Color: return Color("ff9d2e") if Cfg.d.cb else Color("ff5a4a")
 static func apply(court:Court,world:World):

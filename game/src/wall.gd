@@ -1,17 +1,17 @@
 class_name Wall extends Control
 # Several cameras at once, each in its own square box: beside a replay, during a review, when somebody is hurt and in the time-out
-var mv; var court; var vps:=[]; var fi:=0; var k:=0.0; var mode:=""; var tk:=0.0; var names:=[]; var big:=0.0
+var mv; var court; var vps:=[]; var fi:=0; var k:=0.0; var mode:=""; var tk:=0.0; var names:=[]; var edge:=0.0 # when a film is made: half the width of the film
 const SET={"replay":["line","net","hero","spider"],"review":["line","spider","net"],"drama":["face","crowd","umpire"],"break":["huddle","coach","crowd"]}
 func _ready(): set_anchors_and_offsets_preset(PRESET_FULL_RECT); mouse_filter=MOUSE_FILTER_IGNORE
 func open(m:String):
 	if m==mode: return
 	mode=m
 	for v in vps: v.queue_free()
-	vps.clear(); names=SET.get(m,[]); k=0.0; big=0.0; queue_redraw()
+	vps.clear(); names=SET.get(m,[]); k=0.0; queue_redraw()
 	if m=="" or not Cfg.d.get("wall",true): names=[]; return
 	for n in names: var v=SubViewport.new(); v.size=Vector2i(224,224); v.msaa_3d=Viewport.MSAA_DISABLED; v.render_target_update_mode=SubViewport.UPDATE_ONCE; v.positional_shadow_atlas_size=0; add_child(v); var c=Camera3D.new(); c.far=120; c.near=.08; v.add_child(c); c.current=true; vps.append(v)
 func rect(i:int)->Rect2:
-	var n=vps.size(); var z=clampf(size.y*.235,120,190); var x=size.x-z-22; var y0=96.0 if mode!="replay" else 84.0
+	var n=vps.size(); var z=clampf(size.y*.235,120,190); var x=(size.x if edge<=0.0 else size.x*.5+edge)-z-22; var y0=96.0 if mode!="replay" else 84.0
 	if mode=="break": x=22.0
 	return Rect2(x+(1.0-k)*(z+40)*(-1.0 if mode=="break" else 1.0),y0+i*(z+9),z,z) if n<4 else Rect2(x-(i%2)*(z+9)+(1.0-k)*(2*z+60),y0+(i/2)*(z+9),z,z)
 func place(c:Camera3D,n:String):

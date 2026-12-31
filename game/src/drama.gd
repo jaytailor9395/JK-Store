@@ -40,6 +40,7 @@ func go(i:int,p:Vector2,sp:=.42): var q=sim().pl[i]; q.tgt=p; q.fast=sp; q.act="
 func look(i:int,j:int): sim().pl[i].eye=j
 func clip(i:int,c:String,d:=-1.0):
 	mv.emote(i,c)
+	if mv.emo.has(i): mv.emo[i].erase("l")
 	if d>0.0 and mv.emo.has(i): mv.emo[i].t=d
 func line(i:int,k:String):
 	var a=m.sfx.say.player(k,mv.ath[i].position,i); m.hud.bubble(i,Say.tx(k),maxf(a,1.0)+.9)

@@ -155,13 +155,13 @@ class Shape extends Button:
 func film(L:Array,tall:bool,back:Callable): # plays the rallies step by step and hands every picture to the encoder
 	var mv=m.mv; var W=540 if tall else 960; var H=960 if tall else 540; var au="user://share/reel.m4a"; DirAccess.make_dir_recursive_absolute("user://share"); var af=FileAccess.open(au,FileAccess.WRITE); af.store_buffer(FileAccess.get_file_as_bytes("res://res/reel.bin")); af.close(); var path="user://share/reel.mp4"
 	if not Phone.film(path,W,H,24,au): m.pg.note(T("આ ફોન માં વિડિયો ન બન્યો","इस फ़ोन में वीडियो नहीं बना")); back.call(); return
-	var vp=get_viewport(); var k3=vp.scaling_3d_scale; vp.scaling_3d_scale=clampf(k3*1.15,.5,1.0); var n=0; var okk=true; film_pic=null
+	var vp=get_viewport(); var k3=vp.scaling_3d_scale; vp.scaling_3d_scale=clampf(k3*1.15,.5,1.0); var n=0; var okk=true; var wl=Cfg.d.wall; film_pic=null
 	for ci in L.size():
 		var c=L[ci]; m.screen(); m.hud.visible=false; var cw=720.0*9.0/16.0 if tall else 1280.0; var X=m.scr; var wm=mark(); m.put(wm,.5,0,.5,0,-cw*.5+14,14,-cw*.5+30,48); var lt=Lower.new(); lt.a=str(c.get("who","")) if str(c.get("who",""))!="" else Txt.t(c.why); lt.b=Txt.t(c.why); lt.s="%s  %d - %d  %s"%[m.hud.na,int(c.get("score",[0,0])[0]),int(c.get("score",[0,0])[1]),m.hud.nb]; lt.n="%d / %d"%[ci+1,L.size()] if L.size()>1 else ""; m.put(lt,.5,1,.5,1,-cw*.5+14,-104,-cw*.5+minf(660.0,cw-14),-18)
 		mv.play_clip(c); mv.rep_hold=true
 		if tall: mv.rep_mode="orbit" if c.why in ["kill","ace","block"] and ci%2==0 else "hero"; mv.start_angle()
 		mv.rep_i=maxf(mv.rep_i,float(mv.rep_hi-52)) if mv.rep_mode!="orbit" else mv.rep_i
-		if m.hud.wall: m.hud.wall.open("" if tall else "replay")
+		if m.hud.wall: m.hud.wall.edge=640.0; Cfg.d.wall=Cfg.d.wall and not tall; m.hud.wall.open("" if tall else "replay")
 		var q=0
 		while mv.rep.size()>0 and q<170 and okk and not (mv.rep_i>mv.rep_land+34):
 			for u in 2:
@@ -170,7 +170,9 @@ func film(L:Array,tall:bool,back:Callable): # plays the rallies step by step and
 			lt.t=q/24.0; lt.queue_redraw(); await RenderingServer.frame_post_draw; var im=vp.get_texture().get_image(); var iw=im.get_width(); var ih=im.get_height(); var w2=mini(iw,int(ih*float(W)/H)); im=im.get_region(Rect2i((iw-w2)/2,0,w2,ih)); im.resize(W,H,Image.INTERPOLATE_BILINEAR); okk=Phone.film_add(im); n+=1; q+=1
 			if q==46 and film_pic==null: film_pic=ImageTexture.create_from_image(im)
 		mv.rep_hold=false; mv.done_clip=Callable(); mv.stop_replay()
-	vp.scaling_3d_scale=k3; var ok2=Phone.film_end() and okk
+	vp.scaling_3d_scale=k3; Cfg.d.wall=wl
+	if m.hud and m.hud.wall: m.hud.wall.edge=0.0; m.hud.wall.open("")
+	var ok2=Phone.film_end() and okk
 	if ok2 and n>20: done_card(path,"video/mp4","JK_Volleyball_%s.mp4"%stamp(),back)
 	else: m.pg.note(T("આ ફોન માં વિડિયો ન બન્યો","इस फ़ोन में वीडियो नहीं बना")); back.call()
 class Lower extends Control: # name and score at the foot of the film

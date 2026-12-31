@@ -77,6 +77,7 @@ func place():
 	var S=[]
 	for k in 5: S.append([Vector3(-5.8+k*2.9,.40,-11.75),0.0])
 	for z in [-9.4,-6.5,3.7,6.6,9.5]: S.append([Vector3(-8.32,.40,z),PI/2]); S.append([Vector3(8.32,.40,z),-PI/2])
+	if world.quality<1: S=S.slice(0,11)
 	for i in S.size(): # boards round the court, changed round every half a minute
 		var q=MeshInstance3D.new(); var h=QuadMesh.new(); h.size=Vector2(2.78,.70); q.mesh=h; q.position=S[i][0]; q.rotation.y=S[i][1]; q.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; holder.add_child(q); strips.append(q); var f=Prop.new(); f.c(Color("20262d")).box(Vector3(2.86,.78,.05),Vector3(0,0,-.04)).box(Vector3(.05,.10,.45),Vector3(-1.2,-.36,-.2)).box(Vector3(.05,.10,.45),Vector3(1.2,-.36,-.2)); f.node(holder,S[i][0],S[i][1])
 	for o in art: o["m"]=mat(o[1],.8)

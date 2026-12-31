@@ -88,7 +88,7 @@ func show_look(dt:float): # where the front-page camera stands: the team, one pl
 	var a=sin(t*.16)*.28; var p=Vector3(.35+a*2.2,1.42,9.0); var l=Vector3(.35+a*.3,1.18,4.4); var f=38.0
 	match show_view:
 		"player": p=Vector3(-.05,1.45,8.9); l=Vector3(.05,1.05,5.6); f=36.0; show_yaw+=dt*(4.2 if show_spin else 0.0)
-		"ball": p=Vector3(1.40+a*.15,.50,7.75); l=Vector3(1.38+a*.15,.13,6.3); f=26.0
+		"ball": court.ballp.position=Vector3(1.75,.108,6.3); p=Vector3(1.40+a*.15,.50,7.75); l=Vector3(1.38+a*.15,.13,6.3); f=26.0
 		"fest": p=Vector3(a*3.0,2.1,10.2); l=Vector3(a*2.0,5.2,-9.0); f=60.0
 		"net": p=Vector3(-1.5+a,2.3,6.6); l=Vector3(-3.0,1.4,0); f=48.0
 		"court": p=Vector3(-7.5+a*2,8.6,14.5); l=Vector3(-7.0,-1.0,0); f=52.0

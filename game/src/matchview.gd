@@ -33,7 +33,7 @@ func coach_home()->Vector3: return Vector3(Sim.HW+2.35,0,Sim.HL*0.46)
 func coach_do(c:String,t:=2.6): 
 	if coach: co_clip=c; co_t=t; coach.ap.play(c,0.25)
 func emote(i:int,c:String):
-	if i>=0 and i<ath.size(): emo[i]={"c":c,"t":ath[i].ap.get_animation(c).length if ath[i].ap.get_animation(c).loop_mode==Animation.LOOP_NONE else 4.0}
+	if i>=0 and i<ath.size(): emo[i]={"l":true,"c":c,"t":ath[i].ap.get_animation(c).length if ath[i].ap.get_animation(c).loop_mode==Animation.LOOP_NONE else 4.0}
 func do_coach(dt:float):
 	if not coach: return
 	var goal=coach_home(); var n=sim.cnt(0)

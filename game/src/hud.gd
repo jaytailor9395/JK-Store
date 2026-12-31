@@ -211,7 +211,7 @@ func names(): # in a room everybody sees who is who
 		if mv.cam.is_position_behind(p): continue
 		tx(scr(p),who[i],17,Color("ffe7ad") if i<6 else Color("ffc9bd"),fm,1,5)
 	for i in mv.emo:
-		if not Txt.D.has("e_"+mv.emo[i].c) or bub.has(i): continue
+		if not mv.emo[i].has("l") or not Txt.D.has("e_"+mv.emo[i].c) or bub.has(i): continue
 		var p=mv.ath[i].position+Vector3.UP*2.45
 		if not mv.cam.is_position_behind(p): var q=scr(p); var s=Txt.t("e_"+mv.emo[i].c); var w=fb.get_string_size(s,0,-1,20).x+26; rr(Rect2(q.x-w/2,q.y-34,w,34),UI.WHITE,12); tx(q+Vector2(0,-10),s,20,UI.NAVY,fb)
 func extras():
