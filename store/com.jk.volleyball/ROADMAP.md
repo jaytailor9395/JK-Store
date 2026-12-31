@@ -2,8 +2,8 @@
 
 Govind Park Society, Utran | Gujarati + Hindi + English
 
-**Status, 31 Dec 2026:** 0.7.0, a native Android game (Godot 4.6, no WebView), about 140 MB. Full project: branch `jk-volleyball`.
-Out of the first 100 features: **97 done, 3 partly done.** The 18 parts of 0.6.0 and the 14 parts of 0.7.0 are listed next. What is left needs something from outside the game; see below.
+**Status, 1 Jan 2027:** 0.8.0, a native Android game (Godot 4.6, no WebView), about 140 MB. Full project: branch `jk-volleyball`.
+Out of the first 100 features: **97 done, 3 partly done.** The parts of 0.6.0, 0.7.0 and 0.8.0 are listed next. What is left needs something from outside the game; see below.
 
 | Step | What | Status |
 |---|---|---|
@@ -11,7 +11,66 @@ Out of the first 100 features: **97 done, 3 partly done.** The 18 parts of 0.6.0
 | 2 | Same-WiFi room, 1 phone = 1 player | ✅ Built, needs a try on real phones |
 | 3 | Online rooms, ranks, voice chat | ✅ Built, needs a try on real phones |
 
-**Released in JK Store on 31 Dec 2026** (0.7.0, with trailer and 10 pictures). The old WebView APK is no longer listed.
+**In JK Store since 31 Dec 2026**, 0.8.0 since 1 Jan 2027. The old WebView APK is no longer listed.
+
+---
+
+## 🆕 New in 0.8.0 (parts 133–144)
+
+✅ built | 🟡 built, but one thing about it still has to be checked by a person
+
+133. ✅ Big moment animations: SMASH, ACE, BLOCK, SAVE, POINT, set point, match point, set won, trophy, best player, change of a player, fault at the net or line
+134. ✅ Scoreboard: every point of the set in a strip, set boxes, 3-touch counter, rally length, points in a row, momentum line
+135. ✅ Speed gun for serve and smash, jump height, a small map after every shot
+136. ✅ Statistics page: smash map, serve map, block wall, rally lengths, every player's numbers, both teams compared
+137. ✅ Rotation picture before each serve, starting line-ups, libero in another colour, change of ends after a set
+138. ✅ Video review: longer to ask, longer to look, an Again button; also for the last replay
+139. ✅ Rain: drops, puddles, mud, slipping, splashes; a flooded court stops the match, two men push the water off, then play goes on. By India time and the real sky over Surat, or your own choice
+140. ✅ Carts with gram, wafers, popcorn and cold drinks; seats; people who sit, stand, eat and drink; a crowd wave
+141. ✅ Rickshaws with a driver and passengers, riders in full clothes
+142. ✅ A player on the ground no longer turns; the umpire's neck has no gap
+143. ✅ Replay boxes: drawn in turn, never all at once; choose four cameras or one
+144. 🟡 Faster start and lighter play: Low graphics first, higher only when the phone can, up to 120 pictures a second. Measured on a computer; a real phone still has to show it
+
+### The 33 asked for on 31 Dec: what was there already, what is new
+
+| # | What | Before 0.8.0 | Now |
+|---|---|---|---|
+| 1 | Smash zone | no | new: map |
+| 2 | Serve map | no | new: map |
+| 3 | Rally length | a number at the end | improved: live, with a chart |
+| 4 | Block wall | no | new: picture of the net |
+| 5 | Point-by-point strip | no | new |
+| 6 | Set score | yes | improved: boxes for each set |
+| 7 | Player statistics | smash, block, ace, save | improved: serves, faults, success |
+| 8 | Smash success % | no | new |
+| 9 | 3-touch counter | no | new |
+| 10 | SMASH animation | words only | new animation, the words are gone |
+| 11 | ACE animation | words only | new animation, the words are gone |
+| 12 | BLOCK animation | words only | new animation, the words are gone |
+| 13 | SAVE animation | words and a dive | improved |
+| 14 | Point celebration | yes | improved |
+| 15 | Set point, match point | words only | improved |
+| 16 | Set and match won | a page | improved: trophy, lifted by the captain |
+| 17 | Rotation picture | no | new |
+| 18 | Time-out | yes | improved: huddle, timer, statistics |
+| 19 | Change of a player | yes | improved: in over the side line, with a card |
+| 20 | Starting line-ups | no | new |
+| 21 | Change of ends | no | new |
+| 22 | Smash speed | no | new |
+| 23 | Jump height | no | new |
+| 24 | Serve speed | no | new |
+| 25 | Momentum | no | new |
+| 26 | Points in a row | no | new |
+| 27 | Team against team | no | new |
+| 28 | Libero | no | new |
+| 29 | Video review | yes | improved |
+| 30 | Best player | yes | improved: own card |
+| 31 | Net and foot fault | words only | improved: animation and a ring at the place |
+| 32 | Slow replay | yes | improved: Again button, one or four cameras |
+| 33 | Crowd wave | no | new |
+
+Nothing is there twice: the old score bar and the old words were taken out when the new ones came.
 
 ---
 

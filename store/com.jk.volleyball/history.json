@@ -1,6 +1,50 @@
 {
  "updates": [
   {
+   "v": "0.8.0",
+   "code": 80,
+   "date": "2027-01-01",
+   "gu": [
+    "સ્મેશ, એસ, બ્લોક અને ડાઇવ ની મોટી એનિમેશન. પોઇન્ટ, સેટ પોઇન્ટ, મેચ પોઇન્ટ અને ટ્રોફી પણ નવી",
+    "નવો સ્કોરબોર્ડ: કયો પોઇન્ટ કોણે લીધો, 3 ટચ ની ગણતરી, રેલી ની લંબાઈ, સળંગ પોઇન્ટ અને જોર કોની બાજુ",
+    "આંકડા નું નવું પાનું: સ્મેશ અને સર્વિસ ક્યાં પડી, બ્લોક ક્યાં થયા, દરેક ખેલાડી નો હિસાબ અને બે ટીમ ની સરખામણી",
+    "સ્પીડ ગન: સર્વિસ અને સ્મેશ ની ઝડપ, કૂદકા ની ઊંચાઈ. દરેક શોટ પછી નાનો નકશો",
+    "લિબેરો અલગ રંગ ની જર્સી માં, સેટ પછી મેદાન ની બાજુ બદલાય, મેચ પહેલા બંને ટીમ ની ઓળખ",
+    "રિવ્યુ જલ્દી જતો નથી: સમય વધુ, અને 'ફરી' બટન થી ફરી ફરી જોઈ શકાય",
+    "વરસાદ વધે તો મેદાન માં ખાબોચિયાં અને કાદવ, લપસાય, અને પાણી ભરાય તો મેચ રોકાય. સુરત ના સાચા મોસમ પ્રમાણે કે તમારી પસંદ થી",
+    "દાણા-ચણા, વેફર, પોપકોર્ન અને ઠંડા પીણાં ની લારી, બેસવા ની જગ્યા, ખાતા-પીતા લોકો, અને રિક્ષા માં ડ્રાઇવર અને સવારી",
+    "ગેમ જલ્દી ખૂલે અને હળવી ચાલે. શરૂઆત માં ગ્રાફિક્સ ઓછું, ફોન ખેંચે તો જ વધારે. 120 fps સુધી ની પસંદગી",
+    "રિપ્લે ના ચાર ખાના હળવા થયા. ચાર કેમેરા કે એક કેમેરો, એ તમે નક્કી કરો",
+    "જમીન પર પડેલો ખેલાડી હવે ગોળ ફરતો નથી, અને અમ્પાયર નું ગળું સરખું થયું"
+   ],
+   "hi": [
+    "स्मैश, एस, ब्लॉक और डाइव के बड़े एनिमेशन। पॉइंट, सेट पॉइंट, मैच पॉइंट और ट्रॉफ़ी भी नई",
+    "नया स्कोरबोर्ड: कौन सा पॉइंट किसने लिया, 3 टच की गिनती, रैली की लंबाई, लगातार पॉइंट और ज़ोर किसकी तरफ़",
+    "आँकड़ों का नया पन्ना: स्मैश और सर्विस कहाँ गिरी, ब्लॉक कहाँ हुए, हर खिलाड़ी का हिसाब और दोनों टीमों की तुलना",
+    "स्पीड गन: सर्विस और स्मैश की रफ़्तार, छलाँग की ऊँचाई। हर शॉट के बाद छोटा नक़्शा",
+    "लिबेरो अलग रंग की जर्सी में, सेट के बाद मैदान की साइड बदले, मैच से पहले दोनों टीमों की पहचान",
+    "रिव्यू जल्दी नहीं जाता: समय ज़्यादा, और 'फिर से' बटन से बार-बार देख सकते हो",
+    "बारिश बढ़े तो मैदान में गड्ढों में पानी और कीचड़, फिसलन, और पानी भरे तो मैच रुके। सूरत के असली मौसम से या आपकी पसंद से",
+    "दाना-चना, वेफ़र, पॉपकॉर्न और ठंडे की रेहड़ी, बैठने की जगह, खाते-पीते लोग, और रिक्शा में ड्राइवर और सवारी",
+    "गेम जल्दी खुले और हल्का चले। शुरू में ग्राफ़िक्स कम, फ़ोन सँभाले तो ही ज़्यादा। 120 fps तक की पसंद",
+    "रिप्ले के चार खाने हल्के हुए। चार कैमरे या एक कैमरा, आप तय करो",
+    "ज़मीन पर गिरा खिलाड़ी अब गोल नहीं घूमता, और अंपायर की गर्दन ठीक हुई"
+   ],
+   "en": [
+    "Big animations for the smash, ace, block and dive. Point, set point, match point and the trophy are new too",
+    "New scoreboard: who took which point, a count of the 3 touches, rally length, points in a row and who has the upper hand",
+    "New statistics page: where smashes and serves landed, where blocks happened, every player's numbers and the two teams compared",
+    "Speed gun for serves and smashes, height of the jump, and a small map after every shot",
+    "The libero wears another colour, teams change ends after a set, and both line-ups are shown before the match",
+    "A review no longer rushes past: more time, and an Again button to watch it as often as you like",
+    "Heavy rain leaves puddles and mud, players slip, and a flooded court stops the match. By the real sky over Surat or your own choice",
+    "Carts with roasted gram, wafers, popcorn and cold drinks, seats, people eating and drinking, and rickshaws with a driver and passengers",
+    "The game opens faster and runs lighter. Graphics start on Low and go up only if the phone can. Choose up to 120 fps",
+    "The four replay boxes are lighter. Four cameras or one: you decide",
+    "A player lying on the ground no longer turns in circles, and the umpire's neck is right"
+   ]
+  },
+  {
    "v": "0.7.0",
    "code": 70,
    "date": "2026-12-31",
