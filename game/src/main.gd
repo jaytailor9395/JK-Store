@@ -28,14 +28,18 @@ func warm(): # every kind of surface is shown once, a few in each picture, while
 	var sc=root_.scaling_3d_scale; root_.scaling_3d_scale=.25; root_.disable_3d=false; var cam=Camera3D.new(); add_child(cam); cam.look_at_from_position(Vector3(0,5.0,15.5),Vector3(0,1,-2)); cam.fov=70; cam.make_current(); var i=0
 	var fx=Fx.new(); add_child(fx); fx.position=Vector3(0,3.6,11.5); var sp=[]
 	var n=5; var t0=Time.get_ticks_msec()
-	while i<L.size(): # only the new ones are drawn; a phone that needs long for one picture gets fewer and fuller pictures
+	while i<L.size() and Time.get_ticks_msec()-t0<3000: # only the new ones are drawn; a slow phone gets fewer and fuller pictures, and never waits longer than three seconds for this
 		var a=i; var t1=Time.get_ticks_msec()
 		for k in n: if i<L.size(): L[i].visible=true; i+=1
 		step(.86+.10*i/L.size()); await get_tree().process_frame
 		for k in range(a,i): L[k].visible=false
 		if Time.get_ticks_msec()-t1>90: n=mini(n*2,40)
 	for x in L: x.visible=true
-	print("BOOT shown once: %d things, %d ms"%[L.size(),Time.get_ticks_msec()-t0])
+	print("BOOT shown once: %d of %d things, %d ms"%[i,L.size(),Time.get_ticks_msec()-t0])
+	if Time.get_ticks_msec()-t0>3000:
+		fx.queue_free(); cam.queue_free(); root_.scaling_3d_scale=sc
+		if is_instance_valid(show_cam): show_cam.make_current()
+		return
 	fx.put("flash",Vector3.ZERO,Color(1,1,1,.02),.2,.2,2.0); await get_tree().process_frame; fx.put("ring",Vector3(.4,0,0),Color(1,1,1,.02),.2,.2,2.0); await get_tree().process_frame; fx.put("ring",Vector3(.8,0,0),Color(1,1,1,.02),.2,.2,2.0,true); fx.splash(Vector3(-.5,0,0),.3); await get_tree().process_frame
 	court.mark.visible=true; court.aim.visible=true; await get_tree().process_frame; court.mark.visible=false; court.aim.visible=false; fx.queue_free(); cam.queue_free(); root_.scaling_3d_scale=sc; if is_instance_valid(show_cam): show_cam.make_current()
 func rate(): # as many pictures a second as this screen can show, up to 120

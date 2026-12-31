@@ -56,12 +56,15 @@ func go_diag(): # the replay film's way of writing, one thing changed at a time
 	Cfg.d.tut=1; await w(4); DirAccess.make_dir_recursive_absolute("user://share"); var P=ProjectSettings.globalize_path("user://share/self.mp4"); say("self %s"%Filmer.R().self(P))
 	var au="user://share/reel.m4a"; var af=FileAccess.open(au,FileAccess.WRITE); af.store_buffer(FileAccess.get_file_as_bytes("res://res/reel.bin")); af.close(); au=ProjectSettings.globalize_path(au)
 	var vp=SubViewport.new(); vp.size=Vector2i(1280,720); vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS; m.add_child(vp); var c=ColorRect.new(); c.color=Color("2060c0"); c.size=Vector2(1280,720); vp.add_child(c); var b=Label.new(); b.add_theme_font_size_override("font_size",200); vp.add_child(b)
-	for q in [["plain",1280,720,4000,""],["fast",1280,720,6720,""],["sound",1280,720,4000,au],["both",1280,720,6720,au],["tall",720,1280,4000,""],["again",1280,720,4000,""]]:
-		var o=str(Filmer.R().open(P,q[1],q[2],30,q[3],0,q[4])); var e="none"; var k=0; vp.size=Vector2i(q[1],q[2])
+	for q in [["both",1280,720,6720,au,0.0],["waits",1280,720,6720,au,6.0]]:
+		var o=str(Filmer.R().open(P,q[1],q[2],30,q[3],0,q[4])); var e="none"; var k=0; vp.size=Vector2i(q[1],q[2]); await w(q[5])
 		while o=="ok" and k<40 and e=="none":
 			b.text=str(k); c.color=Color.from_hsv(k/40.0,.7,.8); await RenderingServer.frame_post_draw; var r=str(Filmer.R().frame(Filmer.tex(vp),-1.0,int(k*1000000.0/30.0))); k+=1
 			if r!="ok": e="%d: %s"%[k,r]
 		say("diag %s open %s error %s close %s bytes %d"%[q[0],o,e,str(Filmer.R().close()),FileAccess.get_file_as_bytes("user://share/self.mp4").size()])
+	vp.queue_free(); Cfg.d.wx=1; Cfg.d.time=3; Cfg.d.pts=5; Cfg.d.best=0; Cfg.d.lev=0; Cfg.d.masti=0; Cfg.d.medi=false; Cfg.d.rep=false; Cfg.d.recq=0; on=true; m.start_match({"quick":true}); await w(3); await until(func(): return m.sim.ph==Sim.RALLY and m.sim.rally_len>=2,120.0); m.sim.end_rally(0,"kill",m.sim.on[0][3]); await until(func(): return m.clips.size()>0,120.0); say("clips %d"%m.clips.size()); await w(2.0)
+	for tall in [false,true]:
+		m.state="gif"; m.media.film(m.clips.slice(0,1),tall,func(): pass); await w(3.0); await until(func(): return not m.get_viewport().disable_3d and m.state!="gif",400.0); await w(3.0); say("film tall %s: %d bytes, state %s"%[tall,FileAccess.get_file_as_bytes("user://share/reel.mp4").size(),m.state])
 	say("RECDONE")
 func go():
 	var pl=await plan()
