@@ -1,0 +1,105 @@
+--------- beginning of main
+12-31 15:44:56.921 D/GodotActivity( 4518): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 15:44:56.931 D/GodotActivity( 4518): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 15:44:56.964 V/GodotActivity( 4518): Creating new Godot fragment instance.
+12-31 15:44:57.448 V/Godot   ( 4518): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 15:44:57.448 V/Godot   ( 4518): Initializing Godot plugin registry
+12-31 15:44:57.665 V/Godot   ( 4518): Godot native layer initialization completed: true
+12-31 15:44:57.844 V/Godot   ( 4518): Godot native layer setup completed
+12-31 15:44:57.845 V/Godot   ( 4518): OnInitRenderView: GodotFragment{4109ca3} (10c04c4d-c626-41bd-9606-aba741fcc43e id=0x7f070033)
+12-31 15:44:57.879 D/Godot   ( 4518): Render view should be transparent: false
+12-31 15:44:57.880 D/Godot   ( 4518): usesVulkan(): false
+12-31 15:44:57.880 D/Godot   ( 4518): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 15:44:57.880 D/Godot   ( 4518): 			renderer: gl_compatibility (ProjectSettings)
+12-31 15:44:57.929 V/Godot   ( 4518): OnStart: GodotFragment{4109ca3} (10c04c4d-c626-41bd-9606-aba741fcc43e id=0x7f070033)
+12-31 15:44:57.939 V/Godot   ( 4518): OnResume: GodotFragment{4109ca3} (10c04c4d-c626-41bd-9606-aba741fcc43e id=0x7f070033)
+12-31 15:44:58.408 I/godot   ( 4518): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 15:45:01.052 I/godot   ( 4518): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-31 15:45:01.061 I/godot   ( 4518): 
+12-31 15:45:01.723 V/Godot   ( 4518): OnGodotSetupCompleted
+12-31 15:45:02.050 V/Godot   ( 4518): OnGodotMainLoopStarted
+12-31 15:45:02.888 I/godot   ( 4518): JKPATCH no patch for this version
+12-31 15:45:04.047 I/godot   ( 4518): screen load
+12-31 15:45:11.052 V/Godot   ( 4518): OnPause: GodotFragment{4109ca3} (10c04c4d-c626-41bd-9606-aba741fcc43e id=0x7f070033)
+12-31 15:45:11.421 V/Godot   ( 4518): OnStop: GodotFragment{4109ca3} (10c04c4d-c626-41bd-9606-aba741fcc43e id=0x7f070033)
+12-31 15:45:11.421 V/GodotActivity( 4518): Destroying GodotActivity com.godot.game.GodotApp@16468dd...
+12-31 15:45:17.789 E/godot   ( 4518): ERROR: 1 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+12-31 15:45:17.790 E/godot   ( 4518): ERROR: Texture with GL ID of 25: leaked 87380 bytes.
+12-31 15:45:17.790 E/godot   ( 4518):    at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+12-31 15:45:17.795 E/godot   ( 4518): WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+12-31 15:45:17.795 E/godot   ( 4518):    at: cleanup (core/object/object.cpp:2641)
+12-31 15:45:17.796 E/godot   ( 4518): ERROR: 1 resources still in use at exit (run with --verbose for details).
+12-31 15:45:17.796 E/godot   ( 4518):    at: clear (core/io/resource.cpp:810)
+12-31 15:45:17.810 V/Godot   ( 4518): OnGodotTerminating
+12-31 15:45:20.129 V/Godot   ( 4518): OnDestroy: GodotFragment{4109ca3} (10c04c4d-c626-41bd-9606-aba741fcc43e id=0x7f070033)
+12-31 15:45:20.185 D/GodotActivity( 4518): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 15:45:20.185 D/GodotActivity( 4518): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 15:45:20.191 I/godot   ( 4518): JKLIFE opened again
+12-31 15:45:20.218 D/Godot   ( 4518): Engine already initialized
+12-31 15:45:20.218 V/Godot   ( 4518): OnInitRenderView: GodotFragment{75b6c2d} (10c04c4d-c626-41bd-9606-aba741fcc43e id=0x7f070033)
+12-31 15:45:20.218 V/GodotActivity( 4518): Reusing existing Godot fragment instance.
+12-31 15:45:20.219 V/Godot   ( 4518): OnStart: GodotFragment{75b6c2d} (10c04c4d-c626-41bd-9606-aba741fcc43e id=0x7f070033)
+12-31 15:45:20.220 V/Godot   ( 4518): OnResume: GodotFragment{75b6c2d} (10c04c4d-c626-41bd-9606-aba741fcc43e id=0x7f070033)
+12-31 15:45:20.286 V/GodotActivity( 4518): Force quitting Godot instance
+12-31 15:45:21.372 D/GodotActivity( 4887): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 15:45:21.395 D/GodotActivity( 4887): Launch intent Intent { flg=0x10008000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 15:45:21.414 V/GodotActivity( 4887): Creating new Godot fragment instance.
+12-31 15:45:21.780 V/Godot   ( 4887): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 15:45:21.782 V/Godot   ( 4887): Initializing Godot plugin registry
+12-31 15:45:21.956 V/Godot   ( 4887): Godot native layer initialization completed: true
+12-31 15:45:22.288 V/Godot   ( 4887): Godot native layer setup completed
+12-31 15:45:22.290 V/Godot   ( 4887): OnInitRenderView: GodotFragment{4109ca3} (dc21e5c3-1ee7-4b89-be97-d99101a69514 id=0x7f070033)
+12-31 15:45:22.307 D/Godot   ( 4887): Render view should be transparent: false
+12-31 15:45:22.309 D/Godot   ( 4887): usesVulkan(): false
+12-31 15:45:22.309 D/Godot   ( 4887): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 15:45:22.309 D/Godot   ( 4887): 			renderer: gl_compatibility (ProjectSettings)
+12-31 15:45:22.401 V/Godot   ( 4887): OnStart: GodotFragment{4109ca3} (dc21e5c3-1ee7-4b89-be97-d99101a69514 id=0x7f070033)
+12-31 15:45:22.422 V/Godot   ( 4887): OnResume: GodotFragment{4109ca3} (dc21e5c3-1ee7-4b89-be97-d99101a69514 id=0x7f070033)
+12-31 15:45:23.015 I/godot   ( 4887): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 15:45:25.097 E/godot   ( 4887): WARNING: Failed to load cached shader, recompiling.
+12-31 15:45:25.097 E/godot   ( 4887):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-31 15:45:25.535 I/godot   ( 4887): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-31 15:45:25.541 I/godot   ( 4887): 
+12-31 15:45:25.969 V/Godot   ( 4887): OnGodotSetupCompleted
+12-31 15:45:26.393 V/Godot   ( 4887): OnGodotMainLoopStarted
+12-31 15:45:26.932 I/godot   ( 4887): JKPATCH no patch for this version
+12-31 15:45:27.891 I/godot   ( 4887): screen load
+12-31 15:45:41.920 I/godot   ( 4887): screen home
+12-31 15:45:47.343 I/godot   ( 4887): TOUR HOME helper=true can hd 1 full 1 2k 0 4k 0
+12-31 15:46:12.676 I/godot   ( 4887): TOUR self wrong drawn e02020,2040e0,20c040,e0e0e0 file 000000,000000,000000,000000 1280x720 by c2.android.avc.encoder
+12-31 15:46:13.183 I/godot   ( 4887): TOUR self again wrong drawn e02020,2040e0,20c040,e0e0e0 file 848284,848284,848284,000000 1280x720 by c2.android.avc.encoder
+12-31 15:46:41.267 I/godot   ( 4887): REC self wrong drawn e02020,2040e0,20c040,e0e0e0 file 080c08,080c08,080c08,080c08 1280x720 by c2.android.avc.encoder
+12-31 15:46:44.171 I/godot   ( 4887): screen match
+12-31 15:46:55.759 I/godot   ( 4887): TOUR SHOT open
+12-31 15:46:55.759 I/godot   ( 4887): TOUR SHOT gate
+12-31 15:47:31.540 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 15:47:40.131 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 15:47:48.715 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 15:47:56.847 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 15:48:04.916 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 15:48:12.938 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 15:48:20.888 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 2
+12-31 15:48:29.331 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 3
+12-31 15:48:37.375 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 3
+12-31 15:48:46.001 I/godot   ( 4887): TOUR SHOT play
+12-31 15:48:48.229 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 15:48:57.389 I/godot   ( 4887): fps 7.6 scale 0.30 score [0, 0] phase 4
+12-31 15:49:05.648 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 15:49:12.578 I/godot   ( 4887): TOUR SHOT photo
+12-31 15:49:14.434 I/godot   ( 4887): fps 7.6 scale 0.30 score [0, 0] phase 4
+12-31 15:49:22.925 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 15:49:31.092 I/godot   ( 4887): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 15:49:38.181 I/godot   ( 4887): TOUR rec  frames 0 fps 2.0
+12-31 15:49:40.495 I/godot   ( 4887): fps 7.5 scale 0.30 score [7, 2] phase 6
+12-31 15:49:50.361 I/godot   ( 4887): fps 7.5 scale 0.30 score [7, 2] phase 6
+12-31 15:49:59.605 I/godot   ( 4887): screen result
+12-31 15:50:05.655 I/godot   ( 4887): TOUR SHOT result
+12-31 15:52:12.153 I/godot   ( 4887): TOUR SHOT end
+12-31 15:52:16.221 I/godot   ( 4887): TOUR match film 0 bytes
+12-31 15:52:16.221 I/godot   ( 4887): TOUR clips 1
+12-31 15:52:21.873 I/godot   ( 4887): screen gif
+12-31 15:52:42.327 I/godot   ( 4887): TOUR film_wide 26104 ms, 758548 bytes
+12-31 15:52:42.330 I/godot   ( 4887): TOUR SHOT film_wide
+12-31 15:53:30.213 I/godot   ( 4887): TOUR film_tall 28759 ms, 2156216 bytes
+12-31 15:53:30.217 I/godot   ( 4887): TOUR SHOT film_tall
+12-31 15:53:57.096 I/godot   ( 4887): TOUR RECDONE
