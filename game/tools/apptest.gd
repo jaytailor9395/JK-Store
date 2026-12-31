@@ -33,6 +33,7 @@ func bot():
 	else: m.hud.stick=Vector2.ZERO
 func _process(_d):
 	fr+=1
+	if OS.has_environment("GFX") and fr>1: Cfg.d.gfx=int(OS.get_environment("GFX")); m.fps_t=0.0; m.fps_n=0; root.scaling_3d_scale=1.0
 	if fr==1: m=load("res://src/main.tscn").instantiate(); root.add_child(m); return false
 	if pend!="" and fr>=pf: snap(pend); pend=""; RenderingServer.render_loop_enabled=false
 	if auto: bot()

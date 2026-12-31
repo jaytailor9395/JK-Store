@@ -16,6 +16,9 @@ m=m.replace(A,A+'''
                 <data android:scheme="jkvb" android:host="clan"/>
                 <data android:scheme="jkvb" android:host="friend"/>
             </intent-filter>''')
+K='mcc|mnc|locale|touchscreen|colorMode|layoutDirection|fontScale|fontWeightAdjustment'.split('|') # Godot closes when Android restarts its screen, so the game takes every one of these changes itself
+def cc(q): v=q.group(1).split('|'); return 'android:configChanges="%s"'%'|'.join(v+[k for k in K if k not in v])
+assert 'android:configChanges="' in m; m=re.sub(r'android:configChanges="([^"]*)"',cc,m)
 m=m.replace('</application>','''    <provider android:name="com.jk.volleyball.Files" android:authorities="%s.files" android:exported="false" android:grantUriPermissions="true"/>
         <provider android:name="com.jk.volleyball.Card" android:authorities="%s.jk" android:exported="true"/>
         <service android:name="com.jk.volleyball.Mail" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>

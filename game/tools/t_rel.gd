@@ -67,12 +67,12 @@ func scene(n:String):
 			if on(34): m.hub.modulate.a=0.0; m.hub.open_(); m.fly=0.0; m.ball_shot(0.0); m.show_cam.make_current(); m.spl.done()
 			if on(92): cap.set_("ગોવિંદ પાર્ક વોલીબોલ","ઉત્રાણ, સુરત")
 			m.scr.visible=false
-			if tall and f>34: m.show_cam.fov*=1.25
+			if tall and f>34: m.show_cam.fov*=1.25; m.show_cam.h_offset=.80*smoothstep(34.0,60.0,f)
 		"home":
 			if on(0): m.show_cam.make_current(); m.scr.visible=not tall; cap.set_("સ્વાઇપ કરો, મેદાન ફરો","નવું 3D હોમ",true)
 			for q in [[24,1],[62,2],[98,4],[130,5]]:
 				if on(q[0]): m.hub.to(q[1])
-			if tall: m.show_cam.fov*=1.25
+			if tall: m.show_cam.fov*=1.25; m.show_cam.h_offset=.80*(1.0-smoothstep(20.0,34.0,f))
 		"rally":
 			if on(0): cap.set_("અમ્પાયર પોઇન્ટ બોલે","અને કોમેન્ટરી ચાલુ!",true)
 			if on(110): cap.out_=cap.t+.2
@@ -93,8 +93,8 @@ func scene(n:String):
 				cc(Vector3(6.4,1.65,2.7-(f-116)*.012),Vector3(9.6,1.45,.3),40.0)
 				if on(116): m.world.excite(1.0,1.0)
 			else:
-				var a=m.mv.ath[S.on[0][3]]
-				if on(168): m.mv.emote(S.on[0][3],"flex")
+				var a=m.mv.ath[S.on[0][5]]
+				if on(168): m.mv.emote(S.on[0][5],"flex")
 				var fw=Vector3(sin(a.rotation.y),0,cos(a.rotation.y)); cc(a.position+fw*2.6+Vector3(.5,1.5,0),a.position+Vector3(0,1.3,0),36.0)
 		"scold":
 			if on(0): var b=S.on[0][4]; D.scold(D.mate(b),b,true); cap.set_("ગુસ્સો, ટપલી, પછી ભાઈબંધી","મસ્તી વાળી ટીમ",tall); m.mv.cam.make_current()
@@ -136,13 +136,14 @@ func run():
 	if i<0:
 		if cam==null:
 			cam=Camera3D.new(); cam.far=400; m.add_child(cam); var c=CanvasLayer.new(); c.layer=60; m.add_child(c); cap=Cap.new(); cap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); cap.mouse_filter=Control.MOUSE_FILTER_IGNORE; c.add_child(cap); Cfg.d.lang="gu"; Cfg.d.gfx=2; Txt.lang="gu"; Cfg.d.vst=0; Cfg.d.tut=1; Cfg.d.time=3; Cfg.d.wx=1; Cfg.d.pts=15; Cfg.d.best=0; Cfg.d.lev=1; Cfg.d.hints=false; Cfg.d.s_kit=1; Cfg.d.s_court=1; Cfg.d.s_ball=0; Cfg.d.looks={}; Cfg.d.line=[2,3,1,0,4,5]; Cfg.d.emb={"sh":0,"sy":0,"c1":"0e7c86","c2":"f5a524","tx":"GP"}; Cfg.d.rep=true; Cfg.d.realwx=false; Cfg.d.subt=false; m.world.apply_time(17.3); m.world.set_weather(1); Style.apply(m.court,m.world); m.showcase(); m.home(); m.hub.opening=false; m.fly=-1.0; ph0=fr
-			if tall: root.content_scale_factor=1.6
+			if tall: root.content_scale_size=Vector2i(1280,720); root.content_scale_factor=1.6
 			if L[0]=="open": var s=load("res://src/spl.gd").new(); var c2=CanvasLayer.new(); c2.layer=20; m.add_child(c2); c2.add_child(s); s.ln=[Txt.t("gp"),"વોલીબોલ"]; m.spl=s
 			return
 		if m.ads.art.is_empty() or fr-ph0<30: return
 		i=0; phase=0; f=-1; return
 	if f<0:
 		cap.a=""; root.disable_3d=true
+		if m.mv: m.mv.want_rep=false
 		if begin(L[i]): f=0; f0=fr; root.disable_3d=prev; print("MARK %s start %d"%[L[i],fr])
 		else: return
 	if prev:
