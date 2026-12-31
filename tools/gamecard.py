@@ -5,9 +5,13 @@ from phone import *
 
 fresh()
 home()
-time.sleep(4)
-tap_desc("Profile")
-time.sleep(5)
+for _ in range(6):  # dheema emulator: splash hatne tak dabna kho jaata hai
+    time.sleep(6)
+    if shows("Tumhara naam"):
+        break
+    tap_desc("Profile")
+del bad[:]
+want("Tumhara naam", "Profile khula")
 shot("card-1-profile")
 for _ in range(14):
     if shows("Khel ka profile"):
