@@ -2,8 +2,8 @@
 
 Govind Park Society, Utran | Gujarati + Hindi
 
-**Status, 31 Dec 2026:** test build 0.4.1, a native Android game (Godot 4.6, no WebView), about 107 MB. Full project: branch `jk-volleyball`.
-Out of 100 features: **93 done, 6 partly done, 1 not started.** What is left needs something from outside the game; see below.
+**Status, 31 Dec 2026:** 0.5.0, a native Android game (Godot 4.6, no WebView), about 107 MB. Full project: branch `jk-volleyball`.
+Out of 100 features: **97 done, 3 partly done.** What is left needs something from outside the game; see below.
 
 | Step | What | Status |
 |---|---|---|
@@ -11,7 +11,7 @@ Out of 100 features: **93 done, 6 partly done, 1 not started.** What is left nee
 | 2 | Same-WiFi room, 1 phone = 1 player | ✅ Built, needs a try on real phones |
 | 3 | Online rooms, ranks, voice chat | ✅ Built, needs a try on real phones |
 
-JK Store still lists the old WebView APK until the new one is approved.
+The old WebView APK is no longer listed in JK Store; a "coming soon" card is there until 0.5.0 is released (Actions > **JK Volleyball release**).
 
 ---
 
@@ -20,6 +20,9 @@ JK Store still lists the old WebView APK until the new one is approved.
 - Every mode was played by a bot to its result without an error: 1 to 6 a side, time, cup, all daily rules, drills, tutorial
 - Two copies of the game played one match with the same score on both, over WiFi, over the real internet, and over the slower second route; a friend who dropped out came back to his own place
 - Android 14 emulator: menus, match, result, share sheet, gallery, reminder, an online room against another computer, and the invitation link opened in Chrome: it opened the game and joined a real room by itself. The widget's look was drawn there, but it was not placed on a home screen
+- 0.5.0 on the Android 14 emulator, with a friend on another computer over the real internet: a patch came and went on by itself, clan, friend request, message, room call, a notification while the game was closed, and the game's card with its matches in JK Store
+- A patch that crashes the game twice throws itself out; a patch with a wrong signature or a broken file is refused
+- JK Store 1.0.8 on Android 7 and 15: updates and patches as two lists
 - **Not checked yet:** a real phone (speed, heat, touch, sound), two real phones in one room, the microphone, a Bluetooth controller
 
 ## 🧩 What is left, and what it needs
@@ -27,18 +30,26 @@ JK Store still lists the old WebView APK until the new one is approved.
 | Feature | What it needs |
 |---|---|
 | 5. Real buildings | Photos or video of gate, road and plot |
-| 35. Voice chat, 74. Controller | A try on real phones |
-| 47. Shared progress with Cricket, Ludo, Car | The same change in those apps |
-| 48. Clan, 50. Worldwide leaderboard, 56. Messages from friends | A small server of our own |
-| 77. History in the JK Store profile | A change in JK Store |
+| 35. Voice chat | A try with a real microphone on two phones |
+| 47. Shared progress with Cricket, Ludo, Car | Volleyball and JK Store are ready; those three games need the small part from `kit/game` in their next version |
 
-Rooms use free public servers to let two phones find each other. They cost nothing, but nobody promises they will always be up. Everything sent through them is locked with the room code.
+## 🔄 Updates and patches
+
+- **Update** = new version from JK Store, the number changes. Actions > JK Volleyball release.
+- **Patch** = small fix, comes by itself when the game opens, the number stays. Actions > JK Volleyball patch.
+- Two separate lists: in the game (Settings > Phone > Updates and patches), in JK Store (app page > Version history), and on https://jaytailor9395.github.io/history/
+
+## 🌍 How the online parts work without a server of our own
+
+- Rooms, clan and messages go as locked letters through free public MQTT brokers. Only someone with the code can open them. The brokers cost nothing, but nobody promises they will always be up, and they may forget a letter; every phone sends its own again when the game opens.
+- The world list is made about every hour by a GitHub Action from letters the players sign themselves. A name goes there only when the player asks. Impossible numbers are thrown out, but a changed game could still cheat, so no prizes are tied to it.
+- With the game closed, the phone looks for messages about every 15 minutes; Android may make that longer to save battery.
 
 ---
 
 ## 📋 100-Feature Master List
 
-✅ done: 93 | 🟡 partly: 6 | ⬜ not started: 1 (checked against test build 0.4.1, 31 Dec 2026)
+✅ done: 97 | 🟡 partly: 3 (checked against 0.5.0, 31 Dec 2026)
 
 ### 🎮 Core Game (1–25)
 1. ✅ Gujarati + Hindi only (player names stay in English letters, as given)
@@ -93,10 +104,10 @@ Rooms use free public servers to let two phones find each other. They cost nothi
 
 ### 🏆 JK Pass — 100% Free (46–50)
 46. ✅ XP from playing/winning + daily/weekly rewards
-47. 🟡 Refer-a-Friend (dual unlock) + cross-game progress (Cricket/Ludo/Car/Volleyball) (refer-a-friend works; sharing progress with Cricket, Ludo and Car needs a change in those apps too)
-48. 🟡 Tier Rank (Bronze→Diamond) + Streak bonus + Clan/Guild + Trophy Room (rank, streak and 18 trophies work; a clan is only your team name, logo and the friends you played with)
+47. 🟡 Refer-a-Friend (dual unlock) + cross-game progress (Cricket/Ludo/Car/Volleyball) (refer-a-friend works; a special ball, kit and light for having JK Cricket, Ludo or Car Game; adding up their levels starts when those games get the part from `kit/game`)
+48. ✅ Tier Rank (Bronze→Diamond) + Streak bonus + Clan/Guild + Trophy Room (clan with a code: logo, members, chat, notice, weekly chest, room call to everyone; the head of the clan can remove a member)
 49. ✅ Season System: Season 1 (2027), 365-day, miss thaye to permanent gone (365 days from 1 January 2027, 50 steps, season items never come back)
-50. 🟡 Legacy stats + Leaderboards + MVP highlight reel + Commentary voice (records, best moments and commentary work; the leaderboard is only among friends you have played with, a worldwide one needs a server)
+50. ✅ Legacy stats + Leaderboards + MVP highlight reel + Commentary voice (world list by rank, by week and by clan, only for players who ask to be on it)
 
 ### 🧩 Quality of Life (51–57)
 51. ✅ Training/Practice Drills (serve accuracy, smash target) (serve, smash, receive, block)
@@ -104,7 +115,7 @@ Rooms use free public servers to let two phones find each other. They cost nothi
 53. ✅ Accessibility (button size, left/right joystick swap, colorblind mode) (colour-blind mode added)
 54. ✅ Offline Support (practice vs computer works without internet)
 55. ✅ First-time Tutorial (skippable) (8 lessons, can be skipped or repeated)
-56. 🟡 Push Notifications (friend challenge, tournament reminder) (daily and season reminders are made on the phone; a message from a friend needs a server)
+56. ✅ Push Notifications (friend challenge, tournament reminder) (messages and room calls from friends and the clan, also with the game closed, within about 15 minutes; daily and season reminders)
 57. ✅ Quick Language Toggle (Gujarati ↔ Hindi) (in Settings)
 
 ### 🎬 More Extras (58–77)
@@ -127,7 +138,7 @@ Rooms use free public servers to let two phones find each other. They cost nothi
 74. ✅ Bluetooth Controller Support (not yet tried with a real controller)
 75. ✅ Cloud Save (progress restore on new phone) (a backup code, and Android's own backup)
 76. ✅ Anti-cheat/Fair-play System (online) (the host's phone decides everything; impossible timing is marked)
-77. ⬜ Match History Sync to JK Store Profile (match history is in the game; showing it in JK Store needs a change in JK Store)
+77. ✅ Match History Sync to JK Store Profile (level, rank and the last 20 matches in JK Store > Profile, from JK Store 1.0.8)
 
 ### 🧑‍🏫 Head Coach Role (78–82)
 78. ✅ Head Coach character (sideline figure)
