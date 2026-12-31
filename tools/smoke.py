@@ -375,8 +375,13 @@ part("Dikhawat")
 find_tap("Tiranga")
 time.sleep(3)
 shot("67-icon")
+want("Store ka icon", "icon chunte hi app band nahi honi chahiye")
+sh("input keyevent 3")  # bahar jaate hi badalta hai
+time.sleep(10)
 if "IconFlag" not in sh(f"cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG}") + sh(f"dumpsys package {PKG}").split("enabledComponents")[-1][:200]:
     bad.append("icon nahi badla")
+home()
+part("Dikhawat")
 if int(sh("getprop ro.build.version.sdk")) >= 26 and find_tap("JK Store widget lagao"):
     time.sleep(3)
     shot("68-widget-dialog")
