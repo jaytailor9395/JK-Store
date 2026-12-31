@@ -139,14 +139,37 @@ final class Compat {
 
     private static final String[] FACES = {"com.jk.store.IconRed", "com.jk.store.IconBlack", "com.jk.store.IconFlag"};
 
+    /** Chuna hua icon, chahe abhi laga na ho. */
     static int face(Context c) {
+        int want = UpdateJob.prefs(c).getInt("icon_want", -1);
+        return want >= 0 && want < FACES.length ? want : faceNow(c);
+    }
+
+    private static int faceNow(Context c) {
         for (int i = 1; i < FACES.length; i++)
             if (c.getPackageManager().getComponentEnabledSetting(new android.content.ComponentName(c, FACES[i])) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) return i;
         return 0;
     }
 
+    /** App khuli ho tab icon badla to Android use band kar deta hai. Isliye sirf yaad rakho; app se bahar jaate hi lagega. */
+    static void face(Context c, int n) { UpdateJob.prefs(c).edit().putInt("icon_want", n).apply(); }
+
+    /** Bahar gaye: 4 second baad bhi app band ho aur koi download na chal raha ho to icon lagao. */
+    static void faceLater(Context x, boolean coming) {
+        Context c = x.getApplicationContext();
+        if (coming || !UpdateJob.prefs(c).contains("icon_want")) return;
+        Catalog.UI.postDelayed(() -> faceSet(c), 4000);
+    }
+
+    static void faceSet(Context c) {
+        int n = UpdateJob.prefs(c).getInt("icon_want", -1);
+        if (n < 0 || n >= FACES.length || BaseActivity.visible() || !Installer.jobs().isEmpty()) return;
+        UpdateJob.prefs(c).edit().remove("icon_want").apply();
+        if (n != faceNow(c)) faceDo(c, n);
+    }
+
     /** Pehle naya chalu, phir baaki band: icon kabhi gayab na ho. */
-    static void face(android.app.Activity c, int n) {
+    private static void faceDo(Context c, int n) {
         for (int k = 0; k < 2; k++) for (int i = 0; i < FACES.length; i++) {
             if ((i == n) != (k == 0)) continue;
             c.getPackageManager().setComponentEnabledSetting(new android.content.ComponentName(c, FACES[i]),
@@ -156,7 +179,7 @@ final class Compat {
     }
 
     /** Icon dabaye rakhne par: Search, My apps, Update all, APK check. */
-    static void shortcuts(android.app.Activity c) {
+    static void shortcuts(Context c) {
         if (Build.VERSION.SDK_INT < 25) return;
         android.content.pm.ShortcutManager m = c.getSystemService(android.content.pm.ShortcutManager.class);
         if (m == null) return;
@@ -164,7 +187,7 @@ final class Compat {
         int[] icon = {R.drawable.ic_s_search, R.drawable.ic_s_apps, R.drawable.ic_s_update, R.drawable.ic_s_check};
         java.util.List<android.content.pm.ShortcutInfo> all = new java.util.ArrayList<>();
         for (int i = 0; i < to.length; i++) all.add(new android.content.pm.ShortcutInfo.Builder(c, to[i]).setShortLabel(Lang.t(name[i])).setRank(i)
-                .setActivity(new android.content.ComponentName(c, FACES[face(c)])).setIcon(android.graphics.drawable.Icon.createWithResource(c, icon[i]))
+                .setActivity(new android.content.ComponentName(c, FACES[faceNow(c)])).setIcon(android.graphics.drawable.Icon.createWithResource(c, icon[i]))
                 .setIntent(new Intent(Intent.ACTION_VIEW).setClass(c, JumpActivity.class).putExtra("to", to[i])).build());
         try {
             m.setDynamicShortcuts(all);

@@ -1,0 +1,43 @@
+name: JK Store patch
+# Haath se chalta hai: patch/patch.json badlo, phir Actions > JK Store patch > Run workflow. Naya APK nahi banta, version nahi badalta.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: patch
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - name: Jaanch, sign aur save
+        env:
+          JK_SIGNING: ${{ secrets.JK_SIGNING }}
+        run: |
+          if [ -z "$JK_SIGNING" ]; then
+            echo "::error::JK_SIGNING secret nahi mila."
+            exit 1
+          fi
+          export JK_KEY_PASS="${JK_SIGNING%%:*}" JK_KEY_FILE="$RUNNER_TEMP/jk.p12"
+          echo "::add-mask::$JK_KEY_PASS"
+          printf '%s' "${JK_SIGNING#*:}" | tr -d ' \r\n' | base64 -d > "$JK_KEY_FILE"
+          python3 tools/patch.py make
+          rm -f "$JK_KEY_FILE"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/com.jk.store/patch store/com.jk.store/history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "JK Store patch"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run catalog.yml --ref main

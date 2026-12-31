@@ -1,3 +1,11 @@
+JK Store 1.0.9
+- Nayi design: Settings me rangin card aur ek tap wale button
+- Profile me chamakta JK card, photo banakar share karo
+- App ke page par Install button hamesha saamne, download me lehrati line
+- Neeche khinchne par rickshaw, patang ya ball
+- Chhote sudhar ab patch se, bina install kiye
+- Store ka icon badalne par app ab band nahi hoti
+
 JK Store 1.0.8
 - History ab do alag list me: Updates (naya version) aur Patches (chhota sudhar)
 - Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru

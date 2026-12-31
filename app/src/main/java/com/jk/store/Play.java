@@ -114,7 +114,7 @@ public final class Play extends BroadcastReceiver {
     static void start(BaseActivity a, App g) {
         Health h = health(a);
         Runnable go = () -> { Diary.note("PLAY", g.pkg); watch(a.getApplicationContext()); Installer.open(a, g); };
-        if (h.bad.isEmpty() || a.cover != null || !a.prefs().getBoolean("gamemode", true)) { go.run(); return; }
+        if (h.bad.isEmpty() || a.cover != null || !Patch.on(a, "gamemode", true)) { go.run(); return; }
         Cover.sheet(a, c -> {
             c.panel.addView(a.text("Khelne se pehle", 21, R.color.ink, true), a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 24, 4, 24, 10));
             for (String s : h.bad) c.panel.addView(a.text("•  " + Lang.t(s), 16, R.color.ink, false), a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 24, 0, 24, 8));
@@ -132,14 +132,14 @@ public final class Play extends BroadcastReceiver {
     static void watch(Context c) { later(c, limit(c) + MIN / 2); }
 
     private static void later(Context c, long in) {
-        if (!UpdateJob.prefs(c).getBoolean("rest", true) || !Habit.allowed(c)) return;
+        if (!Patch.on(c, "rest", true) || !Habit.allowed(c)) return;
         PendingIntent p = PendingIntent.getBroadcast(c, 5, new Intent(c, Play.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         c.getSystemService(AlarmManager.class).setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + Math.max(MIN / 2, in), p);
     }
 
     /** Abhi khel raha ho aur limit poori ho gayi ho to yaad dilao. 5 minute ka break ginti nayi kar deta hai. */
     static void check(Context c) {
-        if (!UpdateJob.prefs(c).getBoolean("rest", true) || !Habit.allowed(c)) return;
+        if (!Patch.on(c, "rest", true) || !Habit.allowed(c)) return;
         if (Catalog.apps.isEmpty()) Catalog.loadSaved(c);
         java.util.Set<String> mine = new java.util.HashSet<>();
         for (App a : games(c, true)) mine.add(a.pkg);

@@ -23,6 +23,8 @@ public final class ApkProvider extends ContentProvider {
     static Uri card(android.content.Context c) { return Uri.parse("content://" + c.getPackageName() + ".share/JK-Rewind.png"); }
     static Uri poster(android.content.Context c) { return Uri.parse("content://" + c.getPackageName() + ".share/" + PosterActivity.FILE); }
     private static boolean isPoster(Uri u) { return PosterActivity.FILE.equals(u.getLastPathSegment()); }
+    static Uri me(android.content.Context c) { return Uri.parse("content://" + c.getPackageName() + ".share/" + ProfileActivity.FILE); }
+    private static boolean isMe(Uri u) { return ProfileActivity.FILE.equals(u.getLastPathSegment()); }
     static Uri pdf(android.content.Context c) { return Uri.parse("content://" + c.getPackageName() + ".share/" + GuardReport.FILE); }
     private static boolean isPdf(Uri u) { return GuardReport.FILE.equals(u.getLastPathSegment()); }
 
@@ -47,6 +49,7 @@ public final class ApkProvider extends ContentProvider {
                 try { return new File(c.getPackageManager().getApplicationInfo(pkg, 0).sourceDir); } catch (android.content.pm.PackageManager.NameNotFoundException e) { return none; }
             }
             if (isPdf(u)) return new File(c.getCacheDir(), GuardReport.FILE);
+            if (isMe(u)) return new File(c.getCacheDir(), ProfileActivity.FILE);
             if (isPoster(u)) return new File(c.getCacheDir(), PosterActivity.FILE);
             if (isCard(u)) return new File(c.getCacheDir(), "rewind.png");
             if (isLog(u)) return Diary.made(c);
@@ -68,7 +71,7 @@ public final class ApkProvider extends ContentProvider {
     }
 
     @Override public boolean onCreate() { return true; }
-    @Override public String getType(Uri u) { return isLog(u) ? "text/plain" : isCard(u) || isPoster(u) ? "image/png" : isPdf(u) ? "application/pdf" : TYPE; }
+    @Override public String getType(Uri u) { return isLog(u) ? "text/plain" : isCard(u) || isPoster(u) || isMe(u) ? "image/png" : isPdf(u) ? "application/pdf" : TYPE; }
 
     @Override public Cursor query(Uri u, String[] cols, String s, String[] a, String o) {
         MatrixCursor c = new MatrixCursor(new String[] {OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE});

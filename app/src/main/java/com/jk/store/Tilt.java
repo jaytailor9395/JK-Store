@@ -32,7 +32,7 @@ final class Tilt implements SensorEventListener {
         restY += (ay - restY) * .01f;
         x += (Math.max(-1, Math.min(1, (ax - restX) * 2.2f)) - x) * .16f;
         y += (Math.max(-1, Math.min(1, (ay - restY) * 2.2f)) - y) * .16f;
-        for (View v : cards) apply(v, x, y);
+        for (View v : cards) { apply(v, x, y); if (v instanceof IdCard) ((IdCard) v).lean(x); }
     }
 
     static void apply(View v, float x, float y) {

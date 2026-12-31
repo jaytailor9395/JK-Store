@@ -177,7 +177,7 @@ final class Clip extends FrameLayout implements TextureView.SurfaceTextureListen
 
     /** Bina pooche chala sakte hain? Wi-Fi ho aur Settings me on ho. */
     static boolean auto(Context c) {
-        return UpdateJob.prefs(c).getBoolean("film", true) && !c.getSystemService(android.net.ConnectivityManager.class).isActiveNetworkMetered();
+        return Patch.on(c, "film", true) && !c.getSystemService(android.net.ConnectivityManager.class).isActiveNetworkMetered();
     }
 
     /** Peeche se poora video phone me; aate hi UI thread par done. */

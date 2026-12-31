@@ -41,6 +41,7 @@ final class ActionButton extends View {
     private int percent, held; // held: 0 chal raha, 1 ruka, 2 line me
     private long last;
 
+    String extra = ""; // "115.6 MB": sirf install aur update se pehle
     boolean again; // wahi version, par ek baar JK Store ke haath se
 
     ActionButton(BaseActivity a, App app, boolean wide) { this(a, app, wide, false); }
@@ -129,7 +130,7 @@ final class ActionButton extends View {
 
     @Override protected void onMeasure(int w, int h) {
         int want = (int) Math.max(92 * d, text.measureText(label) + 32 * d);
-        setMeasuredDimension(resolveSize(want, w), (int) ((wide ? 48 : 40) * d));
+        setMeasuredDimension(resolveSize(want, w), (int) ((extra.isEmpty() ? wide ? 48 : 40 : 54) * d));
     }
 
     private static float mix(float a, float b, float p) { return a + (b - a) * p; }
@@ -178,7 +179,7 @@ final class ActionButton extends View {
         int idle = dead ? surface : solid ? accent : soft;
         int bg = blend(blend(idle, soft, o), accent, k.tick * o);
         fill.setColor(bg);
-        float corner = mix(10 * d, tall, Math.min(1, o * 1.6f));
+        float corner = mix(wide ? Math.min(tall, 26 * d) : 13 * d, tall, Math.min(1, o * 1.6f));
         c.drawRoundRect(cx - half, cy - tall, cx + half, cy + tall, corner, corner, fill);
 
         float words = Math.max(0, 1 - 2.4f * o);
@@ -186,7 +187,9 @@ final class ActionButton extends View {
             int ink = dead ? muted : solid ? onAccent : accent;
             text.setColor(ink);
             text.setAlpha((int) (255 * words));
-            c.drawText(label, cx, cy - (text.ascent() + text.descent()) / 2, text);
+            String say = solid && !extra.isEmpty() ? label + "  ·  " + extra : label;
+            if (text.measureText(say) > w - 24 * d) say = label;
+            c.drawText(say, cx, cy - (text.ascent() + text.descent()) / 2, text);
         }
         float in = Math.max(0, (o - .45f) / .55f);
         if (in == 0) return;

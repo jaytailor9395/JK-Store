@@ -14,10 +14,13 @@ final class Zoom extends ImageView {
     private final ScaleGestureDetector pinch;
     private final GestureDetector tap;
     float z = 1;
-    private float x, y;
+    private float x, y, x0, y0;
+    private boolean one; // ek hi ungli, aur abhi photo nahi badli
+    private final java.util.function.IntConsumer turn;
 
     Zoom(Context c, java.util.function.IntConsumer turn, Runnable once) {
         super(c);
+        this.turn = turn;
         setScaleType(ScaleType.FIT_CENTER);
         pinch = new ScaleGestureDetector(c, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
             @Override public boolean onScale(ScaleGestureDetector g) {
@@ -44,7 +47,8 @@ final class Zoom extends ImageView {
             }
             @Override public boolean onFling(MotionEvent a, MotionEvent b, float vx, float vy) {
                 if (z > 1.05f || Math.abs(vx) < Math.abs(vy)) return false;
-                turn.accept(vx < 0 ? 1 : -1);
+                if (one) turn.accept(vx < 0 ? 1 : -1);
+                one = false;
                 return true;
             }
         });
@@ -76,8 +80,16 @@ final class Zoom extends ImageView {
 
     @SuppressLint("ClickableViewAccessibility")
     @Override public boolean onTouchEvent(MotionEvent e) {
+        int act = e.getActionMasked();
+        if (act == MotionEvent.ACTION_DOWN) { x0 = e.getX(); y0 = e.getY(); one = true; }
+        if (e.getPointerCount() > 1) one = false;
         pinch.onTouchEvent(e);
         if (!pinch.isInProgress()) tap.onTouchEvent(e);
+        float dx = e.getX() - x0, dy = e.getY() - y0;
+        if (act == MotionEvent.ACTION_UP && one && z <= 1.05f && Math.abs(dx) > getWidth() * .16f && Math.abs(dx) > Math.abs(dy) * 1.4f) { // dheere khiskaya ho tab bhi
+            one = false;
+            turn.accept(dx < 0 ? 1 : -1);
+        }
         return true;
     }
 }

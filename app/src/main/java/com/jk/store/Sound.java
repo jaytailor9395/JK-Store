@@ -27,7 +27,7 @@ final class Sound {
     }
 
     static void play(Context c, int kind) {
-        if (!UpdateJob.prefs(c).getBoolean("sound", true)) return;
+        if (!Patch.on(c, "sound", true)) return;
         AudioManager m = c.getSystemService(AudioManager.class);
         if (m == null || m.getRingerMode() != AudioManager.RINGER_MODE_NORMAL) return;
         new Thread(() -> {

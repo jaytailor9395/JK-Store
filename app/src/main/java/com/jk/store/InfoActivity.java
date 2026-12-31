@@ -37,6 +37,7 @@ public final class InfoActivity extends PageActivity {
     };
     /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
     private static final String[][] CHANGES = {
+        {"1.0.9", "Nayi design: Settings me rangin card aur ek tap wale button", "Profile me chamakta JK card, photo banakar share karo", "App ke page par Install button hamesha saamne, download me lehrati line", "Neeche khinchne par rickshaw, patang ya ball: Settings > Dikhawat", "Chhote sudhar ab patch se, bina install kiye", "Store ka icon badalne par app ab band nahi hoti"},
         {"1.0.8", "History ab do alag list: Updates aur Patches", "Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru"},
         {"1.0.7", "APK check ab app ke andar: file asli hai ya nakli, turant pata", "Download link bhi paste karke jaancho, JK Store ka hai ya nahi", "Home aur My apps par alag card, icon dabaye rakhne par bhi"},
         {"1.0.6", "Pehli baar: Continue ke baad seedha home, koi onboarding ya tour nahi", "Neeche ke phone button aur app ke tab ab alag aur saaf", "Home saaf: Namaste, gol nishan, Reels, Game Zone, Mood sab Settings se on karo"},
@@ -140,7 +141,7 @@ public final class InfoActivity extends PageActivity {
 
         LinearLayout app = card();
         head(app, "App ki jaankari");
-        pair(app, "Version", BuildConfig.VERSION_NAME);
+        pair(app, "Version", Patch.version());
         pair(app, "Build", String.valueOf(BuildConfig.VERSION_CODE));
         pair(app, "Package", getPackageName());
         pair(app, "Chalti hai", "Android 7+");
@@ -271,6 +272,11 @@ public final class InfoActivity extends PageActivity {
     // ---------------------------------------------------------------- what's new
 
     private void news() {
+        if (!Patch.news().isEmpty()) {
+            LinearLayout c = card();
+            c.addView(text("Patch " + Patch.now.n, 20, R.color.ink, true));
+            for (String[] v : Patch.news()) dot(c, v[Lang.now()].isEmpty() ? v[0] : v[Lang.now()]);
+        }
         for (String[] v : CHANGES) {
             LinearLayout c = card();
             LinearLayout top = row();
@@ -282,15 +288,17 @@ public final class InfoActivity extends PageActivity {
                 top.addView(t);
             }
             c.addView(top);
-            for (int i = 1; i < v.length; i++) {
-                LinearLayout r = row();
-                View dot = new View(this);
-                dot.setBackground(circle(col(R.color.accent)));
-                r.addView(dot, dp(7), dp(7));
-                r.addView(text(v[i], 15, R.color.ink, false), lp(0, WRAP, 1, 12, 0, 0, 0));
-                c.addView(r, lp(MATCH, WRAP, 0, 0, 11, 0, 0));
-            }
+            for (int i = 1; i < v.length; i++) dot(c, v[i]);
         }
+    }
+
+    private void dot(LinearLayout c, String s) {
+        LinearLayout r = row();
+        View dot = new View(this);
+        dot.setBackground(circle(col(R.color.accent)));
+        r.addView(dot, dp(7), dp(7));
+        r.addView(text(s, 15, R.color.ink, false), lp(0, WRAP, 1, 12, 0, 0, 0));
+        c.addView(r, lp(MATCH, WRAP, 0, 0, 11, 0, 0));
     }
 
     // ---------------------------------------------------------------- report
@@ -358,7 +366,7 @@ public final class InfoActivity extends PageActivity {
     }
 
     private String device() {
-        return "JK Store " + BuildConfig.VERSION_NAME + ", Android " + Build.VERSION.RELEASE + ", " + Build.MANUFACTURER + " " + Build.MODEL;
+        return "JK Store " + Patch.version() + ", Android " + Build.VERSION.RELEASE + ", " + Build.MANUFACTURER + " " + Build.MODEL;
     }
 
     private void send(String t) {

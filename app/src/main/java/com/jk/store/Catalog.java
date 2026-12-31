@@ -92,6 +92,10 @@ final class Catalog {
         byte[] b = get(BuildConfig.BASE_URL + (BuildConfig.DEBUG ? UpdateJob.prefs(c).getString("test_list", BuildConfig.LIST) : BuildConfig.LIST));
         List<App> raw = parse(b), list = sift(c, raw);
         all = raw;
+        String test = BuildConfig.DEBUG ? UpdateJob.prefs(c).getString("test_patch", "") : "";
+        Patch.take(c, test.isEmpty() ? new JSONObject(new String(b, "UTF-8")).optJSONArray("patches") : new JSONArray(test));
+        String shut = BuildConfig.DEBUG ? UpdateJob.prefs(c).getString("test_shut", "") : "";
+        if (!shut.isEmpty()) Shut.parse(new JSONObject(shut));
         Diary.note("LIST", list.size() + " apps aayi");
         try (FileOutputStream out = new FileOutputStream(file(c))) { out.write(b); }
         return list;
@@ -112,6 +116,7 @@ final class Catalog {
         Banner.Item.parse(o.optJSONArray("banners"), BuildConfig.BASE_URL, top);
         banners = top;
         Fest.fix(o.optJSONArray("festivals"));
+        Shut.parse(o.optJSONObject("maintenance"));
         Cast.parse(o.optJSONArray("broadcast"), BuildConfig.BASE_URL);
         Story.parse(o.optJSONArray("stories"), BuildConfig.BASE_URL);
         ComingActivity.parse(o.optJSONArray("soon"), o.optJSONObject("vote"), BuildConfig.BASE_URL);

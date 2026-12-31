@@ -40,10 +40,11 @@ final class Diary {
         Thread.setDefaultUncaughtExceptionHandler((t, e) -> {
             write(line("CRASH", trace(e)));
             Vitals.crash(app, e);
+            Patch.crashed(app);
             if (old != null) old.uncaughtException(t, e);
         });
         Vitals.start(app);
-        note("APP", "JK Store " + BuildConfig.VERSION_NAME + " shuru");
+        note("APP", "JK Store " + Patch.version() + " shuru");
     }
 
     static void note(String tag, String msg) {
@@ -122,7 +123,7 @@ final class Diary {
                 ConnectivityManager net = c.getSystemService(ConnectivityManager.class);
                 w.println("JK STORE LOG\n" + new Date() + "\n");
                 w.println("== PHONE ==");
-                w.println("JK Store " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")");
+                w.println("JK Store " + Patch.version() + " (" + BuildConfig.VERSION_CODE + ")");
                 w.println("Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + "), " + Build.MANUFACTURER + " " + Build.MODEL);
                 w.println("Screen " + m.widthPixels + "x" + m.heightPixels + ", density " + m.density + ", CPU " + android.text.TextUtils.join(", ", Build.SUPPORTED_ABIS));
                 w.println("Khali jagah " + c.getFilesDir().getUsableSpace() / 1048576 + " MB");

@@ -95,6 +95,18 @@ def start():
     popup()
 
 
+def allow():
+    """Notification ki ijazat ka popup dheere emulator me der se aata hai: home dikhne tak ruko."""
+    for _ in range(10):
+        if tap_text("Allow"):
+            time.sleep(1.5)
+            return True
+        if int(sh("getprop ro.build.version.sdk")) < 33:
+            return False
+        time.sleep(2)
+    return False
+
+
 def popup():
     """Broadcast ka khaas popup: sirf ek baar aana chahiye."""
     if "Badi khabar" in (sh("uiautomator dump /sdcard/u.xml") and sh("cat /sdcard/u.xml")):

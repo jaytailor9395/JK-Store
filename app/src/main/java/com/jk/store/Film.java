@@ -141,7 +141,7 @@ final class Film extends FrameLayout implements TextureView.SurfaceTextureListen
             } else controls(tools.getVisibility() != VISIBLE);
         });
         tell();
-        if (UpdateJob.prefs(a).getBoolean("film", true) && !metered()) postDelayed(() -> { // page khulne ka morph pehle poora ho
+        if (Patch.on(a, "film", true) && !metered()) postDelayed(() -> { // page khulne ka morph pehle poora ho
             if (!want && !ended && !loud && idle.getVisibility() == VISIBLE && opening) go(false);
         }, 900);
         opening = true;

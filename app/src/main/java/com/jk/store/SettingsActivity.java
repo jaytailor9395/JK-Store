@@ -27,7 +27,7 @@ public final class SettingsActivity extends PageActivity {
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
             "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast",
-            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode", "z_check", "z_story", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon"};
+            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode", "z_check", "z_story", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon", "puller"};
 
     private final SettingsActivity a = this;
     private LinearLayout group;
@@ -115,6 +115,9 @@ public final class SettingsActivity extends PageActivity {
         choice("Naya version kab dekhe", "every", 0, () -> UpdateJob.schedule(getApplicationContext()), "Har 1 ghante", "Har 6 ghante", "Din me ek baar");
         toggle("Beta tester club", "Naye version sabse pehle, taiyar hone se pehle hi", "beta", false, () -> { Catalog.again(this); render(); });
         setting("Abhi naya version dekho", "Dabao aur turant pata karo", arrow(), v -> checkNow());
+        group("JK Store khud");
+        setting("Version", Patch.version(), arrow(), v -> info(InfoActivity.NEWS, v));
+        setting("Patch", Patch.now.n > 0 ? "Laga hua hai. Chhote sudhar bina install ke aate hain." : "Abhi koi nahi. Chhote sudhar bina install ke aate hain.", arrow(), v -> checkNow());
         group("Download");
         setting("Saare download", "Roko, aage badhao, kram badlo", arrow(), v -> downloads(v));
         choice("Ek saath kitne download", "together", 1, null, "1", "2", "3");
@@ -130,7 +133,13 @@ public final class SettingsActivity extends PageActivity {
 
     private void checkNow() {
         say("Dekh raha hoon…");
+        int had = Patch.now.n;
         Catalog.refresh(this, ok -> {
+            if (Patch.now.n != had) {
+                Installer.toast(getApplicationContext(), Lang.f("Patch %d lag gaya", Patch.now.n));
+                if (!isDestroyed()) relook();
+                return;
+            }
             int n = 0;
             for (App x : Catalog.apps) if (x.hasUpdate(this)) n++;
             Installer.toast(getApplicationContext(), !ok ? Lang.t("Nahi ho paya. Internet check karke dobara try karo.")
@@ -187,6 +196,7 @@ public final class SettingsActivity extends PageActivity {
         group("Motion");
         toggle("Animation kam karo", "Purane phone me app tez lagegi", "calm", false, this::relook);
         toggle("Halka vibration", "Button dabane par", "buzz", true, null);
+        choice("Neeche khinchne par kya aaye", "puller", 0, null, Puller.NAMES);
         group("Phone ki home screen");
         faces();
         if (Compat.canPin(this)) setting("JK Store widget lagao", "Aaj ki app aur updates ki ginti", arrow(), v -> { if (!Compat.pin(this)) say("Widget home screen par ungli dabakar lagao."); });
@@ -369,13 +379,15 @@ public final class SettingsActivity extends PageActivity {
     }
 
     private void toggle(String title, String sub, String key, boolean normal, Runnable after) {
-        Switch s = sw(p().getBoolean(key, normal));
+        boolean shut = Patch.now.off.contains(key); // is hisse me gadbad mili, patch ne roka
+        Switch s = sw(Patch.CAN.contains(key) ? Patch.on(this, key, normal) : p().getBoolean(key, normal));
+        s.setEnabled(!shut);
         s.setOnCheckedChangeListener((v, on) -> {
             p().edit().putBoolean(key, on).apply();
             Diary.note("SETTING", key + " = " + on);
             if (after != null) v.postDelayed(after, 180); // switch poora khisak jaye
         });
-        a.setting(title, sub, s, null);
+        a.setting(title, shut ? "Sudhar chal raha hai, thode din band" : sub, s, null);
     }
 
     private void choice(String title, String key, int normal, Runnable after, String... names) {
@@ -509,7 +521,7 @@ public final class SettingsActivity extends PageActivity {
                 buzz(x);
                 Compat.face(this, n);
                 Diary.note("SETTING", "icon = " + n);
-                say("Icon badal gaya. Dikhne me thoda samay lag sakta hai.");
+                say("Icon chun liya. App se bahar jaate hi badal jayega.");
                 render();
             });
             r.addView(c, lp(0, WRAP, 1, 4, 0, 4, 0));

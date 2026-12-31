@@ -68,6 +68,8 @@ for _ in range(8):
 else:
     bad.append("Wi-Fi par trailer khud nahi chala")
 shot("11-trailer")
+if size()[0] > size()[1]:  # chaudi screen: trailer ke neeche ke button Install patti se upar laao
+    swipe(.5, .7, .5, .45)
 one = film()
 swipe(.5, .8, .5, .2)
 swipe(.5, .8, .5, .2)
@@ -75,6 +77,8 @@ time.sleep(20)
 for _ in range(3):
     swipe(.5, .3, .5, .85)
 time.sleep(4)
+if size()[0] > size()[1]:
+    swipe(.5, .7, .5, .45)
 two = film(play=False)
 print("TRAILER:", one, two)
 if one < 0 or two < 0:
@@ -111,8 +115,8 @@ if find_desc("Screenshot 1"):
     want("1 / 2", "bada screenshot")
     shot("12-bada")
     w, h = size()
-    sh(f"input swipe {int(w * .8)} {h // 2} {int(w * .2)} {h // 2} 120")
-    time.sleep(1.2)
+    sh(f"input swipe {int(w * .8)} {h // 2} {int(w * .2)} {h // 2} 700")
+    time.sleep(2.5)
     want("2 / 2", "screenshot khiskana")
     sh(f"input tap {w // 2} {h // 2}; input tap {w // 2} {h // 2}")
     time.sleep(1.2)
@@ -406,7 +410,7 @@ find_tap("Meri report")
 time.sleep(2)
 shot("47-report")
 want("Nayi apps", "report")
-tap_text(f"JK Rewind {time.strftime('%Y')}")
+tap_text(f"JK Rewind {time.strftime('%Y', time.gmtime(time.time() + 19800))}")  # app India ka saal dikhati hai
 for i in range(5):
     time.sleep(2)
     shot(f"48-rewind{i}")
@@ -512,6 +516,7 @@ if SDK >= 28:  # purane emulator me PIN lagane ki command nahi
     tap_text("Install")
     time.sleep(3)
     shot("63-pehchaan")
+    print("PEHCHAAN:", part_size(), sh("dumpsys activity activities | grep -i resumedactivity")[:400])
     if part_size() or "com.jk.store.test" in sh("dumpsys activity activities | grep -m1 -i resumedactivity"):
         bad.append("bina pehchaan install shuru")
     sh("input text 1234")

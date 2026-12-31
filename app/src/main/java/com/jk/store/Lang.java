@@ -14,6 +14,7 @@ final class Lang {
     private static Map<String, String> words = new HashMap<>();
 
     static synchronized void load(Context c) {
+        Patch.load(c);
         int want = c.getSharedPreferences("jk", Context.MODE_PRIVATE).getInt("lang", 0);
         if (want == now) return;
         Map<String, String> m = new HashMap<>();
@@ -36,7 +37,9 @@ final class Lang {
     static int now() { return now; }
 
     static String t(String s) {
-        String r = words.get(s);
+        String r = Patch.word(s, now);
+        if (r != null) return r;
+        r = words.get(s);
         return r == null ? s : r;
     }
 

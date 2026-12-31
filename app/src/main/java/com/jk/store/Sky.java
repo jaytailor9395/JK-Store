@@ -33,7 +33,7 @@ final class Sky extends View {
         k.setTimeInMillis(Ledger.now());
         hour = k.get(Calendar.HOUR_OF_DAY) + k.get(Calendar.MINUTE) / 60f;
         season = season(k.get(Calendar.MONTH) + 1);
-        weather = a.prefs().getBoolean("weather", true);
+        weather = Patch.on(a, "weather", true);
         String n = a.myName();
         String h = Lang.t(hour < 4 ? "Raat ho gayi" : hour < 12 ? "Suprabhat" : hour < 17 ? "Namaste" : hour < 21 ? "Shubh sandhya" : "Shubh ratri");
         hello = n.isEmpty() ? h : h + ", " + n;
