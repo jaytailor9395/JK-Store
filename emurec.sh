@@ -3,7 +3,7 @@
 mkdir -p emu srv; printf ${1:-rec} > srv/tour.txt; P=com.jk.volleyball.test; (cd srv && exec python3 -m http.server 8123 > ../emu/http.txt 2>&1) & echo $! > srv.pid
 adb shell settings put secure immersive_mode_confirmations confirmed; adb shell settings put global hide_error_dialogs 1; adb shell settings put system user_rotation 1; adb shell settings put system accelerometer_rotation 0
 adb shell wm size 540x1200; adb shell wm density 210; sleep 25; adb install -r jkvb_x86.apk | tee emu/install.txt; adb shell pm grant $P android.permission.POST_NOTIFICATIONS; adb shell pm grant $P android.permission.RECORD_AUDIO
-adb logcat -G 16M; adb logcat -c; adb logcat -v time godot:V Godot:V GodotActivity:V AndroidRuntime:E DEBUG:F libc:F '*:S' > emu/log.txt 2>&1 &
+adb logcat -G 16M; adb logcat -c; adb logcat -v time godot:V Godot:V GodotActivity:V AndroidRuntime:E DEBUG:F libc:F ACodec:V MediaCodec:V OMXNodeInstance:V SoftAVCEnc:V C2SoftAvcEnc:V CCodec:V GraphicBufferSource:V MPEG4Writer:I MediaMuxer:V BufferQueueProducer:E OMXMaster:V SoftwareRenderer:V '*:S' > emu/log.txt 2>&1 &
 S="adb shell am start -W -n $P/com.godot.game.GodotAppLauncher"; $S | tee emu/start.txt || true
 for i in 1 2 3; do sleep 12; adb shell pidof $P > /dev/null && break; echo "closed by a screen change, started again" >> emu/start.txt; $S >> emu/start.txt; done
 shot(){ adb exec-out screencap -p > emu/$1.png; }

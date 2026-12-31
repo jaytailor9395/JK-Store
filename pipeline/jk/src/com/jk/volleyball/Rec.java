@@ -31,7 +31,7 @@ public class Rec{
       for(int i=0;i<2;i++){ int s=GLES20.glCreateShader(i==0?GLES20.GL_VERTEX_SHADER:GLES20.GL_FRAGMENT_SHADER); GLES20.glShaderSource(s,i==0?"attribute vec2 p; varying vec2 u; uniform float f; void main(){ u=vec2(p.x*.5+.5,p.y*f*.5+.5); gl_Position=vec4(p,0.,1.); }":"precision mediump float; varying vec2 u; uniform sampler2D t; void main(){ gl_FragColor=vec4(texture2D(t,u).rgb,1.); }"); GLES20.glCompileShader(s); GLES20.glAttachShader(prog,s); }
       GLES20.glBindAttribLocation(prog,0,"p"); GLES20.glLinkProgram(prog); GLES20.glGetProgramiv(prog,GLES20.GL_LINK_STATUS,ok,0); quad=ByteBuffer.allocateDirect(32).order(ByteOrder.nativeOrder()).asFloatBuffer(); quad.put(new float[]{-1,-1,1,-1,-1,1,1,1}).position(0); EGL14.eglMakeCurrent(d,dr,rd,cur); if(ok[0]==0){ drop(); return "program"; }
       live=true; return "ok";
-    }catch(Throwable t){ drop(); return ""+t; }
+    }catch(Throwable t){ drop(); return why(t); }
   }
   public static String frame(int tex,float flip,long us){ // us: when this picture belongs, in microseconds from the start
     try{
@@ -39,7 +39,7 @@ public class Rec{
       ge("before"); GLES20.glViewport(0,0,W,H); GLES20.glDisable(GLES20.GL_BLEND); GLES20.glDisable(GLES20.GL_DEPTH_TEST); ge("view"); GLES20.glUseProgram(prog); ge("program"); GLES20.glActiveTexture(GLES20.GL_TEXTURE0); GLES20.glBindTexture(GLES20.GL_TEXTURE_2D,tex); ge("bind"); int[] o=new int[1]; GLES20.glGetTexParameteriv(GLES20.GL_TEXTURE_2D,GLES20.GL_TEXTURE_MIN_FILTER,o,0); int[] o2=new int[1]; GLES20.glGetTexParameteriv(GLES20.GL_TEXTURE_2D,GLES20.GL_TEXTURE_MAG_FILTER,o2,0); GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D,GLES20.GL_TEXTURE_MIN_FILTER,GLES20.GL_LINEAR); GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D,GLES20.GL_TEXTURE_MAG_FILTER,GLES20.GL_LINEAR);
       ge("filter"); GLES20.glUniform1i(GLES20.glGetUniformLocation(prog,"t"),0); GLES20.glUniform1f(GLES20.glGetUniformLocation(prog,"f"),flip); ge("uniform"); GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER,0); GLES20.glEnableVertexAttribArray(0); GLES20.glVertexAttribPointer(0,2,GLES20.GL_FLOAT,false,0,quad); ge("quad"); GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP,0,4); ge("draw"); if(vn%45==20) seen=hex(W/4,H/4)+","+hex(W/2,H/2)+","+hex(W*3/4,H*3/4); if(peek){ px=hex(W/4,H/4)+","+hex(W*3/4,H/4)+","+hex(W/4,H*3/4)+","+hex(W*3/4,H*3/4); } GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D,GLES20.GL_TEXTURE_MIN_FILTER,o[0]); GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D,GLES20.GL_TEXTURE_MAG_FILTER,o2[0]);
       EGLExt.eglPresentationTimeANDROID(d,es,us*1000L); boolean s=EGL14.eglSwapBuffers(d,es); GLES20.glBindTexture(GLES20.GL_TEXTURE_2D,0); EGL14.eglMakeCurrent(d,dr,rd,cur); vn++; drain(v,true,false); return s?"ok":"swap";
-    }catch(Throwable t){ return ""+t; }
+    }catch(Throwable t){ live=false; return why(t); } // the encoder has given up: another swap could wait for ever
   }
   public static String sound(byte[] f,long us){ // stereo floats
     try{
@@ -56,12 +56,13 @@ public class Rec{
   static void go(){ if(run||vt<0||a!=null&&at<0) return; if(af!=null) at=m.addTrack(af); m.start(); run=true; for(Object[] q:pend) m.writeSampleData((Boolean)q[0]?vt:at,(ByteBuffer)q[1],(MediaCodec.BufferInfo)q[2]); pend.clear(); }
   public static String close(){
     try{
-      if(!live) return "closed"; live=false; v.signalEndOfInputStream(); drain(v,true,true);
+      if(!live){ drop(); return "closed"; } live=false; v.signalEndOfInputStream(); drain(v,true,true);
       if(a!=null){ int i=-1; for(int k=0;k<100&&i<0;k++){ drain(a,false,false); i=a.dequeueInputBuffer(10000); } if(i>=0){ a.queueInputBuffer(i,0,0,as*1000000L/rate,4); drain(a,false,true); } if(!run&&vt>=0){ m.start(); run=true; for(Object[] q:pend) if((Boolean)q[0]) m.writeSampleData(vt,(ByteBuffer)q[1],(MediaCodec.BufferInfo)q[2]); } }
       else if(af!=null&&run){ ByteBuffer b=ByteBuffer.allocate(1<<16); long base=0,l=0; int g=0; while(g<30){ int s=x.readSampleData(b,0); if(s<0){ g++; base=l+23220; x.seekTo(0,0); continue; } long t=base+x.getSampleTime(); if(t>last) break; MediaCodec.BufferInfo q=new MediaCodec.BufferInfo(); q.set(0,s,t,1); m.writeSampleData(at,b,q); l=t; x.advance(); } }
       if(!run){ drop(); return "empty"; } m.stop(); m.release(); m=null; long n=vn; drop(); String z=gl; gl=""; return "ok "+n+" seen "+seen+(z.length()>0?" gl"+z:"");
-    }catch(Throwable t){ drop(); return ""+t; }
+    }catch(Throwable t){ drop(); return why(t); }
   }
+  static String why(Throwable t){ String r=""+t; StackTraceElement[] e=t.getStackTrace(); for(int i=0;i<e.length&&i<5;i++) r+=" < "+e[i].getClassName().replaceAll("^.*\\.","")+"."+e[i].getMethodName()+":"+e[i].getLineNumber(); return r; }
   static String hex(int x,int y){ ByteBuffer b=ByteBuffer.allocateDirect(4); GLES20.glReadPixels(x,y,1,1,GLES20.GL_RGBA,GLES20.GL_UNSIGNED_BYTE,b); return String.format("%02x%02x%02x",b.get(0)&255,b.get(1)&255,b.get(2)&255); }
   // Films four coloured squares, opens the file again and looks whether they are there: only then is this phone allowed to film. "ok" or what went wrong.
   public static String self(String p){

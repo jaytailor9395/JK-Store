@@ -52,12 +52,16 @@ func go_rec(): # the whole match as a film, the camera button, the bottle, repla
 		if L.is_empty(): break
 		var t0=Time.get_ticks_msec(); var fin=[false]; Cfg.d.recq=q[2]; m.state="gif"; m.media.film(L,q[1],func(): fin[0]=true); await w(2.0); await until(func(): return not m.get_viewport().disable_3d,300.0); await w(2.0); say("%s %d ms, %d bytes"%[q[0],Time.get_ticks_msec()-t0,FileAccess.get_file_as_bytes("user://share/reel.mp4").size()]); DirAccess.copy_absolute("user://share/reel.mp4","user://share/%s.mp4"%q[0]); say("SHOT "+q[0]); await w(4.0)
 	say("RECDONE")
-func go_diag(): # what the recorder sees and what the engine sees, side by side
+func go_diag(): # the replay film's way of writing, one thing changed at a time
 	Cfg.d.tut=1; await w(4); DirAccess.make_dir_recursive_absolute("user://share"); var P=ProjectSettings.globalize_path("user://share/self.mp4"); say("self %s"%Filmer.R().self(P))
-	var vp=SubViewport.new(); vp.size=Vector2i(640,360); vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS; m.add_child(vp); var c=ColorRect.new(); c.color=Color("2060c0"); c.size=Vector2(640,360); vp.add_child(c); var c2=ColorRect.new(); c2.color=Color("e08020"); c2.size=Vector2(320,360); vp.add_child(c2); var c5=ColorRect.new(); c5.color=Color("30a040"); c5.size=Vector2(320,180); vp.add_child(c5); var c6=ColorRect.new(); c6.color=Color("d0d0d0"); c6.position=Vector2(320,0); c6.size=Vector2(320,180); vp.add_child(c6); var vt=SubViewport.new(); vt.transparent_bg=true; vt.size=Vector2i(640,360); vt.render_target_update_mode=SubViewport.UPDATE_ALWAYS; m.add_child(vt); var c3=c.duplicate(); vt.add_child(c3); var c4=c2.duplicate(); vt.add_child(c4); await w(1.5)
-	for q in [["plain",vp],["clear",vt],["screen",m.get_viewport()]]:
-		await RenderingServer.frame_post_draw; var v=q[1]; var im=v.get_texture().get_image(); var h=Filmer.tex(v); var a=[]; for u in [[.25,.25],[.75,.25],[.25,.75],[.75,.75]]: a.append(im.get_pixel(int(im.get_width()*u[0]),int(im.get_height()*(1.0-u[1]))).to_html(false))
-		say("diag %s tex %d size %s format %d engine %s >> %s"%[q[0],h,str(im.get_size()),im.get_format(),",".join(a),Filmer.R().diag(h,im.get_width(),im.get_height(),P)])
+	var au="user://share/reel.m4a"; var af=FileAccess.open(au,FileAccess.WRITE); af.store_buffer(FileAccess.get_file_as_bytes("res://res/reel.bin")); af.close(); au=ProjectSettings.globalize_path(au)
+	var vp=SubViewport.new(); vp.size=Vector2i(1280,720); vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS; m.add_child(vp); var c=ColorRect.new(); c.color=Color("2060c0"); c.size=Vector2(1280,720); vp.add_child(c); var b=Label.new(); b.add_theme_font_size_override("font_size",200); vp.add_child(b)
+	for q in [["plain",1280,720,4000,""],["fast",1280,720,6720,""],["sound",1280,720,4000,au],["both",1280,720,6720,au],["tall",720,1280,4000,""],["again",1280,720,4000,""]]:
+		var o=str(Filmer.R().open(P,q[1],q[2],30,q[3],0,q[4])); var e="none"; var k=0; vp.size=Vector2i(q[1],q[2])
+		while o=="ok" and k<40 and e=="none":
+			b.text=str(k); c.color=Color.from_hsv(k/40.0,.7,.8); await RenderingServer.frame_post_draw; var r=str(Filmer.R().frame(Filmer.tex(vp),-1.0,int(k*1000000.0/30.0))); k+=1
+			if r!="ok": e="%d: %s"%[k,r]
+		say("diag %s open %s error %s close %s bytes %d"%[q[0],o,e,str(Filmer.R().close()),FileAccess.get_file_as_bytes("user://share/self.mp4").size()])
 	say("RECDONE")
 func go():
 	var pl=await plan()

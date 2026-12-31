@@ -119,7 +119,8 @@ func film(L:Array,tall:bool,back:Callable)->bool:
 		if tall: mv.rep_mode="orbit" if c.why in ["kill","ace","block"] and ci%2==0 else "hero"; mv.start_angle()
 		mv.rep_i=maxf(mv.rep_i,float(mv.rep_hi-52)) if mv.rep_mode!="orbit" else mv.rep_i; c2.transform=mv.cam.transform; c2.fov=mv.cam.fov
 		if ci==0: # the opening picture opens onto the first rally
-			for i in 34: sp._process(1.0/30.0); ok=await emit.call()
+			for i in 34:
+				if ok: sp._process(1.0/30.0); ok=await emit.call()
 			sp.done(); sp.open_=.05
 		var wm=m.media.mark(); wm.position=Vector2(14,14); ui.add_child(wm); var lt=Media.Lower.new(); lt.a=str(c.get("who","")) if str(c.get("who",""))!="" else Txt.t(c.why); lt.b=Txt.t(c.why); lt.s="%s  %d - %d  %s"%[m.hud.na,int(c.get("score",[0,0])[0]),int(c.get("score",[0,0])[1]),m.hud.nb]; lt.n="%d / %d"%[ci+1,L.size()] if L.size()>1 else ""; ui.add_child(lt); lt.position=Vector2(14,ui.size.y-106); lt.size=Vector2(minf(660.0,ui.size.x-28),88); if is_instance_valid(sp): ui.move_child(sp,-1)
 		var wl:Wall=null
@@ -136,6 +137,7 @@ func film(L:Array,tall:bool,back:Callable)->bool:
 	var e=load("res://src/spl.gd").new(); e.set_process(false); ui.add_child(e); e.ln=["JK Volleyball",T("JK Store પર","JK Store पर")]; e.k=1.0; e.goal=1.0
 	for i in 45: if ok: e._process(1.0/30.0); ok=await emit.call()
 	root.disable_3d=false; var fin="ok" if fake else str(R().close()); print("REC film close ",fin," ",fn); vp.queue_free(); pc.text=""
-	if fin.begins_with("ok") and fn>20: m.media.done_card(path,"video/mp4","JK_Volleyball_%s.mp4"%m.media.stamp(),back)
+	if not fin.begins_with("ok"): return false # this phone's encoder does not take pictures from the chip here: the plain way
+	if fn>20: m.media.done_card(path,"video/mp4","JK_Volleyball_%s.mp4"%m.media.stamp(),back)
 	else: m.pg.note(T("આ ફોન માં વિડિયો ન બન્યો","इस फ़ोन में वीडियो नहीं बना")); back.call()
 	return true
