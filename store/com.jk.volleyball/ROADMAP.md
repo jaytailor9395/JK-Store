@@ -1,9 +1,9 @@
 # JK Volleyball: Roadmap & Feature List
 
-Govind Park Society, Utran | Gujarati + Hindi
+Govind Park Society, Utran | Gujarati + Hindi + English
 
-**Status, 31 Dec 2026:** 0.5.0, a native Android game (Godot 4.6, no WebView), about 107 MB. Full project: branch `jk-volleyball`.
-Out of 100 features: **97 done, 3 partly done.** What is left needs something from outside the game; see below.
+**Status, 31 Dec 2026:** 0.6.0, a native Android game (Godot 4.6, no WebView), about 135 MB. Full project: branch `jk-volleyball`.
+Out of the first 100 features: **97 done, 3 partly done.** The 18 new parts asked for on 31 Dec are in 0.6.0, listed next. What is left needs something from outside the game; see below.
 
 | Step | What | Status |
 |---|---|---|
@@ -11,9 +11,32 @@ Out of 100 features: **97 done, 3 partly done.** What is left needs something fr
 | 2 | Same-WiFi room, 1 phone = 1 player | ✅ Built, needs a try on real phones |
 | 3 | Online rooms, ranks, voice chat | ✅ Built, needs a try on real phones |
 
-The old WebView APK is no longer listed in JK Store; a "coming soon" card is there until 0.5.0 is released (Actions > **JK Volleyball release**).
+The old WebView APK is no longer listed in JK Store; a "coming soon" card is there until 0.6.0 is released (Actions > **JK Volleyball release**).
 
 ---
+
+## 🆕 New in 0.6.0 (parts 101–118)
+
+✅ built | 🟡 built, but one thing about it still has to be checked by a person
+
+101. 🟡 New voices for umpire, commentary, coach, players and crowd in six styles: plain Gujarati, Surati, Kathiyawadi, Adivasi, Hindi, English (1563 clips made with AI4Bharat's Indian-language voices; still a computer voice, but an Indian one. The Surati, Kathiyawadi and Adivasi words were written without a native speaker and should be heard by one)
+102. ✅ Umpire calls every point and the score; captions can be turned on
+103. ✅ English as the third language
+104. ✅ Opening ball turns into the front page without a cut
+105. ✅ 3D front page: swipe round six places on the ground
+106. ✅ New settings page in five tabs
+107. ✅ New design section: try a ball, kit or court on the ground before choosing
+108. ✅ JK Pass from 1 January 2027, with a look at what is coming before it starts
+109. ✅ Festivals of 2027 on the ground: Uttarayan, Republic Day, Holi, Independence Day, Navratri, Diwali, by date
+110. ✅ Sponsors on buildings, court boards, flags, banners and boards in people's hands, and a card at match start. The owner adds them with Actions > **JK Volleyball sponsor**, no new version needed. With no sponsor, JK Store's own boards show
+111. ✅ Cameramen and photographers round the court, camera stands and a big screen
+112. ✅ Medical time-out with a doctor
+113. ✅ Line camera in the review, and boxes with several cameras at once
+114. ✅ The best rallies of every match are kept by themselves
+115. ✅ A replay as an MP4 video, wide or for status and reels, with JK Store's mark; save or share
+116. ✅ Result, photo and score card: save and share with JK Store's mark
+117. ✅ Team-mates scold, tap, push and make up; can be switched off
+118. 🟡 Ready lines to say in a match, in every style, and your own recorded line (recording not tried with a real microphone)
 
 ## 🔎 Checked so far
 
@@ -22,15 +45,19 @@ The old WebView APK is no longer listed in JK Store; a "coming soon" card is the
 - Android 14 emulator: menus, match, result, share sheet, gallery, reminder, an online room against another computer, and the invitation link opened in Chrome: it opened the game and joined a real room by itself. The widget's look was drawn there, but it was not placed on a home screen
 - 0.5.0 on the Android 14 emulator, with a friend on another computer over the real internet: a patch came and went on by itself, clan, friend request, message, room call, a notification while the game was closed, and the game's card with its matches in JK Store
 - A patch that crashes the game twice throws itself out; a patch with a wrong signature or a broken file is refused
+- 0.6.0 (work build) on the Android 14 emulator: opening, front page, settings, a match with medical time-out and push, a replay made into an MP4 in both shapes, saved in the gallery, share sheet opened
+- 0.6.0: every mode again to its result; two copies in one WiFi room ended with the same score. Rooms over the internet and clans were checked on 0.5.0, not again on 0.6.0
 - JK Store 1.0.8 on Android 7 and 15: updates and patches as two lists
-- **Not checked yet:** a real phone (speed, heat, touch, sound), two real phones in one room, the microphone, a Bluetooth controller
+- **Not checked yet:** a real phone (speed, heat, touch, sound), two real phones in one room, the microphone (voice chat and own line), a Bluetooth controller, and nobody has listened to all the voices
 
 ## 🧩 What is left, and what it needs
 
 | Feature | What it needs |
 |---|---|
 | 5. Real buildings | Photos or video of gate, road and plot |
-| 35. Voice chat | A try with a real microphone on two phones |
+| 35. Voice chat, 118. own line | A try with a real microphone |
+| 101. Ways of speaking | Someone from Surat, Kathiyawad and an Adivasi area to hear the lines and say which words to change |
+| 110. Sponsors | Real sponsors: name, picture, dates. The money is between them and you |
 | 47. Shared progress with Cricket, Ludo, Car | Volleyball and JK Store are ready; those three games need the small part from `kit/game` in their next version |
 
 ## 🔄 Updates and patches
@@ -49,10 +76,10 @@ The old WebView APK is no longer listed in JK Store; a "coming soon" card is the
 
 ## 📋 100-Feature Master List
 
-✅ done: 97 | 🟡 partly: 3 (checked against 0.5.0, 31 Dec 2026)
+✅ done: 97 | 🟡 partly: 3 (checked against 0.5.0, 31 Dec 2026; parts 101–118 are above)
 
 ### 🎮 Core Game (1–25)
-1. ✅ Gujarati + Hindi only (player names stay in English letters, as given)
+1. ✅ Gujarati + Hindi (English added in 0.6.0; player names stay in English letters, as given)
 2. ✅ 14-player roster, jersey numbers (JAY 26 main)
 3. ✅ Player select before match
 4. ✅ Random opponent team name
@@ -116,7 +143,7 @@ The old WebView APK is no longer listed in JK Store; a "coming soon" card is the
 54. ✅ Offline Support (practice vs computer works without internet)
 55. ✅ First-time Tutorial (skippable) (8 lessons, can be skipped or repeated)
 56. ✅ Push Notifications (friend challenge, tournament reminder) (messages and room calls from friends and the clan, also with the game closed, within about 15 minutes; daily and season reminders)
-57. ✅ Quick Language Toggle (Gujarati ↔ Hindi) (in Settings)
+57. ✅ Quick Language Toggle (Gujarati, Hindi, English) (in Settings)
 
 ### 🎬 More Extras (58–77)
 58. ✅ Timeout — 1-2 per team per set (2 per set)
@@ -129,7 +156,7 @@ The old WebView APK is no longer listed in JK Store; a "coming soon" card is the
 65. ✅ Mini-map/Overhead Court View toggle
 66. ✅ End-of-Set Huddle Animation
 67. ✅ Real Surat Weather Sync (casual mode) (Open-Meteo, free)
-68. ✅ Sound Pack Selection (crowd/commentary voice styles) (3 ground sounds, 3 commentary voices)
+68. ✅ Sound Pack Selection (crowd/commentary voice styles) (3 ground sounds, 6 ways of speaking)
 69. ✅ Match Recap Stat-Card (shareable scorecard image)
 70. ✅ Friendly Wager (fake in-game currency, no real money) (game coins only)
 71. ✅ Daily Login Calendar (streak visual)
@@ -143,7 +170,7 @@ The old WebView APK is no longer listed in JK Store; a "coming soon" card is the
 ### 🧑‍🏫 Head Coach Role (78–82)
 78. ✅ Head Coach character (sideline figure)
 79. ✅ Coach Timeout Boost (stamina/morale recovery)
-80. ✅ Coach Voice Lines (motivational Gujarati shouts) (Gujarati, computer voice)
+80. ✅ Coach Voice Lines (motivational Gujarati shouts) (in all six styles, computer voice)
 81. ✅ Choose Your Coach (multiple looks/personalities) (3 coaches)
 82. ✅ Coach Substitution Suggestion
 
@@ -175,3 +202,5 @@ The old WebView APK is no longer listed in JK Store; a "coming soon" card is the
 
 - [ ] Phone test of the new APK: speed, touch, sound, and a room with a second phone
 - [ ] Real footage (video + photos) of Govind Park gate → road → plot
+- [ ] Someone to hear the Surati, Kathiyawadi and Adivasi lines
+- [ ] The contact link for sponsors: Actions > JK Volleyball sponsor > contact
