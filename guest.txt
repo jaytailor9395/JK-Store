@@ -1,0 +1,29 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+BOOT scene 1686 ms
+BOOT world 2554 ms
+BOOT people 2876 ms
+BOOT shown once: 136 of 136 things, 449 ms
+BOOT ready 3392 ms
+guest 2.4 note net
+guest 2.9 brokers up 0 members 0
+WARNING: rtc::impl::IceTransport::LogCallback@390: juice: Send failed, errno=101
+     at: LogCallback (src/WebRTCLibPeerConnection.cpp:54)
+WARNING: rtc::impl::IceTransport::LogCallback@390: juice: STUN message send failed
+     at: LogCallback (src/WebRTCLibPeerConnection.cpp:54)
+guest 4.9 brokers up 2 members 0
+guest 5.8 connected H by R
+guest 6.9 brokers up 2 members 2
+guest 8.9 brokers up 2 members 2
+guest 10.9 brokers up 2 members 2
+guest 12.9 brokers up 2 members 2
+guest 14.9 brokers up 2 members 2
+guest 16.9 brokers up 2 members 2
+guest 18.1 score [0, 0]
+guest 102.8 score [0, 1]
+guest 110.0 end state match score [0, 1] delay avg 0.290 max 0.300 rtt {  }
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)

@@ -1,0 +1,23 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+BOOT scene 1662 ms
+BOOT world 2543 ms
+BOOT people 2868 ms
+BOOT shown once: 136 of 136 things, 449 ms
+BOOT ready 3385 ms
+host 2.9 brokers up 0 members 1
+host 4.9 brokers up 2 members 1
+host 6.9 brokers up 2 members 1
+host 8.9 brokers up 2 members 1
+host 10.9 brokers up 2 members 1
+host 12.9 brokers up 2 members 1
+host 14.9 brokers up 2 members 1
+host 16.9 brokers up 2 members 1
+host 18.9 brokers up 2 members 1
+host 19.1 connected L486427497 by L
+host 19.6 score [0, 0]
+host 30.3 score [1, 0]
+host 43.1 score [2, 0]
+host 55.7 score [2, 1]
+host 72.9 score [3, 1]
+host 85.6 score [4, 1]

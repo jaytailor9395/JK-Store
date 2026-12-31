@@ -1,0 +1,219 @@
+--------- beginning of system
+12-31 21:52:17.638 W/ActivityTaskManager(  517): callingPackage for (uid=2000, pid=4574) has no WPC
+12-31 21:52:18.756 W/ActivityTaskManager(  517): Current config: {1.0 310mcc260mnc [en_US] ldltr sw419dp w419dp h882dp 165dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 432, 960) mAppBounds=Rect(0, 0 - 432, 935) mMaxBounds=Rect(0, 0 - 432, 960) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.296 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+--------- beginning of main
+12-31 21:52:19.811 D/GodotActivity( 4581): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 21:52:19.813 D/GodotActivity( 4581): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 21:52:19.874 V/GodotActivity( 4581): Creating new Godot fragment instance.
+12-31 21:52:19.982 V/Godot   ( 4581): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 21:52:19.982 V/Godot   ( 4581): Initializing Godot plugin registry
+12-31 21:52:20.060 V/Godot   ( 4581): Godot native layer initialization completed: true
+12-31 21:52:20.219 V/Godot   ( 4581): Godot native layer setup completed
+12-31 21:52:20.222 V/Godot   ( 4581): OnInitRenderView: GodotFragment{8ec4378} (5c099f05-0d42-4d2e-99f5-1e4c87678b1d id=0x7f070033)
+12-31 21:52:20.236 D/Godot   ( 4581): Render view should be transparent: false
+12-31 21:52:20.237 D/Godot   ( 4581): usesVulkan(): false
+12-31 21:52:20.237 D/Godot   ( 4581): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 21:52:20.237 D/Godot   ( 4581): 			renderer: gl_compatibility (ProjectSettings)
+12-31 21:52:20.262 V/Godot   ( 4581): OnStart: GodotFragment{8ec4378} (5c099f05-0d42-4d2e-99f5-1e4c87678b1d id=0x7f070033)
+12-31 21:52:20.273 V/Godot   ( 4581): OnResume: GodotFragment{8ec4378} (5c099f05-0d42-4d2e-99f5-1e4c87678b1d id=0x7f070033)
+12-31 21:52:20.605 I/godot   ( 4581): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 21:52:22.788 I/godot   ( 4581): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-31 21:52:22.802 I/godot   ( 4581): 
+12-31 21:52:23.454 V/Godot   ( 4581): OnGodotSetupCompleted
+12-31 21:52:23.466 V/Godot   ( 4581): OnGodotMainLoopStarted
+12-31 21:52:23.718 I/godot   ( 4581): JKPATCH no patch for this version
+12-31 21:52:29.613 I/godot   ( 4581): BOOT scene 9552 ms
+12-31 21:52:29.614 I/godot   ( 4581): screen load
+12-31 21:52:33.521 I/godot   ( 4581): BOOT world 13460 ms
+12-31 21:52:35.314 I/godot   ( 4581): BOOT people 15254 ms
+12-31 21:52:50.148 I/godot   ( 4581): BOOT shown once: 75 of 139 things, 14801 ms
+12-31 21:52:50.149 I/godot   ( 4581): BOOT ready 30088 ms
+12-31 21:52:50.411 I/godot   ( 4581): screen home
+12-31 21:53:02.243 I/godot   ( 4581): TOUR start helper=true
+12-31 21:53:02.244 I/godot   ( 4581): TOUR ip 10.0.2.16 link ''
+12-31 21:53:12.709 I/godot   ( 4581): TOUR probe widget ok note ok
+12-31 21:53:23.336 I/godot   ( 4581): TOUR page modes
+12-31 21:53:25.034 I/godot   ( 4581): screen page
+12-31 21:53:28.277 I/godot   ( 4581): TOUR page locker
+12-31 21:53:31.990 I/godot   ( 4581): TOUR page pass
+12-31 21:53:35.549 I/godot   ( 4581): TOUR page settings
+12-31 21:53:40.156 I/godot   ( 4581): TOUR match
+12-31 21:53:42.554 I/godot   ( 4581): screen match
+12-31 21:53:50.241 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 21:53:57.272 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 21:54:04.513 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 21:54:06.904 I/godot   ( 4581): fps 8.4 scale 0.30 score [0, 0] phase 1
+12-31 21:54:09.506 I/godot   ( 4581): fps 8.2 scale 0.30 score [0, 0] phase 1
+12-31 21:54:11.774 I/godot   ( 4581): fps 8.4 scale 0.30 score [0, 0] phase 1
+12-31 21:54:13.899 I/godot   ( 4581): fps 9.6 scale 0.30 score [0, 0] phase 1
+12-31 21:54:15.924 I/godot   ( 4581): fps 10.4 scale 0.30 score [0, 0] phase 1
+12-31 21:54:17.936 I/godot   ( 4581): fps 9.9 scale 0.30 score [0, 0] phase 2
+12-31 21:54:20.005 I/godot   ( 4581): fps 10.1 scale 0.30 score [0, 0] phase 3
+12-31 21:54:22.105 I/godot   ( 4581): fps 10.6 scale 0.30 score [2, 1] phase 6
+12-31 21:54:24.093 I/godot   ( 4581): fps 11.0 scale 0.30 score [2, 1] phase 6
+12-31 21:54:26.100 I/godot   ( 4581): fps 11.9 scale 0.30 score [2, 1] phase 6
+12-31 21:54:28.180 I/godot   ( 4581): fps 11.6 scale 0.30 score [2, 1] phase 6
+12-31 21:54:28.348 I/godot   ( 4581): screen result
+12-31 21:54:28.766 I/godot   ( 4581): TOUR result after 22 s, state result, score [[2, 1]]
+12-31 21:54:37.060 I/godot   ( 4581): TOUR card file true
+12-31 21:54:37.077 I/godot   ( 4581): TOUR gallery true
+12-31 21:54:37.106 I/godot   ( 4581): TOUR share true
+12-31 21:54:37.118 V/Godot   ( 4581): OnPause: GodotFragment{8ec4378} (5c099f05-0d42-4d2e-99f5-1e4c87678b1d id=0x7f070033)
+12-31 21:55:11.630 I/godot   ( 4581): TOUR shared
+12-31 21:55:16.467 I/godot   ( 4581): screen home
+12-31 21:55:28.856 I/godot   ( 4581): TOUR ROOM 9G7J9
+12-31 21:55:28.919 I/godot   ( 4581): screen lobby
+12-31 21:55:39.992 I/godot   ( 4581): TOUR guest came by ["R1523188717"] after 3 s
+12-31 21:55:51.687 E/godot   ( 4581): WARNING: Failed to load cached shader, recompiling.
+12-31 21:55:51.687 E/godot   ( 4581):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-31 21:55:52.756 I/godot   ( 4581): screen match
+12-31 21:56:22.288 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 21:56:25.285 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 21:56:28.287 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 21:56:29.082 I/godot   ( 4581): TOUR room score [0, 0] rtt [203] lag [0.05]
+12-31 21:56:31.310 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 21:56:34.551 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 21:56:36.704 I/godot   ( 4581): TOUR room score [0, 0] rtt [199] lag [0.05]
+12-31 21:56:37.742 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 1
+12-31 21:56:40.719 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 2
+12-31 21:56:44.033 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 2
+12-31 21:56:44.421 I/godot   ( 4581): TOUR room score [0, 0] rtt [187] lag [0.05]
+12-31 21:56:47.024 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 3
+12-31 21:56:50.244 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 21:56:52.319 I/godot   ( 4581): TOUR room score [0, 0] rtt [236] lag [0.05]
+12-31 21:56:53.809 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 21:56:57.164 I/godot   ( 4581): fps 7.6 scale 0.30 score [0, 0] phase 4
+12-31 21:57:00.775 I/godot   ( 4581): TOUR room score [0, 0] rtt [250] lag [0.05]
+12-31 21:57:00.799 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 21:57:04.890 I/godot   ( 4581): fps 7.4 scale 0.30 score [0, 0] phase 4
+12-31 21:57:08.083 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 21:57:09.630 I/godot   ( 4581): TOUR room score [0, 0] rtt [188] lag [0.05]
+12-31 21:57:11.560 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 0] phase 4
+12-31 21:57:15.230 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 5
+12-31 21:57:18.351 I/godot   ( 4581): TOUR room score [0, 1] rtt [208] lag [0.05]
+12-31 21:57:18.572 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 5
+12-31 21:57:21.618 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 5
+12-31 21:57:22.421 E/godot   ( 4581): ERROR: Condition "channel->isClosed()" is true. Returning: FAILED
+12-31 21:57:22.421 E/godot   ( 4581):    at: _put_packet (src/WebRTCLibDataChannel.cpp:199)
+12-31 21:57:24.798 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 5
+12-31 21:57:25.957 I/godot   ( 4581): TOUR room score [0, 1] rtt [203] lag []
+12-31 21:57:27.737 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 5
+12-31 21:57:31.229 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 1
+12-31 21:57:34.021 I/godot   ( 4581): TOUR room score [0, 1] rtt [203] lag []
+12-31 21:57:34.424 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 1
+12-31 21:57:37.298 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 1
+12-31 21:57:40.410 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 1
+12-31 21:57:41.378 I/godot   ( 4581): TOUR room score [0, 1] rtt [203] lag []
+12-31 21:57:43.360 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 1
+12-31 21:57:46.319 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 2
+12-31 21:57:48.860 I/godot   ( 4581): TOUR room score [0, 1] rtt [203] lag []
+12-31 21:57:49.459 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 3
+12-31 21:57:52.344 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 3
+12-31 21:57:55.239 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 3
+12-31 21:57:56.144 I/godot   ( 4581): TOUR room score [0, 1] rtt [203] lag []
+12-31 21:57:58.339 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 1] phase 4
+12-31 21:58:02.396 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 2] phase 5
+12-31 21:58:04.828 I/godot   ( 4581): TOUR room score [0, 2] rtt [203] lag []
+12-31 21:58:05.443 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 2] phase 5
+12-31 21:58:08.534 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 2] phase 5
+12-31 21:58:11.744 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 2] phase 5
+12-31 21:58:12.517 I/godot   ( 4581): TOUR room score [0, 2] rtt [203] lag []
+12-31 21:58:14.635 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 2] phase 5
+12-31 21:58:17.760 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 2] phase 5
+12-31 21:58:19.875 I/godot   ( 4581): TOUR room score [0, 2] rtt [203] lag []
+12-31 21:58:19.875 I/godot   ( 4581): TOUR done
+12-31 21:58:20.883 I/godot   ( 4581): fps 7.5 scale 0.30 score [0, 2] phase 5
+12-31 21:58:21.259 W/ActivityTaskManager(  517): Force removing ActivityRecord{9df071 u0 com.jk.volleyball.test/com.godot.game.GodotAppLauncher t8 f}}: app died, no saved state
+12-31 21:58:22.963 W/ActivityTaskManager(  517): Current config: {1.0 310mcc260mnc [en_US] ldltr sw419dp w931dp h370dp 165dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 960, 432) mAppBounds=Rect(0, 0 - 960, 407) mMaxBounds=Rect(0, 0 - 960, 432) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.4 s.364 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-31 21:58:23.595 W/ActivityTaskManager(  517): callingPackage for (uid=2000, pid=6643) has no WPC
+12-31 21:58:24.118 W/ActivityTaskManager(  517): Activity top resumed state loss timeout for ActivityRecord{db21a61 u0 com.android.intentresolver/.ChooserActivity t8}
+12-31 21:58:24.131 W/ActivityTaskManager(  517): Activity pause timeout for ActivityRecord{db21a61 u0 com.android.intentresolver/.ChooserActivity t8}
+12-31 21:58:24.343 W/ActivityTaskManager(  517): takeTaskSnapshot: taskId=9 not found or not visible
+12-31 21:58:25.712 W/ActivityTaskManager(  517): Current config: {1.0 310mcc260mnc [en_US] ldltr sw419dp w419dp h882dp 165dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 432, 960) mAppBounds=Rect(0, 0 - 432, 935) mMaxBounds=Rect(0, 0 - 432, 960) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.435 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-31 21:58:25.943 D/GodotActivity( 6646): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 21:58:26.011 D/GodotActivity( 6646): Launch intent Intent { act=android.intent.action.VIEW dat=jkvb://room/... flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+12-31 21:58:26.070 V/GodotActivity( 6646): Creating new Godot fragment instance.
+12-31 21:58:26.393 V/Godot   ( 6646): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 21:58:26.393 V/Godot   ( 6646): Initializing Godot plugin registry
+12-31 21:58:26.439 V/Godot   ( 6646): Godot native layer initialization completed: true
+12-31 21:58:26.660 V/Godot   ( 6646): Godot native layer setup completed
+12-31 21:58:26.660 V/Godot   ( 6646): OnInitRenderView: GodotFragment{8ec4378} (d7c58b35-923b-403a-a854-33eabfabd8d6 id=0x7f070033)
+12-31 21:58:26.704 D/Godot   ( 6646): Render view should be transparent: false
+12-31 21:58:26.706 D/Godot   ( 6646): usesVulkan(): false
+12-31 21:58:26.706 D/Godot   ( 6646): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 21:58:26.706 D/Godot   ( 6646): 			renderer: gl_compatibility (ProjectSettings)
+12-31 21:58:26.730 V/Godot   ( 6646): OnStart: GodotFragment{8ec4378} (d7c58b35-923b-403a-a854-33eabfabd8d6 id=0x7f070033)
+12-31 21:58:26.742 V/Godot   ( 6646): OnResume: GodotFragment{8ec4378} (d7c58b35-923b-403a-a854-33eabfabd8d6 id=0x7f070033)
+12-31 21:58:27.372 I/godot   ( 6646): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 21:58:28.099 E/godot   ( 6646): WARNING: Failed to load cached shader, recompiling.
+12-31 21:58:28.099 E/godot   ( 6646):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-31 21:58:28.818 I/godot   ( 6646): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-31 21:58:28.825 I/godot   ( 6646): 
+12-31 21:58:29.157 V/Godot   ( 6646): OnGodotSetupCompleted
+12-31 21:58:29.163 V/Godot   ( 6646): OnGodotMainLoopStarted
+12-31 21:58:29.229 I/godot   ( 6646): JKPATCH no patch for this version
+12-31 21:58:33.872 I/godot   ( 6646): BOOT scene 7432 ms
+12-31 21:58:33.874 I/godot   ( 6646): screen load
+12-31 21:58:36.870 I/godot   ( 6646): BOOT world 10431 ms
+12-31 21:58:37.876 I/godot   ( 6646): BOOT people 11437 ms
+12-31 21:58:45.198 I/godot   ( 6646): BOOT shown once: 85 of 132 things, 7308 ms
+12-31 21:58:45.199 I/godot   ( 6646): BOOT ready 18759 ms
+12-31 21:58:45.261 I/godot   ( 6646): LINK room ABCDE
+12-31 21:58:45.375 I/godot   ( 6646): screen lobby
+12-31 21:58:53.359 W/ActivityTaskManager(  517): Force removing ActivityRecord{1bbc80a u0 com.jk.volleyball.test/com.godot.game.GodotAppLauncher t9 f}}: app died, no saved state
+12-31 21:58:54.412 W/ActivityTaskManager(  517): Current config: {1.0 310mcc260mnc [en_US] ldltr sw419dp w931dp h370dp 165dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 960, 432) mAppBounds=Rect(0, 0 - 960, 407) mMaxBounds=Rect(0, 0 - 960, 432) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.4 s.509 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-31 21:58:57.346 W/ActivityTaskManager(  517): callingPackage for (uid=2000, pid=6760) has no WPC
+12-31 21:58:57.940 W/ActivityTaskManager(  517): Activity top resumed state loss timeout for ActivityRecord{db21a61 u0 com.android.intentresolver/.ChooserActivity t8}
+12-31 21:58:57.940 W/ActivityTaskManager(  517): Activity pause timeout for ActivityRecord{db21a61 u0 com.android.intentresolver/.ChooserActivity t8}
+12-31 21:58:58.145 W/ActivityTaskManager(  517): takeTaskSnapshot: taskId=11 not found or not visible
+12-31 21:59:02.277 W/ActivityTaskManager(  517): Finishing task with all activities already finished
+12-31 21:59:02.277 W/ActivityTaskManager(  517): Duplicate finish request for r=ActivityRecord{db38294 u0 com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity t11 f}}
+12-31 21:59:02.523 W/ActivityTaskManager(  517): Activity top resumed state loss timeout for ActivityRecord{db38294 u0 com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity t11 f}}
+12-31 21:59:02.567 W/ActivityTaskManager(  517): Activity pause timeout for ActivityRecord{db38294 u0 com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity t11 f}}
+12-31 21:59:03.444 D/GodotActivity( 6924): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 21:59:03.444 D/GodotActivity( 6924): Launch intent Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=jkvb://room/... flg=0x14000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher (has extras) } with parameters []
+12-31 21:59:03.484 V/GodotActivity( 6924): Creating new Godot fragment instance.
+12-31 21:59:03.687 V/Godot   ( 6924): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-31 21:59:03.687 V/Godot   ( 6924): Initializing Godot plugin registry
+12-31 21:59:03.773 V/Godot   ( 6924): Godot native layer initialization completed: true
+12-31 21:59:03.970 W/ActivityTaskManager(  517): Current config: {1.0 310mcc260mnc [en_US] ldltr sw419dp w419dp h882dp 165dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 432, 960) mAppBounds=Rect(0, 0 - 432, 935) mMaxBounds=Rect(0, 0 - 432, 960) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.579 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-31 21:59:04.052 V/Godot   ( 6924): Godot native layer setup completed
+12-31 21:59:04.052 V/Godot   ( 6924): OnInitRenderView: GodotFragment{8ec4378} (230d8fb2-d22e-4de3-9c33-ab8720e9362e id=0x7f070033)
+12-31 21:59:04.059 D/Godot   ( 6924): Render view should be transparent: false
+12-31 21:59:04.059 D/Godot   ( 6924): usesVulkan(): false
+12-31 21:59:04.059 D/Godot   ( 6924): 			renderingDevice: opengl3 (ProjectSettings)
+12-31 21:59:04.059 D/Godot   ( 6924): 			renderer: gl_compatibility (ProjectSettings)
+12-31 21:59:04.073 V/Godot   ( 6924): OnStart: GodotFragment{8ec4378} (230d8fb2-d22e-4de3-9c33-ab8720e9362e id=0x7f070033)
+12-31 21:59:04.075 V/Godot   ( 6924): OnResume: GodotFragment{8ec4378} (230d8fb2-d22e-4de3-9c33-ab8720e9362e id=0x7f070033)
+12-31 21:59:05.372 I/godot   ( 6924): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+12-31 21:59:06.384 E/godot   ( 6924): WARNING: Failed to load cached shader, recompiling.
+12-31 21:59:06.384 E/godot   ( 6924):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+12-31 21:59:06.942 I/godot   ( 6924): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-31 21:59:06.947 I/godot   ( 6924): 
+12-31 21:59:07.073 V/Godot   ( 6924): OnGodotSetupCompleted
+12-31 21:59:07.119 V/Godot   ( 6924): OnGodotMainLoopStarted
+12-31 21:59:07.190 I/godot   ( 6924): JKPATCH no patch for this version
+12-31 21:59:11.991 I/godot   ( 6924): BOOT scene 8217 ms
+12-31 21:59:11.996 I/godot   ( 6924): screen load
+12-31 21:59:15.144 I/godot   ( 6924): BOOT world 11370 ms
+12-31 21:59:16.244 I/godot   ( 6924): BOOT people 12470 ms
+12-31 21:59:24.149 I/godot   ( 6924): BOOT shown once: 115 of 132 things, 7889 ms
+12-31 21:59:24.150 I/godot   ( 6924): BOOT ready 20376 ms
+12-31 21:59:24.225 I/godot   ( 6924): LINK room KLMNP
+12-31 21:59:24.345 I/godot   ( 6924): screen lobby
+12-31 21:59:40.910 W/ActivityTaskManager(  517): callingPackage for (uid=2000, pid=7156) has no WPC
+12-31 21:59:40.921 V/Godot   ( 6924): OnPause: GodotFragment{8ec4378} (230d8fb2-d22e-4de3-9c33-ab8720e9362e id=0x7f070033)
+12-31 21:59:42.263 W/ActivityTaskManager(  517): Current config: {1.0 310mcc260mnc [en_US] ldltr sw419dp w931dp h370dp 165dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 960, 432) mAppBounds=Rect(0, 0 - 960, 407) mMaxBounds=Rect(0, 0 - 960, 432) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.4 s.652 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-31 21:59:44.445 V/Godot   ( 6924): OnStop: GodotFragment{8ec4378} (230d8fb2-d22e-4de3-9c33-ab8720e9362e id=0x7f070033)
+12-31 21:59:45.692 W/ActivityTaskManager(  517): Finishing task with all activities already finished
+12-31 21:59:45.692 W/ActivityTaskManager(  517): Duplicate finish request for r=ActivityRecord{ae9dc65 u0 com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity t14 f}}
+12-31 21:59:45.846 V/Godot   ( 6924): OnStart: GodotFragment{8ec4378} (230d8fb2-d22e-4de3-9c33-ab8720e9362e id=0x7f070033)
+12-31 21:59:45.847 V/Godot   ( 6924): OnResume: GodotFragment{8ec4378} (230d8fb2-d22e-4de3-9c33-ab8720e9362e id=0x7f070033)
+12-31 21:59:46.010 E/godot   ( 6924): ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+12-31 21:59:46.010 E/godot   ( 6924):    at: add_child (scene/main/node.cpp:1709)
+12-31 21:59:46.010 I/godot   ( 6924): LINK room QRSTU
+12-31 21:59:46.736 W/ActivityTaskManager(  517): Current config: {1.0 310mcc260mnc [en_US] ldltr sw419dp w419dp h882dp 165dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 432, 960) mAppBounds=Rect(0, 0 - 432, 935) mMaxBounds=Rect(0, 0 - 432, 960) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.724 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-31 21:59:51.716 I/godot   ( 6924): screen match
+12-31 22:00:09.603 W/ActivityTaskManager(  517): Force removing ActivityRecord{90e728e u0 com.jk.volleyball.test/com.godot.game.GodotAppLauncher t12 f}}: app died, no saved state
+12-31 22:00:10.723 W/ActivityTaskManager(  517): callingPackage for (uid=2000, pid=7436) has no WPC
+12-31 22:00:12.372 W/ActivityTaskManager(  517): Current config: {1.0 310mcc260mnc [en_US] ldltr sw419dp w931dp h370dp 165dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 960, 432) mAppBounds=Rect(0, 0 - 960, 407) mMaxBounds=Rect(0, 0 - 960, 432) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.4 s.798 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin

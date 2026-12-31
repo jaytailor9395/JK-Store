@@ -1,0 +1,19 @@
+    versionName=113.0.5672.136
+== closed game, page opens it by itself?
+Starting: Intent { act=android.intent.action.VIEW dat=https://jaytailor9395.github.io/... pkg=com.android.chrome }
+    topResumedActivity=ActivityRecord{90e728e u0 com.jk.volleyball.test/com.godot.game.GodotAppLauncher t12}
+  ResumedActivity: ActivityRecord{90e728e u0 com.jk.volleyball.test/com.godot.game.GodotAppLauncher t12}
+== game already open, second link
+Starting: Intent { act=android.intent.action.VIEW dat=https://jaytailor9395.github.io/... pkg=com.android.chrome }
+    topResumedActivity=ActivityRecord{90e728e u0 com.jk.volleyball.test/com.godot.game.GodotAppLauncher t12}
+  ResumedActivity: ActivityRecord{90e728e u0 com.jk.volleyball.test/com.godot.game.GodotAppLauncher t12}
+host 19.1 connected L486427497 by L
+host 19.6 score [0, 0]
+host 30.3 score [1, 0]
+12-31 21:58:45.261 I/godot   ( 6646): LINK room ABCDE
+12-31 21:59:24.225 I/godot   ( 6924): LINK room KLMNP
+12-31 21:59:46.010 I/godot   ( 6924): LINK room QRSTU
+== game not installed
+Starting: Intent { act=android.intent.action.VIEW dat=https://jaytailor9395.github.io/... pkg=com.android.chrome }
+    topResumedActivity=ActivityRecord{168a215 u0 com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity t16}
+  ResumedActivity: ActivityRecord{168a215 u0 com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity t16}

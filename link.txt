@@ -1,0 +1,7 @@
+Starting: Intent { act=android.intent.action.VIEW dat=jkvb://room/... }
+Status: ok
+LaunchState: COLD
+Activity: com.jk.volleyball.test/com.godot.game.GodotApp
+TotalTime: 3965
+WaitTime: 3984
+Complete

@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher }
+Status: ok
+LaunchState: COLD
+Activity: com.jk.volleyball.test/com.godot.game.GodotApp
+TotalTime: 3116
+WaitTime: 3120
+Complete
