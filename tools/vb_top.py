@@ -9,7 +9,7 @@ vb_top.py juni.json navi.json [host:port[:plain] ...]
 """
 import base64, hashlib, json, os, re, socket, ssl, struct, sys, time
 
-HOSTS = ["broker.emqx.io:8883", "broker.hivemq.com:8883", "test.mosquitto.org:8886"]
+HOSTS = ["broker.hivemq.com:8883", "test.mosquitto.org:8886"]  # emqx chitthi rakhtu nathi, etle nathi
 TOPIC = "jkvb1/top/+"
 KEEP_DAYS, MAX, SHOW = 90, 3000, 200
 IST = 19800
