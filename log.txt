@@ -1,0 +1,202 @@
+--------- beginning of main
+01-01 19:51:39.982 D/GodotActivity( 4521): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 19:51:40.039 D/GodotActivity( 4521): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+01-01 19:51:40.116 V/GodotActivity( 4521): Creating new Godot fragment instance.
+01-01 19:51:40.229 V/Godot   ( 4521): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 19:51:40.229 V/Godot   ( 4521): Initializing Godot plugin registry
+01-01 19:51:40.398 V/Godot   ( 4521): Godot native layer initialization completed: true
+01-01 19:51:40.844 V/Godot   ( 4521): Godot native layer setup completed
+01-01 19:51:40.845 V/Godot   ( 4521): OnInitRenderView: GodotFragment{1d2a150} (4f621810-872c-4298-bdb4-854f90166c60 id=0x7f070033)
+01-01 19:51:40.913 D/Godot   ( 4521): Render view should be transparent: false
+01-01 19:51:40.913 D/Godot   ( 4521): usesVulkan(): false
+01-01 19:51:40.913 D/Godot   ( 4521): 			renderingDevice: opengl3 (ProjectSettings)
+01-01 19:51:40.913 D/Godot   ( 4521): 			renderer: gl_compatibility (ProjectSettings)
+01-01 19:51:41.000 V/Godot   ( 4521): OnStart: GodotFragment{1d2a150} (4f621810-872c-4298-bdb4-854f90166c60 id=0x7f070033)
+01-01 19:51:41.009 V/Godot   ( 4521): OnResume: GodotFragment{1d2a150} (4f621810-872c-4298-bdb4-854f90166c60 id=0x7f070033)
+01-01 19:51:41.491 I/godot   ( 4521): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+01-01 19:51:43.584 I/godot   ( 4521): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+01-01 19:51:43.592 I/godot   ( 4521): 
+01-01 19:51:45.534 V/Godot   ( 4521): OnGodotSetupCompleted
+01-01 19:51:45.545 V/Godot   ( 4521): OnGodotMainLoopStarted
+01-01 19:51:45.709 I/godot   ( 4521): JKPATCH no patch for this version
+01-01 19:51:52.393 I/godot   ( 4521): BOOT scene 11995 ms
+01-01 19:51:52.394 I/godot   ( 4521): screen load
+01-01 19:51:55.881 I/godot   ( 4521): BOOT world 15483 ms
+01-01 19:51:57.339 I/godot   ( 4521): BOOT people 16941 ms
+01-01 19:52:07.995 I/godot   ( 4521): BOOT shown once: 75 of 136 things, 10505 ms
+01-01 19:52:07.995 I/godot   ( 4521): BOOT ready 27597 ms
+01-01 19:52:09.380 I/godot   ( 4521): screen home
+01-01 19:52:22.994 I/godot   ( 4521): TT ready view (1600.0, 720.0) window (960, 432) bar (12.0, 300.0)
+01-01 19:52:45.677 I/godot   ( 4521): TT btn save 437 228
+01-01 19:52:57.667 I/godot   ( 4521): TT marks 1 ખેલાડીનું શરીર અને કપડાં: ડાબો ઉપરનો હાથ, 2.7 મીટર દૂર
+01-01 19:53:02.293 I/godot   ( 4521): screen test
+01-01 19:53:09.380 I/godot   ( 4521): TT look p0
+01-01 19:53:18.252 I/godot   ( 4521): TT look a1
+01-01 19:53:26.726 I/godot   ( 4521): TT look c3
+01-01 19:53:35.195 I/godot   ( 4521): TT look ball
+01-01 19:53:43.410 I/godot   ( 4521): TT look bw
+01-01 19:53:51.839 I/godot   ( 4521): TT look gate
+01-01 19:54:00.509 I/godot   ( 4521): TT look v_rick
+01-01 19:54:08.738 I/godot   ( 4521): TT look cup
+01-01 19:54:14.283 I/godot   ( 4521): screen home
+01-01 19:54:14.321 E/godot   ( 4521): WARNING: Failed to load cached shader, recompiling.
+01-01 19:54:14.321 E/godot   ( 4521):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+01-01 19:54:15.395 I/godot   ( 4521): TT auto
+01-01 19:54:15.935 I/godot   ( 4521): screen match
+01-01 19:54:22.705 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:54:28.074 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:54:33.186 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:54:38.474 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:54:43.430 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:54:48.891 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:54:53.863 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:54:58.894 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:55:04.175 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:55:09.186 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 19:55:14.459 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 19:55:19.898 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 3
+01-01 19:55:25.096 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 3
+01-01 19:55:31.260 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:55:36.453 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:55:41.857 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:55:46.894 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:55:53.212 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:55:58.599 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:56:03.976 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:56:09.038 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:56:14.002 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:56:20.158 I/godot   ( 4521): fps 7.6 scale 0.30 score [0, 0] phase 1
+01-01 19:56:25.421 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:56:30.424 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:56:35.346 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:56:40.674 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 19:56:45.705 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 19:56:51.101 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 3
+01-01 19:56:56.319 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 3
+01-01 19:57:01.900 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:57:07.660 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:57:12.924 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:57:17.894 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:57:24.067 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:57:29.390 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:57:34.365 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:57:39.721 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:57:44.719 I/godot   ( 4521): fps 7.4 scale 0.30 score [0, 0] phase 1
+01-01 19:57:49.934 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:57:55.282 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:58:00.678 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:58:05.666 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:58:11.017 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:58:16.429 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 19:58:22.158 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 3
+01-01 19:58:27.333 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 3
+01-01 19:58:32.765 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:58:38.462 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:58:43.514 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:58:48.448 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:58:53.592 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 19:58:59.568 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:59:05.070 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:59:10.105 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:59:15.375 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:59:20.242 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:59:25.349 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:59:30.621 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:59:35.560 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:59:40.830 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 19:59:45.836 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 19:59:50.781 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 19:59:56.085 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 20:00:01.395 I/godot   ( 4521): fps 7.6 scale 0.30 score [0, 0] phase 3
+01-01 20:00:06.841 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:00:12.053 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:00:17.751 I/godot   ( 4521): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 20:00:23.196 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:00:28.595 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:00:33.533 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:00:38.817 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:00:44.222 I/godot   ( 4521): fps 7.7 scale 0.30 score [0, 0] phase 1
+01-01 20:00:49.153 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:00:54.680 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:00:59.680 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:01:05.050 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:01:10.062 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 20:01:15.106 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 20:01:20.457 I/godot   ( 4521): fps 7.6 scale 0.30 score [0, 0] phase 3
+01-01 20:01:25.835 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 3
+01-01 20:01:30.999 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:01:36.441 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:01:41.725 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:01:47.035 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:01:52.516 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:01:57.750 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:02:03.127 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:02:08.557 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:02:13.582 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:02:18.894 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:02:23.935 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:02:29.469 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:02:34.827 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:02:40.100 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 20:02:45.448 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 20:02:50.853 I/godot   ( 4521): fps 7.6 scale 0.30 score [0, 0] phase 2
+01-01 20:02:55.750 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 3
+01-01 20:03:00.910 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:03:06.450 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:03:11.768 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:03:17.017 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:03:22.364 I/godot   ( 4521): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 20:03:25.364 I/godot   ( 4521): screen home
+01-01 20:03:35.268 I/godot   ( 4521): TT auto end 6 બરાબર, 0 ખોટા
+01-01 20:03:35.268 I/godot   ( 4521): TT g_smash_ true 
+01-01 20:03:35.268 I/godot   ( 4521): TT g_ace_ true 
+01-01 20:03:35.268 I/godot   ( 4521): TT g_block_ true 
+01-01 20:03:35.268 I/godot   ( 4521): TT g_save_ true 
+01-01 20:03:35.268 I/godot   ( 4521): TT g_fault_net true 
+01-01 20:03:35.268 I/godot   ( 4521): TT g_fault_foot true 
+01-01 20:03:41.802 I/godot   ( 4521): TT report
+01-01 20:03:41.889 I/godot   ( 4521): TT btn send 480 133
+01-01 20:03:45.364 V/Godot   ( 4521): OnPause: GodotFragment{1d2a150} (4f621810-872c-4298-bdb4-854f90166c60 id=0x7f070033)
+01-01 20:03:50.190 I/godot   ( 4521): TT errors 3
+01-01 20:03:50.191 I/godot   ( 4521): TT E warning x1 ગેમ 1.4 સેકન્ડ અટકી | home
+01-01 20:03:50.191 I/godot   ( 4521): TT E warning x1 Failed to load cached shader, recompiling. | drivers/gles3/shader_gles3.cpp:612 _load_from_cache
+01-01 20:03:50.191 I/godot   ( 4521): TT E warning x1 ગેમ 1.3 સેકન્ડ અટકી | auto:g_smash_ match vs 0-0 set 1 ph 1
+01-01 20:03:50.191 I/godot   ( 4521): TT done
+01-01 20:03:52.669 V/Godot   ( 4521): OnResume: GodotFragment{1d2a150} (4f621810-872c-4298-bdb4-854f90166c60 id=0x7f070033)
+01-01 20:03:58.819 D/GodotActivity( 6479): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 20:03:58.820 D/GodotActivity( 6479): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+01-01 20:03:58.838 V/GodotActivity( 6479): Creating new Godot fragment instance.
+01-01 20:03:58.866 V/Godot   ( 6479): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 20:03:58.866 V/Godot   ( 6479): Initializing Godot plugin registry
+01-01 20:03:58.890 V/Godot   ( 6479): Godot native layer initialization completed: true
+01-01 20:03:58.940 V/Godot   ( 6479): Godot native layer setup completed
+01-01 20:03:58.941 V/Godot   ( 6479): OnInitRenderView: GodotFragment{1d2a150} (c1bbd264-128e-4849-9c61-625e75f69b56 id=0x7f070033)
+01-01 20:03:58.967 D/Godot   ( 6479): Render view should be transparent: false
+01-01 20:03:58.967 D/Godot   ( 6479): usesVulkan(): false
+01-01 20:03:58.967 D/Godot   ( 6479): 			renderingDevice: opengl3 (ProjectSettings)
+01-01 20:03:58.967 D/Godot   ( 6479): 			renderer: gl_compatibility (ProjectSettings)
+01-01 20:03:58.989 V/Godot   ( 6479): OnStart: GodotFragment{1d2a150} (c1bbd264-128e-4849-9c61-625e75f69b56 id=0x7f070033)
+01-01 20:03:59.032 V/Godot   ( 6479): OnResume: GodotFragment{1d2a150} (c1bbd264-128e-4849-9c61-625e75f69b56 id=0x7f070033)
+01-01 20:03:59.434 I/godot   ( 6479): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+01-01 20:03:59.910 E/godot   ( 6479): WARNING: Failed to load cached shader, recompiling.
+01-01 20:03:59.911 E/godot   ( 6479):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+01-01 20:04:00.876 I/godot   ( 6479): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+01-01 20:04:00.885 I/godot   ( 6479): 
+01-01 20:04:01.896 V/Godot   ( 6479): OnGodotSetupCompleted
+01-01 20:04:01.903 V/Godot   ( 6479): OnGodotMainLoopStarted
+01-01 20:04:01.976 I/godot   ( 6479): JKPATCH no patch for this version
+01-01 20:04:06.811 I/godot   ( 6479): BOOT scene 7921 ms
+01-01 20:04:06.812 I/godot   ( 6479): screen load
+01-01 20:04:09.644 I/godot   ( 6479): BOOT world 10753 ms
+01-01 20:04:10.660 I/godot   ( 6479): BOOT people 11770 ms
+01-01 20:04:17.253 I/godot   ( 6479): BOOT shown once: 85 of 136 things, 6577 ms
+01-01 20:04:17.253 I/godot   ( 6479): BOOT ready 18363 ms
+01-01 20:04:17.373 I/godot   ( 6479): screen home
+01-01 20:04:22.426 I/godot   ( 6479): TT ready view (1600.0, 720.0) window (960, 432) bar (12.0, 300.0)
+01-01 20:04:22.426 I/godot   ( 6479): TT marks 1 ખેલાડીનું શરીર અને કપડાં: ડાબો ઉપરનો હાથ, 2.7 મીટર દૂર
+01-01 20:04:27.156 I/godot   ( 6479): screen test
+01-01 20:04:30.397 I/godot   ( 6479): TT look p0
+01-01 20:04:38.675 I/godot   ( 6479): TT look a1
+01-01 20:04:47.245 I/godot   ( 6479): TT look c3
+01-01 20:04:55.378 I/godot   ( 6479): TT look ball
+01-01 20:05:03.811 I/godot   ( 6479): TT look bw
