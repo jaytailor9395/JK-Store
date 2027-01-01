@@ -14,7 +14,7 @@ Kya sudhi: 1-1-2027 10:00
 
 ---
 
-Chhelle badlayu: 1-1-2027 (India time)
+Chhelle badlayu: 1-1-2027 07:33 (India time)
 
 Ek sathe 1 / 6 sponsor. Kya kya dekhase e batavva: game > Screen > Sponsor > *Jaherat kya kya dekhay*.
 
