@@ -1,44 +1,75 @@
-# JK Volleyball na sponsor
+<p align="center"><picture><img src="md/head-sponsor.svg" width="100%" alt="Sponsor: JK Volleyball ma jaherat muko, badlo, kadho"></picture></p>
 
-Button dabavo, form bharo, niche **Create** dabavo. 1 minute ma thai jase, ane 5-10 minute ma game ma dekhase.
+<p align="center"><a href="../README.md"><picture><img src="md/n-store.svg" height="34" alt="JK Store"></picture></a> <a href="GUIDE.md"><picture><img src="md/n-guide.svg" height="34" alt="Guide"></picture></a> <a href="../store/com.jk.volleyball/ROADMAP.md"><picture><img src="md/n-road.svg" height="34" alt="Roadmap"></picture></a> <a href="https://jaytailor9395.github.io/"><picture><img src="md/n-web.svg" height="34" alt="Website"></picture></a></p>
 
-<a href="https://github.com/jaytailor9395/JK-Store/issues/new?template=sponsor.yml&title=Sponsor%20muko"><img src="btn/navo.svg" alt="Navo sponsor muko" height="40"></a>
+<p align="center">Button dabavo, form bharo, niche <b>Create</b> dabavo.<br>1 minute ma thai jase, 5-10 minute ma game ma dekhase.</p>
 
-## Chalu sponsor
+<p align="center"><a href="https://github.com/jaytailor9395/JK-Store/issues/new?template=sponsor.yml&title=Sponsor%20muko"><picture><img src="md/b-navo.svg" height="44" alt="Navo sponsor muko"></picture></a></p>
 
-Hamna koi sponsor nathi.
+## <picture><img src="md/i-hoard.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;Chalu sponsor
 
-## 12 jagya
+<p align="center"><picture><img src="md/khali.svg" width="420" alt="Tamari jaherat: aa jagya khali che"></picture><br>Hamna koi sponsor nathi. Badhi 12 jagya ma JK Store ni potani jaherat dekhay che.</p>
 
-| | Jagya | Kona pase |
-|---|---|---|
-| 1 | Building par mota board (6) | **Khali** |
-| 2 | Medan ni chare baju (15) | **Khali** |
-| 3 | Jamin par (4) | **Khali** |
-| 4 | Moti screen (3) | **Khali** |
-| 5 | Public na hath ma banner (4) | **Khali** |
-| 6 | Public na zanda | **Khali** |
-| 7 | Umpire pase | **Khali** |
-| 8 | Gate pase (2) | **Khali** |
-| 9 | Match sharu thay tyare | **Khali** |
-| 10 | Time-out ma | **Khali** |
-| 11 | Replay ma | **Khali** |
-| 12 | Match puri thay tyare | **Khali** |
+## <picture><img src="md/i-pin.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;12 jagya
 
-Khali jagya ma JK Store ni potani jaherat dekhay che. Ek jagya ma be sponsor hoy to vara farti dekhay.
+Game na asli photo. Photo dabavo to moto khulse. Ek jagya ma be sponsor hoy to vara farti dekhay, khali hoy tya JK Store ni jaherat.
 
-| Package | Jagya |
-|---|---|
-| Nanu | Jamin par, Umpire pase, Gate pase |
-| Madhyam | Medan ni chare baju, Jamin par, Public na hath ma banner, Public na zanda, Umpire pase, Gate pase |
-| Motu | Building par mota board, Medan ni chare baju, Jamin par, Moti screen, Public na hath ma banner, Public na zanda, Umpire pase, Gate pase, Replay ma |
-| Badhi 12 jagya | badhi 12 |
-| Custom | tame tick karo e |
+<table>
+<tr>
+<td width="50%" valign="top"><img src="md/p01.jpg" width="100%" alt="Building par mota board"><br><b>1. Building par mota board</b><br><sub>6 board, akhi match</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+<td width="50%" valign="top"><img src="md/p02.jpg" width="100%" alt="Medan ni chare baju"><br><b>2. Medan ni chare baju</b><br><sub>11 thi 15 board, akhi match</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="md/p03.jpg" width="100%" alt="Jamin par"><br><b>3. Jamin par</b><br><sub>4 jagya, akhi match</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+<td width="50%" valign="top"><img src="md/p04.jpg" width="100%" alt="Moti screen"><br><b>4. Moti screen</b><br><sub>3 screen, be rally vachche</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="md/p05.jpg" width="100%" alt="Public na hath ma banner"><br><b>5. Public na hath ma banner</b><br><sub>4 banner, akhi match</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+<td width="50%" valign="top"><img src="md/p06.jpg" width="100%" alt="Public na zanda"><br><b>6. Public na zanda</b><br><sub>Ghana zanda, akhi match</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="md/p07.jpg" width="100%" alt="Umpire pase"><br><b>7. Umpire pase</b><br><sub>1 board, akhi match</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+<td width="50%" valign="top"><img src="md/p08.jpg" width="100%" alt="Gate pase"><br><b>8. Gate pase</b><br><sub>2 board, andar aavta</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="md/p09.jpg" width="100%" alt="Match sharu thay tyare"><br><b>9. Match sharu thay tyare</b><br><sub>Akhu card, darek match</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+<td width="50%" valign="top"><img src="md/p10.jpg" width="100%" alt="Time-out ma"><br><b>10. Time-out ma</b><br><sub>Card ane 3 screen, darek break</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="md/p11.jpg" width="100%" alt="Replay ma"><br><b>11. Replay ma</b><br><sub>Upar no patto, darek replay</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+<td width="50%" valign="top"><img src="md/p12.jpg" width="100%" alt="Match puri thay tyare"><br><b>12. Match puri thay tyare</b><br><sub>Result na pana par, darek match</sub><br><picture><img src="md/chip-khali.svg" height="24" alt="Khali"></picture></td>
+</tr>
+</table>
 
----
+## <picture><img src="md/i-gift.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;Package
 
-Chhelle badlayu: 1-1-2027 08:45 (India time)
+Ketla paisa aapya e pramane package pasand karo, ke **Custom** ma jate tick karo (jem ke 6 mathi 2 j building board). Chhello khano **12** etle badhi jagya.
 
-Ek sathe 0 / 6 sponsor. Kya kya dekhase e batavva: game > Screen > Sponsor > *Jaherat kya kya dekhay*.
+| Jagya | <sub>Nanu</sub> | <sub>Madhyam</sub> | <sub>Motu</sub> | <sub>12</sub> |
+|---|:---:|:---:|:---:|:---:|
+| Building |  |  | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Chare baju |  | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Jamin | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Screen |  |  | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Banner |  | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Zanda |  | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Umpire | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Gate | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Match sharu |  |  |  | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Time-out |  |  |  | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Replay |  |  | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
+| Match puri |  |  |  | <picture><img src="md/tick.svg" width="20" height="20" align="absmiddle" alt="ha"></picture> |
 
-Form badha joi shake che, etle ema khangi vaat ke kone ketla paisa aapya e na lakho. Bija koi form mokle to kai badlatu nathi.
+## <picture><img src="md/i-ask.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;Kai rite chale
+
+1. Upar no button dabavo. Form ma naam, ketla divas ane package pasand karo.
+2. Niche **Create** dabavo. Aashre 1 minute ma tya j javab aavse.
+3. Internet chalu rakhi ne game fari kholo. 5-10 minute ma board badlai jase.
+
+> [!TIP]
+> Sponsor ne batavva: game ma **Screen > Sponsor > Jaherat kya kya dekhay**. Medan ma fari ne 12 jagya dekhase, photo pan mokli shakay.
+
+> [!IMPORTANT]
+> Form badha joi shake che, etle khangi vaat ke kone ketla paisa aapya e na lakho. Bija koi form mokle to kai badlatu nathi.
+
+<p align="center"><picture><img src="md/kolam.svg" width="360" alt=""></picture><br><sub>Ek sathe 6 mathi 0 sponsor. Chhelle badlayu: 1-1-2027 09:07 (India time).<br>Code, photo ane biji rit: <a href="../store/com.jk.volleyball/sponsors/README.md">Sponsor ni rit</a></sub></p>

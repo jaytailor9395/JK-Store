@@ -44,7 +44,7 @@ jobs:
           v=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' app/build.gradle)
           cp app/build/outputs/apk/release/app-release.apk JK-Store.apk
           tag="jk-store-$v"
-          awk 'NR>1 && /^JK Store /{exit} /^- /' CHANGELOG.md > "$RUNNER_TEMP/notes.md" # sirf is version ki lines
+          awk '/^(##.*)?JK Store [0-9]/{n++} n==1 && /^- /' CHANGELOG.md > "$RUNNER_TEMP/notes.md" # sirf is version ki lines
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" JK-Store.apk --clobber
           else

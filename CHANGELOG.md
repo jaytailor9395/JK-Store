@@ -1,4 +1,11 @@
-JK Store 1.0.9
+<p align="center"><picture><img src="docs/md/head-changelog.svg" width="100%" alt="Kya naya hai: JK Store ka har version"></picture></p>
+
+<p align="center"><a href="docs/../README.md"><picture><img src="docs/md/n-store.svg" height="34" alt="JK Store"></picture></a> <a href="docs/GUIDE.md"><picture><img src="docs/md/n-guide.svg" height="34" alt="Guide"></picture></a> <a href="docs/SPONSOR.md"><picture><img src="docs/md/n-sponsor.svg" height="34" alt="Sponsor"></picture></a> <a href="docs/PATCH.md"><picture><img src="docs/md/n-patch.svg" height="34" alt="Patch"></picture></a> <a href="docs/../kit/README.md"><picture><img src="docs/md/n-kit.svg" height="34" alt="Kit"></picture></a> <a href="docs/../store/com.jk.volleyball/ROADMAP.md"><picture><img src="docs/md/n-road.svg" height="34" alt="Roadmap"></picture></a> <a href="https://jaytailor9395.github.io/"><picture><img src="docs/md/n-web.svg" height="34" alt="Website"></picture></a></p>
+
+Upar sabse naya. Har app ke **Updates** aur **Patches** ki alag list website par: [history](https://jaytailor9395.github.io/history/).
+
+## <picture><img src="docs/md/i-new.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.9
+
 - Nayi design: Settings me rangin card aur ek tap wale button
 - Profile me chamakta JK card, photo banakar share karo
 - App ke page par Install button hamesha saamne, download me lehrati line
@@ -6,32 +13,38 @@ JK Store 1.0.9
 - Chhote sudhar ab patch se, bina install kiye
 - Store ka icon badalne par app ab band nahi hoti
 
-JK Store 1.0.8
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.8
+
 - History ab do alag list me: Updates (naya version) aur Patches (chhota sudhar)
 - Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru
 
-JK Store 1.0.7
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.7
+
 - APK check ab app ke andar: file asli hai ya nakli, turant pata
 - Download link bhi paste karke jaancho, JK Store ka hai ya nahi
 - Home aur My apps par alag card, icon dabaye rakhne par bhi
 
-JK Store 1.0.6
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.6
+
 - Pehli baar: Continue ke baad seedha home, koi onboarding ya tour nahi
 - Neeche ke phone button aur app ke tab ab alag aur saaf
 - Home saaf: Namaste, gol nishan, Reels, Game Zone, Mood sab Settings se on karo
 
-JK Store 1.0.5
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.5
+
 - Naya icon: safed tile par laal bag
 - Naya splash: store ki apps bag me girti hain, bag home ka logo ban jaata hai
 - Terms aur Privacy ke poore page, bina internet bhi
 - Android 13+ par icon tumhare phone ke rang me
 
-JK Store 1.0.4
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.4
+
 - Install popup ab ek hi baar aata hai, 'parse package' ki gadbad theek
 - Badi apps ka download ab ek saath 4 raaston se, zyada tez
 - Install cancel karne par dobara download nahi
 
-JK Store 1.0.3
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.3
+
 - Reels: har app ka trailer poori screen par
 - Home ke banner par trailer aur kone wala chhota player
 - Update se pehle dekho kya naya hai, photo me
@@ -44,12 +57,14 @@ JK Store 1.0.3
 - Story, aane wali apps aur vote
 - Bronze se Diamond tak level
 
-JK Store 1.0.2
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.2
+
 - Trailer ab app ke page par hi chalta hai: Wi-Fi par khud, bina awaaz. Awaaz, aage-peeche aur poori screen ka button
 - Scroll karne par trailer rukta hai, wapas aane par wahin se
 - Settings me naya: Trailer khud chale
 
-JK Store 1.0.1
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.1
+
 - Version history: app ke page par ab ek chhoti patti. Poori list apne alag page par, har version dabane par khulta hai
 - Bina internet bhejo: naya page, teen kadam. App phone me na ho to wahin se install
 - Dost se aayi app: file JK Store me kholo, asli hone ki jaanch hogi, phir install. Internet nahi chahiye. Badli hui file nahi lagti
@@ -58,7 +73,11 @@ JK Store 1.0.1
 - Download upar notification me: kitna hua, speed, Roko aur Hatao. App se bahar jaane par bhi chalta rehta hai
 - Auto update: Wi-Fi milte hi naya version apne aap download, screen chalu ho tab bhi
 
-JK Store 1.0.0
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.0
+
+<details>
+<summary><b>41 cheezein, dabao aur dekho</b></summary>
+
 - Security aur App Health: 11 scan, do alag score, live naap, crash aur atakne ka record, history, PDF report, safe auto-fix
 - Suraksha theek ki: share hone wale log me ab PIN ka hash aur list nahi jaati, PIN ki galti ki ginti app band karne par bhi yaad, store list ki har cheez ki jaanch, share se sirf JK apps, naye phone me copy band
 - Look: kaala (AMOLED) theme, wallpaper ka rang, 6 font, sheeshe jaisa header aur nav bar, 3D banner, app ke rang ka page, aasman aur mausam, awaazein, neeche ke icon ki harkat
@@ -100,3 +119,7 @@ JK Store 1.0.0
 - App page: screenshots, jaankari, Install / Update / Open / Uninstall
 - My apps: installed apps aur "Update all"
 - Download ke baad file ki jaanch, light aur dark theme
+
+</details>
+
+<p align="center"><picture><img src="docs/md/kolam.svg" width="360" alt=""></picture></p>

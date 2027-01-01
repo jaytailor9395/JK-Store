@@ -27,12 +27,13 @@ jobs:
           BODY: ${{ github.event.issue.body }}
         run: |
           case "$BODY" in *user-attachments*) pip install -q pillow ;; esac
+          pip install -q fonttools uharfbuzz || true # sponsor nu board dorva; na male to pan form chale
           git config user.name "JK Store bot"; git config user.email "actions@users.noreply.github.com"
           # e j vakhte biju koi push kare to navi yaadi lai ne form nu kaam farithi
           for i in 1 2 3 4 5 6 7 8; do
             python3 tools/vb_button.py issue
-            grep -q '^Na thayu' reply.md && { echo "ok=no" >> "$GITHUB_OUTPUT"; exit 0; }
-            git add store/com.jk.volleyball/sponsors.json store/com.jk.volleyball/sponsors docs/SPONSOR.md
+            grep -q '^### .*Na thayu$' reply.md && { echo "ok=no" >> "$GITHUB_OUTPUT"; exit 0; }
+            git add store/com.jk.volleyball/sponsors.json store/com.jk.volleyball/sponsors docs/SPONSOR.md docs/ads
             git diff --cached --quiet && { echo "kai badlayu nathi"; echo "ok=yes" >> "$GITHUB_OUTPUT"; exit 0; }
             git commit -qm "Volleyball sponsor: form $NUM"
             git push -q origin HEAD:main && { echo "ok=yes" >> "$GITHUB_OUTPUT"; exit 0; }

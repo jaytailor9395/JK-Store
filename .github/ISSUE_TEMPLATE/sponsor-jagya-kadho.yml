@@ -5,7 +5,7 @@ title: "Sponsor jagya kadho"
 body:
   - type: markdown
     attributes:
-      value: "Je kadhvi hoy e j tick karo. Baki ni em ne em rahese. Fakt Jay na account thi moklelu form chale che. Bharo ane niche **Create** dabavo. 1 minute ma ahi j javab aavse."
+      value: "![Sponsor](https://raw.githubusercontent.com/jaytailor9395/JK-Store/main/docs/md/head-sponsor.svg)\n\nJe kadhvi hoy e j tick karo. Baki ni em ne em rahese. Fakt Jay na account thi moklelu form chale che. Bharo ane niche **Create** dabavo. 1 minute ma ahi j javab aavse."
   - type: input
     id: naam
     attributes:

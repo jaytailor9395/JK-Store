@@ -74,12 +74,13 @@ jobs:
           Z: ${{ inputs.code }}
           Q: ${{ inputs.places }}
         run: |
+          pip install -q fonttools uharfbuzz || true
           read -r c1 c2 _ <<< "$C"; read -r d1 d2 _ <<< "$D"
           git config user.name "JK Store bot"; git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3 4 5 6 7 8; do # e j vakhte biju koi push kare to navi yaadi par farithi
             python3 tools/vb_sponsor.py "$W" --name="$N" --gu="$G" --hi="$H" --en="$E" --c1="$c1" --c2="$c2" --from="$d1" --to="$d2" --link="$L" --img="$I" --off="$O" --ph="$P" --look="$K" --code="$Z" --at="$Q"
             python3 tools/vb_button.py page
-            git add store/com.jk.volleyball/sponsors.json docs/SPONSOR.md; git diff --cached --quiet && { echo "kai badlayu nathi"; exit 0; }
+            git add store/com.jk.volleyball/sponsors.json docs/SPONSOR.md docs/ads; git diff --cached --quiet && { echo "kai badlayu nathi"; exit 0; }
             git commit -qm "Volleyball sponsor: $W ${N//[^a-zA-Z0-9 ]/}"; git push -q origin HEAD:main && exit 0
             sleep $((i * 2)); git fetch -q --depth=1 origin main; git reset -q --hard FETCH_HEAD
           done
