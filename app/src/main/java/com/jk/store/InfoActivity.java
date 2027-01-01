@@ -83,6 +83,15 @@ public final class InfoActivity extends PageActivity {
     @Override void render() {
         body.removeAllViews();
         switch (page()) {
+            case HELP: hero(R.drawable.ic_help, HELP, "Sawal dabao, jawab khulega.", 0); break;
+            case COMMUNITY: hero(R.drawable.ic_c_chat, COMMUNITY, "JK Store ke logon se judo. Naye page yahan khulte jayenge.", 2); break;
+            case NEWS: hero(R.drawable.ic_star, NEWS, "Har version me kya badla", 5); break;
+            case REPORT: hero(R.drawable.ic_log, REPORT, "Phone ki jaankari ke saath message taiyar hoga", 4); break;
+            case TERMS: hero(R.drawable.ic_log, TERMS, null, 1); break;
+            case PRIVACY: hero(R.drawable.ic_shield, PRIVACY, "Tumhara data kahan rehta hai", 3); break;
+            default:
+        }
+        switch (page()) {
             case HELP: help(); break;
             case COMMUNITY: community(); break;
             case NEWS: news(); break;
@@ -95,9 +104,9 @@ public final class InfoActivity extends PageActivity {
 
     private LinearLayout card() {
         LinearLayout c = column();
-        c.setBackground(box(R.color.surface, 18));
-        c.setPadding(dp(18), dp(16), dp(18), dp(16));
-        body.addView(c, lp(MATCH, WRAP, 0, 20, 12, 20, 0));
+        c.setBackground(box(R.color.surface, 26));
+        c.setPadding(dp(20), dp(18), dp(20), dp(18));
+        body.addView(c, lp(MATCH, WRAP, 0, 16, 8, 16, 0));
         return c;
     }
 
@@ -116,13 +125,17 @@ public final class InfoActivity extends PageActivity {
 
     private void about() {
         Bag.Logo logo = new Bag.Logo(this);
-        body.addView(logo, lp(dp(96), dp(96), 0, 0, 16, 0, 14));
+        LinearLayout top = column();
+        top.setBackground(Skin.back(this, getColor(TINT[5]), getColor(INK[5]), 30, 168));
+        top.setPadding(dp(20), dp(24), dp(20), dp(24));
+        top.addView(logo, lp(dp(96), dp(96), 0, 0, 0, 0, 14));
+        body.addView(top, lp(MATCH, WRAP, 0, 16, 2, 16, 4));
         ((LinearLayout.LayoutParams) logo.getLayoutParams()).gravity = Gravity.CENTER_HORIZONTAL;
-        TextView n = text("JK Store", 26, R.color.ink, true), s = text("JK ki saari apps, ek jagah", 15, R.color.muted, false);
+        TextView n = text("JK Store", 26, R.color.ink, true), s = text("JK ki saari apps, ek jagah", 15, R.color.ink, false);
         n.setGravity(Gravity.CENTER);
         s.setGravity(Gravity.CENTER);
-        body.addView(n, MATCH, WRAP);
-        body.addView(s, MATCH, WRAP);
+        top.addView(n, MATCH, WRAP);
+        top.addView(s, MATCH, WRAP);
 
         LinearLayout dev = card();
         head(dev, "Developer");
@@ -198,7 +211,6 @@ public final class InfoActivity extends PageActivity {
     // ---------------------------------------------------------------- help
 
     private void help() {
-        body.addView(text("Sawal dabao, jawab khulega.", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 4, 20, 4));
         for (String[] q : FAQ) {
             LinearLayout c = card();
             LinearLayout top = row();
@@ -243,13 +255,13 @@ public final class InfoActivity extends PageActivity {
     // ---------------------------------------------------------------- community
 
     private void community() {
-        body.addView(text("JK Store ke logon se judo. Naye page yahan khulte jayenge.", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 4, 20, 8));
         int[] tones = {R.color.brand_2, R.color.brand_1, R.color.brand_3, R.color.brand, R.color.brand_1, R.color.brand_5};
+        LinearLayout g = column();
+        body.addView(g, lp(MATCH, WRAP, 0, 16, 8, 16, 0));
         for (int i = 0; i < PLACES.length; i++) {
             String name = PLACES[i], link = Catalog.links.get(name.toLowerCase(java.util.Locale.ROOT));
             boolean ready = link != null;
             LinearLayout r = row();
-            r.setBackground(box(R.color.surface, 18));
             r.setPadding(dp(14), dp(12), dp(14), dp(12));
             TextView badge = text(name.substring(0, 1), 18, R.color.on_brand, true);
             badge.setGravity(Gravity.CENTER);
@@ -265,8 +277,9 @@ public final class InfoActivity extends PageActivity {
                 if (ready) launch(new Intent(Intent.ACTION_VIEW, Uri.parse(link)));
                 else Installer.toast(getApplicationContext(), Lang.f("%s jaldi aa raha hai", name));
             });
-            body.addView(r, lp(MATCH, WRAP, 0, 20, 10, 20, 0));
+            g.addView(r);
         }
+        Skin.seal(this, g);
     }
 
     // ---------------------------------------------------------------- what's new

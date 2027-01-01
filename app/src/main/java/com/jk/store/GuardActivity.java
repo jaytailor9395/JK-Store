@@ -49,12 +49,14 @@ public final class GuardActivity extends PageActivity {
         if (view().equals("rules")) { for (String[] r : Guard.RULES) { LinearLayout c = card(); c.addView(text(r[0], 17, R.color.ink, true)); c.addView(text(r[1], 14, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 4, 0, 0)); } return; }
         Map<String, Guard.Row> m = Guard.latest(this);
         List<Guard.Past> past = Guard.history(this);
+        hero(R.drawable.ic_pulse, title(), about(this), 2);
+        rowTone = 2;
         scores(m, past);
         progress();
         if (running.isEmpty()) {
             TextView go = button("Full System Diagnostic", true);
             go.setOnClickListener(v -> { buzz(v); scan(Guard.FULL); });
-            body.addView(go, lp(MATCH, dp(54), 0, 20, 4, 20, 8));
+            body.addView(go, lp(MATCH, dp(54), 0, 16, 4, 16, 8));
         }
         live();
         if (!m.isEmpty()) {
@@ -78,7 +80,7 @@ public final class GuardActivity extends PageActivity {
         for (int i = 0; i < 2; i++) {
             LinearLayout c = column();
             c.setGravity(Gravity.CENTER_HORIZONTAL);
-            c.setBackground(box(R.color.surface, 24));
+            c.setBackground(box(R.color.surface, 26));
             c.setPadding(dp(10), dp(18), dp(10), dp(16));
             c.addView(new Dial(this, s[i]), dp(108), dp(108));
             TextView t = text(n[i], 14, R.color.ink, true), g = text(s[i] < 0 ? Guard.SKIP : i == 1 ? Guard.grade(s[i]) : "/ 100", 13, R.color.muted, true);
@@ -89,10 +91,10 @@ public final class GuardActivity extends PageActivity {
             c.addView(g, MATCH, WRAP);
             r.addView(c, lp(0, WRAP, 1, i == 0 ? 0 : 5, 0, i == 0 ? 5 : 0, 0));
         }
-        body.addView(r, lp(MATCH, WRAP, 0, 20, 6, 20, 8));
+        body.addView(r, lp(MATCH, WRAP, 0, 16, 6, 16, 8));
         TextView t = text(past.isEmpty() ? Lang.t("Abhi koi scan nahi hua") : Lang.f("Aakhri scan: %s, %s", past.get(0).name, GuardReport.when(past.get(0).time)), 13, R.color.muted, false);
         t.setGravity(Gravity.CENTER);
-        body.addView(t, lp(MATCH, WRAP, 0, 20, 0, 20, 10));
+        body.addView(t, lp(MATCH, WRAP, 0, 16, 0, 16, 10));
     }
 
     private int tone(int s) { return getColor(s >= 75 ? R.color.accent_2 : s >= 60 ? R.color.accent_4 : R.color.accent); }
@@ -183,7 +185,7 @@ public final class GuardActivity extends PageActivity {
             r.addView(text("▶", 15, R.color.accent, true));
             r.setAlpha(running.isEmpty() ? 1 : .5f);
             r.setOnClickListener(v -> { buzz(v); scan(n); });
-            body.addView(r, lp(MATCH, WRAP, 0, 20, 0, 20, 8));
+            body.addView(r, lp(MATCH, WRAP, 0, 16, 0, 16, 8));
         }
     }
 
@@ -295,12 +297,12 @@ public final class GuardActivity extends PageActivity {
         if (device && l.isEmpty()) return;
         java.util.Collections.sort(l, (a, b) -> weight(a) - weight(b));
         heading(device ? "Phone ke mudde (app ki kamzori nahi)" : "Mudde");
-        if (l.isEmpty()) body.addView(text("Abhi koi mudda nahi", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 0, 20, 4));
+        if (l.isEmpty()) body.addView(text("Abhi koi mudda nahi", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 16, 0, 16, 4));
         for (Guard.Row r : l.subList(0, Math.min(3, l.size()))) one(r);
         if (l.size() <= 3) return;
         TextView all = button(Lang.f("Saare %d dekho", l.size()), false);
         all.setOnClickListener(v -> open(device ? "Phone ke mudde (app ki kamzori nahi)" : "Mudde", ids(l), v));
-        body.addView(all, lp(MATCH, WRAP, 0, 20, 2, 20, 0));
+        body.addView(all, lp(MATCH, WRAP, 0, 16, 2, 16, 0));
     }
 
     private void rows() {
@@ -435,7 +437,7 @@ public final class GuardActivity extends PageActivity {
             }));
             r.addView(a, lp(0, WRAP, 1, 0, 0, 5, 0));
             r.addView(b, lp(0, WRAP, 1, 5, 0, 0, 0));
-            body.addView(r, lp(MATCH, WRAP, 0, 20, 0, 20, 10));
+            body.addView(r, lp(MATCH, WRAP, 0, 16, 0, 16, 10));
         }
         toggle("Rozana nazar", "Din me ek baar halki jaanch, gadbad par notification", "guard");
         toggle("Safe cheezein khud theek karo", "Faltu cache aur tooti list. Tumhara data kabhi nahi hatega", "guard_fix");
@@ -443,7 +445,7 @@ public final class GuardActivity extends PageActivity {
         gap();
     }
 
-    private void gap() { ((LinearLayout.LayoutParams) body.getChildAt(body.getChildCount() - 1).getLayoutParams()).setMargins(dp(20), 0, dp(20), dp(8)); }
+    private void gap() { ((LinearLayout.LayoutParams) body.getChildAt(body.getChildCount() - 1).getLayoutParams()).setMargins(dp(16), 0, dp(16), dp(4)); }
 
     private void toggle(String t, String sub, String key) {
         Switch s = new Switch(this);
@@ -477,9 +479,9 @@ public final class GuardActivity extends PageActivity {
 
     private LinearLayout card() {
         LinearLayout c = column();
-        c.setBackground(box(R.color.surface, 20));
+        c.setBackground(box(R.color.surface, 26));
         c.setPadding(dp(18), dp(16), dp(18), dp(16));
-        body.addView(c, lp(MATCH, WRAP, 0, 20, 0, 20, 10));
+        body.addView(c, lp(MATCH, WRAP, 0, 16, 0, 16, 10));
         return c;
     }
 

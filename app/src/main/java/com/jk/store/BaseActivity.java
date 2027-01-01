@@ -243,9 +243,11 @@ abstract class BaseActivity extends Activity {
     boolean night() { return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
 
     void tint(android.widget.Switch s) {
-        int[][] st = {{android.R.attr.state_checked}, {}};
-        s.setThumbTintList(new ColorStateList(st, new int[] {col(R.color.accent), col(R.color.muted)}));
-        s.setTrackTintList(new ColorStateList(st, new int[] {col(R.color.accent), col(R.color.muted)}));
+        s.setThumbDrawable(Skin.thumb(this));
+        s.setTrackDrawable(Skin.track(this));
+        s.setShowText(false);
+        s.setSwitchMinWidth(dp(54));
+        s.setBackground(null);
     }
 
     @Override protected void onCreate(android.os.Bundle b) {
@@ -451,11 +453,14 @@ abstract class BaseActivity extends Activity {
         return r;
     }
 
+    int rowTone = -1; // 0 se upar: lineon par is rang ke nishan
+
     void setting(String title, String sub, View right, View.OnClickListener tap) {
         LinearLayout r = row();
-        r.setPadding(dp(18), dp(12), dp(18), dp(12));
-        r.setMinimumHeight(dp(64));
-        r.setBackground(box(R.color.surface, 18));
+        r.setPadding(dp(rowTone < 0 ? 18 : 14), dp(12), dp(rowTone < 0 ? 18 : 16), dp(12));
+        r.setMinimumHeight(dp(rowTone < 0 ? 64 : 70));
+        r.setBackground(box(R.color.surface, 22));
+        if (rowTone >= 0) r.addView(Skin.badge(this, Skin.icon(title), getColor(TINT[rowTone]), getColor(INK[rowTone]), 42), lp(dp(42), dp(42), 0, 0, 0, 14, 0));
         LinearLayout m = column();
         m.addView(text(title, 16, R.color.ink, true));
         if (sub != null) m.addView(text(sub, 13, R.color.muted, false));

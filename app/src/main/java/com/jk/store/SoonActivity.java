@@ -18,19 +18,21 @@ public final class SoonActivity extends PageActivity {
 
     @Override void render() {
         body.removeAllViews();
-        body.addView(text("Ye 9 cheezein server judte hi khulengi. Abhi inme se koi chalu nahi hai.", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 8, 20, 14));
+        hero(R.drawable.ic_soon, title(), "Ye 9 cheezein server judte hi khulengi. Abhi inme se koi chalu nahi hai.", 3);
+        LinearLayout g = column();
+        body.addView(g, lp(MATCH, WRAP, 0, 16, 8, 16, 0));
         for (int i = 0; i < LIST.length; i++) {
             LinearLayout r = row(), m = column();
-            r.setBackground(box(R.color.surface, 20));
             r.setPadding(dp(14), dp(13), dp(16), dp(13));
-            r.addView(bubble(ICONS[i], i, 44), dp(44), dp(44));
+            r.addView(Skin.badge(this, ICONS[i], getColor(TINT[i % TINT.length]), getColor(INK[i % INK.length]), 44), dp(44), dp(44));
             m.addView(text(LIST[i][0], 16, R.color.ink, true));
             m.addView(text(LIST[i][1], 13, R.color.muted, false));
             r.addView(m, lp(0, WRAP, 1, 14, 0, 10, 0));
             TextView s = text("Coming soon", 12, R.color.accent, true);
             s.setGravity(Gravity.CENTER);
             r.addView(s);
-            body.addView(r, lp(MATCH, WRAP, 0, 20, 0, 20, 10));
+            g.addView(r);
         }
+        Skin.seal(this, g);
     }
 }

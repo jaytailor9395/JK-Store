@@ -23,6 +23,8 @@ public final class SettingsActivity extends PageActivity {
     static final String[] PARTS = {"Updates aur download", "Notifications", "Dikhawat", "Suraksha", "App log", "Madad", "Jaankari", "Festival", "App test", "Jaldi aayega", "Security aur App Health"};
     static final int[] ORDER = Fest.TESTING ? new int[] {8, 10, 0, 1, 2, 7, 3, 4, 5, 6, 9} : new int[] {10, 0, 1, 2, 7, 3, 4, 5, 6, 9}; // screen par kis kram me
     static final int[] ICONS = {R.drawable.ic_update, R.drawable.ic_bell, R.drawable.ic_paint, R.drawable.ic_shield, R.drawable.ic_log, R.drawable.ic_help, R.drawable.ic_info, R.drawable.ic_fest, R.drawable.ic_test, R.drawable.ic_soon, R.drawable.ic_pulse};
+    /** Har vibhag ka rang: bahar ka card aur andar ka page dono isi se. */
+    static final int[] TONE = {0, 1, 4, 5, 1, 0, 5, 3, 4, 3, 2};
     static final int[] HOURS = {1, 6, 24};
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
@@ -59,9 +61,6 @@ public final class SettingsActivity extends PageActivity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         if (b != null) { only = b.getString("only", ""); allDays = b.getBoolean("days"); }
-        View i = bubble(ICONS[part()], part(), 40);
-        head.addView(i, 1, lp(dp(40), dp(40), 0, 4, 0, 4, 0));
-        morphIcon(i);
     }
 
     @Override protected void onSaveInstanceState(Bundle b) {
@@ -74,12 +73,25 @@ public final class SettingsActivity extends PageActivity {
 
     @Override LinearLayout sheet() { return group == null ? body : group; }
 
-    /** Judi hui settings ka ek gol card. */
+    /** Judi hui settings ka ek samooh; har samooh ka apna rang, pehla page ke rang me. */
     private void group(String title) {
-        if (title != null) body.addView(text(title, 14, R.color.accent, true), lp(MATCH, WRAP, 0, 24, 16, 24, 8));
+        seal();
+        rowTone = (TONE[part()] + 2 * groups + groups / 3) % TINT.length; // teen ke baad baaki teen rang
+        groups++;
+        if (title != null) {
+            TextView t = text(title, 15, R.color.accent, true);
+            t.setTextColor(getColor(INK[rowTone]));
+            body.addView(t, lp(MATCH, WRAP, 0, 26, 18, 24, 8));
+        }
         group = column();
-        group.setBackground(box(R.color.surface, 20));
-        body.addView(group, lp(MATCH, WRAP, 0, 20, title == null ? 10 : 0, 20, 0));
+        body.addView(group, lp(MATCH, WRAP, 0, 16, title == null ? 8 : 0, 16, 0));
+    }
+
+    private int groups;
+
+    private void seal() {
+        if (group != null) Skin.seal(this, group);
+        group = null;
     }
 
     private void add(View v, LinearLayout.LayoutParams p) { sheet().addView(v, p); }
@@ -93,17 +105,19 @@ public final class SettingsActivity extends PageActivity {
     @Override void render() {
         body.removeAllViews();
         group = null;
+        groups = 0;
+        hero(ICONS[part()], PARTS[part()], about(this, part()), TONE[part()]);
         switch (part()) {
             case 0: updates(); break;
             case 1: notifications(); break;
             case 2: look(); break;
-            case 3: group(null); lock(); group = null; break;
+            case 3: group(null); lock(); break;
             case 4: diary(); break;
             case 5: help(); break;
             case 7: festival(); break;
             default: about();
         }
-        group = null;
+        seal();
     }
 
     private void home() { MainActivity.relook(); }
@@ -241,6 +255,7 @@ public final class SettingsActivity extends PageActivity {
     private void diary() {
         group(null);
         toggle("Log rakho", "Download, install, update aur galti likhta hai. Sirf phone me.", "diary", true, null);
+        seal();
         TextView make = button("Poora log banao", true);
         body.addView(make, lp(MATCH, WRAP, 0, 20, 14, 20, 0));
         LinearLayout ready = column();
@@ -265,7 +280,7 @@ public final class SettingsActivity extends PageActivity {
             TextView c = text(k[1], 14, on ? R.color.accent : R.color.muted, true);
             c.setGravity(Gravity.CENTER);
             c.setPadding(dp(14), 0, dp(14), 0);
-            c.setBackground(box(on ? R.color.accent_soft : R.color.surface, 10));
+            c.setBackground(box(on ? R.color.accent_soft : R.color.surface, 20));
             c.setOnClickListener(v -> { only = k[0]; shown = 60; render(); });
             chips.addView(c, lp(WRAP, dp(40), 0, 0, 0, 8, 0));
         }
@@ -281,7 +296,7 @@ public final class SettingsActivity extends PageActivity {
         }
         group(null);
         for (String l : show.subList(0, Math.min(shown, show.size()))) logLine(l);
-        group = null;
+        seal();
         if (show.size() > shown) {
             TextView more = button("Aur dikhao", false);
             more.setOnClickListener(v -> { shown += 100; render(); });
@@ -392,17 +407,20 @@ public final class SettingsActivity extends PageActivity {
 
     private void choice(String title, String key, int normal, Runnable after, String... names) {
         int now = Math.min(names.length - 1, p().getInt(key, normal));
-        String[] shown = new String[names.length];
-        for (int i = 0; i < names.length; i++) shown[i] = Lang.t(names[i]);
-        a.setting(title, names[now], arrow(), v -> new AlertDialog.Builder(a).setTitle(Lang.t(title))
-                .setSingleChoiceItems(shown, now, (d, i) -> {
-                    d.dismiss();
-                    if (i == now) return;
-                    p().edit().putInt(key, i).apply();
-                    Diary.note("SETTING", key + " = " + i);
-                    if (after != null) after.run();
-                    if (!a.isDestroyed()) a.render();
-                }).show());
+        java.util.function.IntConsumer pick = i -> {
+            p().edit().putInt(key, i).apply();
+            Diary.note("SETTING", key + " = " + i);
+            if (after != null) after.run();
+            if (!a.isDestroyed()) a.render();
+        };
+        if (names.length > 3) { a.setting(title, names[now], arrow(), v -> Skin.sheet(a, title, names, now, pick)); return; }
+        LinearLayout c = column(), top = row();
+        c.setPadding(dp(14), dp(14), dp(14), dp(14));
+        top.addView(Skin.badge(this, Skin.icon(title), getColor(TINT[rowTone]), getColor(INK[rowTone]), 42), dp(42), dp(42));
+        top.addView(text(title, 16, R.color.ink, true), lp(0, WRAP, 1, 14, 0, 0, 0));
+        c.addView(top);
+        c.addView(Skin.options(this, names, now, pick), lp(MATCH, WRAP, 0, 0, 12, 0, 0));
+        add(c, lp(MATCH, WRAP, 0, 0, 0, 0, 0));
     }
 
     private void themes() {
@@ -411,18 +429,31 @@ public final class SettingsActivity extends PageActivity {
         String[] names = {"Phone jaisa", "Light", "Dark", "Kaala"};
         for (int i = 0; i < 4; i++) {
             int n = i;
-            TextView t = a.text(names[i], 14, n == now ? R.color.accent : R.color.muted, true);
+            LinearLayout c = column();
+            c.setGravity(Gravity.CENTER_HORIZONTAL);
+            c.setPadding(dp(8), dp(8), dp(8), dp(10));
+            c.setBackground(box(n == now ? R.color.accent_soft : R.color.surface, 20));
+            c.addView(new Skin.Mini(this, n), lp(MATCH, dp(104), 0, 0, 0, 0, 8));
+            TextView t = a.text(names[i], 13, n == now ? R.color.accent : R.color.ink, true);
             t.setGravity(Gravity.CENTER);
-            t.setBackground(a.box(n == now ? R.color.accent_soft : R.color.bg, 12));
-            t.setSelected(n == now);
-            t.setOnClickListener(v -> {
+            t.setMaxLines(2);
+            c.addView(t, MATCH, WRAP);
+            c.setSelected(n == now);
+            c.setOnClickListener(v -> {
                 if (n == now) return;
+                buzz(v);
                 p().edit().putInt("theme", n).apply();
                 relook();
             });
-            r.addView(t, a.lp(0, a.dp(48), i == 0 ? 1.45f : 1, 3, 0, 3, 0));
+            r.addView(c, a.lp(0, BaseActivity.MATCH, 1, 2, 0, 2, 0));
         }
-        a.add(r, a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 10, 12, 10, 12));
+        pad(r, 8, 10);
+    }
+
+    /** Apni banawat wali line (theme, rang, icon): kinare ke andar jagah. */
+    private void pad(View v, int side, int tall) {
+        v.setPadding(dp(side), dp(tall), dp(side), dp(tall));
+        add(v, lp(MATCH, WRAP, 0, 0, 0, 0, 0));
     }
 
     // ---------------------------------------------------------------- tahevar
@@ -483,6 +514,7 @@ public final class SettingsActivity extends PageActivity {
             if (i % cols == 0) add(line = row(), lp(MATCH, WRAP, 0, 8, i == 0 ? 8 : 0, 8, 0));
             line.addView(c, lp(0, WRAP, 1, 2, 2, 2, 2));
         }
+        for (int i = 0; i < sheet().getChildCount(); i++) { View v = sheet().getChildAt(i); if (v instanceof LinearLayout && !v.isClickable()) v.setPadding(dp(8), dp(3), dp(8), dp(3)); }
         while (line.getChildCount() < cols) line.addView(new View(this), lp(0, 1, 1, 2, 0, 2, 0));
         setting("Tareekh daal kar dekho", date == 0 ? "Us din app kaisi dikhegi" : Clock.date(date, "d MMM yyyy"), arrow(), v -> {
             String[] x = Clock.date(Fest.today(this) == 0 ? Clock.day(2027, 1, 14) : Fest.today(this), "yyyy-MM-dd").split("-");
@@ -526,9 +558,10 @@ public final class SettingsActivity extends PageActivity {
             });
             r.addView(c, lp(0, WRAP, 1, 4, 0, 4, 0));
         }
-        TextView t = text("Store ka icon", 16, R.color.ink, true);
-        add(t, lp(MATCH, WRAP, 0, 18, 14, 18, 8));
-        add(r, lp(MATCH, WRAP, 0, 8, 0, 8, 8));
+        LinearLayout c = column();
+        c.addView(text("Store ka icon", 16, R.color.ink, true), lp(MATCH, WRAP, 0, 10, 0, 10, 8));
+        c.addView(r, MATCH, WRAP);
+        pad(c, 8, 14);
     }
 
     private void colors() {
@@ -540,8 +573,10 @@ public final class SettingsActivity extends PageActivity {
             int n = i;
             FrameLayout hit = new FrameLayout(a);
             View dot = new View(a);
-            dot.setBackground(BaseActivity.circle(i == 6 ? Compat.wallpaper(this, false)[3] : a.getColor(BaseActivity.BRANDS[i])));
-            hit.addView(dot, new FrameLayout.LayoutParams(a.dp(30), a.dp(30), Gravity.CENTER));
+            android.graphics.drawable.GradientDrawable g = BaseActivity.circle(i == 6 ? Compat.wallpaper(this, false)[3] : a.getColor(BaseActivity.BRANDS[i]));
+            if (n == now) { g.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE); g.setCornerRadius(dp(15)); } // chuna hua bada aur chaukor
+            dot.setBackground(g);
+            hit.addView(dot, new FrameLayout.LayoutParams(a.dp(n == now ? 42 : 34), a.dp(n == now ? 42 : 34), Gravity.CENTER));
             if (n == now) {
                 TextView tick = a.text("✓", 16, R.color.on_brand, true);
                 tick.setGravity(Gravity.CENTER);
@@ -559,7 +594,7 @@ public final class SettingsActivity extends PageActivity {
         }
         c.addView(r, a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 0, 0, 0, 0));
         if (fest >= 0) c.addView(text("Tahevar ke dauraan uska rang chalta hai, baad me tumhara.", 13, R.color.muted, false), lp(MATCH, WRAP, 0, 8, 2, 8, 4));
-        a.add(c, a.lp(BaseActivity.MATCH, BaseActivity.WRAP, 0, 10, 8, 10, 8));
+        pad(c, 8, 12);
     }
 
     private void lock() {

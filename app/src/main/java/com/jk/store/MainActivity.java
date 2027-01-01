@@ -971,18 +971,16 @@ public final class MainActivity extends BaseActivity {
         r.addView(q, lp(0, MATCH, 1, 5, 5, 5, 5));
     }
 
-    /** Har vibhag ka rang; accent palette ke kram se, dark me khud badalta hai. */
-    private static final int[] PART_TONE = {0, 1, 4, 5, 1, 0, 5, 3, 4, 3, 2};
 
     private View part(int n, boolean wide, int high) {
-        LinearLayout c = Skin.card(this, SettingsActivity.ICONS[n], SettingsActivity.PARTS[n], SettingsActivity.about(this, n), PART_TONE[n], wide, high);
+        LinearLayout c = Skin.card(this, SettingsActivity.ICONS[n], SettingsActivity.PARTS[n], SettingsActivity.about(this, n), SettingsActivity.TONE[n], wide, high);
         View b = c.findViewWithTag("icon");
         if (n == 2 && !wide) { // chune ja sakne wale rang, ek jhalak
             LinearLayout r = row();
             for (int i = 0; i < 4; i++) {
                 View dot = new View(this);
                 GradientDrawable g = circle(getColor(BRANDS[i]));
-                g.setStroke(dp(2), getColor(TINT[PART_TONE[n]]));
+                g.setStroke(dp(2), getColor(TINT[SettingsActivity.TONE[n]]));
                 dot.setBackground(g);
                 LinearLayout.LayoutParams p = lp(dp(26), dp(26), 0, 0, 0, 0, 0);
                 p.rightMargin = i < 3 ? -dp(7) : 0;
@@ -990,7 +988,7 @@ public final class MainActivity extends BaseActivity {
             }
             c.addView(r, c.getChildCount() - 1, lp(WRAP, WRAP, 0, 0, 12, 0, 0));
         }
-        c.setOnClickListener(v -> go(n == 8 ? new Intent(this, TestActivity.class) : n == 9 ? new Intent(this, SoonActivity.class) : n == 10 ? new Intent(this, GuardActivity.class) : new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 26, getColor(TINT[PART_TONE[n]]), .33f));
+        c.setOnClickListener(v -> go(n == 8 ? new Intent(this, TestActivity.class) : n == 9 ? new Intent(this, SoonActivity.class) : n == 10 ? new Intent(this, GuardActivity.class) : new Intent(this, SettingsActivity.class).putExtra("part", n), c, b, 26, getColor(TINT[SettingsActivity.TONE[n]]), .33f));
         return c;
     }
 

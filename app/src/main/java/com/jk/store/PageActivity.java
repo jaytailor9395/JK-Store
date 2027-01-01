@@ -20,6 +20,35 @@ abstract class PageActivity extends BaseActivity {
     @Override LinearLayout sheet() { return body; }
     @Override int roomDp() { return Math.min(720, super.roomDp()); }
 
+    private View hero;
+
+    /** Page ke upar apne rang ka bada card, kone me bag. Title isi me; upar khisakne par patti me aa jaata hai. */
+    void hero(int icon, String title, String sub, int tone) {
+        int n = tone % TINT.length, tint = getColor(TINT[n]), ink = getColor(INK[n]);
+        LinearLayout c = row(), m = column();
+        c.setBackground(Skin.back(this, tint, ink, 30, 168));
+        c.setPadding(dp(20), dp(22), dp(20), dp(22));
+        c.setMinimumHeight(dp(128));
+        View b = Skin.badge(this, icon, ink, getColor(Skin.ON[n]), 58);
+        c.addView(b, dp(58), dp(58));
+        TextView t = text(title, 24, R.color.ink, true);
+        t.setTextColor(ActionButton.blend(ink, col(R.color.ink), .35f));
+        m.addView(t);
+        if (sub != null && !sub.isEmpty()) m.addView(text(sub, 14, R.color.ink, false), lp(MATCH, WRAP, 0, 0, 3, 0, 0));
+        c.addView(m, lp(0, WRAP, 1, 16, 0, 12, 0));
+        body.addView(c, lp(MATCH, WRAP, 0, 16, 2, 16, 8));
+        morphIcon(b);
+        if (hero == null) scroll.getViewTreeObserver().addOnScrollChangedListener(this::fade);
+        hero = c;
+        name.setAlpha(0);
+        scroll.post(this::fade);
+    }
+
+    private void fade() {
+        if (hero == null || hero.getHeight() == 0) return;
+        name.setAlpha(Math.max(0, Math.min(1, (scroll.getScrollY() - hero.getHeight() * .45f) / dp(40))));
+    }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         LinearLayout root = column();
