@@ -75,6 +75,7 @@ public final class GuardActivity extends PageActivity {
 
     private void scores(Map<String, Guard.Row> m, List<Guard.Past> past) {
         LinearLayout r = row();
+        r.setBaselineAligned(false);
         int[] s = {Guard.security(m.values()), Guard.health(m.values())};
         String[] n = {"Security Score", "App Health Score"};
         for (int i = 0; i < 2; i++) {
@@ -89,7 +90,7 @@ public final class GuardActivity extends PageActivity {
             if (s[i] >= 0 && i == 1) g.setTextColor(tone(s[i]));
             c.addView(t, lp(MATCH, WRAP, 0, 0, 10, 0, 0));
             c.addView(g, MATCH, WRAP);
-            r.addView(c, lp(0, WRAP, 1, i == 0 ? 0 : 5, 0, i == 0 ? 5 : 0, 0));
+            r.addView(c, lp(0, MATCH, 1, i == 0 ? 0 : 5, 0, i == 0 ? 5 : 0, 0));
         }
         body.addView(r, lp(MATCH, WRAP, 0, 16, 6, 16, 8));
         TextView t = text(past.isEmpty() ? Lang.t("Abhi koi scan nahi hua") : Lang.f("Aakhri scan: %s, %s", past.get(0).name, GuardReport.when(past.get(0).time)), 13, R.color.muted, false);

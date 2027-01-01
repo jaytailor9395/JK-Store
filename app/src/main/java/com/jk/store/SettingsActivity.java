@@ -257,7 +257,7 @@ public final class SettingsActivity extends PageActivity {
         toggle("Log rakho", "Download, install, update aur galti likhta hai. Sirf phone me.", "diary", true, null);
         seal();
         TextView make = button("Poora log banao", true);
-        body.addView(make, lp(MATCH, WRAP, 0, 20, 14, 20, 0));
+        body.addView(make, lp(MATCH, WRAP, 0, 16, 14, 16, 0));
         LinearLayout ready = column();
         body.addView(ready, MATCH, WRAP);
         make.setOnClickListener(v -> {
@@ -291,7 +291,7 @@ public final class SettingsActivity extends PageActivity {
         hs.addView(chips);
         body.addView(hs, lp(MATCH, WRAP, 0, 0, 20, 0, 10));
         if (show.isEmpty()) {
-            body.addView(text("Yahan abhi kuch nahi.", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 12, 20, 0));
+            body.addView(text("Yahan abhi kuch nahi.", 15, R.color.muted, false), lp(MATCH, WRAP, 0, 16, 12, 16, 0));
             return;
         }
         group(null);
@@ -300,11 +300,11 @@ public final class SettingsActivity extends PageActivity {
         if (show.size() > shown) {
             TextView more = button("Aur dikhao", false);
             more.setOnClickListener(v -> { shown += 100; render(); });
-            body.addView(more, lp(MATCH, WRAP, 0, 20, 12, 20, 0));
+            body.addView(more, lp(MATCH, WRAP, 0, 16, 12, 16, 0));
         }
         TextView wipe = button("Log saaf karo", false);
         wipe.setOnClickListener(v -> { Diary.clear(); say("Log saaf ho gaya"); render(); });
-        body.addView(wipe, lp(MATCH, WRAP, 0, 20, 12, 20, 0));
+        body.addView(wipe, lp(MATCH, WRAP, 0, 16, 12, 16, 0));
     }
 
     private static String tag(String l) { return l.length() > 23 ? l.substring(21).split("  ", 2)[0] : ""; }
@@ -360,7 +360,7 @@ public final class SettingsActivity extends PageActivity {
         r.addView(a, lp(0, WRAP, 1, 0, 0, 5, 0));
         r.addView(b, lp(0, WRAP, 1, 5, 0, 0, 0));
         c.addView(r, lp(MATCH, WRAP, 0, 0, 14, 0, 0));
-        box.addView(c, lp(MATCH, WRAP, 0, 20, 12, 20, 0));
+        box.addView(c, lp(MATCH, WRAP, 0, 16, 12, 16, 0));
         if (Compat.animationsOn()) { // card upar se khulta hua
             c.setPivotY(0);
             c.setScaleY(.6f);
@@ -463,7 +463,7 @@ public final class SettingsActivity extends PageActivity {
         Fest.Day cur = Fest.at(day);
         body.addView(now >= 0 ? Festive.card(this, now, Fest.testing(this) ? "Testing" : "Abhi chal raha hai", Fest.WISH[now], Fest.line(this, now))
                 : text("Abhi koi tahevar nahi. 5 din pehle design apne aap aayegi aur 5 din baad chali jayegi.", 15, R.color.muted, false),
-                lp(MATCH, now >= 0 ? dp(168) : WRAP, 0, 20, 8, 20, 0));
+                lp(MATCH, now >= 0 ? dp(168) : WRAP, 0, 16, 8, 16, 0));
         group(null);
         toggle("Tahevar ki design", "5 din pehle se 5 din baad tak, apne aap", "fest", true, this::relook);
         long t = Clock.now();

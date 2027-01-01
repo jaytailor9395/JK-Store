@@ -175,7 +175,7 @@ public final class InfoActivity extends PageActivity {
         pp.setOnClickListener(v -> info(PRIVACY, v));
         law.addView(tc, lp(0, WRAP, 1, 0, 0, 6, 0));
         law.addView(pp, lp(0, WRAP, 1, 6, 0, 0, 0));
-        body.addView(law, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
+        body.addView(law, lp(MATCH, WRAP, 0, 16, 16, 16, 0));
 
         LinearLayout go = row();
         TextView a = button("Community", false), b = button("Problem batao", false);
@@ -183,7 +183,7 @@ public final class InfoActivity extends PageActivity {
         b.setOnClickListener(v -> info(REPORT, v));
         go.addView(a, lp(0, WRAP, 1, 0, 0, 6, 0));
         go.addView(b, lp(0, WRAP, 1, 6, 0, 0, 0));
-        body.addView(go, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
+        body.addView(go, lp(MATCH, WRAP, 0, 16, 16, 16, 0));
         body.addView(new MadeInIndia.Strip(this), lp(MATCH, WRAP, 0, 0, 28, 0, 8));
     }
 
@@ -228,7 +228,7 @@ public final class InfoActivity extends PageActivity {
         }
         TextView more = button("Jawab nahi mila? Problem batao", true);
         more.setOnClickListener(v -> info(REPORT, v));
-        body.addView(more, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
+        body.addView(more, lp(MATCH, WRAP, 0, 16, 20, 16, 0));
     }
 
     /** Jawab naram tareeke se khulta-band hota hai aur + ghoom kar × ban jaata hai. */
@@ -317,7 +317,7 @@ public final class InfoActivity extends PageActivity {
     // ---------------------------------------------------------------- report
 
     private void report() {
-        body.addView(text("Kya dikkat hai?", 17, R.color.ink, true), lp(MATCH, WRAP, 0, 20, 8, 20, 2));
+        body.addView(text("Kya dikkat hai?", 17, R.color.ink, true), lp(MATCH, WRAP, 0, 16, 8, 16, 2));
         TextView[] all = new TextView[TROUBLE.length];
         for (int i = 0; i < all.length; i++) {
             int n = i;
@@ -325,7 +325,7 @@ public final class InfoActivity extends PageActivity {
             all[i].setGravity(Gravity.CENTER_VERTICAL);
             all[i].setPadding(dp(16), 0, dp(16), 0);
             all[i].setOnClickListener(v -> { trouble = n; pick(all); });
-            body.addView(all[i], lp(MATCH, dp(50), 0, 20, 8, 20, 0));
+            body.addView(all[i], lp(MATCH, dp(50), 0, 16, 8, 16, 0));
         }
         pick(all);
 
@@ -340,7 +340,7 @@ public final class InfoActivity extends PageActivity {
         e.setPadding(dp(16), dp(14), dp(16), dp(14));
         e.setBackground(box(R.color.surface, 14));
         e.setFilters(new InputFilter[] {new InputFilter.LengthFilter(1000)});
-        body.addView(e, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
+        body.addView(e, lp(MATCH, WRAP, 0, 16, 16, 16, 0));
 
         LinearLayout r = row();
         LinearLayout m = column();
@@ -353,7 +353,7 @@ public final class InfoActivity extends PageActivity {
         tint(s);
         s.setOnCheckedChangeListener((v, on) -> phone = on);
         r.addView(s);
-        body.addView(r, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
+        body.addView(r, lp(MATCH, WRAP, 0, 16, 16, 16, 0));
 
         TextView send = button("Message bhejo", true);
         send.setOnClickListener(v -> {
@@ -365,9 +365,9 @@ public final class InfoActivity extends PageActivity {
             String t = "JK Store: " + (trouble < 0 ? "" : Lang.t(TROUBLE[trouble])) + "\n" + words + (phone ? "\n\n" + device() : "");
             send(t);
         });
-        body.addView(send, lp(MATCH, WRAP, 0, 20, 20, 20, 0));
+        body.addView(send, lp(MATCH, WRAP, 0, 16, 20, 16, 0));
         body.addView(text(Catalog.whatsapp.isEmpty() && Catalog.email.isEmpty() ? "Jis app se bhejna ho wahi chuno. Bhejne se pehle message dekh sakte ho."
-                : "Bhejne se pehle message dekh sakte ho.", 13, R.color.muted, false), lp(MATCH, WRAP, 0, 20, 8, 20, 0));
+                : "Bhejne se pehle message dekh sakte ho.", 13, R.color.muted, false), lp(MATCH, WRAP, 0, 16, 8, 16, 0));
     }
 
     private void pick(TextView[] all) {

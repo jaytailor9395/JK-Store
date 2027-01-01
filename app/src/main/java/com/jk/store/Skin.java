@@ -399,8 +399,10 @@ final class Skin {
         w.addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND | android.view.WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         w.setDimAmount(.5f);
         w.setStatusBarColor(0);
-        w.setNavigationBarColor(0);
-        w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        Compat.noNavScrim(w);
+        w.setNavigationBarColor(android.os.Build.VERSION.SDK_INT < 27 ? 0xFF000000 : 0); // purane Android me button hamesha safed
+        w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                | (a.night() || android.os.Build.VERSION.SDK_INT < 27 ? 0 : View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR));
         d.show();
         if (Compat.animationsOn()) {
             c.setTranslationY(a.dp(320));
@@ -465,7 +467,7 @@ final class Skin {
     private static void icons(int icon, String... titles) { for (String t : titles) ICON.put(t, icon); }
 
     static {
-        icons(R.drawable.ic_update, "Auto update", "Naya version aane par", "Sab reset karo", "Automatic par wapas jao");
+        icons(R.drawable.ic_update, "Auto update", "Naya version aane par", "Automatic par wapas jao");
         icons(R.drawable.ic_moon, "Auto update ka samay", "Shaant samay");
         icons(R.drawable.ic_clock, "Naya version kab dekhe", "Na chali apps ki yaad", "India ka samay (server se)", "Aaram ki yaad");
         icons(R.drawable.ic_test, "Beta tester club", "Tareekh daal kar dekho");
@@ -477,7 +479,7 @@ final class Skin {
         icons(R.drawable.ic_c_game, "Game mode ki jaanch", "Game Zone");
         icons(R.drawable.ic_leaf, "Data saver");
         icons(R.drawable.ic_wifi, "Download sirf Wi-Fi par");
-        icons(R.drawable.ic_clean, "Cache saaf karo");
+        icons(R.drawable.ic_clean, "Cache saaf karo", "Sab reset karo");
         icons(R.drawable.ic_bell, "Notifications");
         icons(R.drawable.ic_apps, "Nayi app aane par");
         icons(R.drawable.ic_check, "Update ho jaane par");

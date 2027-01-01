@@ -41,6 +41,7 @@ abstract class PageActivity extends BaseActivity {
         if (hero == null) scroll.getViewTreeObserver().addOnScrollChangedListener(this::fade);
         hero = c;
         name.setAlpha(0);
+        oneLine(name);
         scroll.post(this::fade);
     }
 
