@@ -1,0 +1,193 @@
+--------- beginning of main
+01-01 03:06:39.394 D/GodotActivity( 4533): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 03:06:39.396 D/GodotActivity( 4533): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+01-01 03:06:39.400 V/GodotActivity( 4533): Creating new Godot fragment instance.
+01-01 03:06:39.820 V/Godot   ( 4533): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 03:06:39.820 V/Godot   ( 4533): Initializing Godot plugin registry
+01-01 03:06:39.838 V/Godot   ( 4533): Godot native layer initialization completed: true
+01-01 03:06:39.917 V/Godot   ( 4533): Godot native layer setup completed
+01-01 03:06:39.918 V/Godot   ( 4533): OnInitRenderView: GodotFragment{b36ef3} (9c84dd10-3044-4cf3-a064-d864b18cfb47 id=0x7f070033)
+01-01 03:06:39.978 D/Godot   ( 4533): Render view should be transparent: false
+01-01 03:06:39.978 D/Godot   ( 4533): usesVulkan(): false
+01-01 03:06:39.978 D/Godot   ( 4533): 			renderingDevice: opengl3 (ProjectSettings)
+01-01 03:06:39.978 D/Godot   ( 4533): 			renderer: gl_compatibility (ProjectSettings)
+01-01 03:06:39.983 V/Godot   ( 4533): OnStart: GodotFragment{b36ef3} (9c84dd10-3044-4cf3-a064-d864b18cfb47 id=0x7f070033)
+01-01 03:06:39.985 V/Godot   ( 4533): OnResume: GodotFragment{b36ef3} (9c84dd10-3044-4cf3-a064-d864b18cfb47 id=0x7f070033)
+01-01 03:06:39.997 V/Godot   ( 4533): OnPause: GodotFragment{b36ef3} (9c84dd10-3044-4cf3-a064-d864b18cfb47 id=0x7f070033)
+01-01 03:06:40.048 V/Godot   ( 4533): OnStop: GodotFragment{b36ef3} (9c84dd10-3044-4cf3-a064-d864b18cfb47 id=0x7f070033)
+01-01 03:06:40.049 V/GodotActivity( 4533): Destroying GodotActivity com.godot.game.GodotApp@ce4ee34...
+01-01 03:06:40.053 V/Godot   ( 4533): OnDestroy: GodotFragment{b36ef3} (9c84dd10-3044-4cf3-a064-d864b18cfb47 id=0x7f070033)
+01-01 03:06:40.054 E/godot   ( 4533): ERROR: Condition "!_start_success" is true.
+01-01 03:06:40.054 E/godot   ( 4533):    at: cleanup (main/main.cpp:5088)
+01-01 03:06:40.054 V/Godot   ( 4533): OnGodotTerminating
+01-01 03:06:40.071 D/GodotActivity( 4533): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 03:06:40.072 D/GodotActivity( 4533): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+01-01 03:06:40.196 I/godot   ( 4533): JKLIFE opened again
+01-01 03:06:40.209 D/Godot   ( 4533): Engine already initialized
+01-01 03:06:40.211 V/Godot   ( 4533): OnInitRenderView: GodotFragment{85a9571} (9c84dd10-3044-4cf3-a064-d864b18cfb47 id=0x7f070033)
+01-01 03:06:40.211 V/GodotActivity( 4533): Reusing existing Godot fragment instance.
+01-01 03:06:40.212 V/Godot   ( 4533): OnStart: GodotFragment{85a9571} (9c84dd10-3044-4cf3-a064-d864b18cfb47 id=0x7f070033)
+01-01 03:06:40.213 V/Godot   ( 4533): OnResume: GodotFragment{85a9571} (9c84dd10-3044-4cf3-a064-d864b18cfb47 id=0x7f070033)
+01-01 03:06:41.018 V/GodotActivity( 4533): Force quitting Godot instance
+01-01 03:06:43.098 D/GodotActivity( 4609): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 03:06:43.098 D/GodotActivity( 4609): Launch intent Intent { flg=0x10008000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+01-01 03:06:43.104 V/GodotActivity( 4609): Creating new Godot fragment instance.
+01-01 03:06:43.232 V/Godot   ( 4609): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 03:06:43.232 V/Godot   ( 4609): Initializing Godot plugin registry
+01-01 03:06:43.263 V/Godot   ( 4609): Godot native layer initialization completed: true
+01-01 03:06:43.463 V/Godot   ( 4609): Godot native layer setup completed
+01-01 03:06:43.467 V/Godot   ( 4609): OnInitRenderView: GodotFragment{1b67d62} (eac719f1-562f-4646-83d7-42019a8c575f id=0x7f070033)
+01-01 03:06:43.491 D/Godot   ( 4609): Render view should be transparent: false
+01-01 03:06:43.492 D/Godot   ( 4609): usesVulkan(): false
+01-01 03:06:43.492 D/Godot   ( 4609): 			renderingDevice: opengl3 (ProjectSettings)
+01-01 03:06:43.492 D/Godot   ( 4609): 			renderer: gl_compatibility (ProjectSettings)
+01-01 03:06:43.500 V/Godot   ( 4609): OnStart: GodotFragment{1b67d62} (eac719f1-562f-4646-83d7-42019a8c575f id=0x7f070033)
+01-01 03:06:43.522 V/Godot   ( 4609): OnResume: GodotFragment{1b67d62} (eac719f1-562f-4646-83d7-42019a8c575f id=0x7f070033)
+01-01 03:06:44.375 I/godot   ( 4609): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+--------- beginning of system
+01-01 03:06:46.695 W/JobScheduler(  522): Job didn't exist in JobStore: db30a95 #u0a132/-45 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:06:47.467 W/JobScheduler(  522): Job didn't exist in JobStore: 36f5344 #u0a131/1 com.google.android.configupdater/.MainJobService
+01-01 03:06:47.751 I/godot   ( 4609): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+01-01 03:06:47.764 I/godot   ( 4609): 
+01-01 03:06:48.501 V/Godot   ( 4609): OnGodotSetupCompleted
+01-01 03:06:48.518 V/Godot   ( 4609): OnGodotMainLoopStarted
+01-01 03:06:48.687 W/JobScheduler(  522): Job didn't exist in JobStore: 1b2371a #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:06:49.943 I/godot   ( 4609): JKPATCH patch 1 saved
+01-01 03:06:49.957 I/godot   ( 4609): JKPATCH patch 1 on
+01-01 03:06:54.793 W/JobScheduler(  522): Job didn't exist in JobStore: ffb6cc6 #u0a155/100001 com.google.android.contacts/androidx.work.impl.background.systemjob.SystemJobService
+01-01 03:06:54.966 W/JobScheduler(  522): Job didn't exist in JobStore: 7560e34 #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+01-01 03:06:57.019 W/JobScheduler(  522): Job didn't exist in JobStore: dc275a5 #u0a132/-1000003 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:06:58.595 I/godot   ( 4609): BOOT scene 15329 ms
+01-01 03:06:58.596 I/godot   ( 4609): screen load
+01-01 03:07:01.785 W/JobScheduler(  522): Job didn't exist in JobStore: 1efaa3 #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+01-01 03:07:02.289 W/JobScheduler(  522): Job didn't exist in JobStore: b9ddb5d #u0a132/-151 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:03.667 I/godot   ( 4609): BOOT world 20402 ms
+01-01 03:07:04.254 W/JobScheduler(  522): Job didn't exist in JobStore: a7f4c28 #u0a131/1 com.google.android.configupdater/.MainJobService
+01-01 03:07:05.497 I/godot   ( 4609): BOOT people 22232 ms
+01-01 03:07:12.117 W/JobScheduler(  522): Job didn't exist in JobStore: 81622cc #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:13.276 W/JobScheduler(  522): Job didn't exist in JobStore: e63cb6 #u0a132/-17 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:14.095 I/godot   ( 4609): BOOT shown once: 45 of 132 things, 8488 ms
+01-01 03:07:14.096 I/godot   ( 4609): BOOT ready 30830 ms
+01-01 03:07:14.871 W/JobScheduler(  522): Job didn't exist in JobStore: eb1c265 #u0a132/-183 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:15.513 I/godot   ( 4609): screen home
+01-01 03:07:15.961 W/JobScheduler(  522): Job didn't exist in JobStore: a90fbaa #u0a132/-49 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:19.131 W/JobScheduler(  522): Job didn't exist in JobStore: 321a94d #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:19.684 W/JobScheduler(  522): Job didn't exist in JobStore: 96ffb83 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:22.470 W/JobScheduler(  522): Job didn't exist in JobStore: 8323bca #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:23.726 W/JobScheduler(  522): Job didn't exist in JobStore: 8167dfc #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:24.469 W/JobScheduler(  522): Job didn't exist in JobStore: db8a4f0 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:24.906 W/JobScheduler(  522): Job didn't exist in JobStore: d224214 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:24.936 W/JobScheduler(  522): Job didn't exist in JobStore: 379d592 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:25.090 W/JobScheduler(  522): Job didn't exist in JobStore: 265998b #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:25.130 W/JobScheduler(  522): Job didn't exist in JobStore: 3eb0fcf #u0a124/2 com.google.android.partnersetup/.PhenotypeJobService
+01-01 03:07:25.261 W/JobScheduler(  522): Job didn't exist in JobStore: ef396c3 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:25.512 W/JobScheduler(  522): Job didn't exist in JobStore: acc714c #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:27.689 W/JobScheduler(  522): Job didn't exist in JobStore: 585ae5a #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:27.916 W/JobScheduler(  522): Job didn't exist in JobStore: 3aeb832 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:29.842 W/JobScheduler(  522): Job didn't exist in JobStore: a2973 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:29.851 W/JobScheduler(  522): Job didn't exist in JobStore: dc360f6 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:30.391 W/JobScheduler(  522): Job didn't exist in JobStore: a6a5471 #u0a132/-1000005 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:30.849 W/JobScheduler(  522): Job didn't exist in JobStore: f6d163 #u0a132/-1000006 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:35.410 W/JobScheduler(  522): Job didn't exist in JobStore: d24715d #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:36.485 W/JobScheduler(  522): Job didn't exist in JobStore: 84f5e54 #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+01-01 03:07:39.239 W/JobScheduler(  522): Job didn't exist in JobStore: d5e44ce #u0a132/-1000007 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:39.845 W/JobScheduler(  522): Job didn't exist in JobStore: ba2c7a4 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:45.668 W/JobScheduler(  522): Job didn't exist in JobStore: 62f12bd #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+01-01 03:07:46.135 I/godot   ( 4609): TOUR version 0.8.0  પેચ 1 patch 1 boot 'patch 1 on'
+01-01 03:07:46.642 W/JobScheduler(  522): Job didn't exist in JobStore: c40805a #u0a155/100004 com.google.android.contacts/androidx.work.impl.background.systemjob.SystemJobService
+01-01 03:07:47.163 I/godot   ( 4609): TOUR key 1025 ms
+01-01 03:07:47.961 I/godot   ( 4609): TOUR SOC GXHD4VLKXK BSMCLK3TPY
+01-01 03:07:47.962 I/godot   ( 4609): JKMAIL open
+01-01 03:07:49.615 I/godot   ( 4609): screen page
+01-01 03:07:57.288 W/JobScheduler(  522): Job didn't exist in JobStore: 771718f #u0a132/-1000004 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:07:59.157 I/godot   ( 4609): TOUR request true, brokers 3
+01-01 03:08:07.786 I/godot   ( 4609): TOUR message HELLO members 2
+01-01 03:08:13.307 W/JobScheduler(  522): Job didn't exist in JobStore: d99a6bf #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+01-01 03:08:16.921 W/JobScheduler(  522): Job didn't exist in JobStore: 38caef6 #u0a132/-1000008 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:08:20.412 I/godot   ( 4609): TOUR SHOT clan
+01-01 03:08:23.217 W/JobScheduler(  522): Job didn't exist in JobStore: 2450423 #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+01-01 03:08:23.354 W/JobScheduler(  522): Job didn't exist in JobStore: 2cda28f #u0a132/-49 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:08:23.402 W/JobScheduler(  522): Job didn't exist in JobStore: a68542 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:08:24.225 W/JobScheduler(  522): Job didn't exist in JobStore: 2d1a528 #u0a155/100006 com.google.android.contacts/androidx.work.impl.background.systemjob.SystemJobService
+01-01 03:08:43.590 I/godot   ( 4609): TOUR SHOT friends
+01-01 03:09:14.299 I/godot   ( 4609): TOUR world count 0.0
+01-01 03:09:14.299 I/godot   ( 4609): TOUR SHOT world
+01-01 03:09:33.348 I/godot   ( 4609): TOUR others [{ "pkg": "com.jk.cricket", "on": false }, { "pkg": "com.jk.ludo", "on": false }, { "pkg": "com.jk.cargame", "on": false }]
+01-01 03:09:33.348 I/godot   ( 4609): TOUR SHOT games
+01-01 03:09:55.276 I/godot   ( 4609): TOUR SHOT history
+01-01 03:10:08.697 I/godot   ( 4609): screen home
+01-01 03:10:15.013 I/godot   ( 4609): TOUR NEWDONE
+01-01 03:10:17.247 V/Godot   ( 4609): OnPause: GodotFragment{1b67d62} (eac719f1-562f-4646-83d7-42019a8c575f id=0x7f070033)
+01-01 03:10:19.455 V/Godot   ( 4609): OnStop: GodotFragment{1b67d62} (eac719f1-562f-4646-83d7-42019a8c575f id=0x7f070033)
+01-01 03:10:35.995 W/JobScheduler(  522): Job didn't exist in JobStore: d087a75 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:10:49.611 I/godot   ( 4609): JKMAIL letters 4, new 2
+01-01 03:11:25.267 I/godot   ( 6329): JKMAIL letters 4, new 1
+01-01 03:11:31.209 D/GodotActivity( 6329): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 03:11:31.211 D/GodotActivity( 6329): Launch intent Intent { flg=0x10008000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+01-01 03:11:31.242 V/Godot   ( 6329): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 03:11:31.242 V/Godot   ( 6329): Initializing Godot plugin registry
+01-01 03:11:31.441 V/Godot   ( 6329): Godot native layer initialization completed: true
+01-01 03:11:31.555 V/Godot   ( 6329): Godot native layer setup completed
+01-01 03:11:31.557 V/Godot   ( 6329): OnInitRenderView: GodotFragment{9ff592f} (eac719f1-562f-4646-83d7-42019a8c575f id=0x7f070033)
+01-01 03:11:31.601 D/Godot   ( 6329): Render view should be transparent: false
+01-01 03:11:31.602 D/Godot   ( 6329): usesVulkan(): false
+01-01 03:11:31.602 D/Godot   ( 6329): 			renderingDevice: opengl3 (ProjectSettings)
+01-01 03:11:31.602 D/Godot   ( 6329): 			renderer: gl_compatibility (ProjectSettings)
+01-01 03:11:31.610 V/GodotActivity( 6329): Reusing existing Godot fragment instance.
+01-01 03:11:31.615 V/Godot   ( 6329): OnStart: GodotFragment{9ff592f} (eac719f1-562f-4646-83d7-42019a8c575f id=0x7f070033)
+01-01 03:11:31.624 V/Godot   ( 6329): OnResume: GodotFragment{9ff592f} (eac719f1-562f-4646-83d7-42019a8c575f id=0x7f070033)
+01-01 03:11:32.980 I/godot   ( 6329): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+01-01 03:11:34.825 E/godot   ( 6329): WARNING: Failed to load cached shader, recompiling.
+01-01 03:11:34.825 E/godot   ( 6329):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+01-01 03:11:36.291 I/godot   ( 6329): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+01-01 03:11:36.301 I/godot   ( 6329): 
+01-01 03:11:36.651 V/Godot   ( 6329): OnGodotSetupCompleted
+01-01 03:11:36.661 V/Godot   ( 6329): OnGodotMainLoopStarted
+01-01 03:11:37.276 I/godot   ( 6329): JKPATCH patch 1 on
+01-01 03:11:42.139 I/godot   ( 6329): BOOT scene 10698 ms
+01-01 03:11:42.141 I/godot   ( 6329): screen load
+01-01 03:11:45.899 I/godot   ( 6329): BOOT world 14457 ms
+01-01 03:11:47.317 I/godot   ( 6329): BOOT people 15876 ms
+01-01 03:11:58.922 I/godot   ( 6329): BOOT shown once: 85 of 132 things, 11589 ms
+01-01 03:11:58.923 I/godot   ( 6329): BOOT ready 27481 ms
+01-01 03:11:59.141 I/godot   ( 6329): screen page
+01-01 03:12:05.283 I/godot   ( 6329): TOUR version 0.8.0  પેચ 1 patch 1 boot 'patch 1 on'
+01-01 03:12:05.287 I/godot   ( 6329): TOUR key 1 ms
+01-01 03:12:05.303 I/godot   ( 6329): TOUR SOC GXHD4VLKXK QBUFEZ8844
+01-01 03:12:14.875 D/GodotActivity( 6468): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 03:12:14.876 D/GodotActivity( 6468): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+01-01 03:12:14.878 V/GodotActivity( 6468): Creating new Godot fragment instance.
+01-01 03:12:14.907 V/Godot   ( 6468): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 03:12:14.907 V/Godot   ( 6468): Initializing Godot plugin registry
+01-01 03:12:14.946 V/Godot   ( 6468): Godot native layer initialization completed: true
+01-01 03:12:15.173 V/Godot   ( 6468): Godot native layer setup completed
+01-01 03:12:15.179 V/Godot   ( 6468): OnInitRenderView: GodotFragment{1b67d62} (6e3da7c6-cd42-494a-be5c-246c2c2013fa id=0x7f070033)
+01-01 03:12:15.219 D/Godot   ( 6468): Render view should be transparent: false
+01-01 03:12:15.219 D/Godot   ( 6468): usesVulkan(): false
+01-01 03:12:15.219 D/Godot   ( 6468): 			renderingDevice: opengl3 (ProjectSettings)
+01-01 03:12:15.219 D/Godot   ( 6468): 			renderer: gl_compatibility (ProjectSettings)
+01-01 03:12:15.230 V/Godot   ( 6468): OnStart: GodotFragment{1b67d62} (6e3da7c6-cd42-494a-be5c-246c2c2013fa id=0x7f070033)
+01-01 03:12:15.240 V/Godot   ( 6468): OnResume: GodotFragment{1b67d62} (6e3da7c6-cd42-494a-be5c-246c2c2013fa id=0x7f070033)
+01-01 03:12:15.663 I/godot   ( 6468): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+01-01 03:12:17.219 E/godot   ( 6468): WARNING: Failed to load cached shader, recompiling.
+01-01 03:12:17.220 E/godot   ( 6468):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+01-01 03:12:17.796 I/godot   ( 6468): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+01-01 03:12:17.804 I/godot   ( 6468): 
+01-01 03:12:18.010 V/Godot   ( 6468): OnGodotSetupCompleted
+01-01 03:12:18.022 V/Godot   ( 6468): OnGodotMainLoopStarted
+01-01 03:12:18.667 I/godot   ( 6468): JKPATCH patch 1 on
+01-01 03:12:24.753 I/godot   ( 6468): BOOT scene 9803 ms
+01-01 03:12:24.756 I/godot   ( 6468): screen load
+01-01 03:12:28.525 I/godot   ( 6468): BOOT world 13574 ms
+01-01 03:12:29.952 I/godot   ( 6468): BOOT people 15002 ms
+01-01 03:12:40.515 I/godot   ( 6468): BOOT shown once: 85 of 132 things, 10539 ms
+01-01 03:12:40.516 I/godot   ( 6468): BOOT ready 25566 ms
+01-01 03:12:40.604 I/godot   ( 6468): JKMAIL open
+01-01 03:12:40.800 I/godot   ( 6468): screen home
+01-01 03:12:45.414 W/JobScheduler(  522): Job didn't exist in JobStore: 95e2f #u0a132/-17 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:12:45.427 W/JobScheduler(  522): Job didn't exist in JobStore: 87d9bc3 #u0a132/-91 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:12:47.953 W/JobScheduler(  522): Job didn't exist in JobStore: afb20bf #u0a132/-151 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:12:48.193 W/JobScheduler(  522): Job didn't exist in JobStore: 1cf659 #u0a132/-189 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:12:50.119 W/JobScheduler(  522): Job didn't exist in JobStore: 2ff5fba #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:14:23.083 W/JobScheduler(  522): Job didn't exist in JobStore: 7c7ca09 #u0a132/-49 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+01-01 03:14:46.133 W/JobScheduler(  522): Job didn't exist in JobStore: 3b3877c #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService

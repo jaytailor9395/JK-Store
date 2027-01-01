@@ -1,0 +1,39 @@
+codes GXHD4VLKXK BSMCLK3TPY
+  JOB #u0a192/71: 8095f66 com.jk.volleyball.test/com.jk.volleyball.Mail
+    u0a192 tag=*job*/com.jk.volleyball.test/com.jk.volleyball.Mail#71
+    Source: uid=u0a192 user=0 pkg=com.jk.volleyball.test
+      Service: com.jk.volleyball.test/com.jk.volleyball.Mail
+  ##u0a192/71 from u0a192 active: com.jk.volleyball.test [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a192/71 from u0a192: com.jk.volleyball.test RUNNABLE
+  TopAppTimer{<0>com.jk.volleyball.test} started at 97700 (205311ms ago)
+    <0>com.jk.volleyball.test
+Running job [FORCED]
+01-01 03:10:49.611 I/godot   ( 4609): JKMAIL letters 4, new 2
+== in the background
+                android.title=String (Montu)
+                android.text=String (રૂમ માં બોલાવે છે: QRSTU)
+                android.title=String (ગોવિંદ પાર્ક: Montu)
+                android.text=String (CLAN HI)
+after kill, pid: 
+Running job [FORCED]
+01-01 03:11:25.267 I/godot   ( 6329): JKMAIL letters 4, new 1
+== game closed
+                android.title=String (Montu)
+                android.text=String (THIRD)
+                android.title=String (Montu)
+                android.text=String (રૂમ માં બોલાવે છે: QRSTU)
+                android.title=String (ગોવિંદ પાર્ક: Montu)
+                android.text=String (CLAN HI)
+pid of the check: 6329
+Starting: Intent { act=android.intent.action.VIEW dat=jkvb://clan/... }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: WARM
+Activity: com.jk.volleyball.test/com.godot.game.GodotApp
+TotalTime: 1878
+WaitTime: 1895
+Complete
+01-01 03:06:49.943 I/godot   ( 4609): JKPATCH patch 1 saved
+01-01 03:06:49.957 I/godot   ( 4609): JKPATCH patch 1 on
+01-01 03:11:37.276 I/godot   ( 6329): JKPATCH patch 1 on
+01-01 03:12:18.667 I/godot   ( 6468): JKPATCH patch 1 on

@@ -1,0 +1,18 @@
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+BOOT scene 2076 ms
+BOOT world 3156 ms
+BOOT people 3686 ms
+BOOT shown once: 132 of 132 things, 432 ms
+BOOT ready 4196 ms
+FRIEND 4.1 join '' add ''
+FRIEND 18.0 accepted by EmuJay, clan ગોવિંદ પાર્ક
+FRIEND 153.1 sent the second part
+FRIEND 162.1 ready
+FRIEND 190.4 sent the third
+FRIEND 199.4 end, members 2 chat 2
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)
