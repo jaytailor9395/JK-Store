@@ -72,4 +72,4 @@ Ketla paisa aapya e pramane package pasand karo, ke **Custom** ma jate tick karo
 > [!IMPORTANT]
 > Form badha joi shake che, etle khangi vaat ke kone ketla paisa aapya e na lakho. Bija koi form mokle to kai badlatu nathi.
 
-<p align="center"><picture><img src="md/kolam.svg" width="360" alt=""></picture><br><sub>Ek sathe 6 mathi 0 sponsor. Chhelle badlayu: 1-1-2027 09:07 (India time).<br>Code, photo ane biji rit: <a href="../store/com.jk.volleyball/sponsors/README.md">Sponsor ni rit</a></sub></p>
+<p align="center"><picture><img src="md/kolam.svg" width="360" alt=""></picture><br><sub>Ek sathe 6 mathi 0 sponsor. Chhelle badlayu: 1-1-2027 09:09 (India time).<br>Code, photo ane biji rit: <a href="../store/com.jk.volleyball/sponsors/README.md">Sponsor ni rit</a></sub></p>
