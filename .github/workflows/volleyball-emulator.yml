@@ -10,7 +10,7 @@ on:
         description: Android API level (34 = Android 14)
         default: '34'
       part:
-        description: "all = akhi game no feravo, new = patch, clan, mitro, suchna ane JK Store nu card, film = home swipe, medical, masti, video, rec = akhi match no video ane camera, start = pehli var khulva ni tapas"
+        description: "all = akhi game no feravo, new = patch, clan, mitro, suchna ane JK Store nu card, film = home swipe, medical, masti, video, rec = akhi match no video ane camera, start = pehli var khulva ni tapas, test = JK Volleyball Test app"
         default: all
 permissions:
   contents: write
@@ -43,7 +43,8 @@ jobs:
           mkdir -p ~/.config/godot && printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "t"\nexport/android/debug_keystore_pass = "android"\n' "$JAVA_HOME" "$ANDROID_HOME" "$HOME/t.keystore" > ~/.config/godot/editor_settings-4.6.tres
           mkdir -p out && godot --headless --path game --import > import.log 2>&1 || true
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/t.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=t GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=android
-          godot --headless --path game --export-release AndroidX86 ../out/jkvb_x86.apk 2>&1 | tail -20
+          if [ "${{ inputs.part }}" = test ]; then python3 testapp/mk.py game gt T0 && godot --headless --path gt --import > import2.log 2>&1 || true; godot --headless --path gt --export-debug AndroidX86 ../out/jkvb_x86.apk 2>&1 | tail -20
+          else godot --headless --path game --export-release AndroidX86 ../out/jkvb_x86.apk 2>&1 | tail -20; fi
           mkdir -p pipeline/jk/dl && curl -sL -o pipeline/jk/dl/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar
           python3 pipeline/jk/post.py out/jkvb_x86.apk u.apk && $(ls -d $ANDROID_HOME/build-tools/3[4-6]* | tail -1)/apksigner sign --ks ~/t.keystore --ks-key-alias t --ks-pass pass:android --key-pass pass:android --min-sdk-version 24 --out jkvb_x86.apk u.apk && ls -la jkvb_x86.apk
       - name: Trial patch, signed with the same key as this APK
@@ -80,7 +81,7 @@ jobs:
           ram-size: 4096M
           disable-animations: false
           emulator-options: -no-window -gpu ${{ inputs.gpu }} -noaudio -no-boot-anim -camera-back none
-          script: bash ${{ inputs.part == 'new' && 'emunew.sh' || inputs.part == 'film' && 'emufilm.sh' || inputs.part == 'rec' && 'emurec.sh' || inputs.part == 'diag' && 'emurec.sh diag' || inputs.part == 'start' && 'emustart.sh' || 'emutest.sh' }}
+          script: bash ${{ inputs.part == 'new' && 'emunew.sh' || inputs.part == 'film' && 'emufilm.sh' || inputs.part == 'rec' && 'emurec.sh' || inputs.part == 'diag' && 'emurec.sh diag' || inputs.part == 'start' && 'emustart.sh' || inputs.part == 'test' && 'emutapp.sh' || 'emutest.sh' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -91,7 +92,7 @@ jobs:
         run: |
           sudo apt-get install -y -q imagemagick ffmpeg > /dev/null
           mkdir -p emu shots && for f in emu/*.png; do convert "$f" -resize 1280x -quality 80 "shots/$(basename "${f%.png}").jpg" || true; done
-          cp emu/*.txt shots/ 2>/dev/null || true; tail -c 400000 emu/log.txt > shots/log.txt 2>/dev/null || true
+          cp emu/*.txt emu/*.pdf shots/ 2>/dev/null || true; tail -c 400000 emu/log.txt > shots/log.txt 2>/dev/null || true
           set +e; for f in emu/share/*.mp4; do [ -f "$f" ] || continue; n=$(basename "${f%.mp4}"); (echo "== $n"; ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of compact "$f"; ffmpeg -hide_banner -i "$f" -af volumedetect -vn -f null - 2>&1 | grep -E 'mean_volume|max_volume') >> shots/video.txt; D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); ffmpeg -v error -y -i "$f" -vf "fps=12/$D,scale=320:-2,tile=4x3" -frames:v 1 "shots/v_$n.jpg" || true; ffmpeg -v error -y -t 60 -i "$f" -vf scale=-2:360 -c:v libx264 -crf 30 -c:a aac -b:a 64k "shots/v_$n.mp4" || true; done; cat shots/video.txt 2>/dev/null || true
           set -e; B=jk-volleyball-shots-${{ inputs.part }}${{ inputs.gpu != 'swangle_indirect' && format('-{0}', inputs.gpu) || '' }}${{ inputs.api != '34' && format('-{0}', inputs.api) || '' }}; cd shots && git init -q -b $B && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Emulator run $GITHUB_RUN_NUMBER"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" $B
