@@ -49,7 +49,8 @@ def page():
 def read(body):
     P = {}; back = {v: k for k, v in LAB.items()}
     for h, v in re.findall(r"^### +(.+?)[ \t]*\r?\n(.*?)(?=^### |\Z)", body.replace("\r", "") + "\n", re.S | re.M):
-        v = v.strip(); P[back.get(h.strip(), "")] = "" if v in ("_No response_", "None") else v
+        k = back.get(h.strip(), ""); v = v.strip() if k == "photo" else (v.strip().splitlines() or [""])[0].strip() # ek line na khana ma pehli line j
+        P[k] = "" if v in ("_No response_", "None") else v
     return P
 def when(s): # 31-1-2027, 31/1/2027 10:00, 2027-01-31 10 am
     m = re.fullmatch(r"\s*(\d{1,4})[-/. ](\d{1,2})[-/. ](\d{2,4})(?:[ ,T]+(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?)?\s*", s, re.I)
