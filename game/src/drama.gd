@@ -14,7 +14,7 @@ func after(e:Dictionary)->bool: # a rally is over: is there a scene in it?
 	if err and e.p>=0: bad=e.p; bad_t=s.t
 	var med=Cfg.d.get("medi",true) and dived>=0 and not used.has("medical") and s.score[0]+s.score[1]>=4 and s.cnt(0)>=4
 	if med and randf()<.13: medical(dived); return true
-	if Cfg.d.get("paani",true) and mv.get_meta("paani",null)!=null and s.score[0]+s.score[1]-int(used.get("water_at",-20))>=9: # somebody has no legs left: a bottle comes over the line
+	if Cfg.d.get("paani",true) and mv.has_meta("paani") and mv.get_meta("paani")!=null and s.score[0]+s.score[1]-int(used.get("water_at",-20))>=9: # somebody has no legs left: a bottle comes over the line
 		var lo=-1; var lv=.46
 		for i in s.on[0]+(s.on[1] if randf()<.35 else []): if s.pl[i].sta<lv and i!=s.server: lv=s.pl[i].sta; lo=i
 		if lo>=0 and randf()<.55: water(lo); return true
@@ -75,6 +75,7 @@ func _process(dt:float):
 		return
 	var a=mv.ath[who[0]].position; var b=mv.ath[who[1]].position if who.size()>1 else a; var c=(a+b)*.5; c.y=(.62 if kind=="medical" else 1.38); var d=b-a; d.y=0.0; var n=Vector3(-d.z,0,d.x).normalized() if d.length()>.2 else Vector3(0,0,1)
 	if n.z*side_<0: n=-n
+	if kind=="stare" and absf(c.x+n.x*4.0)>4.4: n=-n # never from behind the post
 	var r=clampf(d.length()*.7+2.5,2.9,4.6) if kind!="medical" else 3.5; var q=c+n.rotated(Vector3.UP,sin(t*.22)*.35)*r+Vector3(0,.42 if kind!="medical" else 1.15,0); q.x=clampf(q.x,-8.0,8.0); cam_p=q; cam_t=c
 # ---------- scenes
 func scold(a:int,b:int,tap_too:bool):

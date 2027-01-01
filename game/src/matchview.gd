@@ -95,7 +95,7 @@ func _process(dt:float):
 	froze=false
 	dt=minf(dt,0.05)
 	if rep_hold: return
-	if rep.size()>0: do_replay(dt); return
+	if rep.size()>0: do_replay(dt); near_(); return
 	ts_hold-=dt
 	if ts_hold<=0.0: ts_goal=1.0
 	ts=lerpf(ts,ts_goal,1.0-exp(-14.0*dt)); acc+=dt*ts
@@ -112,7 +112,7 @@ func _process(dt:float):
 	for k in emo.keys():
 		emo[k].t-=dt
 		if emo[k].t<=0.0: emo.erase(k)
-	draw(prev,cur,clampf(acc/Sim.DT,0,1),dt*ts); do_walkers(dt*maxf(ts,.2)); do_cup(); do_coach(dt*maxf(ts,.2)); camera(dt); clear_view(); marks()
+	draw(prev,cur,clampf(acc/Sim.DT,0,1),dt*ts); do_walkers(dt*maxf(ts,.2)); do_cup(); do_coach(dt*maxf(ts,.2)); camera(dt); near_(); clear_view(); marks()
 	court.tick(dt*ts,cam,sim.bv.length() if sim.ph in [Sim.RALLY,Sim.TOSS] else 0.0)
 	if want_rep and rv.is_empty() and sim.ph in [Sim.DEAD,Sim.OVER] and sim.t-sim.ph_t>1.7: want_rep=false; start_replay()
 	if clip_t>0.0 and sim.t>=clip_t: keep_last()
@@ -250,6 +250,12 @@ func view_cam(dt:float): # the same match through somebody else's eyes, from out
 	p=keep_in(p)
 	if vt<=dt*1.5: vp_=p; vl_=l; cam.fov=f
 	vp_=vp_.lerp(p,1.0-exp(-ks*dt)); vl_=vl_.lerp(l,1.0-exp(-ks*1.3*dt)); shake*=exp(-7.0*dt); var j=Vector3(randf()-.5,randf()-.5,0)*shake*(.05 if view!=4 else .0); cam_p=vp_; cam_t=vl_; cam.look_at_from_position(vp_+j,vl_+j,Vector3.UP if absf((vp_-vl_).normalized().y)<.99 else Vector3(0,0,-s)); cam.fov=lerpf(cam.fov,f,1.0-exp(-4.0*dt))
+func near_(): # nobody is looked at from inside his own body: who stands right at the lens is left out of the picture
+	var p=cam.global_position
+	for x in ath:
+		if not is_instance_valid(x) or x.skel==null: continue
+		var far_=p.y>x.position.y+2.15 or Vector2(p.x-x.position.x,p.z-x.position.z).length()>.95
+		if x.skel.visible!=far_: x.skel.visible=far_
 func clear_view(): # what stands in front of the camera is told to every leaf and wall
 	var a=cam.global_position; var b=fc.c if paused and free_cam else cam_t; RenderingServer.global_shader_parameter_set("cut_a",a); RenderingServer.global_shader_parameter_set("cut_b",b); RenderingServer.global_shader_parameter_set("cut_k",0.0 if intro>0.0 else 2.0 if view==5 or (paused and free_cam) else 1.0)
 func _exit_tree(): RenderingServer.global_shader_parameter_set("cut_k",0.0)

@@ -8,10 +8,11 @@ func _init():
 	var b=arr("b0",0); for i in b[Mesh.ARRAY_VERTEX].size(): var v=b[Mesh.ARRAY_VERTEX][i]; if v.y>1.44 and v.y<1.60 and absf(v.x)<.16: body.append([v,i])
 	for f in DirAccess.get_files_at(IN):
 		if not f.ends_with(".res") or f=="neck.res": continue
+		if OS.get_cmdline_user_args().size() and not f.get_basename() in OS.get_cmdline_user_args(): continue
 		var n=f.get_basename(); var m:ArrayMesh=load(IN+f); var im=ImporterMesh.new(); var t0=0; var add=0
 		for s in m.get_surface_count():
 			var a=m.surface_get_arrays(s)
-			if n.begins_with("h") and s==0: add=skirt(a,b)
+			if n.begins_with("h") and s==0: a=bib(a); add=skirt(a,b)
 			t0+=a[Mesh.ARRAY_INDEX].size()/3; im.add_surface(Mesh.PRIMITIVE_TRIANGLES,a,[],{},null,"s%d"%s,m.surface_get_format(s)&(Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS|Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES))
 		im.generate_lods(60.0,25.0,[]); var o:ArrayMesh=im.get_mesh(); if m.custom_aabb.size!=Vector3.ZERO: o.custom_aabb=m.custom_aabb
 		var L=[]
@@ -19,6 +20,13 @@ func _init():
 			for k in im.get_surface_lod_count(s): L.append("%d@%.3f"%[im.get_surface_lod_indices(s,k).size()/3,im.get_surface_lod_size(s,k)])
 		ResourceSaver.save(o,"res://res/"+f,ResourceSaver.FLAG_COMPRESS); print("%-5s tris %d neck +%d lods %s"%[n,t0,add," ".join(L)])
 	quit()
+func bib(a:Array)->Array: # a head that came with a piece of its chest (h10): that piece would show through the shirt
+	var V=a[Mesh.ARRAY_VERTEX]; var I=a[Mesh.ARRAY_INDEX]; var o=PackedInt32Array(); var cut=false
+	for v in V: if v.y<1.40: cut=true
+	if not cut: return a
+	for t in range(0,I.size(),3):
+		if minf(V[I[t]].y,minf(V[I[t+1]].y,V[I[t+2]].y))>1.462: o.append_array(I.slice(t,t+3))
+	a[Mesh.ARRAY_INDEX]=o; print("cut off ",(I.size()-o.size())/3); return a
 func skirt(a:Array,b:Array)->int:
 	var V:PackedVector3Array=a[Mesh.ARRAY_VERTEX]; var I:PackedInt32Array=a[Mesh.ARRAY_INDEX]; var w={}; var id=[]; id.resize(V.size())
 	for i in V.size():

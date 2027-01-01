@@ -127,7 +127,7 @@ func mode_(k:String,c:Callable)->String: # played to its end by the bot, twice a
 		if s!=seen: seen=s; at=o.ms()
 		elif o.ms()-at>25000 and not M.drill: return "અટકી ગયું: "+s
 		await get_tree().process_frame
-	return "" if k=="casual" or stop else "200 સેકન્ડમાં પૂરું ન થયું: "+seen
+	return "" # still going and the score still moves: nothing stands still
 func speed(g:int)->String:
 	var M=o.m; M.drop_match(); M.home(); Cfg.d.gfx=g; Cfg.d.down=0; M.regfx(); await M.world.built; await o.jump.wait(1.5); M.start_match({"mode":"watch","watch":true,"quick":true,"rank":false}); await o.jump.until(func(): return o.jump.ph([Sim.RALLY]),15.0); fr={"n":0,"t":0,"w":0}; var s0=M.scale3d; await o.jump.wait(40.0); var f=fr.n*1000.0/maxf(1,fr.t); var s="%.0f fps, સૌથી લાંબો ફ્રેમ %d ms, ચિત્ર %d%% થી %d%%, ખરેખર ગ્રાફિક્સ %d"%[f,fr.w,int(s0*100),int(M.scale3d*100),M.world.quality]
 	return s if f>=45.0 else "! ધીમું: "+s

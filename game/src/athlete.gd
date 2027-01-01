@@ -18,7 +18,7 @@ func setup(body:String,head:int,kit:Array,number:String,pname:String,h:=1.0,look
 	for k in [["base","_base"],["mask","_mask"],["nrm","_nrm"]]: body_mat.set_shader_parameter(k[0],tex("res://tex/%s%s.png"%[body,k[1]]))
 	set_kit(kit)
 	var tn=Rig.d.tones[head].tone; var typ=Color8(166,117,84).srgb_to_linear(); var t=Color8(int(tn[0]),int(tn[1]),int(tn[2])).srgb_to_linear()
-	var sk:float=SKIN[int(look.get("skin",2))]; body_mat.set_shader_parameter("skin",Vector3(t.r/typ.r,t.g/typ.g,t.b/typ.b)*sk); var hc:Color=HAIR[int(look.get("hair",0))]; var hk=1.0 if int(look.get("hair",0))>0 else 0.0; var hv=Vector3(hc.r,hc.g,hc.b)
+	var sk:float=SKIN[int(look.get("skin",2))]; body_mat.set_shader_parameter("skin",Vector3(t.r/typ.r,t.g/typ.g,t.b/typ.b)*sk*.85); var hc:Color=HAIR[int(look.get("hair",0))]; var hk=1.0 if int(look.get("hair",0))>0 else 0.0; var hv=Vector3(hc.r,hc.g,hc.b)
 	_mesh("res://res/%s.res"%body,[body_mat])
 	var hm=ShaderMaterial.new(); hm.shader=load("res://shaders/head.gdshader"); hm.set_shader_parameter("base",tex("res://tex/h%d.png"%head)); hm.set_shader_parameter("nrm",tex("res://tex/h%d_n.png"%head))
 	head_mat=hm; hm.set_shader_parameter("tint",Vector3.ONE*sk); hm.set_shader_parameter("hairc",hv); hm.set_shader_parameter("hairk",hk); var mats=[hm]

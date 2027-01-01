@@ -9,7 +9,7 @@ func _ready():
 	for k in 14: L.append({"k":"p%d"%k,"g":"ખેલાડી","n":"%s (%s)"%[GD.HOME[k][0],GD.HOME[k][1]],"c":S0+Vector3(0,1.05,0),"d":3.1,"mk":player.bind(k,false),"v":CLIP,"sv":clip,"vt":"હલનચલન"})
 	for k in 8: L.append({"k":"a%d"%k,"g":"સામેની ટીમ","n":"સામેનો ખેલાડી %d"%(k+1),"c":S0+Vector3(0,1.05,0),"d":3.1,"mk":player.bind(14+k,true),"v":CLIP,"sv":clip,"vt":"હલનચલન"})
 	for k in 4: L.append({"k":"k%d"%k,"g":"કોચ, અમ્પાયર, ડોક્ટર","n":["કોચ / અમ્પાયર ૧","કોચ / અમ્પાયર ૨","કોચ / અમ્પાયર ૩","ડોક્ટર"][k],"c":S0+Vector3(0,1.05,0),"d":3.1,"mk":man.bind(k),"v":KC,"sv":clip,"vt":"હલનચલન"})
-	for k in 9: L.append({"k":"c%d"%k,"g":"પબ્લિક","n":"પબ્લિક %d થી %d"%[k*3+1,k*3+3],"c":S0+Vector3(0,.9,0),"d":3.4,"mk":crowd.bind(k*3)})
+	for k in 8: L.append({"k":"c%d"%k,"g":"પબ્લિક","n":"પબ્લિક %d થી %d"%[k*3+1,k*3+3],"c":S0+Vector3(0,.9,0),"d":3.4,"mk":crowd.bind(k*3)})
 	L.append({"k":"w","g":"પબ્લિક","n":"કેમેરામેન અને ફોટોગ્રાફર","c":Vector3(7.7,.9,-11.1),"d":3.4,"y":-.6})
 	L.append({"k":"cr2","g":"પબ્લિક","n":"પબ્લિક ખુરશી પર (મેદાનમાં)","c":Vector3(-9.2,.9,1.0),"d":4.5,"y":1.5})
 	L.append({"k":"cr3","g":"પબ્લિક","n":"પબ્લિક બાલ્કનીમાં","c":Vector3(-4.6,7.4,-20.9),"d":6.5,"y":0.0,"p":.0})
@@ -44,7 +44,7 @@ func _process(dt:float): # a movement that ends starts again after a moment
 	if who==null or not is_instance_valid(who) or who.ap.is_playing(): return
 	gap+=dt; if gap>.5: gap=0.0; who.ap.stop(); who.ap.play(cl,0.0)
 func crowd(f:int):
-	var g=stand(); var z=range(f,mini(27,f+3))
+	var g=stand(); var z=range(27).filter(func(q): return not q in [10,11,24]).slice(f,f+3)
 	for k in z.size(): var h=Node3D.new(); g.add_child(h); h.position=Vector3(-.85+k*.85,0,0); var n0=h.get_child_count(); o.m.street.fare(h,[z[k]]); var q=h.get_child(n0); q.position=Vector3.ZERO; q.rotation.y=0; q.scale=Vector3.ONE; (q.material_override as ShaderMaterial).set_shader_parameter("dim",1.0); o.m.street.fares.pop_back()
 func ball(): o.m.court.ballp.position=S0+Vector3(0,.108,0); o.m.court.ballp.visible=true; stand()
 func style(n:int,_T,k:String): Cfg.d[k]=n; Style.apply(o.m.court,o.m.world)

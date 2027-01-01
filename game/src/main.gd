@@ -182,7 +182,7 @@ func home():
 	if not show_n or show_first>=0: showcase()
 	if not hub_n or not is_instance_valid(hub_n): stage()
 	hub_n.visible=true; sfx.music(Cfg.d.mus); var s=screen(); hub=Hub.new(); hub.m=self; s.add_child(hub); var bd=pg.badge(); put(bd,1,0,1,0,-420,18,-22,100); bd.grow_horizontal=Control.GROW_DIRECTION_BEGIN
-	var top=HBoxContainer.new(); top.add_theme_constant_override("separation",10); put(top,0,0,0,0,24,18,300,84); var gb=pg.icon_btn("gear",func(): settings_screen(home)); top.add_child(gb); top.add_child(pg.icon_btn("horn",func(): settings_screen(home,1))); var j=HBoxContainer.new(); j.add_theme_constant_override("separation",8); var ic=TextureRect.new(); ic.texture=load("res://ui/jkstore.png"); ic.custom_minimum_size=Vector2(26,26); ic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; ic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED; j.add_child(ic); j.add_child(UI.lab("JK Store",19,Color(1,1,1,.85))); top.add_child(j)
+	var top=HBoxContainer.new(); top.add_theme_constant_override("separation",10); put(top,0,0,0,0,24,18,300,84); var gb=pg.icon_btn("gear",func(): settings_screen(home)); top.add_child(gb); top.add_child(pg.icon_btn("horn",func(): settings_screen(home,1))); var j=HBoxContainer.new(); j.add_theme_constant_override("separation",8); var ic=TextureRect.new(); ic.texture=load("res://ui/jkstore.png"); ic.custom_minimum_size=Vector2(26,26); ic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; ic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED; j.add_child(ic); j.add_child(UI.lab("JK Store",19,Color(1,1,1,.92))); var pj=PanelContainer.new(); pj.add_theme_stylebox_override("panel",UI.sb(Color(.03,.10,.13,.74),14,12)); pj.size_flags_vertical=Control.SIZE_SHRINK_CENTER; pj.add_child(j); top.add_child(pj)
 	var c=Prog.login()
 	if c>0: pg.note(Txt.p("આજે આવ્યા એના %d સિક્કા","आज आने के %d सिक्के")%c); Cfg.save()
 	pg.greet(); push_widget(); soc.card(); soc.touch("clan"); soc.touch("top"); if soc.ready_me(): soc.sync()
@@ -724,18 +724,18 @@ func on_point(e:Dictionary):
 	elif s[0]==s[1] and s[0]>=5: cm=9
 	elif absi(lead)>=4 and randf()<.4: cm=7 if lead>0 else 8
 	if e.match_end: cm=16
-	var m=mv; var uk={"out":"out","serve_out":"out","tool":"tool","ace":"ace"}.get(e.why,"point"); var tk=("gp" if club()==Txt.t("gp") or spec.has("gp2") else "") if e.win==0 else str(GD.TEAMS[opp_i].k) if not spec.has("gp2") else ""
+	var m=mv.get_instance_id(); var uk={"out":"out","serve_out":"out","tool":"tool","ace":"ace"}.get(e.why,"point"); var tk=("gp" if club()==Txt.t("gp") or spec.has("gp2") else "") if e.win==0 else str(GD.TEAMS[opp_i].k) if not spec.has("gp2") else ""
 	var K=[] if e.get("late",false) or e.why in ["net","foot"] else [Say.st()+"/u_"+uk]
 	if tk!="" and not room and (uk!="point" or randf()<.7): K.append(Say.team(tk))
 	if e.match_end: K.append(Say.st()+"/u_over")
 	elif e.set_end: K.append(Say.st()+"/u_setover")
 	get_tree().create_timer(.55).timeout.connect(func():
-		if m!=mv or not mv: return
+		if not same(m): return
 		sfx.say.umpire(K,(Say.tx("u_"+uk)+"  "+(hud.na if e.win==0 else hud.nb)) if K.size() else "",func():
-			if m==mv and mv and five: sfx.comm_k("run",false)
-			elif m==mv and mv and cm>=0 and randf()<(1.0 if e.match_end else .72): sfx.comm(cm,e.match_end,who if cm in [2,3,4,5] else "")))
+			if same(m) and five: sfx.comm_k("run",false)
+			elif same(m) and cm>=0 and randf()<(1.0 if e.match_end else .72): sfx.comm(cm,e.match_end,who if cm in [2,3,4,5] else "")))
 	if randf()<.45: get_tree().create_timer(2.0).timeout.connect(func():
-		if m==mv and mv: sfx.coach(int(Cfg.d.coach),(2 if w else 4)+randi()%2,-4.0))
+		if same(m): sfx.coach(int(Cfg.d.coach),(2 if w else 4)+randi()%2,-4.0))
 	elif randf()<.5: get_tree().create_timer(1.9).timeout.connect(func(): sfx.say.crowd([0,1,2,4][randi()%4] if w else 3,-7))
 	var pr=float(maxi(e.score[0],e.score[1]))/maxf(1.0,minf(25,sim.set_target())); world.crowd_set(crowd0+(1.0-crowd0)*clampf(pr*.7+.18*(sim.sets[0]+sim.sets[1]),0,1)*(.45 if sim.wet>0 else 1.0)); hud.goal=goal_text()
 	if Cfg.d.tips and not e.set_end and not e.match_end and not spec.watch and randf()<.33: hud.say_tip(coach_tip())
@@ -743,7 +743,8 @@ func on_point(e:Dictionary):
 		if w: mv.party(world.night)
 		world.wave(1.0); match_end_show(e,w); over_wait()
 	elif e.set_end: get_tree().create_timer(2.2).timeout.connect(func():
-		if m==mv and mv and sim.set_scores.size(): hud.gx.play("set",{"w":Txt.t("setwon" if w else "setlost"),"n":hud.na if e.win==0 else hud.nb,"s":"%d - %d"%[sim.set_scores[-1][0],sim.set_scores[-1][1]],"c":team_c(e.win)}); sfx.cr("cheer_mid",-6))
+		if same(m) and sim.set_scores.size(): hud.gx.play("set",{"w":Txt.t("setwon" if w else "setlost"),"n":hud.na if e.win==0 else hud.nb,"s":"%d - %d"%[sim.set_scores[-1][0],sim.set_scores[-1][1]],"c":team_c(e.win)}); sfx.cr("cheer_mid",-6))
+func same(i:int)->bool: return mv!=null and is_instance_valid(mv) and mv.get_instance_id()==i # is it still the match of that moment?
 func team_c(tm:int)->Color: var c:Color=GD.home_kit()[0] if tm==0 else hud.okit[0] if hud.okit.size() else UI.RED; return c.lightened(.2) if c.get_luminance()<.10 else c
 func hero()->int: # the best of the winning side
 	var U=us(); var w=sim.sets[U]>sim.sets[1-U]; var best=0; var br=-1.0

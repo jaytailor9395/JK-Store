@@ -77,6 +77,7 @@ func crowd():
 	var J=JSON.parse_string(FileAccess.get_file_as_string("res://res/crowd.json")); var n=J.c.size(); var by=[]; by.resize(n); var plain=[]; var sits=[]; var eats=[]; var seats=[]
 	for i in n:
 		by[i]=[]; var c=J.c[i]
+		if i in [10,11,24]: continue # (their arms and collar are too thin for so few triangles: from close they look broken)
 		if c.get("sit",false): sits.append(i)
 		elif c.get("food","")!="": eats.append(i)
 		else: plain.append(i)
@@ -84,6 +85,7 @@ func crowd():
 	for s in spots:
 		if r.randf()>keep: continue
 		s=s.duplicate(); s.append(r.randf())
+		if s[1]<.1 and absf(s[0])<8.98 and absf(s[0])>8.0 and (s[2]<-5.0 and s[2]>-10.9 or s[2]>2.2 and s[2]<11.0): s[0]=signf(s[0])*8.98 # knees and shoes stay behind the boards
 		var k=plain[r.randi()%plain.size()]
 		if J.c[k].kid and s[4]<2 and r.randf()<.5: k=r.randi()%8
 		var gr=s[1]<.1; var front=gr and (absf(s[0])<9.05 and absf(s[2])<10.2 or s[2]<-12.4 and s[2]>-13.5) # the first row has chairs; behind it people stand
@@ -91,7 +93,7 @@ func crowd():
 		elif gr and r2.randf()<.20: k=eats[r2.randi()%eats.size()]
 		by[k].append(s); crowd_n+=1
 	for q in Thela.market(self): # sellers and buyers at the carts
-		var k=[0,5,7,3][r2.randi()%4] if q[3]=="sell" else eats.filter(func(e): return J.c[e].food==q[3])[0]; by[k].append([q[0],0.0,q[1],q[2],2,r2.randf()*.2])
+		var k=[0,5,7,3][r2.randi()%4] if q[3]=="sell" else (eats.filter(func(e): return J.c[e].food==q[3])+eats)[0]; by[k].append([q[0],0.0,q[1],q[2],2,r2.randf()*.2])
 	for i in n: by[i].sort_custom(func(a,b): return a[5]<b[5])
 	for i in n:
 		if by[i].is_empty(): continue

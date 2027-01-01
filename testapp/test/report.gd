@@ -2,7 +2,7 @@ extends Node
 # One PDF with everything: pictures to look at, and inside it a small zip with all the facts so that the same spot can be found again.
 var o; const W:=1600; const H:=1000
 func make():
-	var w=o.sheet("રિપોર્ટ બને છે...",o.menu); var l=o.para("થોડી વાર રાહ જુઓ.",24,Color.WHITE); w.add_child(l); await get_tree().process_frame; await get_tree().process_frame
+	var w=o.sheet("રિપોર્ટ",o.menu); var l=o.para("બને છે, થોડી વાર રાહ જુઓ...",24,Color.WHITE); w.add_child(l); await get_tree().process_frame; await get_tree().process_frame
 	o.lap(); var M=o.marks.filter(func(e): return not e.get("sent",false)); if M.size()>40: M=M.slice(0,40)
 	var P=[]; P.append(await draw(cover.bind(M))); var n=0
 	for e in M: n+=1; l.text="ભૂલ %d / %d"%[n,M.size()]; P.append(await draw(one.bind(e)))
