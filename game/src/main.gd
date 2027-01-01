@@ -363,13 +363,14 @@ func start_match(sp:={}):
 	if S.get("quick",false): intro_t=99.0
 	if Cfg.d.get("recon",false) and not OS.has_feature("emu") or S.get("film",false): filmer.begin_match.call_deferred()
 	var sp0=ads.main_() if ads else {}
-	if not sp0.is_empty(): hud.spon_t=6.0; give_ads()
+	give_ads()
+	if not sp0.is_empty(): hud.spon_t=6.0
 	get_tree().create_timer(1.2).timeout.connect(func():
 		if state=="match": sfx.comm(0,true))
 	if not sp0.is_empty(): get_tree().create_timer(4.6).timeout.connect(func():
 		if state=="match": sfx.comm_k("spon"))
 func give_ads(): # the sponsors' pictures for the card, the replay and the result; the boards may still be wet when a match starts at once
-	if hud and is_instance_valid(hud) and ads and ads.real.size() and ads.art.size(): hud.spon=ads.main_(); hud.spon_l=ads.faces(0); hud.tag=ads.faces(1); hud.spon_w=ads.real.map(func(q): return Ads.Art.way(q))
+	if hud and is_instance_valid(hud) and ads and ads.art.size(): hud.spon=ads.main_(); hud.spon_l=ads.faces(0,"start"); hud.tag=ads.faces(1,"replay"); hud.spon_w=ads.way_of("start")
 # ---------- rooms
 func hook(r:Room): room=r; r.m=self; add_child(r); r.changed.connect(func(): if state=="lobby": pg.lobby()); r.closed.connect(room_closed); r.lost.connect(net_lost); r.bot_.connect(net_bot); r.go.connect(func(sp): start_match(sp))
 func make_room(): var r=Room.new(); hook(r); r.create(); pg.lobby()
@@ -835,8 +836,8 @@ func result_page(w:bool,best:int,br:float):
 	pc.add_child(pg.pill("%s: %s  %.1f"%[Txt.t("mvp"),sim.pl[best].name,br],UI.AMB)); pc.add_child(pg.pill("%s: %d"%[Txt.t("longest"),sim.longest],Color(1,1,1,.14)))
 	for o in prog_out.slice(0,9): var t=pg.prog_line(o); if t!="": pc.add_child(pg.pill(t,Color(.10,.45,.36) if o[0] in ["xp","level","trophy","season","challenge","record","goal"] else Color(1,1,1,.14)))
 	var z=Control.new(); z.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(z)
-	if ads and ads.real.size()>0: # those who paid for today
-		var ah=HBoxContainer.new(); ah.alignment=BoxContainer.ALIGNMENT_CENTER; ah.add_theme_constant_override("separation",16); v.add_child(ah); ah.add_child(UI.lab(Txt.p("આજ ની મેચ ના સ્પોન્સર","आज के मैच के स्पॉन्सर"),19,UI.AMB,800)); var sw=Ads.Art.Show.new(); sw.T=ads.faces(1); sw.L=ads.real; sw.custom_minimum_size=Vector2(304,76); ah.add_child(sw)
+	if ads and ads.of("result").size()>0: # those who paid for today
+		var ah=HBoxContainer.new(); ah.alignment=BoxContainer.ALIGNMENT_CENTER; ah.add_theme_constant_override("separation",16); v.add_child(ah); ah.add_child(UI.lab(Txt.p("આજ ની મેચ ના સ્પોન્સર","आज के मैच के स्पॉन्सर"),19,UI.AMB,800)); var sw=Ads.Art.Show.new(); sw.T=ads.faces(1,"result"); sw.L=ads.of("result").map(func(q): return ads.real[q]); sw.custom_minimum_size=Vector2(304,76); ah.add_child(sw)
 	var h=HBoxContainer.new(); h.alignment=BoxContainer.ALIGNMENT_CENTER; h.add_theme_constant_override("separation",14); v.add_child(h)
 	var B=[]
 	if room: B.append([Txt.p("રૂમ માં પાછા","रूम में वापस"),func(): var r=room; room=null; leave(); room=r; pg.lobby(),UI.RED,250])

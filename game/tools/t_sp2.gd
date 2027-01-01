@@ -10,7 +10,7 @@ func run():
 		1: if m.intro_t>1.5: save("p2_start"); st=2; w=10
 		2: if not m.hud.intro and m.sim.ph==Sim.RALLY and m.sim.rally_len>=2: st=3
 		3: # wait for a change, then three pictures of it
-			var n=m.ads.now(); if n[2]>.15+k*.3 and n[2]<.95: save("p2_turn%d"%k); k+=1; w=6; if k==2: st=12
+			var n=m.ads.now(); if n[2]>.15+k*.3 and n[2]<.95: save("p2_turn%d"%k); k+=1; w=6; if k==2: st=4
 		4: if m.hud.replay: st=5; w=40
 		5: save("p2_replay"); st=6; w=8
 		6: if m.sim.ph==Sim.DEAD and not m.hud.replay: m.sim.timeout(0); st=7; w=150

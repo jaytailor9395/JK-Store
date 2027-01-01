@@ -5,7 +5,7 @@ const Art=preload("res://src/adart.gd")
 class Face extends Control:
 	var o; var no:=0; var msg:=""; var msg_t:=0.0; var t:=0.0; var show_art:=false
 	func ad(r:Rect2): # the sponsors take turns here too
-		var N=o.ads.now(no*.15,no+o.turn if o.src and o.src.sim and o.src.sim.ph==Sim.BREAK else 0) if o.ads and is_instance_valid(o.ads) else []
+		var br=o.src!=null and o.src.sim!=null and o.src.sim.ph==Sim.BREAK; var N=o.ads.now(no*.15,no+o.turn if br else 0,o.ads.brk_r if br else o.ads.led_r[no]) if o.ads and is_instance_valid(o.ads) else []
 		if N.size()==4: Art.swap(self,r,N[0],N[1],N[2],N[3])
 	func tx(p:Vector2,s:String,z:int,c:Color,al:=1): var f=UiFont.f(800); var w=f.get_string_size(s,0,-1,z).x; draw_string(f,p-Vector2([0.0,w*.5,w][al],0),s,0,-1,z,c)
 	func _draw():
@@ -57,7 +57,7 @@ var ki:=0
 func _process(dt:float):
 	tk+=dt
 	if ads and is_instance_valid(ads) and is_visible_in_tree(): # while one picture gives way to the next the screens are drawn every time
-		for f in faces: var N=ads.now(f[1].no*.15); if N.size()==4 and N[2]>0.0 and N[2]<1.0: f[0].render_target_update_mode=SubViewport.UPDATE_ONCE
+		for f in faces: var N=ads.now(f[1].no*.15,0,ads.led_r[f[1].no]); if N.size()==4 and N[2]>0.0 and N[2]<1.0: f[0].render_target_update_mode=SubViewport.UPDATE_ONCE
 	if tk<every: return
 	tk=0.0; var seen=is_visible_in_tree()
 	ki+=1; for k in faces.size(): if k==0 or (ki+k)%2==0: faces[k][0].render_target_update_mode=SubViewport.UPDATE_ONCE if seen else SubViewport.UPDATE_DISABLED

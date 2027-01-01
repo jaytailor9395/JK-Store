@@ -3,14 +3,15 @@ render_mode cull_back, diffuse_lambert, specular_disabled;
 // every printed board on the ground in one go: all sponsors lie in one stack of pictures, and each board turns them over by itself.
 // Ways: 0 slides, 1 rolls up, 2 slats that turn round, 3 fades, 4 cut across, 5 opens from the middle, 6 small squares
 uniform sampler2DArray tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
-uniform int seq[32]; uniform int trn[32]; uniform int cnt = 1;
+uniform sampler2D plan : filter_nearest, repeat_disable; // one row for each mixture of sponsors: who, which way, how many
 uniform float tm = 0.0; uniform float slot = 4.0; uniform float night = 0.0; uniform float dur = 0.85; uniform float bright = 1.0;
-varying flat vec2 ph;
-void vertex(){ ph=INSTANCE_CUSTOM.xy; }
+varying flat vec3 ph;
+void vertex(){ ph=INSTANCE_CUSTOM.xyz; }
+ivec3 turn(float i, int y){ return ivec3(texelFetch(plan,ivec2(int(i),y),0).rgb*255.0+0.5); }
 vec3 P(float l, vec2 u, vec2 dx, vec2 dy){ return textureGrad(tex,vec3(u,l),dx,dy).rgb; }
 void fragment(){
-	float t=(tm-ph.x)/slot; float n=floor(t); float f=(t-n)*slot; float c=float(cnt); int i0=int(mod(n+ph.y,c)); int i1=int(mod(n+ph.y+1.0,c));
-	float a=float(seq[i0]); float b=float(seq[i1]); int w=trn[i1]; float k=a==b?0.0:smoothstep(slot-dur,slot,f); vec2 u=UV; vec2 dx=dFdx(UV); vec2 dy=dFdy(UV); vec3 o;
+	float t=(tm-ph.x)/slot; float n=floor(t); float f=(t-n)*slot; int y=int(ph.z+0.5); float c=max(1.0,float(turn(0.0,y).z)); ivec3 j0=turn(mod(n+ph.y,c)+0.1,y); ivec3 j1=turn(mod(n+ph.y+1.0,c)+0.1,y);
+	float a=float(j0.x); float b=float(j1.x); int w=j1.y; float k=a==b?0.0:smoothstep(slot-dur,slot,f); vec2 u=UV; vec2 dx=dFdx(UV); vec2 dy=dFdy(UV); vec3 o;
 	if(k<=0.0) o=P(a,u,dx,dy);
 	else if(w==0){ o=u.x<1.0-k?P(a,u+vec2(k,0.0),dx,dy):P(b,u-vec2(1.0-k,0.0),dx,dy); }
 	else if(w==1){ o=u.y<1.0-k?P(a,u+vec2(0.0,k),dx,dy):P(b,u-vec2(0.0,1.0-k),dx,dy); }

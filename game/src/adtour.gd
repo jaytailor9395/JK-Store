@@ -44,25 +44,28 @@ func tx(s:String,x:float,y:float,z:int,c:Color,al:=0,w:=9999.0,wt:=800)->float:
 	var f=UiFont.f(wt)
 	while z>10 and f.get_string_size(s,0,-1,z).x>w: z-=1
 	var l=f.get_string_size(s,0,-1,z).x; draw_string(f,Vector2(x-[0.0,l*.5,l][al],y),s,0,-1,z,c); return l
-func ad(r:Rect2,k:int):
+func ad(r:Rect2,k:int,at:=""):
 	var P=ads.art
 	if P.is_empty(): return
 	draw_style_box(UI.sb(Color(UI.WHITE,.97),12,0),r.grow(7))
-	var F=ads.faces(k) # the cards belong to those who pay; our own ads only when there is nobody
-	if F.is_empty(): F=P.map(func(o): return o[k])
-	var n=F.size(); var x=t/2.1; var j=int(x)%n; var q=(j+1)%n; Art.swap(self,r,F[j],F[q],smoothstep(.72,1.0,fposmod(x,1.0)) if n>1 else 0.0,Art.way(P[q].a))
+	var I=ads.of(at) # the cards belong to those who pay; our own ads only when there is nobody
+	if I.is_empty(): I=range(ads.real.size(),P.size())
+	if I.is_empty(): I=range(P.size())
+	var F=I.map(func(o): return P[o][k]); var n=F.size(); var x=t/2.1; var j=int(x)%n; var q=(j+1)%n; Art.swap(self,r,F[j],F[q],smoothstep(.72,1.0,fposmod(x,1.0)) if n>1 else 0.0,Art.way(P[I[q]].a))
 func _draw():
 	var q=S[i]; var W=size.x; var H=size.y; var e=1.0-pow(1.0-clampf(t/.35,0,1),3.0)
 	match q[8]: # what the player sees on the glass at that moment
-		"start": var w=minf(440.0,W*.42); var r=Rect2(44-(1.0-e)*520,H*.5-w*.25-30,w,w*.5); ad(r,0); draw_style_box(UI.sb(UI.AMB,10,0),Rect2(r.position.x-7,r.position.y-50,320,38)); tx(T("આજ ની મેચ ના સ્પોન્સર","आज के मैच के स्पॉन्सर"),r.position.x+153,r.position.y-24,20,UI.NAVY,1,300)
-		"break": var w=minf(360.0,W*.36); var r=Rect2(44-(1.0-e)*520,H*.5-w*.25,w,w*.5); ad(r,0); draw_style_box(UI.sb(Color(.03,.10,.125,.93),12,0),Rect2(W-390,96,350,H-240)); tx(T("ટાઇમ આઉટ","टाइम आउट"),W-215,150,30,UI.WHITE,1); tx(str(18-int(t*2.0)),W-215,230,64,UI.AMB,1)
-		"replay": draw_rect(Rect2(0,0,W,12),Color(0,0,0,.85)); draw_rect(Rect2(0,H-90,W,90),Color(0,0,0,.45)); var r=Rect2(24-(1.0-e)*380,182,300,75); ad(r,1); draw_style_box(UI.sb(UI.AMB,6,0),Rect2(r.position.x-5,148,170,27)); tx(T("રીપ્લે સ્પોન્સર","रीप्ले स्पॉन्सर"),r.position.x+80,168,17,UI.NAVY,1)
-		"result": var w=minf(620.0,W*.56); var r=Rect2(W*.5-w*.5,H*.24,w,H*.48); draw_style_box(UI.sb(Color(.03,.10,.125,.93),14,0),r); tx(Txt.t("won"),W*.5,r.position.y+66,46,UI.AMB,1); tx("2 - 0",W*.5,r.position.y+118,34,UI.WHITE,1); var a=minf(w*.70,(r.size.y-165)*3.4); ad(Rect2(W*.5-a*.5,r.end.y-a*.25-26,a,a*.25),1)
+		"start": var w=minf(440.0,W*.42); var r=Rect2(44-(1.0-e)*520,H*.5-w*.25-30,w,w*.5); ad(r,0,"start"); draw_style_box(UI.sb(UI.AMB,10,0),Rect2(r.position.x-7,r.position.y-50,320,38)); tx(T("આજ ની મેચ ના સ્પોન્સર","आज के मैच के स्पॉन्सर"),r.position.x+153,r.position.y-24,20,UI.NAVY,1,300)
+		"break": var w=minf(360.0,W*.36); var r=Rect2(44-(1.0-e)*520,H*.5-w*.25,w,w*.5); ad(r,0,"break"); draw_style_box(UI.sb(Color(.03,.10,.125,.93),12,0),Rect2(W-390,96,350,H-240)); tx(T("ટાઇમ આઉટ","टाइम आउट"),W-215,150,30,UI.WHITE,1); tx(str(18-int(t*2.0)),W-215,230,64,UI.AMB,1)
+		"replay": draw_rect(Rect2(0,0,W,12),Color(0,0,0,.85)); draw_rect(Rect2(0,H-90,W,90),Color(0,0,0,.45)); var r=Rect2(24-(1.0-e)*380,218,300,75); ad(r,1,"replay"); draw_style_box(UI.sb(UI.AMB,6,0),Rect2(r.position.x-5,184,170,27)); tx(T("રીપ્લે સ્પોન્સર","रीप्ले स्पॉन्सर"),r.position.x+80,204,17,UI.NAVY,1)
+		"result": var w=minf(620.0,W*.56); var r=Rect2(W*.5-w*.5,H*.24,w,H*.48); draw_style_box(UI.sb(Color(.03,.10,.125,.93),14,0),r); tx(Txt.t("won"),W*.5,r.position.y+66,46,UI.AMB,1); tx("2 - 0",W*.5,r.position.y+118,34,UI.WHITE,1); var a=minf(w*.70,(r.size.y-165)*3.4); ad(Rect2(W*.5-a*.5,r.end.y-a*.25-26,a,a*.25),1,"result")
 	# the plate with the name of the place
 	var nm="%d.  %s"%[i+1,q[0]]; var f=UiFont.f(800); var z=40
 	while z>20 and f.get_string_size(nm,0,-1,z).x>W*.62: z-=1
 	var l=f.get_string_size(nm,0,-1,z).x+70; var x=24-(1.0-e)*(l+40); draw_colored_polygon(PackedVector2Array([Vector2(x+14,18),Vector2(x+l+14,18),Vector2(x+l-4,84),Vector2(x-4,84)]),Color(UI.TEAL,.96)); draw_colored_polygon(PackedVector2Array([Vector2(x,18),Vector2(x+9,18),Vector2(x-9,84),Vector2(x-18,84)]),UI.AMB); draw_string(f,Vector2(x+34,51+z*.36),nm,0,-1,z,UI.WHITE)
 	var s2="%s   •   %s"%[q[1],q[2]]; var f2=UiFont.f(700); var l2=f2.get_string_size(s2,0,-1,22).x+32; draw_rect(Rect2(x+6,88,l2,36),Color(.02,.07,.09,.84)); draw_string(f2,Vector2(x+22,113),s2,0,-1,22,Color("ffd68a"))
+	var O=ads.who(ads.WHERE[i]); var s3=T("અહીં: ","यहाँ: ")+", ".join(O.map(func(o): return str(ads.real[o].name))) if O.size() else T("આ જગ્યા ખાલી છે","यह जगह ख़ाली है") # who is here, or that it can be had
+	if not clean: var l3=minf(W*.7,f2.get_string_size(s3,0,-1,20).x+32); draw_rect(Rect2(x+2,128,l3,33),Color(UI.TEAL,.92) if O.size() else Color(UI.RED,.92)); tx(s3,x+18,152,20,UI.WHITE,0,l3-30,700)
 	for k in S.size(): draw_circle(Vector2(34+k*22,H-38),7.0 if k==i else 4.5,UI.AMB if k==i else Color(1,1,1,.55),true,-1.0,true)
 	if clean: var g=Rect2(W-222,18,200,44); draw_style_box(UI.sb(Color(.02,.07,.09,.84),10,0),g); tx("JK Volleyball",g.get_center().x,g.position.y+30,22,UI.WHITE,1)
 func photo(): # this place as a picture for the sponsor
