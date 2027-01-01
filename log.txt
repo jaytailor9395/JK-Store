@@ -1,0 +1,105 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+01-01 02:26:41.171 D/GodotActivity( 4083): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 02:26:41.172 D/GodotActivity( 4083): Launch intent Intent { flg=0x10000000 cmp=com.jk.volleyball.test/com.godot.game.GodotAppLauncher } with parameters []
+01-01 02:26:41.186 V/GodotActivity( 4083): Creating new Godot fragment instance.
+01-01 02:26:41.272 V/Godot   ( 4083): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+01-01 02:26:41.272 V/Godot   ( 4083): Initializing Godot plugin registry
+01-01 02:26:41.428 V/Godot   ( 4083): Godot native layer initialization completed: true
+01-01 02:26:41.611 V/Godot   ( 4083): Godot native layer setup completed
+01-01 02:26:41.611 V/Godot   ( 4083): OnInitRenderView: GodotFragment{8b29637} (38c4a8c8-42bc-4bad-8599-992299428129 id=0x7f070033)
+01-01 02:26:41.627 D/Godot   ( 4083): Render view should be transparent: false
+01-01 02:26:41.627 D/Godot   ( 4083): usesVulkan(): false
+01-01 02:26:41.627 D/Godot   ( 4083): 			renderingDevice: opengl3 (ProjectSettings)
+01-01 02:26:41.627 D/Godot   ( 4083): 			renderer: gl_compatibility (ProjectSettings)
+01-01 02:26:41.661 V/Godot   ( 4083): OnStart: GodotFragment{8b29637} (38c4a8c8-42bc-4bad-8599-992299428129 id=0x7f070033)
+01-01 02:26:41.665 V/Godot   ( 4083): OnResume: GodotFragment{8b29637} (38c4a8c8-42bc-4bad-8599-992299428129 id=0x7f070033)
+01-01 02:26:42.470 I/godot   ( 4083): Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+01-01 02:26:45.597 I/godot   ( 4083): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+01-01 02:26:45.630 I/godot   ( 4083): 
+01-01 02:26:47.225 V/Godot   ( 4083): OnGodotSetupCompleted
+01-01 02:26:47.290 V/Godot   ( 4083): OnGodotMainLoopStarted
+01-01 02:26:48.718 I/godot   ( 4083): JKPATCH no patch for this version
+01-01 02:27:04.522 I/godot   ( 4083): BOOT scene 23093 ms
+01-01 02:27:04.524 I/godot   ( 4083): screen load
+01-01 02:27:14.112 I/godot   ( 4083): BOOT world 32683 ms
+01-01 02:27:18.461 I/godot   ( 4083): BOOT people 37032 ms
+01-01 02:27:24.634 I/godot   ( 4083): BOOT shown once: 25 of 132 things, 6005 ms
+01-01 02:27:24.634 I/godot   ( 4083): BOOT ready 43205 ms
+01-01 02:27:25.387 I/godot   ( 4083): screen home
+01-01 02:27:51.187 I/godot   ( 4083): TOUR HOME helper=true place 0
+01-01 02:27:53.551 I/godot   ( 4083): TOUR place 0
+01-01 02:28:28.689 I/godot   ( 4083): TOUR place 5
+01-01 02:31:37.316 I/godot   ( 4083): TOUR voices true
+01-01 02:31:40.789 I/godot   ( 4083): screen match
+01-01 02:31:49.533 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 02:31:58.106 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 02:32:06.138 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 02:32:14.658 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 02:32:22.582 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 02:32:32.233 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 02:32:40.461 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 02:32:48.373 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 02:32:56.896 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 1
+01-01 02:33:06.081 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 02:33:14.963 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 2
+01-01 02:33:23.039 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 3
+01-01 02:33:30.804 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 3
+01-01 02:33:40.267 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:33:49.625 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:33:57.517 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:34:06.171 I/godot   ( 4083): fps 7.6 scale 0.30 score [0, 0] phase 4
+01-01 02:34:12.643 E/godot   ( 4083): WARNING: Failed to load cached shader, recompiling.
+01-01 02:34:12.643 E/godot   ( 4083):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:612)
+01-01 02:34:15.466 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:34:24.688 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:34:32.875 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:34:41.183 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:34:49.263 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:34:57.866 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:35:06.728 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:35:15.698 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:35:24.473 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:35:32.959 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:35:40.975 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:35:49.684 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:35:57.767 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:36:06.314 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:36:14.277 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:36:23.004 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:36:30.977 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:36:39.428 I/godot   ( 4083): fps 7.6 scale 0.30 score [0, 0] phase 4
+01-01 02:36:47.854 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:36:56.731 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:37:05.624 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:37:14.094 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:37:22.336 I/godot   ( 4083): fps 7.4 scale 0.30 score [0, 0] phase 4
+01-01 02:37:31.432 I/godot   ( 4083): fps 7.5 scale 0.30 score [0, 0] phase 4
+01-01 02:37:40.709 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 02:37:47.767 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 02:37:51.572 I/godot   ( 4083): TOUR SHOT medical
+01-01 02:37:54.229 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 02:38:01.164 I/godot   ( 4083): fps 7.6 scale 0.30 score [1, 0] phase 5
+01-01 02:38:08.101 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 02:38:14.527 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 02:38:21.553 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 02:38:27.885 I/godot   ( 4083): fps 7.4 scale 0.30 score [1, 0] phase 5
+01-01 02:38:35.836 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 02:38:41.597 I/godot   ( 4083): TOUR SHOT push
+01-01 02:38:44.461 I/godot   ( 4083): fps 7.6 scale 0.30 score [1, 0] phase 5
+01-01 02:38:52.980 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 02:39:01.185 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 02:39:09.850 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 5
+01-01 02:39:14.902 I/godot   ( 4083): TOUR SHOT match
+01-01 02:39:18.942 I/godot   ( 4083): fps 7.5 scale 0.30 score [1, 0] phase 1
+01-01 02:39:23.923 I/godot   ( 4083): TOUR clips 1
+01-01 02:39:27.883 I/godot   ( 4083): fps 7.5 scale 0.30 score [5, 2] phase 6
+01-01 02:39:35.875 I/godot   ( 4083): fps 7.5 scale 0.30 score [5, 2] phase 6
+01-01 02:39:43.777 I/godot   ( 4083): fps 7.5 scale 0.30 score [5, 2] phase 6
+01-01 02:39:50.642 I/godot   ( 4083): screen result
+01-01 02:39:51.618 I/godot   ( 4083): TOUR result, kept 1
+01-01 02:39:52.542 I/godot   ( 4083): REC self ok drawn e02020,2040e0,20c040,e0e0e0 file 21be42,dedfde,de1c21,213cde 1280x720 by OMX.google.h264.encoder
+01-01 02:39:52.591 I/godot   ( 4083): REC film open 1920x1080 ok
+01-01 02:39:58.643 I/godot   ( 4083): screen gif
+01-01 02:48:57.066 I/godot   ( 4083): REC film close ok 149 seen 0c4c54,aebbb4,0d5861 149

@@ -1,0 +1,4 @@
+never: SHOT medical
+never: SHOT film_wide
+never: SHOT film_tall
+never: TOUR FILMDONE
