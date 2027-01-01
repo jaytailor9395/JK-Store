@@ -27,11 +27,15 @@ def make(old, new):
     ops, done = [], 0
     for at, size, key in sorted(raw(new)):
         src = have.get(key)
+        if at + size <= done:  # pehle wale tukde me aa gaya; iske bina badi APK me ghanto lagte hain
+            continue
         if size < 64 or src is None or a[src:src + size] != b[at:at + size]:
             continue
         end = at + size
         while at > done and src > 0 and a[src - 1] == b[at - 1]:  # header bhi aksar wahi hota hai
             at, src = at - 1, src - 1
+        while end + 65536 <= len(b) and a[src + end - at:src + end - at + 65536] == b[end:end + 65536]:
+            end += 65536
         while end < len(b) and src + end - at < len(a) and a[src + end - at] == b[end]:
             end += 1
         if end <= done:
