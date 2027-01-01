@@ -1,0 +1,9 @@
+1 straight after boot, just installed: 3644
+2 second start: 4604
+3 data cleared: 4978
+4 installed again: 5673
+5 screen size just changed: 6140
+6 screen size settled: 6884
+7 bigger letters while open: 6884
+8 dark mode while open: 6884
+9 theme colour changed two seconds after the start: 7160
