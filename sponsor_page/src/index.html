@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>તમારી દુકાન, ગેમના મેદાનમાં | JK Store</title>
+<meta name="description" content="JK Volleyball માં 12 જગ્યાએ તમારું બોર્ડ. નામ લખો અને ફોટામાં જુઓ.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JK Store">
+<meta property="og:title" content="તમારી દુકાન, ગેમના મેદાનમાં">
+<meta property="og:description" content="JK Volleyball માં 12 જગ્યાએ તમારું બોર્ડ. નામ લખો અને ફોટામાં જુઓ.">
+<meta property="og:url" content="https://jaytailor9395.github.io/sponsor/">
+<meta property="og:image" content="https://jaytailor9395.github.io/sponsor/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/icon-192.png" type="image/png">
+<script src="../js/mode.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+@font-face{font-family:"Baloo Bhai 2";src:url(font/latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Baloo Bhai 2";src:url(font/gujarati.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Baloo Bhai 2";src:url(font/devanagari.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0900-0963,U+0966-097F,U+1CD0-1CF9,U+A8E0-A8FF}
+body{padding:0;min-height:100dvh}
+[hidden]{display:none!important}
+section{padding-top:0}
+.hd{border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 26px}
+.top{display:flex;align-items:center;gap:6px;height:60px;padding-block:0;padding-right:12px}
+.top .home{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;min-height:44px;margin-right:auto;letter-spacing:-.01em}
+.top img{width:38px;height:38px;border-radius:10px}
+#mode svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hd h1{margin:14px 0 10px}
+.hd .who{display:grid;gap:16px;margin-top:20px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:16px}
+label.f input{width:100%;font:inherit;font-weight:500;font-size:18px;min-height:52px;padding:8px 16px;border:1px solid transparent;border-radius:12px;background:var(--surface);color:var(--text)}
+.hd label.f input{font-size:20px;min-height:58px;border-color:var(--line)}
+label.f input:focus{outline:0;border-color:var(--tealt)}
+input::placeholder{color:var(--mute);font-weight:400;opacity:1}
+.pal{display:grid;grid-template-columns:repeat(8,minmax(0,44px));gap:9px}
+.dot{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid var(--paper);padding:0;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--text)}
+h2.s{font-size:20px;line-height:1.25;margin:0 0 10px}
+.packs{display:flex;gap:8px;flex-wrap:wrap}
+#packs,#packs2{display:grid;grid-template-columns:repeat(4,minmax(0,140px))}
+#days{display:grid;grid-template-columns:repeat(3,minmax(0,150px))}
+#packs .chip,#packs2 .chip,#days .chip{justify-content:center;padding-inline:4px;min-height:48px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:500;font-size:16px;line-height:1.25;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:4px 15px;background:none;color:var(--text);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--paper)}
+.chip svg{width:18px;height:18px;margin-left:-4px}
+.pk{padding-top:26px}
+#grid{list-style:none;padding:20px 0 0;display:grid;gap:30px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:12px;align-items:center}
+.ph{grid-column:1/3;display:block;position:relative;width:100%;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--surface);aspect-ratio:16/9}
+.ph canvas,.view canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .25s}
+.ok canvas{opacity:1}
+.pl.on .ph{outline:3px solid var(--tealt);outline-offset:2px}
+.tx h2{font-size:19px;font-weight:600;line-height:1.25;letter-spacing:0}
+.tx p{font-size:15.5px;color:var(--mute);line-height:1.35;margin-top:1px}
+.tk{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.tk svg{width:22px;height:22px}
+.tk[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.fine{color:var(--mute);font-size:15.5px;max-width:60ch;padding-block:34px 120px}
+#bar{position:fixed;inset:auto 0 0;padding:0;z-index:5;background:var(--paper);border:0;border-top:1px solid var(--line)}
+#bar div{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px var(--pad) max(10px,env(safe-area-inset-bottom));font-weight:600;font-size:18px}
+#bar .btn{margin-left:auto}
+dialog{text-align:left;border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--paper);color:var(--text);overscroll-behavior:contain}
+dialog:focus{outline:0}
+dialog::backdrop{background:#000a}
+.sheet2{max-width:1200px;margin:0 auto;padding:0 var(--pad) 34px;display:grid;gap:34px}
+.bar2{position:sticky;top:0;z-index:3;background:var(--paper);display:flex;align-items:center;gap:10px;height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);margin:0 calc(var(--pad)*-1) -20px;padding-inline:8px var(--pad);border-bottom:1px solid var(--line)}
+.bar2 h2{font-size:18px;letter-spacing:0;margin-left:auto}
+#x{display:inline-flex;align-items:center;gap:4px;font:inherit;font-weight:600;font-size:17px;border:0;background:none;color:var(--text);border-radius:10px;min-height:44px;padding:4px 12px 4px 6px;cursor:pointer}
+#x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.view{position:relative;border-radius:16px;overflow:hidden;background:var(--surface);aspect-ratio:16/9}
+.cap{display:flex;align-items:center;gap:12px;min-height:60px;margin-top:10px}
+.cap b{display:block;font-size:19px;line-height:1.25}
+.cap #cap2{color:var(--mute);font-size:15.5px}
+#step{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+#step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font:inherit;font-weight:500;font-size:24px;line-height:1;background:none;color:var(--text);cursor:pointer}
+#step button:disabled{opacity:.35}
+#sn{text-align:center;font-weight:600;font-size:15px;line-height:1.2;max-width:76px}
+#spots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#spots .now{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--tealt)}
+.flds{display:grid;gap:14px}
+#flat{display:block;max-width:440px}
+#flat canvas{display:block;width:100%;height:auto;border-radius:14px}
+h3.k{font-size:16px;font-weight:600;margin:20px 0 8px;letter-spacing:0;color:var(--mute)}
+#signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.sg,.sy{font:inherit;font-weight:500;font-size:14px;line-height:1.2;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text);padding:9px 3px;display:grid;justify-items:center;align-content:start;gap:6px;cursor:pointer}
+.sg canvas{width:46px;height:46px;border-radius:50%}
+#styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.sy{padding:7px 7px 9px;font-size:15px}
+.sy canvas{width:100%;height:auto;border-radius:8px}
+.sg[aria-pressed=true],.sy[aria-pressed=true]{border-color:var(--text);box-shadow:0 0 0 2px var(--text);font-weight:600}
+#acts{display:grid;gap:10px;justify-items:stretch}
+#acts .btn{width:100%;min-height:56px;font-size:18px}
+#acts p{color:var(--mute);font-size:15px;line-height:1.4}
+#acts .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#acts .pair .btn{font-size:16px;min-height:50px;padding-inline:8px}
+#acts .own{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+#acts.malik .own{order:-1;border:0;padding:0;margin:0 0 8px}
+#acts #err{background:#b3261e;color:#fff;font-weight:600;font-size:16px;border-radius:12px;padding:12px 16px}
+.bad:after{content:"!";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:700;color:var(--mute)}
+@media(max-width:370px){#packs,#packs2{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){
+.hd .in.g{display:grid;grid-template-columns:1.15fr .85fr;gap:10px 60px;align-items:end}
+.hd .who{margin:16px 0 0}
+.hd h1{font-size:46px}
+.sheet2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 44px;align-items:start}
+.bar2{grid-column:1/3;margin-bottom:0}
+.left{position:sticky;top:84px;display:grid;gap:28px}
+.right{display:grid;gap:34px}
+}
+@media(max-width:899px){.left,.right{display:contents}}
+@media(prefers-reduced-motion:reduce){.ph canvas,.view canvas{transition:none}}
+</style>
+<script src="sponsor.js" defer></script>
+</head>
+<body>
+<header class="hd">
+<div class="in top"><a class="home" href="../"><img src="../images/icon-192.png" alt="" width="44" height="44">JK Store</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select><button id="mode" type="button" aria-label="Dark or light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z"/></svg></button></div>
+<div class="in g"><div><h1 data-w="title">તમારી દુકાન, ગેમના મેદાનમાં</h1><p class="lead" data-w="lead">JK Volleyball માં 12 જગ્યાએ તમારું બોર્ડ લાગી શકે.</p></div>
+<div class="who"><label class="f"><span data-w="name">દુકાનનું નામ</span><input id="tname" data-e="nameEg" autocomplete="organization" enterkeyhint="done"></label><div id="cols" class="pal"></div></div></div>
+</header>
+<main class="in">
+<section class="pk"><h2 class="s" data-w="packs">એકસાથે પસંદ કરો</h2><div id="packs" class="packs"></div></section>
+<ul id="grid"></ul>
+<p class="fine" data-w="fine"></p>
+<noscript>આ પેજ માટે JavaScript ચાલુ કરો.</noscript>
+</main>
+<div id="bar" hidden><div><span id="n"></span><button id="go" class="btn" type="button" data-w="open">ફોર્મ ખોલો</button></div></div>
+<dialog id="form" aria-labelledby="ft" tabindex="-1" autofocus>
+<div class="sheet2">
+<div class="bar2"><button id="x" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg><span data-w="close">બધા ફોટા</span></button><h2 id="ft" data-w="form">જાહેરાતનું ફોર્મ</h2></div>
+<div class="left">
+<section><div class="view"><canvas id="big" width="960" height="540"></canvas></div><div class="cap"><div><b id="cap"></b><span id="cap2"></span></div><div id="step"><button id="down" type="button">−</button><span id="sn"></span><button id="up" type="button">+</button></div></div></section>
+<section><h2 class="s" data-w="where">ક્યાં દેખાડવું છે</h2><div id="packs2" class="packs"></div><div id="spots"></div></section>
+</div>
+<div class="right">
+<section class="flds"><h2 class="s" data-w="words" style="margin:0">બોર્ડ પર શું લખવું</h2>
+<label class="f"><span data-w="name">દુકાનનું નામ</span><input id="fname" data-e="nameEg" autocomplete="organization" enterkeyhint="next"></label>
+<label class="f"><span data-w="line">નાની લાઇન</span><input id="fline" data-e="lineEg" autocomplete="off" enterkeyhint="next"></label>
+<label class="f"><span data-w="phone">ફોન નંબર</span><input id="fph" data-e="phoneEg" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+<label class="f"><span data-w="offer">ઓફર</span><input id="foff" data-e="offerEg" autocomplete="off" enterkeyhint="done"></label></section>
+<section><h2 class="s" data-w="look">રંગ અને નિશાન</h2><div id="flat"></div><h3 class="k" data-w="colour">રંગ</h3><div id="cols2" class="pal"></div><h3 class="k" data-w="sign">નિશાન</h3><div id="signs"></div><h3 class="k" data-w="style">ડિઝાઇન</h3><div id="styles"></div></section>
+<section><h2 class="s" data-w="days">કેટલા દિવસ</h2><div id="days" class="packs"></div></section>
+<section id="acts"><p id="err" role="alert" hidden></p><button id="wa" class="btn" type="button" data-w="send">WhatsApp પર મોકલો</button><p id="sendNote"></p><div class="pair"><button id="im" class="btn plain" type="button" data-w="photo">ફોટો મોકલો</button><button id="cp" class="btn plain" type="button" data-w="copy">લિંક કોપી કરો</button></div><div class="own"><a id="gh" class="btn plain" href="#" target="_blank" rel="noopener">ગેમમાં લગાવો</a><p data-w="githubNote"></p></div></section>
+</div>
+</div>
+</dialog>
+</body>
+</html>

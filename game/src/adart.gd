@@ -64,7 +64,7 @@ func wide(st:String,nm:String,ln:String,off:String,ph:String): # 2:1
 	var low=ph!=""; var y=H*(.40 if ln!="" or low else .50)
 	match st:
 		"band":
-			name_(nm,W*.335,y,H*.36,W*.56,ink); tx(ln,W*.335,H*(.685 if not low else .645),H*.135,W*.55,Color(ink,.95),1,700); if low: call_row(W*.335,H*.855,H*.145,ph,c2)
+			name_(nm,W*.335,y,H*.36,W*.56,ink); tx(ln,W*.335,H*(.685 if not low else .645),H*.135,W*.49,Color(ink,.95),1,700); if low: call_row(W*.335,H*.855,H*.145,ph,c2)
 			badge(Vector2(W*.845,H*(.50 if off=="" else .66)),H*(.25 if off=="" else .20),c1 if off=="" else c1,ink); if off!="": burst(Vector2(W*.845,H*.27),H*.235,off,Color("c8321a") if c2.get_luminance()>.3 else Color("ffd34d"))
 		"rays":
 			name_(nm,W*(.59 if off=="" else .49),y+H*.02,H*.36,W*(.74 if off=="" else .58),ink,1,1.4)
@@ -84,14 +84,14 @@ func strip(st:String,nm:String,ln:String,off:String,ph:String): # 4:1, read whil
 	var d=ink if st!="card" else (c1 if c1.get_luminance()<.62 else c1.darkened(.55)); var x0=H*.95 if st!="band" else W*.03; var x1=W*(.97 if st!="band" else .74)
 	if off!="" and st!="band": x1=W-H*1.08
 	name_(nm,(x0+x1)*.5,H*(.36 if two else .5),H*(.56 if two else .74),x1-x0,d,1,0.0 if st=="card" else 1.0) if not two else tx(nm,(x0+x1)*.5,H*.35,H*.53,x1-x0,d,1,800,0.0 if st=="card" else 1.0)
-	if two: tx(s2,(x0+x1)*.5,H*.80,H*.27,x1-x0,Color("29363d") if st=="card" else Color(ink,.96),1,700)
+	if two: tx(s2,(x0+x1)*.5,H*.80,H*.27,(x1-x0)*(.93 if st=="band" else 1.0),Color("29363d") if st=="card" else Color(ink,.96),1,700)
 	if st=="band": badge(Vector2(W*.895,H*.5),r,c1,ink) if off=="" else burst(Vector2(W*.89,H*.5),H*.47,off,Color("c8321a") if c2.get_luminance()>.3 else Color("ffd34d"))
 	else:
 		badge(Vector2(H*.52,H*.5),r,c1 if st=="card" else c2,ink if st=="card" else ink2); if off!="": burst(Vector2(W-H*.55,H*.5),H*.46,off,Color("c8321a") if st=="card" else c2)
 func flag(st:String,nm:String,_ln:String,off:String,_ph:String):
 	if st=="card": box(Rect2(W*.05,H*.07,W*.90,H*.86),Color("fffdf7"),H*.08)
 	var d=ink if st!="card" else (c1 if c1.get_luminance()<.62 else c1.darkened(.55)); var x=W*(.36 if st=="band" else .5)
-	badge(Vector2(x,H*.29),H*.19,c2 if st!="card" else c1,ink2 if st!="card" else ink); name_(nm,x,H*.71,H*.40,W*(.60 if st=="band" else .84),d,1,0.0 if st=="card" else 1.0); if off!="" and st=="band": burst(Vector2(W*.86,H*.5),H*.20,off,Color("c8321a"))
+	badge(Vector2(x,H*.29),H*.19,c2 if st!="card" else c1,ink2 if st!="card" else ink); name_(nm,x,H*.71,H*.40,W*(.52 if st=="band" else .84),d,1,0.0 if st=="card" else 1.0); if off!="" and st=="band": burst(Vector2(W*.86,H*.5),H*.20,off,Color("c8321a"))
 func picture(nm:String,ln:String,off:String,ph:String): # the sponsor's own picture, never stretched
 	var s=pic.get_size(); var k=minf(W/s.x,H/s.y); draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(W,0),Vector2(W,H),Vector2(0,H)]),PackedColorArray([c1,c1,c1.darkened(.25),c1.darkened(.25)]))
 	if kind!=1 or s.x/s.y>2.7: draw_texture_rect(pic,Rect2((size-s*k)*.5,s*k),false); return
