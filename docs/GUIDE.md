@@ -58,7 +58,7 @@ Updates ki list Releases se khud banti hai. Patches ki list `store/<package>/his
 - **Update**: Actions > **JK Volleyball release** > Run workflow. 10-15 minute me JK Store aur website par.
 - **Patch**: Actions > **JK Volleyball patch** > Run workflow. Pehle `jk-volleyball` branch me badlav aur `patches/<code>-<number>.json` chahiye.
 - Dono `JK_SIGNING` se sahi hote hain. Game sirf usi chaabi wala patch leti hai. Patch se game do baar na khule to patch khud hat jaata hai.
-- **Sponsor**: Actions > **JK Volleyball sponsor** > Run workflow. `add` me naam, line, rang, tareekh aur link likho; `remove` se hatao; `contact` se apna WhatsApp link do, wo game ke Sponsor page par button ban jata hai. Photo lagani ho to pehle `store/com.jk.volleyball/sponsors/` me daalo (2:1, jaise 1024x512). Naya version ya patch nahi chahiye: game khulne par board, jhande aur banner badal jate hain. Paisa seedha aap aur sponsor ke beech, game me koi ad network nahi hai. Jo sponsor diya uska naam aur photo lagane ki ijazat unse lena.
+- **Sponsor**: game ma Sponsor > Jaherat banavo > Code copy; pachhi Actions > **JK Volleyball sponsor** > Run workflow me `code`, `dates` aur `link`. `remove` se hatao; `contact` se apna WhatsApp link do, wo game ke Sponsor page par button ban jata hai. Poori jaankari: `store/com.jk.volleyball/sponsors/README.md`.
 - Band karni ho to `store/com.jk.volleyball/maintenance.json` me `"on": true`. Chalta match poora hota hai.
 - Duniya ki yaadi (leaderboard) din me kai baar khud banti hai (GitHub der bhi kar sakta hai; turant chahiye to Actions > **JK Volleyball leaderboard** > Run workflow), branch `live` par. Kisi ka naam hatana ho to `store/com.jk.volleyball/top-block.json` me uski id: `["8a79c7617d91d874"]`.
 
