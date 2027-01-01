@@ -731,9 +731,9 @@
   },
   {
    "package": "com.jk.store",
-   "label": "JK Store",
-   "versionCode": 9,
-   "versionName": "1.0.8",
+   "name": "JK Store",
+   "versionCode": 10,
+   "versionName": "1.0.9",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -749,15 +749,42 @@
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
    ],
-   "size": 588332,
-   "sha256": "86aadeb1c5ed042f57a64964869bbdea0710ae0b7040a388a306ec32a7e415a2",
-   "name": "JK Store",
-   "assetId": 979266638,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.8/JK-Store.apk",
-   "updated": "2026-12-31T17:16:20Z",
-   "whatsNew": "- History ab do alag list me: Updates (naya version) aur Patches (chhota sudhar)\n- Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru",
+   "size": 611757,
+   "sha256": "19368851849684f63851517b60834b872b4e4ff164847420f3a615fa33b5e494",
+   "label": "JK Store",
+   "assetId": 980836890,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.9/JK-Store.apk",
+   "updated": "2026-12-31T23:55:14Z",
+   "whatsNew": "- Nayi design: Settings me rangin card aur ek tap wale button\n- Profile me chamakta JK card, photo banakar share karo\n- App ke page par Install button hamesha saamne, download me lehrati line\n- Neeche khinchne par rickshaw, patang ya ball\n- Chhote sudhar ab patch se, bina install kiye\n- Store ka icon badalne par app ab band nahi hoti",
    "downloads": 171,
    "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "- Nayi design: Settings me rangin card aur ek tap wale button\n- Profile me chamakta JK card, photo banakar share karo\n- App ke page par Install button hamesha saamne, download me lehrati line\n- Neeche khinchne par rickshaw, patang ya ball\n- Chhote sudhar ab patch se, bina install kiye\n- Store ka icon badalne par app ab band nahi hoti",
+     "updated": "2026-12-31T23:55:14Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.9/JK-Store.apk",
+     "assetId": 980836890,
+     "versionCode": 10,
+     "versionName": "1.0.9",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 611757,
+     "sha256": "19368851849684f63851517b60834b872b4e4ff164847420f3a615fa33b5e494"
+    },
     {
      "package": "com.jk.store",
      "label": "JK Store",
@@ -1017,14 +1044,14 @@
     "store/com.jk.store/screenshots/8.jpg?v=9e282a7c",
     "store/com.jk.store/screenshots/9.jpg?v=071a5158"
    ],
-   "deltaKey": "d4f77b317d60-86aadeb1c5ed",
+   "deltaKey": "86aadeb1c5ed-193688518496",
    "patches": []
   },
   {
    "package": "com.jk.volleyball",
-   "label": "JK Volleyball",
-   "versionCode": 70,
-   "versionName": "0.7.0",
+   "name": "JK Volleyball",
+   "versionCode": 80,
+   "versionName": "0.8.0",
    "minSdk": 24,
    "abis": [
     "arm64-v8a"
@@ -1040,15 +1067,42 @@
     "android.permission.RECORD_AUDIO",
     "android.permission.VIBRATE"
    ],
-   "size": 142559479,
-   "sha256": "62b4978c5e465db02de9bf57b785137608fb822a68e5a96ab0ee44ce70cd9fad",
-   "name": "JK Volleyball",
-   "assetId": 979275118,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-0.7.0/JK-Volleyball.apk",
-   "updated": "2026-12-31T17:18:14Z",
-   "whatsNew": "- Dust flies, feet leave prints, players sweat. The hand stings after a smash, the knees after a dive\n- Water, glucose and bananas now and then. In a time-out you choose what the team gets\n- A film of the whole match: opening, gate, play and result, with the JK Store name. HD to 4K, as far as the phone can\n- Camera button: photographer, TV, handheld, from above or by finger. A tree in the way becomes see-through\n- The new gate of Govind Park, parking, cars, rickshaw, bikes and a watchman\n- If the net goes, a Reconnect button. The computer plays for you until you are back\n- Room talk and voices are end-to-end encrypted, with a safety code on both phones, and the host can lock the room\n- New voices: umpire, commentary, coach and 4 different players. All sounds and music of the game are new\n- Sponsors on every screen in a time-out",
+   "size": 152904441,
+   "sha256": "2e3f5d02dc11101958af529be51c7dfad4b8ae3f4255aaf089907e40855d29ec",
+   "label": "JK Volleyball",
+   "assetId": 980829484,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-0.8.0/JK-Volleyball.apk",
+   "updated": "2026-12-31T23:53:17Z",
+   "whatsNew": "- Big animations for the smash, ace, block and dive. Point, set point, match point and the trophy are new too\n- New scoreboard: who took which point, a count of the 3 touches, rally length, points in a row and who has the upper hand\n- New statistics page: where smashes and serves landed, where blocks happened, every player's numbers and the two teams compared\n- Speed gun for serves and smashes, height of the jump, and a small map after every shot\n- The libero wears another colour, teams change ends after a set, and both line-ups are shown before the match\n- A review no longer rushes past: more time, and an Again button to watch it as often as you like\n- Heavy rain leaves puddles and mud, players slip, and a flooded court stops the match. By the real sky over Surat or your own choice\n- Carts with roasted gram, wafers, popcorn and cold drinks, seats, people eating and drinking, and rickshaws with a driver and passengers\n- The game opens faster and runs lighter. Graphics start on Low and go up only if the phone can. Choose up to 120 fps\n- The four replay boxes are lighter. Four cameras or one: you decide\n- A player lying on the ground no longer turns in circles, and the umpire's neck is right",
    "downloads": 4,
    "history": [
+    {
+     "package": "com.jk.volleyball",
+     "label": "JK Volleyball",
+     "whatsNew": "- Big animations for the smash, ace, block and dive. Point, set point, match point and the trophy are new too\n- New scoreboard: who took which point, a count of the 3 touches, rally length, points in a row and who has the upper hand\n- New statistics page: where smashes and serves landed, where blocks happened, every player's numbers and the two teams compared\n- Speed gun for serves and smashes, height of the jump, and a small map after every shot\n- The libero wears another colour, teams change ends after a set, and both line-ups are shown before the match\n- A review no longer rushes past: more time, and an Again button to watch it as often as you like\n- Heavy rain leaves puddles and mud, players slip, and a flooded court stops the match. By the real sky over Surat or your own choice\n- Carts with roasted gram, wafers, popcorn and cold drinks, seats, people eating and drinking, and rickshaws with a driver and passengers\n- The game opens faster and runs lighter. Graphics start on Low and go up only if the phone can. Choose up to 120 fps\n- The four replay boxes are lighter. Four cameras or one: you decide\n- A player lying on the ground no longer turns in circles, and the umpire's neck is right",
+     "updated": "2026-12-31T23:53:17Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-0.8.0/JK-Volleyball.apk",
+     "assetId": 980829484,
+     "versionCode": 80,
+     "versionName": "0.8.0",
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a"
+     ],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.ACCESS_WIFI_STATE",
+      "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+      "android.permission.INTERNET",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.VIBRATE"
+     ],
+     "size": 152904441,
+     "sha256": "2e3f5d02dc11101958af529be51c7dfad4b8ae3f4255aaf089907e40855d29ec"
+    },
     {
      "package": "com.jk.volleyball",
      "label": "JK Volleyball",
@@ -1100,6 +1154,15 @@
     "store/com.jk.volleyball/screenshots/08.jpg?v=80b2f6f9",
     "store/com.jk.volleyball/screenshots/09.jpg?v=0608de83",
     "store/com.jk.volleyball/screenshots/10.jpg?v=9e3198fe"
+   ],
+   "deltaKey": "62b4978c5e46-2e3f5d02dc11",
+   "deltas": [
+    {
+     "from": 70,
+     "fromSha": "62b4978c5e465db02de9bf57b785137608fb822a68e5a96ab0ee44ce70cd9fad",
+     "size": 11855454,
+     "url": "store/com.jk.volleyball/delta/62b4978c5e46-2e3f5d02dc11.jkp"
+    }
    ],
    "patches": []
   }
