@@ -1,0 +1,54 @@
+# tools/vb_button.py forms thi bane che, hathe na badlo
+name: "Sponsor photo par thi"
+description: "Website na Sponsor page mathi: badhu pehle thi bharelu ave che"
+title: "Sponsor muko"
+body:
+  - type: markdown
+    attributes:
+      value: "![Sponsor](https://raw.githubusercontent.com/jaytailor9395/JK-Store/main/docs/md/head-sponsor.svg)\n\nAa form [Sponsor page](https://jaytailor9395.github.io/sponsor/) mathi bharelu ave che. Naam ane divas joi lo, pachi **Create** dabavo. Fakt Jay na account thi moklelu form chale che. Bharo ane niche **Create** dabavo. 1 minute ma ahi j javab aavse."
+  - type: input
+    id: naam
+    attributes:
+      label: "Naam"
+      placeholder: "Shree Mobile"
+    validations:
+      required: true
+  - type: input
+    id: ketla
+    attributes:
+      label: "Ketla time sudhi"
+      description: "1 divas, 7 divas, 15 divas, 30 divas, 3 mahina, 1 varas ke Hamesha"
+      placeholder: "30 divas"
+    validations:
+      required: true
+  - type: input
+    id: kya
+    attributes:
+      label: "Jagya (code)"
+      description: "Photo ma pasand kareli jagya. wall:2 etle building na 2 j board. Badhi 12 mate: badhi"
+      placeholder: "gate ump floor"
+    validations:
+      required: true
+  - type: input
+    id: line
+    attributes:
+      label: "Nani line"
+      placeholder: "Repair ane recharge, Utran"
+  - type: input
+    id: offer
+    attributes:
+      label: "Offer no gol sikko"
+      description: "Khali = nahi"
+      placeholder: "20% off"
+  - type: input
+    id: phone
+    attributes:
+      label: "Phone number"
+      description: "Khali = nahi. Badha ne dekhase"
+      placeholder: "98250 00000"
+  - type: input
+    id: code
+    attributes:
+      label: "Game no code"
+      description: "Rang, nishan ane design. Aa em j rehva do"
+      placeholder: "JKAD|..."

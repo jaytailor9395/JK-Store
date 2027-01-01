@@ -115,7 +115,7 @@ def icon(k): c = next(c for c, v in COL.items() if k in v.split()); ink = INK if
 def button(t, ic, c, big=True):
     h, z = (56, 25) if big else (44, 20); ink = INK if c in (AMB, CREAM) else CREAM; w = h * .98 + width(t, z, 700) + h * .36
     return svg(w, h, rect(0, 0, w, h, c, h * .30) + g(f"translate({n1(h * .52)} {h / 2}) scale({n1(h / 44)}) translate(-12 -12)", line(GL[ic], ink, 2.6)) + text(t, h * .92, h / 2 + z * .33, z, ink, 0, 700), t)
-BTN = {"navo": ("Navo sponsor muko", "plus", GREEN), "badlo": ("Badlo", "pen", TEAL), "tarikh": ("Tarikh", "cal", BROWN), "umero": ("Jagya umero", "pin", PURPLE), "hatavo": ("Jagya kadho", "minus", NAVY), "kadho": ("Sponsor kadho", "cross", RED),
+BTN = {"photo": ("Photo ma joi ne muko", "photo", RED), "navo": ("Sidhu form", "plus", GREEN), "badlo": ("Badlo", "pen", TEAL), "tarikh": ("Tarikh", "cal", BROWN), "umero": ("Jagya umero", "pin", PURPLE), "hatavo": ("Jagya kadho", "minus", NAVY), "kadho": ("Sponsor kadho", "cross", RED),
     "download": ("Download karo", "down", RED), "website": ("Website", "globe", TEAL), "kholo": ("Website kholo", "globe", TEAL), "form": ("Form kholo", "pen", GREEN)}
 NAV = {"n-store": ("JK Store", "home", NAVY), "n-guide": ("Guide", "two", NAVY), "n-sponsor": ("Sponsor", "hoard", NAVY), "n-patch": ("Patch", "patch", NAVY), "n-kit": ("Kit", "code", NAVY), "n-new": ("Kya naya hai", "new", NAVY), "n-road": ("Roadmap", "road", NAVY), "n-web": ("Website", "globe", NAVY)}
 # ---------- a sponsor's board, the same as in the game (src/adart.gd, kind 0)
@@ -191,7 +191,7 @@ def board(e, W=1024, H=512):
         poly([(0, 0), (W * .20, 0), (0, H * .42)], C2); poly([(W, H), (W * .82, H), (W, H * .62)], C2)
     low = bool(ph); y = H * (.40 if ln or low else .50); hot = RED if lum(c2) > .3 else "#ffd34d"
     if st == "band":
-        name(nm, W * .335, y, H * .36, W * .56, ink); tx(ln, W * .335, H * (.645 if low else .685), H * .135, W * .55, ink, 1, 700, 0, .95)
+        name(nm, W * .335, y, H * .36, W * .56, ink); tx(ln, W * .335, H * (.645 if low else .685), H * .135, W * .49, ink, 1, 700, 0, .95)
         if low: call(W * .335, H * .855, H * .145, ph, C2)
         badge(W * .845, H * (.66 if off else .50), H * (.20 if off else .25), C1, ink)
         if off: burst(W * .845, H * .27, H * .235, off, hot)
