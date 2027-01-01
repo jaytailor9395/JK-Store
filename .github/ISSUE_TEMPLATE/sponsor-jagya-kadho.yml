@@ -1,0 +1,33 @@
+# tools/vb_button.py forms thi bane che, hathe na badlo
+name: "Sponsor ni jagya kadho"
+description: "Chalu sponsor ni amuk jagya kadhi nakho"
+title: "Sponsor jagya kadho"
+body:
+  - type: markdown
+    attributes:
+      value: "Je kadhvi hoy e j tick karo. Baki ni em ne em rahese. Fakt Jay na account thi moklelu form chale che. Bharo ane niche **Create** dabavo. 1 minute ma ahi j javab aavse."
+  - type: input
+    id: naam
+    attributes:
+      label: "Naam"
+      placeholder: "Shree Mobile"
+    validations:
+      required: true
+  - type: checkboxes
+    id: jagya
+    attributes:
+      label: "Jagya"
+      description: "Khali kadhvani jagya tick karo"
+      options:
+        - label: "Building par mota board (6 board)"
+        - label: "Medan ni chare baju (15 board)"
+        - label: "Jamin par (4 board)"
+        - label: "Moti screen (3 board)"
+        - label: "Public na hath ma banner (4 board)"
+        - label: "Public na zanda"
+        - label: "Umpire pase"
+        - label: "Gate pase (2 board)"
+        - label: "Match sharu thay tyare"
+        - label: "Time-out ma"
+        - label: "Replay ma"
+        - label: "Match puri thay tyare"

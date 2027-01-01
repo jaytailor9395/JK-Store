@@ -1,0 +1,53 @@
+# tools/vb_button.py forms thi bane che, hathe na badlo
+name: "Sponsor ne jagya umero"
+description: "Chalu sponsor ne vadhare jagya aapo"
+title: "Sponsor jagya umero"
+body:
+  - type: markdown
+    attributes:
+      value: "Je umervi hoy e j tick karo. Je pehla thi che e em ne em rahese. Fakt Jay na account thi moklelu form chale che. Bharo ane niche **Create** dabavo. 1 minute ma ahi j javab aavse."
+  - type: input
+    id: naam
+    attributes:
+      label: "Naam"
+      placeholder: "Shree Mobile"
+    validations:
+      required: true
+  - type: checkboxes
+    id: jagya
+    attributes:
+      label: "Jagya"
+      description: "Khali navi jagya tick karo"
+      options:
+        - label: "Building par mota board (6 board)"
+        - label: "Medan ni chare baju (15 board)"
+        - label: "Jamin par (4 board)"
+        - label: "Moti screen (3 board)"
+        - label: "Public na hath ma banner (4 board)"
+        - label: "Public na zanda"
+        - label: "Umpire pase"
+        - label: "Gate pase (2 board)"
+        - label: "Match sharu thay tyare"
+        - label: "Time-out ma"
+        - label: "Replay ma"
+        - label: "Match puri thay tyare"
+  - type: dropdown
+    id: thodi
+    attributes:
+      label: "Akhi nahi, thodi j"
+      description: "Jem ke 6 mathi 2 j building board. Akhi jagya ne ochhi karvi hoy to pan ahi thi"
+      multiple: true
+      options:
+        - "Building par mota board: khali 1"
+        - "Building par mota board: khali 2"
+        - "Building par mota board: khali 3"
+        - "Medan ni chare baju: khali 3"
+        - "Medan ni chare baju: khali 5"
+        - "Medan ni chare baju: khali 8"
+        - "Jamin par: khali 1"
+        - "Jamin par: khali 2"
+        - "Public na hath ma banner: khali 1"
+        - "Public na hath ma banner: khali 2"
+        - "Moti screen: khali 1"
+        - "Moti screen: khali 2"
+        - "Gate pase: khali 1"

@@ -31,6 +31,57 @@ body:
         - "Tarikh na badlo (khali chalu sponsor mate)"
     validations:
       required: true
+  - type: dropdown
+    id: paket
+    attributes:
+      label: "Kai jagya (package)"
+      description: "Ketla paisa aapya e pramane pasand karo"
+      options:
+        - "Badhi jagya (chalu sponsor ma: pehla jevi)"
+        - "Nanu: gate + umpire + jamin"
+        - "Madhyam: Nanu + medan ni chare baju + banner + zanda"
+        - "Motu: Madhyam + building + moti screen + replay"
+        - "Badhi 12 jagya"
+        - "Custom: niche tick karu chu"
+      default: 0
+  - type: checkboxes
+    id: jagya
+    attributes:
+      label: "Jagya"
+      description: "Custom mate tick karo. Package pasand karyu hoy to tick kareli jagya upar thi vadhara ni ganase"
+      options:
+        - label: "Building par mota board (6 board)"
+        - label: "Medan ni chare baju (15 board)"
+        - label: "Jamin par (4 board)"
+        - label: "Moti screen (3 board)"
+        - label: "Public na hath ma banner (4 board)"
+        - label: "Public na zanda"
+        - label: "Umpire pase"
+        - label: "Gate pase (2 board)"
+        - label: "Match sharu thay tyare"
+        - label: "Time-out ma"
+        - label: "Replay ma"
+        - label: "Match puri thay tyare"
+  - type: dropdown
+    id: thodi
+    attributes:
+      label: "Akhi nahi, thodi j"
+      description: "Jem ke 6 mathi 2 j building board. Khali rakho to akhi jagya"
+      multiple: true
+      options:
+        - "Building par mota board: khali 1"
+        - "Building par mota board: khali 2"
+        - "Building par mota board: khali 3"
+        - "Medan ni chare baju: khali 3"
+        - "Medan ni chare baju: khali 5"
+        - "Medan ni chare baju: khali 8"
+        - "Jamin par: khali 1"
+        - "Jamin par: khali 2"
+        - "Public na hath ma banner: khali 1"
+        - "Public na hath ma banner: khali 2"
+        - "Moti screen: khali 1"
+        - "Moti screen: khali 2"
+        - "Gate pase: khali 1"
   - type: input
     id: line
     attributes:
