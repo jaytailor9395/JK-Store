@@ -275,7 +275,7 @@ func press(soft:=false): # the people with cameras, the boards and banners
 	if fest: fest.queue_free()
 	fest=Fest.new(); fest.world=world; fest.m=self; add_child(fest); if soft: await get_tree().process_frame
 	crew=Crew.new(); crew.world=world; crew.m=self; crew.soft=soft; add_child(crew); if soft: await crew.built; await get_tree().process_frame
-	crew.led.src=self; ads=Ads.new(); ads.m=self; ads.world=world; add_child(ads); get_tree().create_timer(4.0).timeout.connect(func(): if ads: ads.fetch())
+	crew.led.src=self; ads=Ads.new(); ads.m=self; ads.world=world; ads.painted.connect(give_ads); add_child(ads); get_tree().create_timer(4.0).timeout.connect(func(): if ads: ads.fetch())
 # ---------- match
 func stepper(d:Dictionary,k:String,lo_:int,hi_:int,quick:Array)->HBoxContainer: # any number the player likes
 	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",8); var l=UI.lab(str(int(d[k])),30,UI.AMB,800); l.custom_minimum_size=Vector2(54,44); l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; var set_=func(x:int): d[k]=clampi(x,lo_,hi_); l.text=str(int(d[k])); sfx.click()
@@ -363,11 +363,13 @@ func start_match(sp:={}):
 	if S.get("quick",false): intro_t=99.0
 	if Cfg.d.get("recon",false) and not OS.has_feature("emu") or S.get("film",false): filmer.begin_match.call_deferred()
 	var sp0=ads.main_() if ads else {}
-	if not sp0.is_empty() and ads.art.size(): hud.spon=sp0; hud.spon_tx=ads.art[0][0]; hud.spon_t=6.0
+	if not sp0.is_empty(): hud.spon_t=6.0; give_ads()
 	get_tree().create_timer(1.2).timeout.connect(func():
 		if state=="match": sfx.comm(0,true))
 	if not sp0.is_empty(): get_tree().create_timer(4.6).timeout.connect(func():
 		if state=="match": sfx.comm_k("spon"))
+func give_ads(): # the sponsors' pictures for the card, the replay and the result; the boards may still be wet when a match starts at once
+	if hud and is_instance_valid(hud) and ads and ads.real.size() and ads.art.size(): hud.spon=ads.main_(); hud.spon_l=ads.faces(0); hud.tag=ads.faces(1); hud.spon_w=ads.real.map(func(q): return Ads.Art.way(q))
 # ---------- rooms
 func hook(r:Room): room=r; r.m=self; add_child(r); r.changed.connect(func(): if state=="lobby": pg.lobby()); r.closed.connect(room_closed); r.lost.connect(net_lost); r.bot_.connect(net_bot); r.go.connect(func(sp): start_match(sp))
 func make_room(): var r=Room.new(); hook(r); r.create(); pg.lobby()
@@ -567,7 +569,7 @@ func break_screen():
 		if got=="": tick.timeout.connect(func(): if sim and sim.ph==Sim.BREAK and sim.brk.has("ref%d"%tm) and state=="match": break_screen())
 	var ad=ads.pick(brk_n) if ads else []
 	if ad.size()==2: # this break's sponsor
-		var bx=PanelContainer.new(); bx.add_theme_stylebox_override("panel",UI.sb(Color("f7f3ea"),12,6)); put(bx,0,1,0,1,214,-226,214+342,-20); var bv=VBoxContainer.new(); bv.add_theme_constant_override("separation",3); bx.add_child(bv); bv.add_child(UI.lab(Txt.p("આ બ્રેક ના સ્પોન્સર","इस ब्रेक के स्पॉन्सर") if ad[0].get("real",false) else Txt.p("જાહેરાત","विज्ञापन"),16,UI.NAVY,800)); var bt=TextureRect.new(); bt.texture=ad[1]; bt.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; bt.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED; bt.custom_minimum_size=Vector2(330,165); bv.add_child(bt)
+		var bx=PanelContainer.new(); bx.add_theme_stylebox_override("panel",UI.sb(Color("f7f3ea"),12,6)); put(bx,0,1,0,1,214,-226,214+342,-20); var bv=VBoxContainer.new(); bv.add_theme_constant_override("separation",3); bx.add_child(bv); bv.add_child(UI.lab(Txt.p("આ બ્રેક ના સ્પોન્સર","इस ब्रेक के स्पॉन्सर") if ad[0].get("real",false) else Txt.p("જાહેરાત","विज्ञापन"),16,UI.NAVY,800)); var bt=TextureRect.new(); bt.texture=ad[1]; bt.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; bt.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED; bt.custom_minimum_size=Vector2(330,165); bv.add_child(bt); bx.offset_left-=560; bx.offset_right-=560; bx.ready.connect(func(): var tw=bx.create_tween(); tw.tween_interval(.25); tw.tween_property(bx,"position:x",214.0,.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT))
 	var gr=GridContainer.new(); gr.columns=2; gr.add_theme_constant_override("h_separation",18); gr.add_theme_constant_override("v_separation",5); v.add_child(gr); gr.visible=sim.stamina
 	for i in sim.on[tm]: var q=sim.pl[i]; var r=VBoxContainer.new(); r.size_flags_horizontal=Control.SIZE_EXPAND_FILL; r.add_theme_constant_override("separation",0); var n=UI.lab(q.name+("  "+Txt.p("હાથ દુખે","हाथ में दर्द") if q.hand>.42 else "  "+Txt.p("ઘૂંટણ દુખે","घुटने में दर्द") if q.knee>.42 else ""),16,Color("ffb9a8") if maxf(q.hand,q.knee)>.42 else UI.WHITE); r.add_child(n); var b=ProgressBar.new(); b.show_percentage=false; b.value=q.sta*100; b.custom_minimum_size=Vector2(0,8); b.add_theme_stylebox_override("background",UI.sb(Color(0,0,0,.4),4,0)); b.add_theme_stylebox_override("fill",UI.sb(Style.good() if q.sta>.55 else Color("ffd34d") if q.sta>.3 else Style.bad(),4,0)); r.add_child(b); gr.add_child(r)
 	var h=HBoxContainer.new(); h.add_theme_constant_override("separation",12); v.add_child(h)
@@ -832,7 +834,10 @@ func result_page(w:bool,best:int,br:float):
 	var pc=HFlowContainer.new(); pc.alignment=FlowContainer.ALIGNMENT_CENTER; pc.add_theme_constant_override("h_separation",8); pc.add_theme_constant_override("v_separation",6); v.add_child(pc)
 	pc.add_child(pg.pill("%s: %s  %.1f"%[Txt.t("mvp"),sim.pl[best].name,br],UI.AMB)); pc.add_child(pg.pill("%s: %d"%[Txt.t("longest"),sim.longest],Color(1,1,1,.14)))
 	for o in prog_out.slice(0,9): var t=pg.prog_line(o); if t!="": pc.add_child(pg.pill(t,Color(.10,.45,.36) if o[0] in ["xp","level","trophy","season","challenge","record","goal"] else Color(1,1,1,.14)))
-	var z=Control.new(); z.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(z); var h=HBoxContainer.new(); h.alignment=BoxContainer.ALIGNMENT_CENTER; h.add_theme_constant_override("separation",14); v.add_child(h)
+	var z=Control.new(); z.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(z)
+	if ads and ads.real.size()>0: # those who paid for today
+		var ah=HBoxContainer.new(); ah.alignment=BoxContainer.ALIGNMENT_CENTER; ah.add_theme_constant_override("separation",16); v.add_child(ah); ah.add_child(UI.lab(Txt.p("આજ ની મેચ ના સ્પોન્સર","आज के मैच के स्पॉन्सर"),19,UI.AMB,800)); var sw=Ads.Art.Show.new(); sw.T=ads.faces(1); sw.L=ads.real; sw.custom_minimum_size=Vector2(304,76); ah.add_child(sw)
+	var h=HBoxContainer.new(); h.alignment=BoxContainer.ALIGNMENT_CENTER; h.add_theme_constant_override("separation",14); v.add_child(h)
 	var B=[]
 	if room: B.append([Txt.p("રૂમ માં પાછા","रूम में वापस"),func(): var r=room; room=null; leave(); room=r; pg.lobby(),UI.RED,250])
 	elif spec.mode=="cup": B.append([Txt.p("આગળ","आगे"),func(): leave(); pg.cup(),UI.RED,230])

@@ -430,16 +430,48 @@ func greet(): # birthday surprise, once a year
 	var d=P.date(); var k="%d/%d"%[d.day,d.month]
 	if Cfg.d.bday==k and str(P.P().bdone)!=str(d.year):
 		P.P().bdone=str(d.year); P.P().coins+=500; Cfg.save(); var l=UI.lab(T("હેપ્પી બર્થડે!  +500 સિક્કા","हैप्पी बर्थडे!  +500 सिक्के"),52,UI.AMB,800); l.add_theme_constant_override("outline_size",16); l.add_theme_color_override("font_outline_color",Color(0,0,0,.6)); l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; m.put(l,0,.5,1,.5,0,170,0,250); m.sfx.cr("cheer_big",-2); m.sfx.cr("dhol_hit",-2); var q=MatchView.new(); q.sim=null; m.show_n.add_child(q); q.event.connect(func(_e): m.sfx.fire()); q.party(1.0); for a in m.show_a: a.ap.play(["garba","dance1","dance2"][m.show_a.find(a)%3])
-func sponsors(): # who supports the ground, and how to join them
-	m.state="page"; var v=m.card(T("સ્પોન્સર","स्पॉन्सर"),m.home); var A=m.ads; var b=scroll(v); var g=grid(b,2)
-	for i in A.art.size():
-		var a=A.art[i].a; if not a.get("real",false): continue
-		var c=Button.new(); c.focus_mode=Control.FOCUS_NONE; c.icon=A.art[i][0]; c.expand_icon=true; c.custom_minimum_size=Vector2(0,230); c.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+const AdArt=preload("res://src/adart.gd"); const AdTour=preload("res://src/adtour.gd")
+func sponsors(): # who supports the ground, where it is seen, and how to join them
+	m.state="page"; var v=m.card(T("સ્પોન્સર","स्पॉन्सर"),m.home); var A=m.ads; var b=scroll(v); var two=grid(b,2)
+	two.add_child(card(T("જાહેરાત ક્યાં ક્યાં દેખાય","विज्ञापन कहाँ-कहाँ दिखे"),T("મેદાન માં ફરી ને 12 જગ્યા જુઓ","मैदान में घूमकर 12 जगह देखो"),"eye",func(): AdTour.open(m,sponsors),104,"",Color(UI.RED,.55)))
+	two.add_child(card(T("જાહેરાત બનાવો","विज्ञापन बनाओ"),T("નામ લખો, તરત મેદાન માં જુઓ","नाम लिखो, तुरंत मैदान में देखो"),"photo",ad_make,104,"",Color(UI.TEAL,.75)))
+	if A.real.is_empty(): text(b,T("હજી કોઈ સ્પોન્સર નથી. પહેલું બોર્ડ તમારું હોઈ શકે!","अभी कोई स्पॉन्सर नहीं। पहला बोर्ड आपका हो सकता है!"),25,UI.AMB,1)
+	else: text(b,T("આજ ના સ્પોન્સર","आज के स्पॉन्सर"),23,UI.AMB)
+	var g=grid(b,2)
+	for i in mini(A.real.size(),A.art.size()):
+		var a=A.art[i].a; var c=Button.new(); c.focus_mode=Control.FOCUS_NONE; c.icon=A.art[i][0]; c.expand_icon=true; c.custom_minimum_size=Vector2(0,230); c.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		for k in ["normal","hover","pressed"]: c.add_theme_stylebox_override(k,UI.sb(Color(1,1,1,.10),14,10))
 		var l=str(a.get("link","")); c.pressed.connect(func(): m.sfx.click(); if l.begins_with("https://"): OS.shell_open(l)); g.add_child(c)
-	if A.real.is_empty(): text(b,T("હજી કોઈ સ્પોન્સર નથી. પહેલું બોર્ડ તમારું હોઈ શકે!","अभी कोई स्पॉन्सर नहीं। पहला बोर्ड आपका हो सकता है!"),25,UI.AMB,1)
-	text(b,T("દુકાન, ક્લાસ, હોટલ કે ઇવેન્ટ ની જાહેરાત મેદાન માં દેખાય: બિલ્ડિંગ પર, મેદાન ની આસપાસ, મોટી સ્ક્રીન પર, પબ્લિક ના હાથ માં ઝંડા અને બેનર પર, અને મેચ શરૂ થાય ત્યારે.","दुकान, क्लास, होटल या इवेंट का विज्ञापन मैदान में दिखे: बिल्डिंग पर, मैदान के चारों ओर, बड़ी स्क्रीन पर, पब्लिक के हाथ के झंडे और बैनर पर, और मैच शुरू होते समय।"),22,Color(1,1,1,.85),1); text(b,T("રમત વચ્ચે ક્યારેય રોકાતી નથી, અને તમારા વિશે કોઈ માહિતી સ્પોન્સર ને જતી નથી.","खेल बीच में कभी नहीं रुकता, और आपके बारे में कोई जानकारी स्पॉन्सर को नहीं जाती।"),19,Color(1,1,1,.6),1)
+	text(b,T("દુકાન, ક્લાસ, હોટલ કે ઇવેન્ટ ની જાહેરાત મેદાન માં દેખાય: બિલ્ડિંગ પર, મેદાન ની આસપાસ, મોટી સ્ક્રીન પર, પબ્લિક ના હાથ માં ઝંડા અને બેનર પર, અને મેચ શરૂ થાય ત્યારે.","दुकान, क्लास, होटल या इवेंट का विज्ञापन मैदान में दिखे: बिल्डिंग पर, मैदान के चारों ओर, बड़ी स्क्रीन पर, पब्लिक के हाथ के झंडे और बैनर पर, और मैच शुरू होते समय।"),21,Color(1,1,1,.85)); text(b,T("રમત વચ્ચે ક્યારેય રોકાતી નથી, અને તમારા વિશે કોઈ માહિતી સ્પોન્સર ને જતી નથી.","खेल बीच में कभी नहीं रुकता, और आपके बारे में कोई जानकारी स्पॉन्सर को नहीं जाती।"),20,Color(1,1,1,.7))
 	var c=A.info.get("contact",{}); if c is Dictionary and str(c.get("link","")).begins_with("https://"): var x=UI.btn(T("જાહેરાત આપવી છે","विज्ञापन देना है"),func(): m.sfx.click(); OS.shell_open(str(c.link)),27,UI.RED); x.size_flags_horizontal=Control.SIZE_SHRINK_CENTER; v.add_child(x)
+func ad_make(): # a few words, and the finished advertisement stands on the ground at once
+	m.state="page"; var v=m.card(T("જાહેરાત બનાવો","विज्ञापन बनाओ"),sponsors); var d=Cfg.d.get("adp",{}); if not d is Dictionary or d.is_empty(): d={"name":T("તમારી દુકાન","आपकी दुकान"),"line":T("ઉત્રાણ, સુરત","उत्राण, सूरत"),"off":"","ph":"","ic":"shop","st":"band","c1":"0e7c86","c2":"f5a524","tr":"flip"}
+	Cfg.d["adp"]=d; var h=HBoxContainer.new(); h.add_theme_constant_override("separation",22); h.size_flags_vertical=Control.SIZE_EXPAND_FILL; v.add_child(h); var L=VBoxContainer.new(); L.size_flags_horizontal=Control.SIZE_EXPAND_FILL; L.size_flags_vertical=Control.SIZE_EXPAND_FILL; h.add_child(L); var f=scroll(L); var R=VBoxContainer.new(); R.add_theme_constant_override("separation",10); h.add_child(R); var P=[]
+	for k in 2: var n=AdArt.new(); n.kind=k; n.a=d; n.custom_minimum_size=Vector2(460,[230,115][k]); R.add_child(n); P.append(n)
+	var show=func(): d["gu"]=d.line; d["hi"]=d.line; d["en"]=d.line; for n in P: n.queue_redraw()
+	show.call()
+	for q in [["name",T("નામ","नाम"),28],["line",T("નાની લાઇન","छोटी लाइन"),44],["off",T("ઓફર (20% છૂટ)","ऑफ़र (20% छूट)"),14],["ph",T("ફોન નંબર","फ़ोन नंबर"),14]]:
+		var e=edit(str(d.get(q[0],"")),q[2],func(t:String): d[q[0]]=t.replace("|"," ").strip_edges(); show.call()); if q[0]=="ph": e.virtual_keyboard_type=LineEdit.KEYBOARD_TYPE_PHONE
+		e.size_flags_horizontal=Control.SIZE_EXPAND_FILL; row(f,q[1],e,210)
+	var pick=func(t:String,K:Array,key:String): # one line of slanted plates
+		f.add_child(UI.sect(t)); var now_=maxi(0,K.map(func(q): return q[0]).find(str(d.get(key,"")))); f.add_child(UI.chips(K.map(func(q): return T(q[1],q[2])),now_,func(i): m.sfx.click(); d[key]=K[i][0]; show.call(),19))
+	f.add_child(UI.sect(T("રંગ","रंग"))); var cs=HFlowContainer.new(); cs.add_theme_constant_override("h_separation",10); cs.add_theme_constant_override("v_separation",8); f.add_child(cs)
+	for q in AdArt.PAIRS: var s=Pair.new(); s.c1=Color(q[0]); s.c2=Color(q[1]); s.d=d; s.k=q; s.pressed.connect(func(): m.sfx.click(); d.c1=q[0]; d.c2=q[1]; show.call(); for o in cs.get_children(): o.queue_redraw()); cs.add_child(s)
+	pick.call(T("ડિઝાઇન","डिज़ाइन"),AdArt.STYLES,"st"); pick.call(T("નિશાન","निशान"),AdArt.SIGNS,"ic"); pick.call(T("કેવી રીતે બદલાય","कैसे बदले"),AdArt.WAYS,"tr")
+	var big=UI.btn(T("મેદાન માં જુઓ","मैदान में देखो"),func():
+		m.sfx.click(); if str(d.name)=="": note(T("પહેલા નામ લખો","पहले नाम लिखो")); return
+		Cfg.save(); note(T("બોર્ડ રંગાય છે...","बोर्ड रंग रहे हैं...")); var A=m.ads; A.demo=d.duplicate(); A.demo["real"]=true; await A.again(); if m.state!="page" or m.ads!=A: A.demo={}; return
+		AdTour.open(m,func(): A.demo={}; A.again(); ad_make()),27,UI.RED); big.custom_minimum_size=Vector2(460,62); R.add_child(big)
+	var w=HBoxContainer.new(); w.add_theme_constant_override("separation",10); R.add_child(w); w.add_child(UI.btn(T("ફોટો મોકલો","फ़ोटो भेजो"),func(): m.sfx.click(); Cfg.save(); ad_photo(d),22,Color("1f8a4c"))); w.add_child(UI.btn(T("કોડ કોપી","कोड कॉपी"),func(): m.sfx.click(); Cfg.save(); DisplayServer.clipboard_set(ad_code(d)); note(T("કોડ કોપી થયો. GitHub ના ફોર્મ માં નાખો","कोड कॉपी हुआ। GitHub के फ़ॉर्म में डालो")),22,Color(1,1,1,.14)))
+func ad_code(d:Dictionary)->String: return "JKAD|"+"|".join(["name","line","off","ph","ic","st","c1","c2","tr"].map(func(k): return str(d.get(k,"")).replace("|"," ")))
+func ad_photo(d:Dictionary):
+	var n=AdArt.new(); n.a=d.duplicate(); var t=await m.ads.paint(n,Vector2i(1280,640)); DirAccess.make_dir_recursive_absolute("user://share"); var p="user://share/ad.jpg"; t.get_meta("im").save_jpg(p,.92)
+	if not Phone.share(p,"image/jpeg","JK Volleyball: %s"%str(d.name)): note(T("ફોટો સાચવ્યો","फ़ोटो सहेजी"))
+class Pair extends Button: # two colours of one advertisement
+	var c1:Color; var c2:Color; var d:={}; var k:=[]
+	func _ready(): focus_mode=Control.FOCUS_NONE; custom_minimum_size=Vector2(62,44); for q in ["normal","hover","pressed"]: add_theme_stylebox_override(q,StyleBoxEmpty.new())
+	func _draw():
+		var on=d.get("c1","")==k[0] and d.get("c2","")==k[1]; draw_style_box(UI.sb(c1,10,0,4 if on else 2,Color.WHITE if on else Color(1,1,1,.25)),Rect2(Vector2.ZERO,size)); draw_colored_polygon(PackedVector2Array([Vector2(size.x*.62,5),Vector2(size.x-6,5),Vector2(size.x-6,size.y-5),Vector2(size.x*.44,size.y-5)]),c2)
 func reminders(): # local reminders, made on the phone itself
 	for i in [1,2,3]: Phone.unremind(i)
 	if not Cfg.d.note: return

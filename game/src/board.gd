@@ -38,7 +38,10 @@ func rr(r:Rect2,c:Color,rad:=14,bw:=0,bc:=Color.WHITE): draw_style_box(UI.sb(c,r
 const DARK=Color(.035,.075,.11,.88)
 func _draw():
 	var s=S(); if s==null: return
-	if hud.replay: draw_rect(Rect2(0,0,size.x,12),Color(0,0,0,.85))
+	if hud.replay:
+		draw_rect(Rect2(0,0,size.x,12),Color(0,0,0,.85))
+		if hud.tag.size(): # whose replay this is
+			var q=Rect2(18,70,252,63); var i=int(hud.sim.t/5.0)%hud.tag.size(); draw_style_box(UI.sb(Color(UI.WHITE,.96),8,0),q.grow(5)); draw_texture_rect(hud.tag[i],q,false); rr(Rect2(13,40,150,26),UI.AMB,6); tx(Vector2(88,59),Txt.p("રીપ્લે સ્પોન્સર","रीप्ले स्पॉन्सर"),16,UI.NAVY)
 	score(s); if book==null: return
 	if rich():
 		if not live() or level()==2: strip(s)

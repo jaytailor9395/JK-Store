@@ -6,7 +6,7 @@ const MM=["smash8","ace8","block8","board8","stats8","line8","rain8","cup8","drs
 func ready(n:String)->bool: # waiting for the right moment goes four times as fast
 	var ok=ready_(n); Engine.time_scale=1.0 if ok or fr-ph0<30 else 4.0; return ok
 func ready_(n:String)->bool:
-	if not n.ends_with("8"): return super(n)
+	if not n.ends_with("8"): return super.ready(n)
 	if phase==0:
 		phase=1; ph0=fr; Fest.look=""; kq=-1; seen_=false
 		if n in MM:
@@ -26,12 +26,15 @@ func ready_(n:String)->bool:
 	match n:
 		"smash8":
 			S.skill[1]=.02
-			return S.ph==Sim.RALLY and S.poss==0 and S.touches==2 and S.rally_len>=2 or fr-ph0>9000
+			S.no_block=true
+			return S.ph==Sim.RALLY and S.plan.get("type","")=="spike" and S.pl[S.plan.p].team==0 and S.touches==2 or fr-ph0>9000
 		"ace8":
 			S.skill[1]=0.0
 			return S.ph==Sim.TOSS and S.serving==0 or fr-ph0>12000
 		"block8":
-			seen_=str(m.mv.last_clip.get("why",""))=="block"
+			var c=m.mv.last_clip; seen_=str(c.get("why",""))=="block"; kq=-1
+			if seen_ and int(c.get("focus",-1)) in S.on[0]: kq=int(c.focus)
+			seen_=seen_ and kq>=0
 			return seen_ and S.ph==Sim.DEAD and S.t-S.ph_t>.5 and m.mv.can_again() or fr-ph0>20000
 		"board8","stats8","line8","cup8": return S.ph==Sim.DEAD and S.t-S.ph_t>.3 and S.score[0]+S.score[1]>={"board8":6,"stats8":9,"line8":0,"cup8":0}[n] or fr-ph0>16000
 		"drs8": return S.ph==Sim.DEAD and S.t-S.ph_t>.6 and S.last_call.get("type","")=="line" and absf(S.last_call.m)<1.2 or fr-ph0>12000
@@ -47,7 +50,8 @@ func scene(n:String):
 		"smash8":
 			if on(0): say_("સ્મેશ, એસ, બ્લોક, ડાઇવ","નવી મોટી એનિમેશન")
 			if on(62): cap.out_=cap.t+.2
-			if S.ph==Sim.RALLY and S.last_kind=="spike" and S.last_team==0: # nobody gets this one
+			if on(LEN[n]-2): S.no_block=false
+			if S.ph==Sim.RALLY and S.last_team==0 and S.poss==1: # nobody gets this one
 				S.plan.clear()
 				for q in S.on[1]: S.pl[q].fast=.2
 		"ace8":
@@ -56,9 +60,7 @@ func scene(n:String):
 				for q in S.on[1]: S.pl[q].fast=0.2
 		"block8":
 			if on(0): m.mv.again(); m.mv.rep_mode="net"; m.mv.start_angle(); m.mv.rep_mode="net"
-			var c=m.mv.last_clip
-			if not seen_ or kq<0: kq=0
-			if on(int(LEN[n]*.50)): m.hud.gx.play("block",{"w":Txt.p("બ્લોક!","ब्लॉक!"),"n":S.pl[S.on[0][2]].nm,"num":str(S.pl[S.on[0][2]].num),"c":m.team_c(0)})
+			if on(int(LEN[n]*.50)): m.hud.gx.play("block",{"w":Txt.p("બ્લોક!","ब्लॉक!"),"n":S.pl[kq].nm,"num":str(S.pl[kq].num),"c":m.team_c(0)})
 			if on(LEN[n]-2): m.mv.stop_replay()
 		"board8":
 			if on(0): S.wait_until=S.t+6.0; say_("નવો સ્કોરબોર્ડ અને સ્પીડ ગન","દરેક પોઇન્ટ, 3 ટચ, શોટ નો નકશો")

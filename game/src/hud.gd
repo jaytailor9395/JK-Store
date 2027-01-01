@@ -1,7 +1,7 @@
 class_name Hud extends Control
 # On-screen score, stick, buttons, timing ring and messages
 signal pause; signal skip; signal angle; signal act(k:String,i:int); signal keep_it
-var kept:=false; var can_keep:=false; var drama:=""; var bub:={}; var words:=false; var wall:Wall; var spon:={}; var spon_tx:Texture2D; var spon_t:=0.0; var sayer; var bd:Board; var gx:Gfx; var rv_end:=false; var rf:=0
+var kept:=false; var can_keep:=false; var drama:=""; var bub:={}; var words:=false; var wall:Wall; var spon:={}; var spon_l:=[]; var spon_w:=[]; var spon_t:=0.0; var tag:=[]; const Art=preload("res://src/adart.gd"); var sayer; var bd:Board; var gx:Gfx; var rv_end:=false; var rf:=0
 func bubble(i:int,t:String,d:=2.2): bub[i]={"x":t,"t":d}
 func words_rect(i:int)->Rect2: var w=(size.x-120)/3.0; return Rect2(60+(i%3)*w+6,118+(i/3)*92,w-12,80)
 func wlist()->Array: # what can be said: twelve ready lines in the chosen way of speaking, then the player's own
@@ -150,12 +150,14 @@ func tx(p:Vector2,s:String,sz:int,c:Color,f:Font,al:=1,ol:=0): # al 0 left 1 cen
 	if ol>0: draw_string_outline(f,q,s,0,-1,sz,ol,Color(0,0,0,.65*c.a))
 	draw_string(f,q,s,0,-1,sz,c)
 func rr(r:Rect2,c:Color,rad:=14,bw:=0,bc:=Color.WHITE): draw_style_box(UI.sb(c,rad,0,bw,bc),r)
+func sponsors_(q:Rect2,u:float,a:float): # one after the other, each with its own way of turning
+	var n=spon_l.size(); var x=clampf(u,0,.999)*n; var i=int(x); var k=mini(i+1,n-1); Art.swap(self,q,spon_l[i],spon_l[k],smoothstep(.78,1.0,x-i) if k!=i else 0.0,spon_w[k],a)
 func _draw():
 	if not sim: return
 	if intro:
 		tx(Vector2(size.x-30,size.y-34),Txt.t("skip"),22,Color(1,1,1,.8),fm,2,6)
-		if spon_t>2.6 and spon_tx: # who pays for today's match
-			var a=clampf((spon_t-2.6)*3.0,0,1); var e=1.0-pow(1.0-clampf((6.0-spon_t)/.5,0,1),3); var w=420.0; var q=Rect2(40-(1.0-e)*480,size.y-300,w,w*.5); rr(q.grow(8),Color(UI.WHITE,a),14); draw_texture_rect(spon_tx,q,false,Color(1,1,1,a)); rr(Rect2(q.position.x-8,q.position.y-54,330,40),Color(UI.AMB,a),10); tx(Vector2(q.position.x+157,q.position.y-26),Txt.p("આજ ની મેચ ના સ્પોન્સર","आज के मैच के स्पॉन्सर"),21,Color(UI.NAVY,a),fb)
+		if spon_t>2.6 and spon_l.size(): # who pays for today's match
+			var a=clampf((spon_t-2.6)*3.0,0,1); var e=1.0-pow(1.0-clampf((6.0-spon_t)/.5,0,1),3); var w=420.0; var q=Rect2(40-(1.0-e)*480,size.y-300,w,w*.5); rr(q.grow(8),Color(UI.WHITE,a),14); sponsors_(q,(6.0-spon_t)/3.4,a); rr(Rect2(q.position.x-8,q.position.y-54,330,40),Color(UI.AMB,a),10); tx(Vector2(q.position.x+157,q.position.y-26),Txt.p("આજ ની મેચ ના સ્પોન્સર","आज के मैच के स्पॉन्सर"),21,Color(UI.NAVY,a),fb)
 		captions(); return
 	if cine:
 		draw_rect(Rect2(0,0,size.x,64),Color(0,0,0,.9)); draw_rect(Rect2(0,size.y-64,size.x,64),Color(0,0,0,.9))
