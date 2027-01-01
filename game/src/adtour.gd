@@ -48,8 +48,9 @@ func ad(r:Rect2,k:int):
 	var P=ads.art
 	if P.is_empty(): return
 	draw_style_box(UI.sb(Color(UI.WHITE,.97),12,0),r.grow(7))
-	if k==0: var N=ads.now(); Art.swap(self,r,N[0],N[1],N[2],N[3])
-	else: draw_texture_rect(P[0][1],r,false)
+	var F=ads.faces(k) # the cards belong to those who pay; our own ads only when there is nobody
+	if F.is_empty(): F=P.map(func(o): return o[k])
+	var n=F.size(); var x=t/2.1; var j=int(x)%n; var q=(j+1)%n; Art.swap(self,r,F[j],F[q],smoothstep(.72,1.0,fposmod(x,1.0)) if n>1 else 0.0,Art.way(P[q].a))
 func _draw():
 	var q=S[i]; var W=size.x; var H=size.y; var e=1.0-pow(1.0-clampf(t/.35,0,1),3.0)
 	match q[8]: # what the player sees on the glass at that moment
