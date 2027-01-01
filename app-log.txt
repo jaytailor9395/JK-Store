@@ -1,0 +1,729 @@
+JK STORE LOG
+Fri Jan 01 02:44:24 UTC 2027
+
+== PHONE ==
+JK Store 1.0.9 (10)
+Android 15 (API 35), Google sdk_gphone64_x86_64
+Screen 1080x2400, density 2.625, CPU x86_64, arm64-v8a
+Khali jagah 4705 MB
+Internet Wi-Fi
+Install permission true
+
+== SETTINGS ==
+asked = true
+color = 1
+fest = false
+fest_date = 0
+fest_test = -1
+got_com.jk.sample.b = 2
+got_com.jk.sample.c = 2
+icon_want = 0
+lang = 0
+lock = true
+mood = true
+old_fixed = true
+seen_com.jk.sample.a = 1
+seen_com.jk.sample.b = 2
+seen_com.jk.sample.c = 2
+seen_com.jk.sample.d = 1
+seen_com.jk.sample.e = 1
+shots = true
+size = 3
+terms = 3
+terms_at = 1798768306574
+theme = 0
+tour = true
+was_com.jk.sample.b = 1.0
+2.0
+1798768725252
+was_com.jk.sample.c = 1.0
+2.0
+1798768677816
+z_game = true
+z_mood = true
+z_pack = true
+z_reels = true
+z_story = true
+
+== JK APPS ==
+com.jk.sample.a  store 1.0 (1)  phone nahi hai
+com.jk.sample.b  store 2.0 (2)  phone nahi hai
+com.jk.sample.c  store 2.0 (2)  phone 2.0 (2)
+com.jk.sample.d  store 1.0 (1)  phone nahi hai
+com.jk.sample.e  store 1.0 (1)  phone nahi hai
+
+== APP LOG (naya upar) ==
+2027-01-01 02:44:19  SCREEN  Settings 4
+2027-01-01 02:43:56  SETTING  shots = true
+2027-01-01 02:43:52  SETTING  shots = false
+2027-01-01 02:43:48  SCREEN  Settings 3
+2027-01-01 02:43:40  LIST  5 apps aayi
+2027-01-01 02:43:19  SCREEN  Info Community
+2027-01-01 02:42:55  SCREEN  Info Problem batao
+2027-01-01 02:42:41  SCREEN  Info Help aur documentation
+2027-01-01 02:42:35  SCREEN  Settings 5
+2027-01-01 02:42:13  LIST  5 apps aayi
+2027-01-01 02:41:49  SCREEN  Test
+2027-01-01 02:41:49  TEST  tour = FAIL
+2027-01-01 02:40:50  LIST  5 apps aayi
+2027-01-01 02:40:35  SCREEN  Test
+2027-01-01 02:40:35  TEST  splash = PASS
+2027-01-01 02:40:05  TEST  usage = chhoda, Band hai. Meri report page se on kar sakte ho
+2027-01-01 02:40:05  TEST  ledger = PASS, 42 points, 2027-01
+2027-01-01 02:40:05  TEST  wave = PASS, 5 awaazein
+2027-01-01 02:40:05  TEST  hindi1 = PASS, क्रिकेट → cricket
+2027-01-01 02:40:05  TEST  delta = PASS, JK Store naya
+2027-01-01 02:40:05  TEST  resume = PASS, Namoona A theek
+2027-01-01 02:40:05  TEST  icon = PASS, Laal
+2027-01-01 02:40:05  TEST  log = PASS, 68 KB
+2027-01-01 02:40:03  TEST  backup = PASS, 1 apps ki list
+2027-01-01 02:40:03  TEST  save = PASS, Theek
+2027-01-01 02:40:03  TEST  qr = PASS, 29 x 29
+2027-01-01 02:40:03  TEST  spell = PASS, crikcet → cricket
+2027-01-01 02:40:03  TEST  lang = PASS, 1179 line, 4 bhasha
+2027-01-01 02:40:03  TEST  art = PASS, 14 design bani
+2027-01-01 02:40:03  TEST  window = PASS, 9 se 19 January 2027 sahi
+2027-01-01 02:40:03  TEST  fest = PASS, 72 tareekhein
+2027-01-01 02:40:03  TEST  patch = PASS, Nakli patch ruka
+2027-01-01 02:40:03  TEST  cert = chhoda, Test build
+2027-01-01 02:40:03  TEST  widget = PASS, Haan
+2027-01-01 02:40:03  TEST  picker = PASS, Mil gaya
+2027-01-01 02:40:03  TEST  voiceapp = PASS, Mil gayi
+2027-01-01 02:40:03  TEST  space = PASS, 4.60 GB
+2027-01-01 02:40:03  TEST  job = PASS, Har 1 ghante
+2027-01-01 02:40:03  TEST  notify = PASS, On hai
+2027-01-01 02:40:03  TEST  allow = PASS, On hai
+2027-01-01 02:40:03  TEST  download = PASS, Namoona A, 8 KB, asli file
+2027-01-01 02:40:03  TEST  banner = PASS, 2 banner
+2027-01-01 02:40:03  TEST  icons = PASS, 5 icon khule
+2027-01-01 02:40:03  TEST  links = PASS, 5 link theek
+2027-01-01 02:40:02  TEST  cast = PASS, 6 message
+2027-01-01 02:40:02  TEST  saved = PASS, 7 KB
+2027-01-01 02:40:02  TEST  time = PASS, 1 Jan 2027, 8:10 AM
+2027-01-01 02:40:02  TEST  net = PASS, 5 apps, 33 ms
+2027-01-01 02:40:02  LIST  5 apps aayi
+2027-01-01 02:39:56  SCREEN  Test
+2027-01-01 02:39:29  LIST  5 apps aayi
+2027-01-01 02:39:28  SETTING  fest = false
+2027-01-01 02:39:20  LIST  5 apps aayi
+2027-01-01 02:39:20  SETTING  festival test = automatic
+2027-01-01 02:39:14  SCREEN  Settings 7
+2027-01-01 02:38:43  SCREEN  Settings 7
+2027-01-01 02:38:11  LIST  5 apps aayi
+2027-01-01 02:38:11  JOB  naye version ki jaanch
+2027-01-01 02:38:02  LIST  5 apps aayi
+2027-01-01 02:38:01  SCREEN  Main
+2027-01-01 02:38:00  APP  JK Store 1.0.9 shuru
+2027-01-01 02:37:47  SCREEN  Settings 7
+2027-01-01 02:37:17  LIST  5 apps aayi
+2027-01-01 02:37:17  JOB  naye version ki jaanch
+2027-01-01 02:37:06  LIST  5 apps aayi
+2027-01-01 02:37:05  SCREEN  Main
+2027-01-01 02:37:04  APP  JK Store 1.0.9 shuru
+2027-01-01 02:36:52  SCREEN  Settings 7
+2027-01-01 02:36:21  LIST  5 apps aayi
+2027-01-01 02:36:21  JOB  naye version ki jaanch
+2027-01-01 02:36:12  LIST  5 apps aayi
+2027-01-01 02:36:11  SCREEN  Main
+2027-01-01 02:36:11  APP  JK Store 1.0.9 shuru
+2027-01-01 02:36:01  SCREEN  Settings 7
+2027-01-01 02:35:40  LIST  5 apps aayi
+2027-01-01 02:35:40  JOB  naye version ki jaanch
+2027-01-01 02:35:30  LIST  5 apps aayi
+2027-01-01 02:35:29  SCREEN  Main
+2027-01-01 02:35:29  APP  JK Store 1.0.9 shuru
+2027-01-01 02:35:16  SCREEN  Settings 7
+2027-01-01 02:34:46  LIST  5 apps aayi
+2027-01-01 02:34:46  JOB  naye version ki jaanch
+2027-01-01 02:34:38  LIST  5 apps aayi
+2027-01-01 02:34:37  SCREEN  Main
+2027-01-01 02:34:37  APP  JK Store 1.0.9 shuru
+2027-01-01 02:34:24  LIST  5 apps aayi
+2027-01-01 02:34:23  SETTING  festival test = automatic
+2027-01-01 02:34:17  SCREEN  Settings 7
+2027-01-01 02:32:55  LIST  5 apps aayi
+2027-01-01 02:32:54  SETTING  festival test = christmas
+2027-01-01 02:32:33  SCREEN  Settings 7
+2027-01-01 02:31:11  LIST  5 apps aayi
+2027-01-01 02:31:10  SETTING  festival test = diwali
+2027-01-01 02:30:49  SCREEN  Settings 7
+2027-01-01 02:30:04  LIST  5 apps aayi
+2027-01-01 02:30:03  SETTING  festival test = dussehra
+2027-01-01 02:29:42  SCREEN  Settings 7
+2027-01-01 02:28:51  LIST  5 apps aayi
+2027-01-01 02:28:51  SETTING  festival test = navratri
+2027-01-01 02:28:35  SCREEN  Settings 7
+2027-01-01 02:27:48  LIST  5 apps aayi
+2027-01-01 02:27:48  SETTING  festival test = ganesh
+2027-01-01 02:27:27  SCREEN  Settings 7
+2027-01-01 02:26:36  LIST  5 apps aayi
+2027-01-01 02:26:36  SETTING  festival test = janmashtami
+2027-01-01 02:26:19  SCREEN  Settings 7
+2027-01-01 02:25:34  LIST  5 apps aayi
+2027-01-01 02:25:33  SETTING  festival test = rakhi
+2027-01-01 02:25:16  SCREEN  Settings 7
+2027-01-01 02:24:27  LIST  5 apps aayi
+2027-01-01 02:24:26  SETTING  festival test = independence
+2027-01-01 02:24:14  SCREEN  Settings 7
+2027-01-01 02:22:50  LIST  5 apps aayi
+2027-01-01 02:22:50  SETTING  festival test = holi
+2027-01-01 02:22:39  SCREEN  Settings 7
+2027-01-01 02:21:52  LIST  5 apps aayi
+2027-01-01 02:21:52  SETTING  festival test = shivratri
+2027-01-01 02:21:39  SCREEN  Settings 7
+2027-01-01 02:20:18  LIST  5 apps aayi
+2027-01-01 02:20:17  SETTING  festival test = eid
+2027-01-01 02:20:06  SCREEN  Settings 7
+2027-01-01 02:19:14  LIST  5 apps aayi
+2027-01-01 02:19:14  SETTING  festival test = republic
+2027-01-01 02:19:08  SCREEN  Settings 7
+2027-01-01 02:17:47  LIST  5 apps aayi
+2027-01-01 02:17:46  SETTING  festival test = uttarayan
+2027-01-01 02:17:40  SCREEN  Settings 7
+2027-01-01 02:16:57  LIST  5 apps aayi
+2027-01-01 02:16:57  JOB  naye version ki jaanch
+2027-01-01 02:16:22  LIST  5 apps aayi
+2027-01-01 02:16:21  SETTING  festival test = newyear
+2027-01-01 02:16:15  SCREEN  Settings 7
+2027-10-29 12:00:56  ERROR  catalog: javax.net.ssl.SSLHandshakeException: Chain validation failed
+2027-10-29 12:00:44  SCREEN  Settings 7
+2027-10-29 12:00:15  ERROR  job: javax.net.ssl.SSLHandshakeException: Chain validation failed
+2027-10-29 12:00:15  JOB  naye version ki jaanch
+2027-10-29 12:00:05  ERROR  catalog: javax.net.ssl.SSLHandshakeException: Chain validation failed
+2027-10-29 12:00:04  SCREEN  Main
+2027-10-29 12:00:04  APP  JK Store 1.0.9 shuru
+2027-01-01 02:14:43  SCREEN  Settings 7
+2027-01-01 02:14:03  LIST  5 apps aayi
+2027-01-01 02:13:43  SCREEN  Channel
+2027-01-01 02:13:05  LIST  5 apps aayi
+2027-01-01 02:13:05  JOB  naye version ki jaanch
+2027-01-01 02:13:00  LIST  5 apps aayi
+2027-01-01 02:12:58  SCREEN  Main
+2027-01-01 02:12:58  APP  JK Store 1.0.9 shuru
+2027-01-01 02:12:49  SCREEN  Settings 3
+2027-01-01 02:12:15  LIST  5 apps aayi
+2027-01-01 02:12:15  SETTING  size = 3
+2027-01-01 02:12:00  LIST  5 apps aayi
+2027-01-01 02:11:53  LIST  5 apps aayi
+2027-01-01 02:11:52  SETTING  lang = 0
+2027-01-01 02:11:43  SCREEN  Settings 2
+2027-01-01 02:11:09  LIST  5 apps aayi
+2027-01-01 02:11:09  SETTING  lang = 3
+2027-01-01 02:10:59  SCREEN  Settings 2
+2027-01-01 02:10:43  LIST  5 apps aayi
+2027-01-01 02:10:38  SCREEN  Settings 0
+2027-01-01 02:10:00  LIST  5 apps aayi
+2027-01-01 02:10:00  JOB  naye version ki jaanch
+2027-01-01 02:09:51  LIST  5 apps aayi
+2027-01-01 02:09:50  SCREEN  Main
+2027-01-01 02:09:50  APP  JK Store 1.0.9 shuru
+2027-01-01 02:09:47  LIST  5 apps aayi
+2027-01-01 02:09:41  SETTING  icon = 0
+2027-01-01 02:08:26  SCREEN  Settings 2
+2027-01-01 02:08:02  LIST  5 apps aayi
+2027-01-01 02:08:02  JOB  naye version ki jaanch
+2027-01-01 02:07:53  LIST  5 apps aayi
+2027-01-01 02:07:52  SCREEN  Main
+2027-01-01 02:07:52  APP  JK Store 1.0.9 shuru
+2027-01-01 02:07:36  SETTING  icon = 2
+2027-01-01 02:06:54  SCREEN  Settings 2
+2027-01-01 02:06:28  LIST  5 apps aayi
+2027-01-01 02:06:28  JOB  naye version ki jaanch
+2027-01-01 02:06:20  LIST  5 apps aayi
+2027-01-01 02:06:19  SCREEN  Main
+2027-01-01 02:06:19  APP  JK Store 1.0.9 shuru
+2027-01-01 02:03:36  SCREEN  Versions com.jk.sample.c
+2027-01-01 02:03:12  LIST  5 apps aayi
+2027-01-01 02:03:12  SCREEN  Detail com.jk.sample.c
+2027-01-01 02:03:12  JOB  naye version ki jaanch
+2027-01-01 02:03:12  OPEN  com.jk.sample.c
+2027-01-01 02:03:03  LIST  5 apps aayi
+2027-01-01 02:03:02  SCREEN  Main
+2027-01-01 02:03:01  APP  JK Store 1.0.9 shuru
+2027-01-01 02:02:55  SCREEN  Detail com.jk.sample.c
+2027-01-01 02:02:54  OPEN  com.jk.sample.c
+2027-01-01 02:02:53  LIST  5 apps aayi
+2027-01-01 02:02:41  BACKUP  2 apps ki file kholi
+2027-01-01 02:02:23  BACKUP  banaya
+2027-01-01 02:02:09  SCREEN  Mine Backup aur restore
+2027-01-01 02:01:59  SCREEN  Mine Update history
+2027-01-01 02:01:38  LIST  5 apps aayi
+2027-01-01 02:01:32  SCREEN  Category Sports
+2027-01-01 02:01:21  SCREEN  Category Games
+2027-01-01 02:00:47  SCREEN  Detail com.jk.sample.d
+2027-01-01 02:00:47  OPEN  com.jk.sample.d
+2027-01-01 02:00:02  LIST  5 apps aayi
+2027-01-01 01:59:38  SCREEN  Profile
+2027-01-01 01:59:29  SCREEN  Notifications
+2027-01-01 01:59:17  LIST  5 apps aayi
+2027-01-01 01:59:17  JOB  naye version ki jaanch
+2027-01-01 01:59:07  LIST  5 apps aayi
+2027-01-01 01:59:06  SCREEN  Main
+2027-01-01 01:59:06  APP  JK Store 1.0.9 shuru
+2027-01-01 01:58:45  INSTALL  com.jk.sample.b lag gaya
+2027-01-01 01:58:32  DOWNLOAD  com.jk.sample.b poora, jaanch theek
+2027-01-01 01:58:32  DOWNLOAD  com.jk.sample.b 2.0 shuru, 8 KB
+2027-01-01 01:58:21  LIST  5 apps aayi
+2027-01-01 01:58:20  SCREEN  Detail com.jk.sample.b
+2027-01-01 01:58:08  NOTIFY  Namoona B ka naya version
+2027-01-01 01:58:08  NOTIFY  Navi app aave chhe
+2027-01-01 01:58:08  LIST  5 apps aayi
+2027-01-01 01:58:07  JOB  naye version ki jaanch
+2027-01-01 01:58:07  APP  JK Store 1.0.9 shuru
+2027-01-01 01:57:57  INSTALL  com.jk.sample.c lag gaya
+2027-01-01 01:57:45  DOWNLOAD  com.jk.sample.c poora, jaanch theek
+2027-01-01 01:57:45  DOWNLOAD  com.jk.sample.c 2.0 shuru, 8 KB
+2027-01-01 01:57:45  UPDATE  1 chuni hui
+2027-01-01 01:57:24  LIST  5 apps aayi
+2027-01-01 01:57:06  INSTALL  com.jk.sample.a lag gaya
+2027-01-01 01:57:04  NOTIFY  Namoona C download ho gayi
+2027-01-01 01:57:04  DOWNLOAD  com.jk.sample.c poora, jaanch theek
+2027-01-01 01:57:04  DOWNLOAD  com.jk.sample.c chhota update, 3 KB / 8 KB
+2027-01-01 01:57:03  DOWNLOAD  com.jk.sample.c 2.0 shuru, 8 KB
+2027-01-01 01:57:03  NOTIFY  Namoona B download ho gayi
+2027-01-01 01:57:03  DOWNLOAD  com.jk.sample.b poora, jaanch theek
+2027-01-01 01:56:59  DOWNLOAD  com.jk.sample.b 2.0 shuru, 8 KB
+2027-01-01 01:56:59  LIST  5 apps aayi
+2027-01-01 01:56:59  JOB  Wi-Fi par update
+2027-01-01 01:56:56  DOWNLOAD  com.jk.sample.a poora, jaanch theek
+2027-01-01 01:56:52  DOWNLOAD  com.jk.sample.a 1.0 shuru, 8 KB
+2027-01-01 01:56:29  SCREEN  Category Tools
+2027-01-01 01:56:14  LIST  5 apps aayi
+2027-01-01 01:56:09  LIST  5 apps aayi
+2027-01-01 01:56:05  LIST  5 apps aayi
+2027-01-01 01:55:54  LIST  5 apps aayi
+2027-01-01 01:55:54  JOB  naye version ki jaanch
+2027-01-01 01:55:54  LIST  5 apps aayi
+2027-01-01 01:55:53  SCREEN  Main
+2027-01-01 01:55:53  LIST  5 apps aayi
+2027-01-01 01:55:43  LIST  5 apps aayi
+2027-01-01 01:55:40  SCREEN  Main
+2027-01-01 01:55:40  APP  JK Store 1.0.9 shuru
+2027-01-01 01:55:04  SCREEN  Category Tools
+2027-01-01 01:54:42  LIST  5 apps aayi
+2027-01-01 01:54:36  SCREEN  Settings 2
+2027-01-01 01:54:10  LIST  5 apps aayi
+2027-01-01 01:54:04  SCREEN  Settings 2
+2027-01-01 01:53:36  LIST  5 apps aayi
+2027-01-01 01:53:36  JOB  naye version ki jaanch
+2027-01-01 01:53:23  LIST  5 apps aayi
+2027-01-01 01:53:21  SCREEN  Main
+2027-01-01 01:53:21  APP  JK Store 1.0.9 shuru
+2027-01-01 01:53:09  LIST  5 apps aayi
+2027-01-01 01:53:09  JOB  naye version ki jaanch
+2027-01-01 01:52:57  LIST  5 apps aayi
+2027-01-01 01:52:55  SCREEN  Main
+2027-01-01 01:52:55  APP  JK Store 1.0.9 shuru
+2027-01-01 01:52:45  LIST  5 apps aayi
+2027-01-01 01:52:39  LIST  5 apps aayi
+2027-01-01 01:51:50  LIST  5 apps aayi
+2027-01-01 01:51:50  JOB  naye version ki jaanch
+2027-01-01 01:51:49  BROADCAST  popup t3
+2027-01-01 01:51:34  LIST  5 apps aayi
+2027-01-01 01:51:30  LIST  5 apps aayi
+2027-01-01 01:51:23  LIST  5 apps aayi
+2027-01-01 01:51:19  SCREEN  Main
+2027-01-01 01:51:19  APP  JK Store 1.0.9 shuru
+
+== SYSTEM LOG ==
+--------- beginning of main
+01-01 02:39:57.323 19468 19474 I m.jk.store.test: Background concurrent mark compact GC freed 5405KB AllocSpace bytes, 3(124KB) LOS objects, 49% free, 7265KB/14MB, paused 460us,1.886ms total 356.516ms
+01-01 02:39:57.948 19468 19468 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+01-01 02:39:57.983 19468 19743 I HWUI    : Davey! duration=1051ms; Flags=1, FrameTimelineVsyncId=440151, IntendedVsync=2967529859526, Vsync=2967946526176, InputEventId=0, HandleInputStart=2967959457334, AnimationStart=2967959458887, PerformTraversalsStart=2967959559595, DrawStart=2968387355111, FrameDeadline=2967546526192, FrameInterval=2967956961882, FrameStartTime=16666666, SyncQueued=2968558866780, SyncStart=2968559392520, IssueDrawCommandsStart=2968560664421, SwapBuffers=2968560985650, FrameCompleted=2968581640966, DequeueBufferDuration=2424, QueueBufferDuration=1871769, GpuCompleted=2968581640966, SwapBuffersCompleted=2968570141016, DisplayPresentTime=135239930216448, CommandSubmissionCompleted=2968560985650, 
+01-01 02:39:58.108 19468 19484 D EGL_emulation: app_time_stats: avg=37.86ms min=20.44ms max=80.18ms count=25
+01-01 02:39:58.137 19468 19526 I HWUI    : Davey! duration=810ms; Flags=0, FrameTimelineVsyncId=440261, IntendedVsync=2967963192842, Vsync=2968613192816, InputEventId=0, HandleInputStart=2968623761379, AnimationStart=2968623762681, PerformTraversalsStart=2968627507325, DrawStart=2968627551958, FrameDeadline=2968613192816, FrameInterval=2968623626367, FrameStartTime=16666666, SyncQueued=2968702063490, SyncStart=2968704746130, IssueDrawCommandsStart=2968706005598, SwapBuffers=2968706246958, FrameCompleted=2968776578983, DequeueBufferDuration=2444, QueueBufferDuration=435642, GpuCompleted=2968776578983, SwapBuffersCompleted=2968709948057, DisplayPresentTime=55044300865536, CommandSubmissionCompleted=2968706246958, 
+01-01 02:39:58.441 19468 19480 I HWUI    : Davey! duration=942ms; Flags=0, FrameTimelineVsyncId=440261, IntendedVsync=2967963192842, Vsync=2968613192816, InputEventId=0, HandleInputStart=2968623761379, AnimationStart=2968623762681, PerformTraversalsStart=2968627507325, DrawStart=2968708420831, FrameDeadline=2968846526140, FrameInterval=2968623626367, FrameStartTime=16666666, SyncQueued=2968709307654, SyncStart=2968785023274, IssueDrawCommandsStart=2968785208139, SwapBuffers=2968869086424, FrameCompleted=2968981174706, DequeueBufferDuration=3355, QueueBufferDuration=389576, GpuCompleted=2968981174706, SwapBuffersCompleted=2968973347576, DisplayPresentTime=0, CommandSubmissionCompleted=2968869086424, 
+01-01 02:39:59.143 19468 19484 D EGL_emulation: app_time_stats: avg=208.08ms min=97.30ms max=524.23ms count=6
+01-01 02:39:59.228 19468 19484 D EGL_emulation: app_time_stats: avg=159.48ms min=88.05ms max=367.47ms count=7
+01-01 02:40:01.443 19468 19484 D EGL_emulation: app_time_stats: avg=244.92ms min=70.61ms max=1385.18ms count=9
+01-01 02:40:02.193 19468 19468 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+01-01 02:40:02.231 19468 19484 D EGL_emulation: app_time_stats: avg=771.86ms min=123.38ms max=2695.63ms count=4
+01-01 02:40:02.944 19468 19468 W m.jk.store.test: Weak pointer dereference blocked for 49 milliseconds.
+01-01 02:40:03.084 19468 19526 I HWUI    : Davey! duration=850ms; Flags=0, FrameTimelineVsyncId=440897, IntendedVsync=2972896525978, Vsync=2973213192632, InputEventId=0, HandleInputStart=2973226066784, AnimationStart=2973226068206, PerformTraversalsStart=2973226077003, DrawStart=2973340537567, FrameDeadline=2973679859280, FrameInterval=2973225985682, FrameStartTime=16666666, SyncQueued=2973640099723, SyncStart=2973640899624, IssueDrawCommandsStart=2973661626534, SwapBuffers=2973714269944, FrameCompleted=2973747347103, DequeueBufferDuration=2454, QueueBufferDuration=130884, GpuCompleted=2973747347103, SwapBuffersCompleted=2973744528876, DisplayPresentTime=135509491385549, CommandSubmissionCompleted=2973714269944, 
+01-01 02:40:03.101 19468 19474 I m.jk.store.test: Background concurrent mark compact GC freed 7492KB AllocSpace bytes, 11(468KB) LOS objects, 49% free, 7351KB/14MB, paused 4.501ms,42.612ms total 493.641ms
+01-01 02:40:03.412 19468 19468 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+01-01 02:40:03.516 19468 19484 D EGL_emulation: app_time_stats: avg=71.31ms min=26.97ms max=447.16ms count=17
+01-01 02:40:03.548 19468 19479 I HWUI    : Davey! duration=834ms; Flags=0, FrameTimelineVsyncId=440998, IntendedVsync=2973363192626, Vsync=2974079859264, InputEventId=0, HandleInputStart=2974087792150, AnimationStart=2974087792881, PerformTraversalsStart=2974088239684, DrawStart=2974115303213, FrameDeadline=2973779859276, FrameInterval=2974087547133, FrameStartTime=16666666, SyncQueued=2974161616124, SyncStart=2974161643394, IssueDrawCommandsStart=2974170057329, SwapBuffers=2974177022122, FrameCompleted=2974197498601, DequeueBufferDuration=2675, QueueBufferDuration=301663, GpuCompleted=2974197498601, SwapBuffersCompleted=2974191735469, DisplayPresentTime=60129542145, CommandSubmissionCompleted=2974177022122, 
+01-01 02:40:03.593 19468 19484 D EGL_emulation: app_time_stats: avg=2150.32ms min=2150.32ms max=2150.32ms count=1
+01-01 02:40:03.612 19468 19479 I HWUI    : Davey! duration=897ms; Flags=0, FrameTimelineVsyncId=440998, IntendedVsync=2973363192626, Vsync=2974079859264, InputEventId=0, HandleInputStart=2974087792150, AnimationStart=2974087792881, PerformTraversalsStart=2974088239684, DrawStart=2974171094953, FrameDeadline=2973379859292, FrameInterval=2974087547133, FrameStartTime=16666666, SyncQueued=2974172844925, SyncStart=2974192346738, IssueDrawCommandsStart=2974195694699, SwapBuffers=2974223875169, FrameCompleted=2974280098394, DequeueBufferDuration=3086, QueueBufferDuration=195735, GpuCompleted=2974280098394, SwapBuffersCompleted=2974269054926, DisplayPresentTime=0, CommandSubmissionCompleted=2974223875169, 
+01-01 02:40:04.635 19468 19468 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+01-01 02:40:04.712 19468 19484 D EGL_emulation: app_time_stats: avg=1196.57ms min=1196.57ms max=1196.57ms count=1
+01-01 02:40:04.731 19468 19479 I HWUI    : Davey! duration=1299ms; Flags=0, FrameTimelineVsyncId=441069, IntendedVsync=2974096525930, Vsync=2975296525882, InputEventId=0, HandleInputStart=2975310896123, AnimationStart=2975310896925, PerformTraversalsStart=2975312096149, DrawStart=2975337258324, FrameDeadline=2974229859258, FrameInterval=2975310747376, FrameStartTime=16666666, SyncQueued=2975366399375, SyncStart=2975366647388, IssueDrawCommandsStart=2975372644207, SwapBuffers=2975375454234, FrameCompleted=2975396664813, DequeueBufferDuration=3988, QueueBufferDuration=296503, GpuCompleted=2975396664813, SwapBuffersCompleted=2975388486401, DisplayPresentTime=135239930216448, CommandSubmissionCompleted=2975375454234, 
+01-01 02:40:05.273 19468 19484 D EGL_emulation: app_time_stats: avg=1679.79ms min=1679.79ms max=1679.79ms count=1
+01-01 02:40:05.279 19468 19474 I m.jk.store.test: Background concurrent mark compact GC freed 4370KB AllocSpace bytes, 4(180KB) LOS objects, 49% free, 7907KB/15MB, paused 3.853ms,16.081ms total 105.777ms
+01-01 02:40:05.689 19468 19468 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+01-01 02:40:05.766 19468 19484 D EGL_emulation: app_time_stats: avg=526.52ms min=497.10ms max=555.94ms count=2
+01-01 02:40:06.642 19468 19484 D EGL_emulation: app_time_stats: avg=682.76ms min=429.07ms max=936.45ms count=2
+01-01 02:40:06.835 19468 19484 D EGL_emulation: app_time_stats: avg=126.85ms min=20.62ms max=383.72ms count=8
+01-01 02:40:08.962 19468 19484 D EGL_emulation: app_time_stats: avg=580.10ms min=173.75ms max=1337.46ms count=4
+01-01 02:40:10.022 19468 19484 D EGL_emulation: app_time_stats: avg=65.38ms min=39.48ms max=80.51ms count=15
+01-01 02:40:14.163 19468 19484 D EGL_emulation: app_time_stats: avg=681.31ms min=58.05ms max=3750.46ms count=6
+01-01 02:40:15.233 19468 19484 D EGL_emulation: app_time_stats: avg=65.68ms min=37.77ms max=82.42ms count=15
+01-01 02:40:16.629 19468 19484 D EGL_emulation: app_time_stats: avg=3260.90ms min=26.01ms max=9569.75ms count=3
+01-01 02:40:16.884 19468 19468 I ImeTracker: com.jk.store.test:967fb9ce: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 02:40:16.884 19468 19468 I ImeTracker: com.jk.store.test:967fb9ce: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-01 02:40:17.140 19468 19484 D EGL_emulation: app_time_stats: avg=267.99ms min=45.48ms max=1283.21ms count=7
+01-01 02:40:17.183 19468 19468 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@8c1ce49
+01-01 02:40:17.188 19468 19484 D HWUI    : endAllActiveAnimators on 0x7b3d26484ea0 (RippleDrawable) with handle 0x7b3c162b4e30
+01-01 02:40:17.235 19468 19468 I ImeTracker: com.jk.store.test:dbf44fe2: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 02:40:18.164 19468 19484 D EGL_emulation: app_time_stats: avg=56.45ms min=25.38ms max=235.84ms count=17
+01-01 02:40:19.000 19468 19479 W MediaPlayerNative: info/warning (3, 0)
+01-01 02:40:19.190 19468 19484 D EGL_emulation: app_time_stats: avg=77.15ms min=34.86ms max=157.42ms count=13
+01-01 02:40:20.193 19468 19484 D EGL_emulation: app_time_stats: avg=143.20ms min=53.08ms max=298.23ms count=7
+01-01 02:40:21.261 19468 19484 D EGL_emulation: app_time_stats: avg=66.31ms min=49.53ms max=91.46ms count=15
+01-01 02:40:22.293 19468 19484 D EGL_emulation: app_time_stats: avg=65.03ms min=48.62ms max=79.71ms count=15
+01-01 02:40:23.316 19468 19484 D EGL_emulation: app_time_stats: avg=77.77ms min=63.66ms max=107.42ms count=13
+01-01 02:40:24.380 19468 19484 D EGL_emulation: app_time_stats: avg=59.17ms min=39.83ms max=77.56ms count=17
+01-01 02:40:25.449 19468 19484 D EGL_emulation: app_time_stats: avg=62.86ms min=41.37ms max=83.32ms count=16
+01-01 02:40:26.471 19468 19484 D EGL_emulation: app_time_stats: avg=61.40ms min=36.85ms max=94.36ms count=16
+01-01 02:40:27.493 19468 19484 D EGL_emulation: app_time_stats: avg=31.01ms min=6.75ms max=56.52ms count=29
+01-01 02:40:28.497 19468 19484 D EGL_emulation: app_time_stats: avg=31.48ms min=13.67ms max=63.66ms count=28
+01-01 02:40:29.500 19468 19484 D EGL_emulation: app_time_stats: avg=29.68ms min=7.92ms max=60.48ms count=29
+01-01 02:40:30.513 19468 19484 D EGL_emulation: app_time_stats: avg=35.04ms min=10.37ms max=116.13ms count=26
+01-01 02:40:31.549 19468 19484 D EGL_emulation: app_time_stats: avg=33.49ms min=13.31ms max=68.21ms count=27
+01-01 02:40:32.563 19468 19484 D EGL_emulation: app_time_stats: avg=39.48ms min=16.70ms max=77.93ms count=24
+01-01 02:40:33.569 19468 19484 D EGL_emulation: app_time_stats: avg=39.27ms min=11.04ms max=76.91ms count=22
+01-01 02:40:34.608 19468 19484 D EGL_emulation: app_time_stats: avg=31.27ms min=5.16ms max=73.83ms count=29
+01-01 02:40:35.756 19468 19484 D EGL_emulation: app_time_stats: avg=44.70ms min=8.85ms max=309.16ms count=23
+01-01 02:40:36.820 19468 19484 D EGL_emulation: app_time_stats: avg=150.76ms min=32.83ms max=248.84ms count=7
+01-01 02:40:36.854 19468 19484 D EGL_emulation: app_time_stats: avg=163.25ms min=58.70ms max=363.75ms count=7
+01-01 02:40:37.716 19468 19468 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+01-01 02:40:37.716 19468 19468 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+01-01 02:40:37.795 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:40:37.795 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:40:37.833 19468 19484 D EGL_emulation: app_time_stats: avg=99.69ms min=31.98ms max=214.77ms count=10
+01-01 02:40:38.873 19468 19484 D EGL_emulation: app_time_stats: avg=46.56ms min=12.17ms max=76.21ms count=17
+01-01 02:40:39.955 19468 19484 D EGL_emulation: app_time_stats: avg=41.52ms min=20.39ms max=76.20ms count=19
+01-01 02:40:40.976 19468 19484 D EGL_emulation: app_time_stats: avg=49.49ms min=22.91ms max=112.18ms count=18
+01-01 02:40:42.013 19468 19484 D EGL_emulation: app_time_stats: avg=46.41ms min=22.81ms max=76.13ms count=19
+01-01 02:40:43.019 19468 19484 D EGL_emulation: app_time_stats: avg=51.34ms min=23.76ms max=100.21ms count=17
+01-01 02:40:44.079 19468 19484 D EGL_emulation: app_time_stats: avg=48.58ms min=20.79ms max=89.38ms count=19
+01-01 02:40:45.114 19468 19484 D EGL_emulation: app_time_stats: avg=42.82ms min=18.94ms max=64.07ms count=20
+01-01 02:40:46.151 19468 19484 D EGL_emulation: app_time_stats: avg=44.29ms min=18.49ms max=71.88ms count=19
+01-01 02:40:47.204 19468 19484 D EGL_emulation: app_time_stats: avg=42.98ms min=19.24ms max=73.53ms count=19
+01-01 02:40:48.248 19468 19484 D EGL_emulation: app_time_stats: avg=57.97ms min=20.90ms max=95.10ms count=16
+01-01 02:40:48.972 19468 19468 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+01-01 02:40:49.064 19468 19484 D EGL_emulation: app_time_stats: avg=2034.99ms min=62.95ms max=11458.48ms count=6
+01-01 02:40:49.426 19468 19484 D EGL_emulation: app_time_stats: avg=64.31ms min=28.14ms max=269.84ms count=16
+01-01 02:40:50.031 19468 19495 D TrafficStats: tagSocket(125) with statsTag=0xffffffff, statsUid=-1
+01-01 02:40:50.083 19468 19484 D EGL_emulation: app_time_stats: avg=80.93ms min=18.67ms max=206.68ms count=12
+01-01 02:40:50.103 19468 19468 I ImeTracker: com.jk.store.test:b3196999: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 02:40:50.105 19468 19468 I ImeTracker: com.jk.store.test:b3196999: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-01 02:40:50.260 19468 19468 I ImeTracker: com.jk.store.test:532932ac: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 02:40:50.263 19468 19468 I ImeTracker: com.jk.store.test:532932ac: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-01 02:40:50.309 19468 19468 D VRI[TestActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 02:40:50.322 19468 19468 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@7a14b95
+01-01 02:40:50.336 19468 19484 D HWUI    : endAllActiveAnimators on 0x7b3d262d3300 (RippleDrawable) with handle 0x7b3c162e17d0
+01-01 02:40:50.343 19468 19468 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+01-01 02:40:50.479 19468 19484 D EGL_emulation: app_time_stats: avg=263.25ms min=101.33ms max=629.02ms count=4
+01-01 02:40:50.531 19468 19526 I HWUI    : Davey! duration=782ms; Flags=0, FrameTimelineVsyncId=448010, IntendedVsync=3020379857412, Vsync=3021013190720, InputEventId=0, HandleInputStart=3021018808291, AnimationStart=3021018809383, PerformTraversalsStart=3021021488588, DrawStart=3021032663679, FrameDeadline=3020546524072, FrameInterval=3021018483165, FrameStartTime=16666666, SyncQueued=3021039611871, SyncStart=3021040627424, IssueDrawCommandsStart=3021041817840, SwapBuffers=3021083029352, FrameCompleted=3021163817610, DequeueBufferDuration=2785, QueueBufferDuration=518727, GpuCompleted=3021163817610, SwapBuffersCompleted=3021154985026, DisplayPresentTime=0, CommandSubmissionCompleted=3021083029352, 
+01-01 02:40:51.486 19468 19484 D EGL_emulation: app_time_stats: avg=60.31ms min=41.01ms max=77.84ms count=16
+01-01 02:40:51.947 19468 19480 W MediaPlayerNative: info/warning (3, 0)
+01-01 02:40:52.522 19468 19484 D EGL_emulation: app_time_stats: avg=86.01ms min=31.58ms max=154.22ms count=11
+01-01 02:40:53.535 19468 19484 D EGL_emulation: app_time_stats: avg=93.72ms min=49.58ms max=201.04ms count=10
+01-01 02:40:54.575 19468 19484 D EGL_emulation: app_time_stats: avg=59.68ms min=34.64ms max=73.02ms count=16
+01-01 02:40:55.635 19468 19484 D EGL_emulation: app_time_stats: avg=61.65ms min=39.95ms max=79.81ms count=16
+01-01 02:40:56.656 19468 19484 D EGL_emulation: app_time_stats: avg=64.31ms min=40.28ms max=78.86ms count=15
+01-01 02:40:57.697 19468 19484 D EGL_emulation: app_time_stats: avg=64.47ms min=39.71ms max=77.33ms count=15
+01-01 02:40:58.718 19468 19484 D EGL_emulation: app_time_stats: avg=71.03ms min=52.79ms max=87.84ms count=14
+01-01 02:40:59.741 19468 19484 D EGL_emulation: app_time_stats: avg=54.93ms min=13.55ms max=88.41ms count=17
+01-01 02:41:00.748 19468 19484 D EGL_emulation: app_time_stats: avg=36.26ms min=11.29ms max=80.17ms count=26
+01-01 02:41:01.780 19468 19484 D EGL_emulation: app_time_stats: avg=34.23ms min=8.07ms max=66.84ms count=27
+01-01 02:41:02.811 19468 19484 D EGL_emulation: app_time_stats: avg=36.33ms min=9.40ms max=72.06ms count=26
+01-01 02:41:03.814 19468 19484 D EGL_emulation: app_time_stats: avg=37.96ms min=8.58ms max=81.60ms count=24
+01-01 02:41:04.826 19468 19484 D EGL_emulation: app_time_stats: avg=39.39ms min=11.48ms max=91.42ms count=23
+01-01 02:41:05.852 19468 19484 D EGL_emulation: app_time_stats: avg=42.66ms min=14.16ms max=92.96ms count=22
+01-01 02:41:06.877 19468 19484 D EGL_emulation: app_time_stats: avg=36.08ms min=15.40ms max=74.91ms count=27
+01-01 02:41:07.882 19468 19484 D EGL_emulation: app_time_stats: avg=33.45ms min=14.31ms max=61.51ms count=27
+01-01 02:41:08.892 19468 19484 D EGL_emulation: app_time_stats: avg=32.26ms min=15.37ms max=69.49ms count=28
+01-01 02:41:09.943 19468 19484 D EGL_emulation: app_time_stats: avg=35.57ms min=12.22ms max=100.00ms count=26
+01-01 02:41:10.721 19468 19468 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+01-01 02:41:10.721 19468 19468 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+01-01 02:41:10.777 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:41:10.777 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:41:10.777 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:41:11.013 19468 19484 D EGL_emulation: app_time_stats: avg=60.56ms min=12.72ms max=95.30ms count=17
+01-01 02:41:12.014 19468 19484 D EGL_emulation: app_time_stats: avg=37.17ms min=15.88ms max=78.25ms count=24
+01-01 02:41:13.042 19468 19484 D EGL_emulation: app_time_stats: avg=28.01ms min=12.57ms max=43.55ms count=31
+01-01 02:41:14.058 19468 19484 D EGL_emulation: app_time_stats: avg=29.09ms min=10.35ms max=49.70ms count=30
+01-01 02:41:15.083 19468 19484 D EGL_emulation: app_time_stats: avg=29.78ms min=8.44ms max=85.14ms count=29
+01-01 02:41:16.119 19468 19484 D EGL_emulation: app_time_stats: avg=42.71ms min=18.96ms max=86.15ms count=22
+01-01 02:41:16.214 19468 19479 W MediaPlayerNative: info/warning (3, 0)
+01-01 02:41:17.200 19468 19484 D EGL_emulation: app_time_stats: avg=110.81ms min=14.49ms max=227.96ms count=9
+01-01 02:41:18.212 19468 19484 D EGL_emulation: app_time_stats: avg=36.75ms min=8.65ms max=76.61ms count=25
+01-01 02:41:19.220 19468 19484 D EGL_emulation: app_time_stats: avg=32.99ms min=12.36ms max=79.40ms count=28
+01-01 02:41:19.897 19468 19474 I m.jk.store.test: Background concurrent mark compact GC freed 9799KB AllocSpace bytes, 10(384KB) LOS objects, 49% free, 7379KB/14MB, paused 267us,3.289ms total 103.306ms
+01-01 02:41:20.229 19468 19484 D EGL_emulation: app_time_stats: avg=36.94ms min=9.84ms max=64.25ms count=25
+01-01 02:41:21.277 19468 19484 D EGL_emulation: app_time_stats: avg=39.27ms min=12.23ms max=81.24ms count=24
+01-01 02:41:22.313 19468 19484 D EGL_emulation: app_time_stats: avg=35.60ms min=6.42ms max=78.09ms count=26
+01-01 02:41:23.324 19468 19484 D EGL_emulation: app_time_stats: avg=50.65ms min=15.00ms max=84.08ms count=19
+01-01 02:41:24.385 19468 19484 D EGL_emulation: app_time_stats: avg=35.72ms min=9.21ms max=71.26ms count=26
+01-01 02:41:25.397 19468 19484 D EGL_emulation: app_time_stats: avg=37.17ms min=14.11ms max=76.09ms count=25
+01-01 02:41:26.407 19468 19484 D EGL_emulation: app_time_stats: avg=33.31ms min=12.24ms max=55.59ms count=27
+01-01 02:41:27.440 19468 19484 D EGL_emulation: app_time_stats: avg=37.06ms min=7.96ms max=93.39ms count=25
+01-01 02:41:28.456 19468 19484 D EGL_emulation: app_time_stats: avg=34.42ms min=14.98ms max=75.82ms count=27
+01-01 02:41:29.497 19468 19484 D EGL_emulation: app_time_stats: avg=34.17ms min=15.69ms max=56.77ms count=28
+01-01 02:41:30.524 19468 19484 D EGL_emulation: app_time_stats: avg=33.04ms min=16.50ms max=64.39ms count=28
+01-01 02:41:31.559 19468 19484 D EGL_emulation: app_time_stats: avg=42.35ms min=11.45ms max=85.89ms count=23
+01-01 02:41:32.561 19468 19484 D EGL_emulation: app_time_stats: avg=44.34ms min=9.95ms max=91.13ms count=21
+01-01 02:41:33.073 19468 19468 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+01-01 02:41:33.073 19468 19468 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+01-01 02:41:33.142 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:41:33.142 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:41:33.595 19468 19484 D EGL_emulation: app_time_stats: avg=82.32ms min=46.57ms max=203.61ms count=12
+01-01 02:41:34.625 19468 19560 W MediaPlayerNative: info/warning (3, 0)
+01-01 02:41:34.642 19468 19484 D EGL_emulation: app_time_stats: avg=55.49ms min=23.43ms max=104.49ms count=18
+01-01 02:41:35.670 19468 19484 D EGL_emulation: app_time_stats: avg=127.83ms min=40.52ms max=287.16ms count=7
+01-01 02:41:36.694 19468 19484 D EGL_emulation: app_time_stats: avg=60.32ms min=34.48ms max=90.64ms count=16
+01-01 02:41:37.746 19468 19484 D EGL_emulation: app_time_stats: avg=56.27ms min=39.10ms max=77.38ms count=17
+01-01 02:41:38.805 19468 19484 D EGL_emulation: app_time_stats: avg=58.24ms min=41.70ms max=80.21ms count=17
+01-01 02:41:39.835 19468 19484 D EGL_emulation: app_time_stats: avg=56.81ms min=25.18ms max=84.25ms count=17
+01-01 02:41:40.841 19468 19484 D EGL_emulation: app_time_stats: avg=64.02ms min=44.83ms max=84.35ms count=15
+01-01 02:41:41.909 19468 19484 D EGL_emulation: app_time_stats: avg=54.55ms min=36.79ms max=76.44ms count=18
+01-01 02:41:42.918 19468 19484 D EGL_emulation: app_time_stats: avg=38.27ms min=5.52ms max=69.72ms count=25
+01-01 02:41:43.920 19468 19484 D EGL_emulation: app_time_stats: avg=34.61ms min=14.26ms max=100.52ms count=26
+01-01 02:41:44.950 19468 19484 D EGL_emulation: app_time_stats: avg=33.63ms min=16.19ms max=52.75ms count=28
+01-01 02:41:45.985 19468 19484 D EGL_emulation: app_time_stats: avg=34.95ms min=9.41ms max=75.39ms count=26
+01-01 02:41:46.988 19468 19484 D EGL_emulation: app_time_stats: avg=32.76ms min=12.91ms max=57.29ms count=28
+01-01 02:41:47.993 19468 19484 D EGL_emulation: app_time_stats: avg=32.60ms min=5.73ms max=57.30ms count=27
+01-01 02:41:49.022 19468 19484 D EGL_emulation: app_time_stats: avg=35.28ms min=11.37ms max=84.30ms count=27
+01-01 02:41:50.077 19468 19484 D EGL_emulation: app_time_stats: avg=51.61ms min=10.30ms max=320.05ms count=19
+01-01 02:41:51.146 19468 19484 D EGL_emulation: app_time_stats: avg=132.69ms min=30.94ms max=217.32ms count=8
+01-01 02:41:51.173 19468 19484 D EGL_emulation: app_time_stats: avg=147.14ms min=55.47ms max=210.86ms count=8
+01-01 02:41:52.201 19468 19484 D EGL_emulation: app_time_stats: avg=84.79ms min=20.23ms max=256.30ms count=12
+01-01 02:41:53.208 19468 19484 D EGL_emulation: app_time_stats: avg=56.08ms min=15.14ms max=97.82ms count=16
+01-01 02:41:53.523 19468 19468 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+01-01 02:41:53.524 19468 19468 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+01-01 02:41:53.643 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:41:53.644 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:41:53.644 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:41:53.644 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:41:54.241 19468 19484 D EGL_emulation: app_time_stats: avg=58.67ms min=7.79ms max=132.00ms count=16
+01-01 02:41:55.288 19468 19484 D EGL_emulation: app_time_stats: avg=43.15ms min=22.12ms max=65.21ms count=20
+01-01 02:41:56.335 19468 19484 D EGL_emulation: app_time_stats: avg=44.35ms min=27.68ms max=65.49ms count=19
+01-01 02:41:57.343 19468 19484 D EGL_emulation: app_time_stats: avg=46.56ms min=27.60ms max=77.70ms count=18
+01-01 02:41:58.359 19468 19484 D EGL_emulation: app_time_stats: avg=44.61ms min=22.66ms max=69.53ms count=19
+01-01 02:41:59.386 19468 19484 D EGL_emulation: app_time_stats: avg=59.78ms min=27.08ms max=111.20ms count=16
+01-01 02:42:00.418 19468 19484 D EGL_emulation: app_time_stats: avg=45.51ms min=6.77ms max=67.95ms count=19
+01-01 02:42:01.510 19468 19484 D EGL_emulation: app_time_stats: avg=44.78ms min=20.84ms max=100.25ms count=19
+01-01 02:42:02.553 19468 19484 D EGL_emulation: app_time_stats: avg=43.44ms min=14.63ms max=70.51ms count=19
+01-01 02:42:03.583 19468 19484 D EGL_emulation: app_time_stats: avg=47.61ms min=21.05ms max=73.84ms count=18
+01-01 02:42:04.611 19468 19484 D EGL_emulation: app_time_stats: avg=58.01ms min=30.42ms max=111.70ms count=16
+01-01 02:42:05.665 19468 19484 D EGL_emulation: app_time_stats: avg=41.52ms min=23.02ms max=55.78ms count=20
+01-01 02:42:06.691 19468 19484 D EGL_emulation: app_time_stats: avg=45.99ms min=24.01ms max=75.62ms count=20
+01-01 02:42:07.758 19468 19484 D EGL_emulation: app_time_stats: avg=45.26ms min=22.22ms max=67.72ms count=20
+01-01 02:42:08.824 19468 19484 D EGL_emulation: app_time_stats: avg=46.01ms min=17.92ms max=117.36ms count=19
+01-01 02:42:09.838 19468 19484 D EGL_emulation: app_time_stats: avg=53.96ms min=21.30ms max=83.79ms count=17
+01-01 02:42:10.865 19468 19484 D EGL_emulation: app_time_stats: avg=42.87ms min=9.13ms max=81.65ms count=20
+01-01 02:42:11.917 19468 19484 D EGL_emulation: app_time_stats: avg=48.00ms min=11.85ms max=96.03ms count=18
+01-01 02:42:12.715 19468 19468 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+01-01 02:42:12.833 19468 19484 D EGL_emulation: app_time_stats: avg=3602.56ms min=46.28ms max=20947.67ms count=6
+01-01 02:42:13.036 19468 19484 D EGL_emulation: app_time_stats: avg=51.53ms min=14.92ms max=146.89ms count=19
+01-01 02:42:13.805 19468 19468 D VRI[TestActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 02:42:13.811 19468 19468 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@1e386b5
+01-01 02:42:13.814 19468 19484 D HWUI    : endAllActiveAnimators on 0x7b3d264c74d0 (RippleDrawable) with handle 0x7b3c162fe570
+01-01 02:42:14.057 19468 19484 D EGL_emulation: app_time_stats: avg=112.59ms min=28.75ms max=276.33ms count=9
+01-01 02:42:15.058 19468 19484 D EGL_emulation: app_time_stats: avg=48.84ms min=32.70ms max=74.42ms count=19
+01-01 02:42:15.664 19468 19743 W MediaPlayerNative: info/warning (3, 0)
+01-01 02:42:16.141 19468 19484 D EGL_emulation: app_time_stats: avg=76.09ms min=39.31ms max=143.85ms count=14
+01-01 02:42:17.152 19468 19484 D EGL_emulation: app_time_stats: avg=98.93ms min=49.46ms max=156.16ms count=10
+01-01 02:42:18.210 19468 19484 D EGL_emulation: app_time_stats: avg=57.37ms min=36.28ms max=81.22ms count=17
+01-01 02:42:19.216 19468 19484 D EGL_emulation: app_time_stats: avg=58.56ms min=44.01ms max=76.37ms count=16
+01-01 02:42:19.761 19468 19468 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+01-01 02:42:19.761 19468 19468 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+01-01 02:42:19.791 19468 19468 I ImeTracker: com.jk.store.test:bb0e9213: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 02:42:19.813 19468 19468 W MediaPlayer: mediaplayer went away with unhandled events
+01-01 02:42:20.244 19468 19484 D EGL_emulation: app_time_stats: avg=76.79ms min=40.31ms max=127.16ms count=13
+01-01 02:42:22.339 19468 19484 D EGL_emulation: app_time_stats: avg=413.81ms min=22.75ms max=1913.24ms count=5
+01-01 02:42:23.411 19468 19484 D EGL_emulation: app_time_stats: avg=213.81ms min=80.32ms max=715.31ms count=5
+01-01 02:42:24.413 19468 19484 D EGL_emulation: app_time_stats: avg=80.31ms min=41.76ms max=244.77ms count=12
+01-01 02:42:25.452 19468 19484 D EGL_emulation: app_time_stats: avg=83.35ms min=59.95ms max=107.78ms count=12
+01-01 02:42:26.631 19468 19484 D EGL_emulation: app_time_stats: avg=392.93ms min=74.06ms max=1022.06ms count=3
+01-01 02:42:27.679 19468 19484 D EGL_emulation: app_time_stats: avg=261.96ms min=93.11ms max=759.85ms count=4
+01-01 02:42:29.363 19468 19484 D EGL_emulation: app_time_stats: avg=135.59ms min=34.24ms max=779.80ms count=12
+01-01 02:42:30.415 19468 19484 D EGL_emulation: app_time_stats: avg=52.86ms min=35.33ms max=77.06ms count=18
+01-01 02:42:31.732 19468 19484 D EGL_emulation: app_time_stats: avg=162.57ms min=42.19ms max=703.64ms count=8
+01-01 02:42:32.766 19468 19484 D EGL_emulation: app_time_stats: avg=93.60ms min=66.06ms max=219.66ms count=11
+01-01 02:42:34.563 19468 19484 D EGL_emulation: app_time_stats: avg=447.33ms min=51.96ms max=1597.38ms count=4
+01-01 02:42:35.575 19468 19484 D EGL_emulation: app_time_stats: avg=53.78ms min=33.45ms max=67.59ms count=17
+01-01 02:42:36.688 19468 19484 D EGL_emulation: app_time_stats: avg=82.27ms min=35.42ms max=234.15ms count=13
+01-01 02:42:37.616 19468 19484 D EGL_emulation: app_time_stats: avg=219.03ms min=117.89ms max=331.88ms count=6
+01-01 02:42:37.751 19468 19484 D EGL_emulation: app_time_stats: avg=176.98ms min=58.76ms max=378.05ms count=6
+01-01 02:42:39.680 19468 19484 D EGL_emulation: app_time_stats: avg=964.54ms min=406.26ms max=1522.81ms count=2
+01-01 02:42:40.742 19468 19484 D EGL_emulation: app_time_stats: avg=65.14ms min=44.99ms max=83.51ms count=15
+01-01 02:42:40.748 19468 19468 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+01-01 02:42:40.934 19468 19484 D EGL_emulation: app_time_stats: avg=469.43ms min=26.19ms max=2868.81ms count=7
+01-01 02:42:42.043 19468 19484 D EGL_emulation: app_time_stats: avg=97.63ms min=33.22ms max=175.43ms count=11
+01-01 02:42:42.143 19468 19474 I m.jk.store.test: Background concurrent mark compact GC freed 6351KB AllocSpace bytes, 12(488KB) LOS objects, 49% free, 7320KB/14MB, paused 201us,6.010ms total 466.557ms
+01-01 02:42:42.245 19468 19484 D EGL_emulation: app_time_stats: avg=248.58ms min=53.62ms max=863.50ms count=6
+01-01 02:42:43.137 19468 19484 D EGL_emulation: app_time_stats: avg=236.61ms min=116.34ms max=332.07ms count=6
+01-01 02:42:43.622 19468 19484 D EGL_emulation: app_time_stats: avg=458.93ms min=119.07ms max=758.72ms count=3
+01-01 02:42:44.980 19468 19484 D EGL_emulation: app_time_stats: avg=452.76ms min=249.06ms max=716.86ms count=3
+01-01 02:42:46.037 19468 19484 D EGL_emulation: app_time_stats: avg=78.53ms min=60.53ms max=119.68ms count=13
+01-01 02:42:47.320 19468 19468 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+01-01 02:42:47.363 19468 19484 D EGL_emulation: app_time_stats: avg=520.27ms min=34.02ms max=3615.99ms count=8
+01-01 02:42:47.976 19468 19484 D EGL_emulation: app_time_stats: avg=320.34ms min=73.04ms max=1394.28ms count=6
+01-01 02:42:48.443 19468 19484 D EGL_emulation: app_time_stats: avg=95.43ms min=28.36ms max=230.79ms count=11
+01-01 02:42:50.164 19468 19484 D EGL_emulation: app_time_stats: avg=546.75ms min=215.49ms max=1332.94ms count=4
+01-01 02:42:51.223 19468 19484 D EGL_emulation: app_time_stats: avg=86.05ms min=39.56ms max=151.33ms count=12
+01-01 02:42:51.819 19468 19484 D EGL_emulation: app_time_stats: avg=1124.60ms min=30.13ms max=3155.11ms count=3
+01-01 02:42:52.379 19468 19484 D EGL_emulation: app_time_stats: avg=160.95ms min=69.86ms max=444.92ms count=7
+01-01 02:42:52.434 19468 19468 D VRI[InfoActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 02:42:52.466 19468 19468 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@9263a09
+01-01 02:42:52.467 19468 19484 D HWUI    : endAllActiveAnimators on 0x7b3d26729a80 (RippleDrawable) with handle 0x7b3c162fe1b0
+01-01 02:42:52.689 19468 19484 D EGL_emulation: app_time_stats: avg=3548.03ms min=154.81ms max=10070.04ms count=3
+01-01 02:42:54.732 19468 19484 D EGL_emulation: app_time_stats: avg=784.15ms min=392.98ms max=1469.63ms count=3
+01-01 02:42:55.335 19468 19484 D EGL_emulation: app_time_stats: avg=526.00ms min=41.85ms max=2162.24ms count=5
+01-01 02:42:55.552 19468 19468 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+01-01 02:42:55.707 19468 19468 D AutofillManager: view not autofillable - has multiline input type
+01-01 02:42:55.709 19468 19468 D AutofillManager: view not autofillable - has multiline input type
+01-01 02:42:56.075 19468 19484 D EGL_emulation: app_time_stats: avg=671.60ms min=633.81ms max=709.38ms count=2
+01-01 02:42:56.115 19468 19743 I HWUI    : Davey! duration=722ms; Flags=1, FrameTimelineVsyncId=468244, IntendedVsync=3146029852386, Vsync=3146379852372, InputEventId=0, HandleInputStart=3146380734437, AnimationStart=3146380735569, PerformTraversalsStart=3146380947103, DrawStart=3146678841854, FrameDeadline=3146146519048, FrameInterval=3146380669295, FrameStartTime=16666666, SyncQueued=3146678975272, SyncStart=3146685715166, IssueDrawCommandsStart=3146685851200, SwapBuffers=3146699026940, FrameCompleted=3146759572883, DequeueBufferDuration=3146, QueueBufferDuration=304488, GpuCompleted=3146759572883, SwapBuffersCompleted=3146750966570, DisplayPresentTime=0, CommandSubmissionCompleted=3146699026940, 
+01-01 02:42:56.387 19468 19484 D EGL_emulation: app_time_stats: avg=104.62ms min=32.47ms max=226.99ms count=10
+01-01 02:42:57.080 19468 19743 I HWUI    : Davey! duration=708ms; Flags=0, FrameTimelineVsyncId=468451, IntendedVsync=3146913185684, Vsync=3147146519008, InputEventId=0, HandleInputStart=3147147919813, AnimationStart=3147147920514, PerformTraversalsStart=3147148482993, DrawStart=3147516187332, FrameDeadline=3147296519002, FrameInterval=3147147715412, FrameStartTime=16666666, SyncQueued=3147516328656, SyncStart=3147579399786, IssueDrawCommandsStart=3147579562669, SwapBuffers=3147617645025, FrameCompleted=3147684516342, DequeueBufferDuration=3586, QueueBufferDuration=135172, GpuCompleted=3147684516342, SwapBuffersCompleted=3147672593825, DisplayPresentTime=0, CommandSubmissionCompleted=3147617645025, 
+01-01 02:42:57.269 19468 19484 D EGL_emulation: app_time_stats: avg=298.42ms min=229.24ms max=421.78ms count=4
+01-01 02:42:57.361 19468 19560 I HWUI    : Davey! duration=732ms; Flags=0, FrameTimelineVsyncId=468475, IntendedVsync=3147163185674, Vsync=3147579852324, InputEventId=0, HandleInputStart=3147592487760, AnimationStart=3147592488622, PerformTraversalsStart=3147592711858, DrawStart=3147782089437, FrameDeadline=3147713185652, FrameInterval=3147592401420, FrameStartTime=16666666, SyncQueued=3147820593622, SyncStart=3147870147802, IssueDrawCommandsStart=3147870321936, SwapBuffers=3147873663315, FrameCompleted=3147944778241, DequeueBufferDuration=3336, QueueBufferDuration=330606, GpuCompleted=3147944650052, SwapBuffersCompleted=3147944778241, DisplayPresentTime=0, CommandSubmissionCompleted=3147873663315, 
+01-01 02:42:57.541 19468 19484 D EGL_emulation: app_time_stats: avg=324.41ms min=196.50ms max=430.99ms count=5
+01-01 02:42:57.696 19468 19484 D EGL_emulation: app_time_stats: avg=177.51ms min=49.57ms max=301.03ms count=7
+01-01 02:42:58.814 19468 19484 D EGL_emulation: app_time_stats: avg=514.95ms min=335.28ms max=680.85ms count=3
+01-01 02:43:00.567 19468 19484 D EGL_emulation: app_time_stats: avg=1752.78ms min=1752.78ms max=1752.78ms count=1
+01-01 02:43:01.604 19468 19484 D EGL_emulation: app_time_stats: avg=80.96ms min=36.12ms max=121.49ms count=12
+01-01 02:43:02.169 19468 19484 D EGL_emulation: app_time_stats: avg=919.06ms min=36.95ms max=4174.18ms count=5
+01-01 02:43:02.782 19468 19484 D EGL_emulation: app_time_stats: avg=162.92ms min=46.93ms max=383.64ms count=7
+01-01 02:43:03.349 19468 19484 D EGL_emulation: app_time_stats: avg=101.03ms min=34.17ms max=183.11ms count=10
+01-01 02:43:03.800 19468 19484 D EGL_emulation: app_time_stats: avg=254.26ms min=157.64ms max=296.43ms count=4
+01-01 02:43:04.417 19468 19484 D EGL_emulation: app_time_stats: avg=102.32ms min=22.93ms max=182.68ms count=9
+01-01 02:43:04.942 19468 19484 D EGL_emulation: app_time_stats: avg=285.56ms min=207.07ms max=360.65ms count=4
+01-01 02:43:05.099 19468 19468 D AutofillManager: view not autofillable - has multiline input type
+01-01 02:43:05.107 19468 19468 I ImeTracker: com.jk.store.test:e4f09e48: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+01-01 02:43:05.108 19468 19468 D InputMethodManager: showSoftInput() view=android.widget.EditText{483c00 VFED..CL. .F.P..ID 42,1117-1038,1449 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+01-01 02:43:05.469 19468 19484 D EGL_emulation: app_time_stats: avg=99.74ms min=13.31ms max=228.33ms count=10
+01-01 02:43:06.093 19468 19484 D EGL_emulation: app_time_stats: avg=383.62ms min=224.18ms max=496.94ms count=3
+01-01 02:43:06.138 19468 19484 D EGL_emulation: app_time_stats: avg=8441.30ms min=8441.30ms max=8441.30ms count=1
+01-01 02:43:06.273 19468 19468 D InsetsController: show(ime(), fromIme=true)
+01-01 02:43:06.292 19468 19468 D AutofillManager: notifyViewReadyInner:1073741825
+01-01 02:43:06.512 19468 20955 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.jk.store.test
+01-01 02:43:06.622 19468 19484 D EGL_emulation: app_time_stats: avg=288.19ms min=114.20ms max=408.46ms count=4
+01-01 02:43:06.930 19468 19468 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+01-01 02:43:07.018 19468 20955 D InteractionJankMonitor: begin failed due to timeout, CUJ=IME_INSETS_SHOW_ANIMATION
+01-01 02:43:07.067 19468 20955 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+01-01 02:43:07.138 19468 19526 I HWUI    : Davey! duration=704ms; Flags=0, FrameTimelineVsyncId=469874, IntendedVsync=3156963185282, Vsync=3157596518590, InputEventId=0, HandleInputStart=3157606074295, AnimationStart=3157606075177, PerformTraversalsStart=3157606254591, DrawStart=3157606285048, FrameDeadline=3157746518584, FrameInterval=3157605923154, FrameStartTime=16666666, SyncQueued=3157606474872, SyncStart=3157695394032, IssueDrawCommandsStart=3157695479722, SwapBuffers=3157696904498, FrameCompleted=3157756515287, DequeueBufferDuration=12291422, QueueBufferDuration=275324, GpuCompleted=3157756515287, SwapBuffersCompleted=3157746754182, DisplayPresentTime=55044300865537, CommandSubmissionCompleted=3157696904498, 
+01-01 02:43:07.237 19468 19484 D EGL_emulation: app_time_stats: avg=380.87ms min=349.28ms max=425.48ms count=3
+01-01 02:43:07.397 19468 20260 I HWUI    : Davey! duration=849ms; Flags=0, FrameTimelineVsyncId=469874, IntendedVsync=3156963185282, Vsync=3157596518590, InputEventId=0, HandleInputStart=3157606074295, AnimationStart=3157606075177, PerformTraversalsStart=3157606254591, DrawStart=3157711749390, FrameDeadline=3157546518592, FrameInterval=3157605923154, FrameStartTime=16666666, SyncQueued=3157711854856, SyncStart=3157812397526, IssueDrawCommandsStart=3157823121326, SwapBuffers=3157827848498, FrameCompleted=3157912733581, DequeueBufferDuration=3366, QueueBufferDuration=6556643, GpuCompleted=3157912584092, SwapBuffersCompleted=3157912733581, DisplayPresentTime=0, CommandSubmissionCompleted=3157827848498, 
+01-01 02:43:07.623 19468 19484 D EGL_emulation: app_time_stats: avg=148.09ms min=84.60ms max=285.73ms count=6
+01-01 02:43:07.657 19468 19468 I ImeTracker: com.jk.store.test:e4f09e48: onShown
+01-01 02:43:07.773 19468 19484 D EGL_emulation: app_time_stats: avg=402.61ms min=39.13ms max=748.81ms count=4
+01-01 02:43:08.482 19468 19484 D EGL_emulation: app_time_stats: avg=311.29ms min=263.20ms max=369.99ms count=4
+01-01 02:43:08.883 19468 19484 D EGL_emulation: app_time_stats: avg=252.07ms min=110.02ms max=375.39ms count=5
+01-01 02:43:09.501 19468 19484 D EGL_emulation: app_time_stats: avg=254.78ms min=196.73ms max=325.33ms count=4
+01-01 02:43:09.935 19468 19484 D EGL_emulation: app_time_stats: avg=262.96ms min=126.01ms max=490.53ms count=4
+01-01 02:43:10.522 19468 19484 D EGL_emulation: app_time_stats: avg=510.18ms min=505.92ms max=514.44ms count=2
+01-01 02:43:11.578 19468 19484 D EGL_emulation: app_time_stats: avg=129.45ms min=34.53ms max=472.67ms count=8
+01-01 02:43:11.751 19468 19484 D EGL_emulation: app_time_stats: avg=605.34ms min=499.00ms max=817.35ms count=3
+01-01 02:43:12.261 19468 19468 D InsetsController: hide(ime(), fromIme=true)
+01-01 02:43:12.846 19468 19484 D EGL_emulation: app_time_stats: avg=152.52ms min=54.95ms max=293.21ms count=8
+01-01 02:43:13.097 19468 19484 D EGL_emulation: app_time_stats: avg=5324.27ms min=5324.27ms max=5324.27ms count=1
+01-01 02:43:13.192 19468 19468 I ImeTracker: com.jk.store.test:d77c6cb1: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+01-01 02:43:13.201 19468 19468 I ImeTracker: com.google.android.inputmethod.latin:46bfa966: onHidden
+01-01 02:43:13.230 19468 19484 D EGL_emulation: app_time_stats: avg=738.91ms min=545.95ms max=931.88ms count=2
+01-01 02:43:14.198 19468 19484 D EGL_emulation: app_time_stats: avg=337.68ms min=209.18ms max=538.08ms count=4
+01-01 02:43:14.401 19468 19484 D EGL_emulation: app_time_stats: avg=292.43ms min=61.72ms max=496.80ms count=4
+01-01 02:43:15.225 19468 19484 D EGL_emulation: app_time_stats: avg=342.39ms min=254.61ms max=466.67ms count=3
+01-01 02:43:15.903 19468 19484 D EGL_emulation: app_time_stats: avg=500.37ms min=499.05ms max=501.71ms count=3
+01-01 02:43:16.149 19468 19484 D EGL_emulation: app_time_stats: avg=3051.63ms min=3051.63ms max=3051.63ms count=1
+01-01 02:43:16.725 19468 19484 D EGL_emulation: app_time_stats: avg=499.96ms min=256.65ms max=721.26ms count=3
+01-01 02:43:17.051 19468 19468 D VRI[InfoActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 02:43:17.052 19468 19468 D AutofillManager: view not autofillable - has multiline input type
+01-01 02:43:17.120 19468 19484 D HWUI    : endAllActiveAnimators on 0x7b3d2633b650 (RippleDrawable) with handle 0x7b3c16303880
+01-01 02:43:17.173 19468 19484 D EGL_emulation: app_time_stats: avg=256.09ms min=129.61ms max=397.97ms count=4
+01-01 02:43:17.249 19468 19468 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@a370870
+01-01 02:43:17.251 19468 19468 D AutofillManager: view not autofillable - has multiline input type
+01-01 02:43:17.731 19468 19484 D EGL_emulation: app_time_stats: avg=167.13ms min=125.42ms max=259.04ms count=6
+01-01 02:43:18.405 19468 19468 E FrameTracker: force finish cuj, time out: J<IME_INSETS_SHOW_ANIMATION::0@0@com.jk.store.test>
+01-01 02:43:19.231 19468 19484 D EGL_emulation: app_time_stats: avg=1499.99ms min=1499.99ms max=1499.99ms count=1
+01-01 02:43:19.835 19468 19484 D EGL_emulation: app_time_stats: avg=663.15ms min=58.54ms max=2188.91ms count=4
+01-01 02:43:20.685 19468 19484 D EGL_emulation: app_time_stats: avg=1453.71ms min=1453.71ms max=1453.71ms count=1
+01-01 02:43:21.098 19468 19484 D EGL_emulation: app_time_stats: avg=99.99ms min=33.28ms max=304.35ms count=12
+01-01 02:43:21.563 19468 19484 D EGL_emulation: app_time_stats: avg=238.65ms min=83.81ms max=428.47ms count=5
+01-01 02:43:21.884 19468 19484 D EGL_emulation: app_time_stats: avg=399.75ms min=202.05ms max=762.12ms count=3
+01-01 02:43:23.490 19468 19484 D EGL_emulation: app_time_stats: avg=197.63ms min=64.45ms max=704.55ms count=8
+01-01 02:43:23.585 19468 19468 E FrameTracker: force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::1@0@com.jk.store.test>
+01-01 02:43:23.585 19468 19468 W FrameTracker: Missed SF frame:UNKNOWN: 66, 470623, 0, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.jk.store.test>
+01-01 02:43:23.585 19468 19468 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 470806, 0, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.jk.store.test>
+01-01 02:43:23.585 19468 19468 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 470820, 0, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.jk.store.test>
+01-01 02:43:23.585 19468 19468 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 470834, 0, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.jk.store.test>
+01-01 02:43:23.585 19468 20956 V PerfettoTrigger: Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-81
+01-01 02:43:25.848 19468 19484 D EGL_emulation: app_time_stats: avg=2357.90ms min=2357.90ms max=2357.90ms count=1
+01-01 02:43:26.461 19468 19468 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+01-01 02:43:26.485 19468 19484 D EGL_emulation: app_time_stats: avg=983.89ms min=113.88ms max=4041.13ms count=5
+01-01 02:43:26.950 19468 19484 D EGL_emulation: app_time_stats: avg=551.18ms min=153.79ms max=948.57ms count=2
+01-01 02:43:27.603 19468 19484 D EGL_emulation: app_time_stats: avg=131.05ms min=20.02ms max=301.37ms count=8
+01-01 02:43:27.714 19468 19484 D EGL_emulation: app_time_stats: avg=1653.83ms min=175.67ms max=5965.33ms count=4
+01-01 02:43:27.724 19468 19468 D VRI[InfoActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 02:43:27.795 19468 19468 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@9128d9d
+01-01 02:43:27.796 19468 19484 D HWUI    : endAllActiveAnimators on 0x7b3d262b8a20 (RippleDrawable) with handle 0x7b3c1630be90
+01-01 02:43:28.157 19468 19484 D EGL_emulation: app_time_stats: avg=200.25ms min=72.50ms max=308.22ms count=6
+01-01 02:43:29.582 19468 19484 D EGL_emulation: app_time_stats: avg=712.30ms min=155.65ms max=1268.95ms count=2
+01-01 02:43:30.260 19468 19484 D EGL_emulation: app_time_stats: avg=636.50ms min=136.56ms max=2033.35ms count=4
+01-01 02:43:30.826 19468 19484 D EGL_emulation: app_time_stats: avg=622.26ms min=295.49ms max=949.02ms count=2
+01-01 02:43:31.385 19468 19484 D EGL_emulation: app_time_stats: avg=92.55ms min=25.59ms max=303.41ms count=12
+01-01 02:43:31.875 19468 19484 D EGL_emulation: app_time_stats: avg=349.33ms min=276.00ms max=413.21ms count=3
+01-01 02:43:33.178 19468 19484 D EGL_emulation: app_time_stats: avg=155.04ms min=43.10ms max=388.77ms count=8
+01-01 02:43:36.281 19468 19484 D EGL_emulation: app_time_stats: avg=1033.97ms min=222.89ms max=2551.05ms count=3
+01-01 02:43:36.973 19468 19484 D EGL_emulation: app_time_stats: avg=1862.48ms min=60.81ms max=5405.85ms count=3
+01-01 02:43:37.419 19468 19484 D EGL_emulation: app_time_stats: avg=1138.66ms min=1138.66ms max=1138.66ms count=1
+01-01 02:43:39.831 19468 19484 D EGL_emulation: app_time_stats: avg=216.74ms min=51.42ms max=1430.69ms count=11
+01-01 02:43:40.471 19468 19484 D EGL_emulation: app_time_stats: avg=568.39ms min=68.94ms max=2710.00ms count=6
+01-01 02:43:40.981 19468 19468 D VRI[SettingsActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 02:43:41.086 19468 19484 D EGL_emulation: app_time_stats: avg=627.50ms min=279.49ms max=975.52ms count=2
+01-01 02:43:41.095 19468 19468 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@3da373e
+01-01 02:43:41.100 19468 19484 D HWUI    : endAllActiveAnimators on 0x7b3d266c2410 (RippleDrawable) with handle 0x7b3c1630df30
+01-01 02:43:42.167 19468 19484 D EGL_emulation: app_time_stats: avg=270.20ms min=78.78ms max=740.97ms count=4
+01-01 02:43:43.223 19468 19484 D EGL_emulation: app_time_stats: avg=53.46ms min=40.00ms max=76.23ms count=18
+01-01 02:43:44.484 19468 19468 I ImeTracker: com.jk.store.test:22ff60b: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 02:43:44.564 19468 19484 D EGL_emulation: app_time_stats: avg=164.32ms min=42.18ms max=732.03ms count=8
+01-01 02:43:45.584 19468 19484 D EGL_emulation: app_time_stats: avg=110.42ms min=45.23ms max=556.88ms count=9
+01-01 02:43:47.035 19468 19484 D EGL_emulation: app_time_stats: avg=482.58ms min=51.10ms max=1325.04ms count=3
+01-01 02:43:48.067 19468 19484 D EGL_emulation: app_time_stats: avg=78.89ms min=41.52ms max=330.95ms count=12
+01-01 02:43:48.387 19468 19468 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+01-01 02:43:49.137 19468 19484 D EGL_emulation: app_time_stats: avg=78.23ms min=37.52ms max=212.11ms count=13
+01-01 02:43:50.122 19468 19484 D EGL_emulation: app_time_stats: avg=205.09ms min=69.07ms max=388.64ms count=7
+01-01 02:43:50.490 19468 19484 D EGL_emulation: app_time_stats: avg=221.33ms min=68.77ms max=643.34ms count=6
+01-01 02:43:51.932 19468 19484 D EGL_emulation: app_time_stats: avg=720.95ms min=188.96ms max=1252.95ms count=2
+01-01 02:43:52.642 19468 19484 D EGL_emulation: app_time_stats: avg=310.64ms min=34.57ms max=2046.89ms count=8
+01-01 02:43:53.001 19468 19484 D EGL_emulation: app_time_stats: avg=267.20ms min=129.45ms max=634.60ms count=4
+01-01 02:43:53.646 19468 19484 D EGL_emulation: app_time_stats: avg=143.41ms min=55.01ms max=243.14ms count=7
+01-01 02:43:54.048 19468 19484 D EGL_emulation: app_time_stats: avg=128.26ms min=43.04ms max=177.83ms count=8
+01-01 02:43:55.585 19468 19484 D EGL_emulation: app_time_stats: avg=1536.72ms min=1536.72ms max=1536.72ms count=1
+01-01 02:43:56.380 19468 19484 D EGL_emulation: app_time_stats: avg=911.06ms min=130.55ms max=2403.93ms count=3
+01-01 02:43:56.842 19468 19484 D EGL_emulation: app_time_stats: avg=1256.54ms min=1256.54ms max=1256.54ms count=1
+01-01 02:43:57.428 19468 19484 D EGL_emulation: app_time_stats: avg=70.50ms min=29.73ms max=142.89ms count=14
+01-01 02:43:57.877 19468 19484 D EGL_emulation: app_time_stats: avg=207.07ms min=77.76ms max=317.16ms count=5
+01-01 02:43:58.899 19468 19484 D EGL_emulation: app_time_stats: avg=67.11ms min=39.14ms max=93.82ms count=14
+01-01 02:44:00.120 19468 19484 D EGL_emulation: app_time_stats: avg=1335.15ms min=26.05ms max=2644.24ms count=2
+01-01 02:44:00.626 19468 19484 D EGL_emulation: app_time_stats: avg=286.96ms min=52.90ms max=1284.11ms count=6
+01-01 02:44:00.665 19468 19468 D VRI[SettingsActivity]: visibilityChanged oldVisibility=true newVisibility=false
+01-01 02:44:00.717 19468 19468 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@e6631af
+01-01 02:44:00.719 19468 19484 D HWUI    : endAllActiveAnimators on 0x7b3d2631e060 (RippleDrawable) with handle 0x7b3c16308c80
+01-01 02:44:02.910 19468 19484 D EGL_emulation: app_time_stats: avg=454.21ms min=53.86ms max=1828.50ms count=5
+01-01 02:44:03.951 19468 19484 D EGL_emulation: app_time_stats: avg=56.40ms min=40.42ms max=81.03ms count=17
+01-01 02:44:04.087 19468 19468 I ImeTracker: com.jk.store.test:4b6fdc9d: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+01-01 02:44:06.536 19468 19484 D EGL_emulation: app_time_stats: avg=367.66ms min=53.09ms max=2163.36ms count=7
+01-01 02:44:07.614 19468 19484 D EGL_emulation: app_time_stats: avg=268.70ms min=83.92ms max=812.95ms count=4
+01-01 02:44:08.650 19468 19484 D EGL_emulation: app_time_stats: avg=92.25ms min=44.79ms max=242.62ms count=11
+01-01 02:44:10.751 19468 19484 D EGL_emulation: app_time_stats: avg=175.02ms min=72.13ms max=1109.70ms count=12
+01-01 02:44:11.798 19468 19484 D EGL_emulation: app_time_stats: avg=261.16ms min=79.82ms max=789.53ms count=4
+01-01 02:44:13.363 19468 19484 D EGL_emulation: app_time_stats: avg=128.50ms min=41.40ms max=658.16ms count=12
+01-01 02:44:14.423 19468 19484 D EGL_emulation: app_time_stats: avg=52.29ms min=38.08ms max=74.31ms count=18
+01-01 02:44:15.750 19468 19484 D EGL_emulation: app_time_stats: avg=161.57ms min=42.15ms max=816.92ms count=8
+01-01 02:44:16.787 19468 19484 D EGL_emulation: app_time_stats: avg=92.89ms min=43.77ms max=304.07ms count=11
+01-01 02:44:18.564 19468 19484 D EGL_emulation: app_time_stats: avg=350.67ms min=45.83ms max=1523.56ms count=5
+01-01 02:44:19.576 19468 19484 D EGL_emulation: app_time_stats: avg=54.69ms min=37.47ms max=78.44ms count=17
+01-01 02:44:20.008 19468 19468 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+01-01 02:44:20.263 19468 19474 I m.jk.store.test: Background concurrent mark compact GC freed 4776KB AllocSpace bytes, 34(872KB) LOS objects, 49% free, 4965KB/9931KB, paused 804us,4.903ms total 143.579ms
+01-01 02:44:20.703 19468 19484 D EGL_emulation: app_time_stats: avg=55.85ms min=18.93ms max=171.94ms count=19
+01-01 02:44:21.837 19468 19484 D EGL_emulation: app_time_stats: avg=236.25ms min=25.57ms max=547.83ms count=6
+01-01 02:44:22.298 19468 19484 D EGL_emulation: app_time_stats: avg=315.65ms min=28.15ms max=937.66ms count=5
+01-01 02:44:23.764 19468 19484 D EGL_emulation: app_time_stats: avg=1464.89ms min=1464.89ms max=1464.89ms count=1
+01-01 02:44:24.848 19468 19484 D EGL_emulation: app_time_stats: avg=67.34ms min=42.49ms max=83.82ms count=15
+01-01 02:44:24.889 19468 19484 D EGL_emulation: app_time_stats: avg=374.25ms min=32.21ms max=2658.30ms count=8
