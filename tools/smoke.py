@@ -492,6 +492,8 @@ def fill_report():
     tap_text("Download ruk jaata hai")
     tap_text("Kya hua, thoda likho")
     sh("input text test")
+    time.sleep(1)
+    tap_text("DENY")  # purane emulator ka keyboard contacts maangta hai
     sh("input keyevent 4")
     time.sleep(1)
 

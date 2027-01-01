@@ -33,6 +33,10 @@ abstract class PageActivity extends BaseActivity {
         c.addView(b, dp(58), dp(58));
         TextView t = text(title, 24, R.color.ink, true);
         t.setTextColor(ActionButton.blend(ink, col(R.color.ink), .35f));
+        // lamba shabd beech se na toote: jagah kam ho to akshar thode chhote
+        float room = Math.min(getResources().getDisplayMetrics().widthPixels, dp(720)) - dp(162), widest = 0;
+        for (String w : t.getText().toString().split(" ")) widest = Math.max(widest, t.getPaint().measureText(w));
+        if (widest > room) t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, t.getTextSize() * room / widest);
         m.addView(t);
         if (sub != null && !sub.isEmpty()) m.addView(text(sub, 14, R.color.ink, false), lp(MATCH, WRAP, 0, 0, 3, 0, 0));
         c.addView(m, lp(0, WRAP, 1, 16, 0, 12, 0));
