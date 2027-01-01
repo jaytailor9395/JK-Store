@@ -110,5 +110,4 @@ def issue():
     except Stop as e: m = f"Na thayu: {e}\n\nAa form ma j upar ··· > **Edit** thi sudharo ne save karo, hu fari karish."; ok = False
     except Exception as e: print(repr(e)); m = "Na thayu: kaik takniki bhul aavi. Thodi var pachhi fari karo."; ok = False
     (R / "reply.md").write_text(m + back, "utf-8"); print("ok" if ok else "no", m)
-    if os.environ.get("GITHUB_OUTPUT"): open(os.environ["GITHUB_OUTPUT"], "a").write(f"ok={'yes' if ok else 'no'}\n")
 if __name__ == "__main__": {"forms": forms, "page": page, "issue": issue}[sys.argv[1]]()

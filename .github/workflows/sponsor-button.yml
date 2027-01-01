@@ -7,8 +7,8 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency:
-  group: volleyball-sponsor
+concurrency: # darek form alag: traan form sathe moklo to pan ek e na rahi jay
+  group: sponsor-form-${{ github.event.issue.number }}
 jobs:
   sponsor:
     if: github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && github.event.issue.state == 'open' && startsWith(github.event.issue.title, 'Sponsor ')
@@ -20,23 +20,30 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { ref: main }
-      - name: Form nu kaam
+      - name: Form nu kaam ane save
         id: w
         env:
           TITLE: ${{ github.event.issue.title }}
           BODY: ${{ github.event.issue.body }}
         run: |
           case "$BODY" in *user-attachments*) pip install -q pillow ;; esac
-          python3 tools/vb_button.py issue
-      - name: Save
-        if: steps.w.outputs.ok == 'yes'
-        run: |
           git config user.name "JK Store bot"; git config user.email "actions@users.noreply.github.com"
-          git add store/com.jk.volleyball/sponsors.json store/com.jk.volleyball/sponsors docs/SPONSOR.md; git diff --cached --quiet && { echo "kai badlayu nathi"; exit 0; }
-          git commit -qm "Volleyball sponsor: form $NUM"; git pull -q --rebase && git push -q
+          # e j vakhte biju koi push kare to navi yaadi lai ne form nu kaam farithi
+          for i in 1 2 3 4 5 6 7 8; do
+            python3 tools/vb_button.py issue
+            grep -q '^Na thayu' reply.md && { echo "ok=no" >> "$GITHUB_OUTPUT"; exit 0; }
+            git add store/com.jk.volleyball/sponsors.json store/com.jk.volleyball/sponsors docs/SPONSOR.md
+            git diff --cached --quiet && { echo "kai badlayu nathi"; echo "ok=yes" >> "$GITHUB_OUTPUT"; exit 0; }
+            git commit -qm "Volleyball sponsor: form $NUM"
+            git push -q origin HEAD:main && { echo "ok=yes" >> "$GITHUB_OUTPUT"; exit 0; }
+            sleep $((i * 2)); git fetch -q --depth=1 origin main; git reset -q --hard FETCH_HEAD
+          done
+          echo "Na thayu: GitHub hamna bija kaam ma che. 2 minute pachhi aa form **Edit** kari ne fari save karo." > reply.md; echo "ok=no" >> "$GITHUB_OUTPUT"
       - name: Javab
+        if: always()
         env:
           OK: ${{ steps.w.outputs.ok }}
         run: |
+          [ -s reply.md ] || echo "Na thayu: kaik takniki bhul aavi. Thodi var pachhi aa form **Edit** kari ne fari save karo." > reply.md
           jq -Rs '{body: .}' reply.md | gh api "repos/$GITHUB_REPOSITORY/issues/$NUM/comments" --input - > /dev/null
           [ "$OK" = yes ] && gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$NUM" -f state=closed -f state_reason=completed > /dev/null || true
