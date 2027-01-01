@@ -1,0 +1,37 @@
+# tools/vb_button.py forms thi bane che, hathe na badlo
+name: "Sponsor ni tarikh badlo"
+description: "Chalu sponsor ne vadhare ke ochha divas rakho"
+title: "Sponsor tarikh"
+body:
+  - type: markdown
+    attributes:
+      value: "Fakt Jay na account thi moklelu form chale che. Bharo ane niche **Create** dabavo. 1 minute ma ahi j javab aavse."
+  - type: input
+    id: naam
+    attributes:
+      label: "Naam"
+      placeholder: "Shree Mobile"
+    validations:
+      required: true
+  - type: dropdown
+    id: ketla
+    attributes:
+      label: "Ketla time sudhi"
+      description: "Hamna thi ganay che"
+      options:
+        - "1 divas"
+        - "7 divas"
+        - "15 divas"
+        - "30 divas"
+        - "3 mahina"
+        - "1 varas"
+        - "Hamesha"
+        - "Niche chhelli tarikh lakhi che"
+    validations:
+      required: true
+  - type: input
+    id: sudhi
+    attributes:
+      label: "Chhelli tarikh"
+      description: "Khali 'Niche chhelli tarikh lakhi che' pasand karyu hoy to"
+      placeholder: "31-1-2027 10:00"

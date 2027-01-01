@@ -73,5 +73,6 @@ jobs:
           read -r c1 c2 _ <<< "$C"; read -r d1 d2 _ <<< "$D"
           python3 tools/vb_sponsor.py "$W" --name="$N" --gu="$G" --hi="$H" --en="$E" --c1="$c1" --c2="$c2" --from="$d1" --to="$d2" --link="$L" --img="$I" --off="$O" --ph="$P" --look="$K" --code="$Z"
           git config user.name "JK Store bot"; git config user.email "actions@users.noreply.github.com"
-          git add store/com.jk.volleyball/sponsors.json; git diff --cached --quiet && { echo "kai badlayu nathi"; exit 0; }
+          python3 tools/vb_button.py page
+          git add store/com.jk.volleyball/sponsors.json docs/SPONSOR.md; git diff --cached --quiet && { echo "kai badlayu nathi"; exit 0; }
           git commit -qm "Volleyball sponsor: $W ${N//[^a-zA-Z0-9 ]/}"; git pull -q --rebase && git push -q

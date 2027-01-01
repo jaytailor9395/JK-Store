@@ -1,0 +1,15 @@
+# tools/vb_button.py forms thi bane che, hathe na badlo
+name: "Sponsor kadho"
+description: "JK Volleyball mathi jaherat kadhi nakho"
+title: "Sponsor kadho"
+body:
+  - type: markdown
+    attributes:
+      value: "Naam barabar hoy to niche **Create** dabavo. Fakt Jay na account thi moklelu form chale che. Bharo ane niche **Create** dabavo. 1 minute ma ahi j javab aavse."
+  - type: input
+    id: naam
+    attributes:
+      label: "Naam"
+      placeholder: "Shree Mobile"
+    validations:
+      required: true

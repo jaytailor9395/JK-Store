@@ -1,0 +1,136 @@
+# tools/vb_button.py forms thi bane che, hathe na badlo
+name: "Sponsor muko ke badlo"
+description: "JK Volleyball ma navi jaherat, ke chalu jaherat ma fer"
+title: "Sponsor muko"
+body:
+  - type: markdown
+    attributes:
+      value: "Fakt Jay na account thi moklelu form chale che. Bharo ane niche **Create** dabavo. 1 minute ma ahi j javab aavse."
+  - type: input
+    id: naam
+    attributes:
+      label: "Naam"
+      description: "Board par je dekhase. Chalu sponsor badalvo hoy to e j naam rakho"
+      placeholder: "Shree Mobile"
+    validations:
+      required: true
+  - type: dropdown
+    id: ketla
+    attributes:
+      label: "Ketla time sudhi"
+      description: "Aaje hamna thi sharu"
+      options:
+        - "1 divas"
+        - "7 divas"
+        - "15 divas"
+        - "30 divas"
+        - "3 mahina"
+        - "1 varas"
+        - "Hamesha"
+        - "Niche chhelli tarikh lakhi che"
+        - "Tarikh na badlo (khali chalu sponsor mate)"
+    validations:
+      required: true
+  - type: input
+    id: line
+    attributes:
+      label: "Nani line"
+      placeholder: "Repair ane recharge, Utran"
+  - type: input
+    id: offer
+    attributes:
+      label: "Offer no gol sikko"
+      description: "Khali = nahi"
+      placeholder: "20% off"
+  - type: input
+    id: phone
+    attributes:
+      label: "Phone number"
+      description: "Khali = nahi. Badha ne dekhase"
+      placeholder: "98250 00000"
+  - type: dropdown
+    id: nishan
+    attributes:
+      label: "Dukan nu nishan"
+      options:
+        - "Jate pasand karo (chalu sponsor ma: pehla jevu)"
+        - "Dukan"
+        - "Mobile"
+        - "Network, internet"
+        - "Khavanu, hotel"
+        - "Cha, coffee"
+        - "Kapda"
+        - "Class, school"
+        - "Medical, doctor"
+        - "Salon, parlour"
+        - "Gadi, garage"
+        - "Zaverat"
+        - "Gym"
+        - "Makan, property"
+        - "Event, party"
+        - "Repair, service"
+        - "Star (koi pan)"
+      default: 0
+  - type: dropdown
+    id: rang
+    attributes:
+      label: "Rang"
+      options:
+        - "Jate pasand karo (chalu sponsor ma: pehla jevu)"
+        - "Lilo-vadli ane narangi"
+        - "Lal ane pilo"
+        - "Blue ane pilo"
+        - "Lilo ane pilo"
+        - "Jambli ane narangi"
+        - "Kalo ane firozi"
+        - "Narangi ane maroon"
+        - "Safed ane lal"
+      default: 0
+  - type: dropdown
+    id: design
+    attributes:
+      label: "Design"
+      options:
+        - "Jate pasand karo (chalu sponsor ma: pehla jevu)"
+        - "Patto"
+        - "Kiran"
+        - "Card (safed)"
+        - "Motu naam"
+      default: 0
+  - type: dropdown
+    id: badlav
+    attributes:
+      label: "Board kai rite badlay"
+      options:
+        - "Jate pasand karo (chalu sponsor ma: pehla jevu)"
+        - "Sarke"
+        - "Upar jay"
+        - "Patti fare"
+        - "Dhime badlay"
+        - "Trasu kapay"
+        - "Vachche thi khule"
+        - "Khana"
+      default: 0
+  - type: input
+    id: sudhi
+    attributes:
+      label: "Chhelli tarikh"
+      description: "Khali 'Niche chhelli tarikh lakhi che' pasand karyu hoy to"
+      placeholder: "31-1-2027 10:00"
+  - type: input
+    id: link
+    attributes:
+      label: "Link"
+      description: "Website ke WhatsApp: https://wa.me/91..."
+      placeholder: "https://"
+  - type: textarea
+    id: photo
+    attributes:
+      label: "Potanu banner ke logo"
+      description: "Hoy to j: ahi photo umero (aado, 2:1). Photo muko to lakheli design ni jagya e e j dekhase"
+  - type: input
+    id: code
+    attributes:
+      label: "Game no code"
+      description: "Game > Screen > Sponsor > Jaherat banavo > Code copy. Code hoy to rang, design ane nishan pasand karvani jarur nathi"
+      placeholder: "JKAD|..."

@@ -42,7 +42,11 @@ def main():
         if not n: die("sponsor nu naam lakho")
         J["list"] = [x for x in J["list"] if x["name"].lower() != n.lower()]
         if a.do == "add":
-            if len(J["list"]) >= 6: die("ek sathe 6 sponsor sudhi. Pehla ek kadho")
+            t = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%dT%H:%M")
+            while len(J["list"]) >= 6:  # jagya na hoy to pehla puro thayelo nikle
+                q = next((x for x in J["list"] if x.get("to") and (x["to"] if "T" in x["to"] else x["to"] + "T23:59") < t), None)
+                if q is None: die("ek sathe 6 sponsor sudhi. Pehla ek kadho")
+                J["list"].remove(q)
             img = a.img.strip()
             if img:
                 img = pathlib.Path(img).name

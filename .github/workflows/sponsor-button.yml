@@ -1,0 +1,42 @@
+name: Sponsor button
+# docs/SPONSOR.md na button: form (issue) aave etle sponsor muko, badlo ke kadho, javab lakho ane form bandh karo.
+# Khali repo na malik nu form chale che. Form nu lakhan env thi j jay che, command ma kyarey nahi.
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: volleyball-sponsor
+jobs:
+  sponsor:
+    if: github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && github.event.issue.state == 'open' && startsWith(github.event.issue.title, 'Sponsor ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUM: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: main }
+      - name: Form nu kaam
+        id: w
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          case "$BODY" in *user-attachments*) pip install -q pillow ;; esac
+          python3 tools/vb_button.py issue
+      - name: Save
+        if: steps.w.outputs.ok == 'yes'
+        run: |
+          git config user.name "JK Store bot"; git config user.email "actions@users.noreply.github.com"
+          git add store/com.jk.volleyball/sponsors.json store/com.jk.volleyball/sponsors docs/SPONSOR.md; git diff --cached --quiet && { echo "kai badlayu nathi"; exit 0; }
+          git commit -qm "Volleyball sponsor: form $NUM"; git pull -q --rebase && git push -q
+      - name: Javab
+        env:
+          OK: ${{ steps.w.outputs.ok }}
+        run: |
+          jq -Rs '{body: .}' reply.md | gh api "repos/$GITHUB_REPOSITORY/issues/$NUM/comments" --input - > /dev/null
+          [ "$OK" = yes ] && gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$NUM" -f state=closed -f state_reason=completed > /dev/null || true
