@@ -5,7 +5,7 @@
 <p align="center"><a href="https://github.com/jaytailor9395/JK-Store/releases"><picture><img src="docs/md/b-download.svg" height="44" alt="Download karo"></picture></a> <a href="https://jaytailor9395.github.io/"><picture><img src="docs/md/b-website.svg" height="44" alt="Website"></picture></a></p>
 
 <p align="center">
-  <picture><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjaytailor9395%2FJK-Store%2Fmain%2Fstore%2Fapps.json&query=%24.apps%5B%3F(%40.package%3D%3D%27com.jk.store%27)%5D.versionName&label=version&color=C8321A" alt="JK Store ka version"></picture>
+  <picture><img src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjaytailor9395%2FJK-Store%2Fmain%2Fapp%2Fbuild.gradle&search=versionName%20%22(.%2B%3F)%22&replace=%241&label=version&color=C8321A" alt="JK Store ka version"></picture>
   <picture><img src="https://img.shields.io/badge/Android-7%2B-1B7447" alt="Android 7+"></picture>
   <picture><img src="https://img.shields.io/badge/bhasha-4-1F5FBF" alt="4 bhasha"></picture>
   <picture><img src="https://img.shields.io/badge/size-~300%20KB-7A3B9E" alt="Size lagbhag 300 KB"></picture>
