@@ -29,7 +29,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 71,
+   "downloads": 73,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -124,7 +124,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.10/JK-Car-Game.apk",
    "updated": "2026-12-26T15:52:17Z",
    "whatsNew": "All new sound.\r\n\r\n- Horns, trains, rain, thunder, animals, footsteps and many engines now come from real recordings\r\n- Each kind of vehicle has its own engine sound\r\n- Four new songs: Drive, Garba, Night and Tapi. Choose one in Settings, or keep All\r\n- Birds by day, crickets at night, cows and dogs near you\r\n- Rain on the roof when you are inside a vehicle\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are.",
-   "downloads": 175,
+   "downloads": 178,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -550,7 +550,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.6/JK-Ludo.apk",
    "updated": "2026-12-30T16:03:23Z",
    "whatsNew": "New in JK Ludo 1.0.6\r\n\r\n- Trophy 1, 2, 3 for whoever finishes, shown during the game, and who is ahead right now\r\n- Whom you captured, counted by colour, and dice rolls for every player\r\n- New capture effects: the token slides all the way back, the whole table shakes\r\n- New home effect, new big board, moving tokens and dice on the home screen\r\n- Best moments replay in 3D after the game, can be skipped\r\n- Full match details and who captured whom\r\n- My profile and 60 pictures in 5 groups\r\n- 72 emojis with names and sounds, reactions on messages\r\n- Private message, emoji and voice message to one player or to all\r\n- New custom rule: Six at the start\r\n\r\nVoice messages ask for the microphone only when you hold the button. Saved games stay.",
-   "downloads": 107,
+   "downloads": 109,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -731,7 +731,7 @@
   },
   {
    "package": "com.jk.store",
-   "name": "JK Store",
+   "label": "JK Store",
    "versionCode": 10,
    "versionName": "1.0.9",
    "minSdk": 24,
@@ -751,12 +751,12 @@
    ],
    "size": 611757,
    "sha256": "19368851849684f63851517b60834b872b4e4ff164847420f3a615fa33b5e494",
-   "label": "JK Store",
+   "name": "JK Store",
    "assetId": 980836890,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.9/JK-Store.apk",
    "updated": "2026-12-31T23:55:14Z",
    "whatsNew": "- Nayi design: Settings me rangin card aur ek tap wale button\n- Profile me chamakta JK card, photo banakar share karo\n- App ke page par Install button hamesha saamne, download me lehrati line\n- Neeche khinchne par rickshaw, patang ya ball\n- Chhote sudhar ab patch se, bina install kiye\n- Store ka icon badalne par app ab band nahi hoti",
-   "downloads": 171,
+   "downloads": 176,
    "history": [
     {
      "package": "com.jk.store",
@@ -1049,7 +1049,7 @@
   },
   {
    "package": "com.jk.volleyball",
-   "name": "JK Volleyball",
+   "label": "JK Volleyball",
    "versionCode": 80,
    "versionName": "0.8.0",
    "minSdk": 24,
@@ -1069,12 +1069,12 @@
    ],
    "size": 152904441,
    "sha256": "2e3f5d02dc11101958af529be51c7dfad4b8ae3f4255aaf089907e40855d29ec",
-   "label": "JK Volleyball",
+   "name": "JK Volleyball",
    "assetId": 980829484,
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-volleyball-0.8.0/JK-Volleyball.apk",
    "updated": "2026-12-31T23:53:17Z",
    "whatsNew": "- Big animations for the smash, ace, block and dive. Point, set point, match point and the trophy are new too\n- New scoreboard: who took which point, a count of the 3 touches, rally length, points in a row and who has the upper hand\n- New statistics page: where smashes and serves landed, where blocks happened, every player's numbers and the two teams compared\n- Speed gun for serves and smashes, height of the jump, and a small map after every shot\n- The libero wears another colour, teams change ends after a set, and both line-ups are shown before the match\n- A review no longer rushes past: more time, and an Again button to watch it as often as you like\n- Heavy rain leaves puddles and mud, players slip, and a flooded court stops the match. By the real sky over Surat or your own choice\n- Carts with roasted gram, wafers, popcorn and cold drinks, seats, people eating and drinking, and rickshaws with a driver and passengers\n- The game opens faster and runs lighter. Graphics start on Low and go up only if the phone can. Choose up to 120 fps\n- The four replay boxes are lighter. Four cameras or one: you decide\n- A player lying on the ground no longer turns in circles, and the umpire's neck is right",
-   "downloads": 4,
+   "downloads": 13,
    "history": [
     {
      "package": "com.jk.volleyball",
