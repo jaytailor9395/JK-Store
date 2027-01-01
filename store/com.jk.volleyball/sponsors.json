@@ -2,21 +2,5 @@
  "contact": {
   "link": ""
  },
- "list": [
-  {
-   "name": "Jio",
-   "gu": "",
-   "hi": "",
-   "en": "",
-   "line": "",
-   "c1": "0e7c86",
-   "c2": "f5a524",
-   "link": "",
-   "ic": "tower",
-   "st": "rays",
-   "tr": "slide",
-   "from": "2027-01-01",
-   "to": "2027-01-01T10:00"
-  }
- ]
+ "list": []
 }
