@@ -756,7 +756,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.9/JK-Store.apk",
    "updated": "2026-12-31T23:55:14Z",
    "whatsNew": "- Nayi design: Settings me rangin card aur ek tap wale button\n- Profile me chamakta JK card, photo banakar share karo\n- App ke page par Install button hamesha saamne, download me lehrati line\n- Neeche khinchne par rickshaw, patang ya ball\n- Chhote sudhar ab patch se, bina install kiye\n- Store ka icon badalne par app ab band nahi hoti",
-   "downloads": 176,
+   "downloads": 184,
    "history": [
     {
      "package": "com.jk.store",
@@ -1165,6 +1165,21 @@
     }
    ],
    "patches": [
+    {
+     "v": "0.8.0",
+     "code": 80,
+     "n": 4,
+     "date": "2027-01-01",
+     "en": [
+      "The small line on a sponsor's board and a long name on a flag no longer touch the stripe"
+     ],
+     "hi": [
+      "स्पॉन्सर के बोर्ड पर छोटी लाइन और झंडे पर लंबा नाम अब पट्टी से नहीं टकराते"
+     ],
+     "gu": [
+      "સ્પોન્સર ના બોર્ડ પર નાની લાઇન અને ઝંડા પર લાંબુ નામ હવે પટ્ટા ને અડતાં નથી"
+     ]
+    },
     {
      "v": "0.8.0",
      "code": 80,
