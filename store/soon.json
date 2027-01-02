@@ -6,5 +6,22 @@
   "date": "",
   "image": "store/img/volleyball-soon.jpg",
   "app": "com.jk.volleyball"
+ },
+ {
+  "id": "tennis",
+  "name": "JK Tennis",
+  "text": "Ghaas, mitti aur hard court par tennis. Game abhi ban raha hai.",
+  "date": "",
+  "image": "store/img/tennis/poster.jpg",
+  "app": "com.jk.tennis",
+  "icon": "store/img/tennis/icon.png",
+  "video": "",
+  "screenshots": [],
+  "added": "2027-01-02",
+  "texts": {
+   "en": "Tennis on grass, clay and hard courts. The game is being made now.",
+   "gu": "ઘાસ, માટી અને હાર્ડ કોર્ટ પર ટેનિસ. ગેમ હમણાં બની રહી છે.",
+   "hi": "घास, मिट्टी और हार्ड कोर्ट पर टेनिस। गेम अभी बन रहा है।"
+  }
  }
 ]
