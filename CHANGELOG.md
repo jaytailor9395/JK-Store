@@ -4,7 +4,11 @@
 
 Upar sabse naya. Har app ke **Updates** aur **Patches** ki alag list website par: [history](https://jaytailor9395.github.io/history/).
 
-## <picture><img src="docs/md/i-new.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.9
+## <picture><img src="docs/md/i-new.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.10
+
+- Aane wali apps ab Home par, trailer aur photo ke saath
+
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.9
 
 - Nayi design: Settings me rangin card aur ek tap wale button
 - Profile me chamakta JK card, photo banakar share karo

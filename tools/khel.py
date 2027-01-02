@@ -257,7 +257,9 @@ if zone("Meri top 5"):
 done("poster")
 
 # --- aane wali aur vote
-if zone("Aane wali"):
+home()
+if find_tap("Namoona Hockey"):
+    time.sleep(3)
     shot("23-aane-wali")
     want("Namoona Hockey", "aane wali app")
     tap_text("Aaye tab batana")

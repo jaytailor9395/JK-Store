@@ -784,7 +784,7 @@ public final class MainActivity extends BaseActivity {
         if (shows("z_reels") && !ReelsActivity.list(this).isEmpty()) zone(r, "Reels", R.drawable.ic_reels, 0, ReelsActivity.class);
         if (shows("z_game") && !Play.games(this, false).isEmpty()) zone(r, "Game Zone", R.drawable.ic_c_game, 3, GameZoneActivity.class);
         if (shows("z_mood")) zone(r, "Mood", R.drawable.ic_mood, 1, MoodActivity.class);
-        if (shows("z_soon") && ComingActivity.any() && !Kids.on(this)) zone(r, "Aane wali", R.drawable.ic_soon, 4, ComingActivity.class);
+        if (soonOn() && ComingActivity.list().isEmpty() && ComingActivity.voting()) zone(r, "Aane wali", R.drawable.ic_soon, 4, ComingActivity.class);
         if (shows("z_pack")) zone(r, "App pack", R.drawable.ic_pack, 2, PackActivity.class);
         if (shows("z_top")) zone(r, "Meri top 5", R.drawable.ic_poster, 5, PosterActivity.class);
         if (r.getChildCount() == 0) return;
@@ -800,6 +800,30 @@ public final class MainActivity extends BaseActivity {
         c.addView(text(name, 14, R.color.ink, true), lp(WRAP, WRAP, 0, 9, 0, 0, 0));
         c.setOnClickListener(v -> { buzz(v); go(new Intent(this, page), c, null, 24, page == ReelsActivity.class ? 0xFF000000 : col(R.color.surface), 0); });
         r.addView(c, lp(WRAP, WRAP, 0, 0, 0, 8, 0));
+    }
+
+    private boolean soonOn() { return Patch.on(this, "z_soon", true) && !Kids.on(this); }
+
+    /** Aane wali apps: poster, trailer ka button; card dabao to poora page. */
+    private void soon() {
+        List<ComingActivity.Soon> l = ComingActivity.list();
+        if (l.isEmpty()) return;
+        heading("Aane wali");
+        int wide = getResources().getConfiguration().screenWidthDp, w = Math.min(460, wide - 40);
+        for (ComingActivity.Soon s : l.subList(0, Math.min(3, l.size()))) {
+            LinearLayout c = column();
+            c.setBackground(box(R.color.surface, 26));
+            round(c, 26);
+            if (!s.image.isEmpty() || !s.video.isEmpty()) c.addView(ComingActivity.poster(this, s), MATCH, dp(w * 9 / 16));
+            LinearLayout m = column();
+            m.setPadding(dp(18), dp(14), dp(18), dp(16));
+            m.addView(text("Coming soon", 13, R.color.accent, true));
+            m.addView(text(s.name, 20, R.color.ink, true), lp(MATCH, WRAP, 0, 0, 2, 0, 0));
+            if (!s.text.isEmpty()) m.addView(text(s.text, 14, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 3, 0, 0));
+            c.addView(m);
+            c.setOnClickListener(v -> { buzz(v); go(new Intent(this, ComingActivity.class), v, null, 26, col(R.color.surface), 0); });
+            list.addView(c, lp(wide > 500 ? dp(w) : MATCH, WRAP, 0, 20, 0, 20, 12));
+        }
     }
 
     /** "APK check" ka card: Home aur My apps par, baaki sabse alag rang me. */
@@ -870,6 +894,7 @@ public final class MainActivity extends BaseActivity {
             hs.addView(r);
             list.addView(hs);
             if (Patch.on(this, "z_check", true)) checkCard(22, 0);
+            if (soonOn()) soon();
             App day = Shelf.today();
             if (day != null) list.addView(spotlight(day, "Aaj ki app", Shelf.tone(day.category)), lp(MATCH, WRAP, 0, 20, 24, 20, 0));
             topTen();

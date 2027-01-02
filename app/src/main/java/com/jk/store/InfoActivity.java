@@ -37,6 +37,7 @@ public final class InfoActivity extends PageActivity {
     };
     /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
     private static final String[][] CHANGES = {
+        {"1.0.10", "Aane wali apps ab Home par, trailer aur photo ke saath"},
         {"1.0.9", "Nayi design: Settings me rangin card aur ek tap wale button", "Profile me chamakta JK card, photo banakar share karo", "App ke page par Install button hamesha saamne, download me lehrati line", "Neeche khinchne par rickshaw, patang ya ball: Settings > Dikhawat", "Chhote sudhar ab patch se, bina install kiye", "Store ka icon badalne par app ab band nahi hoti"},
         {"1.0.8", "History ab do alag list: Updates aur Patches", "Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru"},
         {"1.0.7", "APK check ab app ke andar: file asli hai ya nakli, turant pata", "Download link bhi paste karke jaancho, JK Store ka hai ya nahi", "Home aur My apps par alag card, icon dabaye rakhne par bhi"},

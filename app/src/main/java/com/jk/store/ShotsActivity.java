@@ -86,7 +86,7 @@ public final class ShotsActivity extends BaseActivity {
 
     @Override protected void onPause() {
         super.onPause();
-        if (video != null) { seek = left = video.getCurrentPosition(); video.pause(); }
+        if (video != null) { seek = video.getCurrentPosition(); video.pause(); if (!getIntent().getBooleanExtra("alone", false)) left = seek; }
     }
 
     @Override protected void onSaveInstanceState(Bundle b) {

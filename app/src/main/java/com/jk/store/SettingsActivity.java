@@ -183,7 +183,7 @@ public final class SettingsActivity extends PageActivity {
         toggle("App pack", "Kai apps ek link me dost ko", "z_pack", false, this::home);
         toggle("Meri top 5", "Status par lagane wala poster", "z_top", false, this::home);
         toggle("APK check", "File ya link asli hai? Install se pehle jaancho", "z_check", true, this::home);
-        toggle("Aane wali", "Jaldi aane wali apps aur vote", "z_soon", false, this::home);
+        toggle("Aane wali", "Jaldi aane wali apps aur vote", "z_soon", true, this::home);
         group("Mahaul");
         toggle("Mausam", "Mahine ke hisaab se baarish, kohra aur dhoop", "weather", true, this::home);
         toggle("Sheeshe jaisa header", "Peeche ki list dhundhli dikhegi. Android 12 se.", "glass", true, this::home);

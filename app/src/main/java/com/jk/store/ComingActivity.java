@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -15,9 +16,9 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** Aage kya aayega: aane wali apps ka countdown aur "agli kaunsi banau?" ka vote. Dono store/soon.json aur store/vote.json se. */
+/** Aage kya aayega: aane wali apps ka trailer, photo, countdown aur "agli kaunsi banau?" ka vote. Dono store/soon.json aur store/vote.json se. */
 public final class ComingActivity extends PageActivity {
-    static final class Soon { String id, name, text, image, pkg; long at; }
+    static final class Soon { String id, name, text, image, pkg, video; final List<String> shots = new ArrayList<>(); long at; }
     static final class Vote { String id, ask; final List<String> choices = new ArrayList<>(); long to; }
 
     private static volatile List<Soon> soon = new ArrayList<>();
@@ -32,8 +33,11 @@ public final class ComingActivity extends PageActivity {
             s.name = o.getString("name");
             s.text = o.optString("text");
             s.pkg = o.optString("app");
-            String u = o.optString("image");
-            s.image = u.isEmpty() || u.startsWith("https://") ? u : base + u;
+            s.image = abs(o.optString("image"), base);
+            s.video = abs(o.optString("video"), base);
+            if (s.video.contains("youtu")) s.video = ""; // player sirf mp4 chalata hai
+            JSONArray p = o.optJSONArray("screenshots");
+            for (int k = 0; p != null && k < p.length(); k++) s.shots.add(abs(p.getString(k), base));
             s.at = o.optString("date").isEmpty() ? 0 : Clock.moment(o.getString("date"));
             l.add(s);
         } catch (JSONException | RuntimeException e) {
@@ -55,6 +59,8 @@ public final class ComingActivity extends PageActivity {
         }
         vote = x;
     }
+
+    private static String abs(String u, String base) { return u.isEmpty() || u.startsWith("https://") ? u : base + u; }
 
     /** Jo store me aa chuki wo hat jaati hai. */
     static List<Soon> list() {
@@ -101,16 +107,13 @@ public final class ComingActivity extends PageActivity {
         LinearLayout c = column();
         c.setBackground(box(R.color.surface, 26));
         round(c, 26);
-        if (!s.image.isEmpty()) {
-            ImageView i = new ImageView(this);
-            i.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            Images.into(i, s.image, dp(480), null);
-            c.addView(i, MATCH, dp(170));
-        }
+        if (!s.image.isEmpty() || !s.video.isEmpty()) c.addView(poster(this, s), MATCH, dp(Math.min(300, (roomDp() - 40) * 9 / 16)));
         LinearLayout m = column();
         m.setPadding(dp(18), dp(16), dp(18), dp(18));
+        m.setClipToPadding(false); // photo ki line card ke kinare tak
         m.addView(text(s.name, 22, R.color.ink, true));
         if (!s.text.isEmpty()) m.addView(text(s.text, 14, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 3, 0, 0));
+        if (!s.shots.isEmpty()) m.addView(shots(s), lp(MATCH, WRAP, 0, -18, 14, -18, 0));
         if (s.at > 0) {
             LinearLayout r = row();
             TextView[] n = new TextView[4];
@@ -147,6 +150,57 @@ public final class ComingActivity extends PageActivity {
         m.addView(b, lp(MATCH, WRAP, 0, 0, 14, 0, 0));
         c.addView(m);
         body.addView(c, lp(MATCH, WRAP, 0, 20, 8, 20, 10));
+    }
+
+    /** Poster, aur trailer ho to uske kone me button. Home ka card bhi yahi lagata hai. */
+    static FrameLayout poster(BaseActivity a, Soon s) {
+        FrameLayout f = new FrameLayout(a);
+        f.setBackgroundColor(a.col(R.color.accent_soft));
+        ImageView i = new ImageView(a);
+        i.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        Images.into(i, s.image, 1080, null);
+        f.addView(i, MATCH, MATCH);
+        if (s.video.isEmpty()) return f;
+        TextView t = a.text("Trailer dekho", 15, R.color.ink, true);
+        t.setContentDescription(s.name + ": " + t.getText());
+        t.setText("▶  " + t.getText());
+        t.setTextColor(0xFFFFFFFF);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(a.dp(48));
+        t.setPadding(a.dp(18), 0, a.dp(20), 0);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(0xD9000000);
+        g.setCornerRadius(a.dp(24));
+        t.setBackground(g);
+        t.setOnClickListener(v -> {
+            a.buzz(v);
+            a.go(new Intent(a, ShotsActivity.class).putExtra("video", s.video).putExtra("name", s.name).putExtra("alone", true), v, null, 24, 0xFF000000, 0);
+        });
+        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM | Gravity.START);
+        p.setMargins(a.dp(12), 0, 0, a.dp(12));
+        f.addView(t, p);
+        return f;
+    }
+
+    private View shots(Soon s) {
+        HorizontalScrollView hs = new HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout r = row();
+        r.setPadding(dp(18), 0, dp(6), 0);
+        for (int i = 0; i < s.shots.size(); i++) {
+            ImageView v = new ImageView(this);
+            v.setAdjustViewBounds(true);
+            v.setMinimumWidth(dp(130));
+            v.setBackgroundColor(col(R.color.bg));
+            v.setContentDescription(Lang.f("Screenshot %d", i + 1));
+            round(v, 12);
+            Images.into(v, s.shots.get(i), dp(480), null);
+            int at = i;
+            v.setOnClickListener(x -> go(new Intent(this, ShotsActivity.class).putExtra("shots", s.shots.toArray(new String[0])).putExtra("at", at), v, null, 12, 0xFF000000, 0));
+            r.addView(v, lp(WRAP, dp(140), 0, 0, 0, 12, 0));
+        }
+        hs.addView(r);
+        return hs;
     }
 
     private void vote() {

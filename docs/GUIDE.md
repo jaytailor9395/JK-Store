@@ -194,7 +194,7 @@ Teeno file me `[]` ho to app me wo hissa dikhta hi nahi.
 
 `to` na likho to 24 ghante. `app` ki jagah `url` bhi de sakte ho.
 
-**Aane wali apps**, countdown ke saath, `store/soon.json`. `date` na ho to countdown nahi dikhega. `app` me package likha ho to wo app store me aate hi card khud hat jaata hai:
+**Aane wali apps**, countdown ke saath, `store/soon.json`. `date` na ho to countdown nahi dikhega. `app` me package likha ho to wo app store me aate hi card khud hat jaata hai. `video` (mp4) aur `screenshots` bhi de sakte ho; 1.0.10 se app Home par card dikhata hai:
 
 ```json
 [
@@ -204,6 +204,8 @@ Teeno file me `[]` ho to app me wo hissa dikhta hi nahi.
     "text": "Gali cricket, apne dosto ke saath",
     "date": "2027-01-26 10:00",
     "image": "",
+    "video": "",
+    "screenshots": [],
     "app": "com.jk.cricket"
   }
 ]
