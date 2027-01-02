@@ -167,11 +167,11 @@ public final class ComingActivity extends PageActivity {
         t.setTextColor(0xFFFFFFFF);
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(a.dp(48));
-        t.setPadding(a.dp(16), 0, a.dp(18), 0);
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
         g.setColor(0xD9000000);
         g.setCornerRadius(a.dp(24));
         t.setBackground(new android.graphics.drawable.InsetDrawable(g, 0, a.dp(4), 0, a.dp(4))); // dabne ki jagah 48dp, dikhe 40dp: poster ka naam na dhake
+        t.setPadding(a.dp(16), 0, a.dp(18), 0); // background ke baad: InsetDrawable padding badal deta hai
         t.setOnClickListener(v -> {
             a.buzz(v);
             a.go(new Intent(a, ShotsActivity.class).putExtra("video", s.video).putExtra("name", s.name).putExtra("alone", true), v, null, 24, 0xFF000000, 0);
