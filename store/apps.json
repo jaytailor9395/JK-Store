@@ -756,7 +756,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.9/JK-Store.apk",
    "updated": "2026-12-31T23:55:14Z",
    "whatsNew": "- Nayi design: Settings me rangin card aur ek tap wale button\n- Profile me chamakta JK card, photo banakar share karo\n- App ke page par Install button hamesha saamne, download me lehrati line\n- Neeche khinchne par rickshaw, patang ya ball\n- Chhote sudhar ab patch se, bina install kiye\n- Store ka icon badalne par app ab band nahi hoti",
-   "downloads": 185,
+   "downloads": 186,
    "history": [
     {
      "package": "com.jk.store",
@@ -1280,8 +1280,14 @@
    "image": "store/img/tennis/poster.jpg?v=c5018b8e",
    "app": "com.jk.tennis",
    "icon": "store/img/tennis/icon.png",
-   "video": "",
-   "screenshots": [],
+   "video": "store/img/tennis/trailer.mp4",
+   "screenshots": [
+    "store/img/tennis/01.jpg",
+    "store/img/tennis/02.jpg",
+    "store/img/tennis/03.jpg",
+    "store/img/tennis/04.jpg",
+    "store/img/tennis/05.jpg"
+   ],
    "added": "2027-01-02",
    "texts": {
     "en": "Tennis on grass, clay and hard courts. The game is being made now.",
