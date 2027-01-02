@@ -15,8 +15,8 @@
   "image": "store/img/tennis/poster.jpg",
   "app": "com.jk.tennis",
   "icon": "store/img/tennis/icon.png",
-  "video": "",
-  "screenshots": [],
+  "video": "store/img/tennis/trailer.mp4",
+  "screenshots": ["store/img/tennis/01.jpg", "store/img/tennis/02.jpg", "store/img/tennis/03.jpg", "store/img/tennis/04.jpg", "store/img/tennis/05.jpg"],
   "added": "2027-01-02",
   "texts": {
    "en": "Tennis on grass, clay and hard courts. The game is being made now.",
