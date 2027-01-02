@@ -29,7 +29,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-calculator-1.0.1/JK-Calculator.apk",
    "updated": "2026-12-26T10:34:26Z",
    "whatsNew": "- New icon and new opening animation\r\n- JK Store colours in the whole app\r\n- Terms & Conditions and Privacy Policy, also without internet\r\n- Your history, starred calculators and settings stay",
-   "downloads": 80,
+   "downloads": 83,
    "history": [
     {
      "package": "com.jk.calculator",
@@ -124,7 +124,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-car-game-1.0.10/JK-Car-Game.apk",
    "updated": "2026-12-26T15:52:17Z",
    "whatsNew": "All new sound.\r\n\r\n- Horns, trains, rain, thunder, animals, footsteps and many engines now come from real recordings\r\n- Each kind of vehicle has its own engine sound\r\n- Four new songs: Drive, Garba, Night and Tapi. Choose one in Settings, or keep All\r\n- Birds by day, crickets at night, cows and dogs near you\r\n- Rain on the roof when you are inside a vehicle\r\n\r\nCoins, JK Pass, vehicles and progress stay as they are.",
-   "downloads": 188,
+   "downloads": 194,
    "history": [
     {
      "package": "com.jk.cargame",
@@ -550,7 +550,7 @@
    "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-ludo-1.0.6/JK-Ludo.apk",
    "updated": "2026-12-30T16:03:23Z",
    "whatsNew": "New in JK Ludo 1.0.6\r\n\r\n- Trophy 1, 2, 3 for whoever finishes, shown during the game, and who is ahead right now\r\n- Whom you captured, counted by colour, and dice rolls for every player\r\n- New capture effects: the token slides all the way back, the whole table shakes\r\n- New home effect, new big board, moving tokens and dice on the home screen\r\n- Best moments replay in 3D after the game, can be skipped\r\n- Full match details and who captured whom\r\n- My profile and 60 pictures in 5 groups\r\n- 72 emojis with names and sounds, reactions on messages\r\n- Private message, emoji and voice message to one player or to all\r\n- New custom rule: Six at the start\r\n\r\nVoice messages ask for the microphone only when you hold the button. Saved games stay.",
-   "downloads": 116,
+   "downloads": 119,
    "history": [
     {
      "package": "com.jk.ludo",
@@ -731,9 +731,9 @@
   },
   {
    "package": "com.jk.store",
-   "label": "JK Store",
-   "versionCode": 10,
-   "versionName": "1.0.9",
+   "name": "JK Store",
+   "versionCode": 11,
+   "versionName": "1.0.10",
    "minSdk": 24,
    "abis": [],
    "permissions": [
@@ -749,15 +749,42 @@
     "android.permission.REQUEST_INSTALL_PACKAGES",
     "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
    ],
-   "size": 611757,
-   "sha256": "19368851849684f63851517b60834b872b4e4ff164847420f3a615fa33b5e494",
-   "name": "JK Store",
-   "assetId": 980836890,
-   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.9/JK-Store.apk",
-   "updated": "2026-12-31T23:55:14Z",
-   "whatsNew": "- Nayi design: Settings me rangin card aur ek tap wale button\n- Profile me chamakta JK card, photo banakar share karo\n- App ke page par Install button hamesha saamne, download me lehrati line\n- Neeche khinchne par rickshaw, patang ya ball\n- Chhote sudhar ab patch se, bina install kiye\n- Store ka icon badalne par app ab band nahi hoti",
+   "size": 613721,
+   "sha256": "2490bab7e5a8b67ae7d0f6a8df8ff49a9cdefb58a464088aea3efee57f09c3a8",
+   "label": "JK Store",
+   "assetId": 988961187,
+   "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.10/JK-Store.apk",
+   "updated": "2027-01-02T10:13:36Z",
+   "whatsNew": "- Aane wali apps ab Home par, trailer aur photo ke saath",
    "downloads": 186,
    "history": [
+    {
+     "package": "com.jk.store",
+     "label": "JK Store",
+     "whatsNew": "- Aane wali apps ab Home par, trailer aur photo ke saath",
+     "updated": "2027-01-02T10:13:36Z",
+     "apk": "https://github.com/jaytailor9395/JK-Store/releases/download/jk-store-1.0.10/JK-Store.apk",
+     "assetId": 988961187,
+     "versionCode": 11,
+     "versionName": "1.0.10",
+     "minSdk": 24,
+     "abis": [],
+     "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.INTERNET",
+      "android.permission.PACKAGE_USAGE_STATS",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.REQUEST_DELETE_PACKAGES",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+     ],
+     "size": 613721,
+     "sha256": "2490bab7e5a8b67ae7d0f6a8df8ff49a9cdefb58a464088aea3efee57f09c3a8"
+    },
     {
      "package": "com.jk.store",
      "label": "JK Store",
@@ -1044,7 +1071,7 @@
     "store/com.jk.store/screenshots/8.jpg?v=9e282a7c",
     "store/com.jk.store/screenshots/9.jpg?v=071a5158"
    ],
-   "deltaKey": "86aadeb1c5ed-193688518496",
+   "deltaKey": "193688518496-2490bab7e5a8",
    "patches": []
   },
   {
