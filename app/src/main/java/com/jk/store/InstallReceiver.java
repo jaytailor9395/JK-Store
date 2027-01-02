@@ -66,19 +66,10 @@ public final class InstallReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent i) {
         Lang.load(c);
         String pkg = i.getStringExtra("pkg"), name = i.getStringExtra("name");
-        boolean quiet = i.getBooleanExtra("quiet", false);
         int st = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
         // Isi app ki purani, chhodi hui koshish ka jawab: nayi wali ko mat chhedo
         if (st != PackageInstaller.STATUS_SUCCESS && !Installer.mine(pkg, i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1))) return;
         if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-            if (quiet) {
-                // Khud hone wala update popup maang raha hai: user ke beech me nahi aana, bas khabar.
-                Installer.abandon(c, i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1));
-                Installer.set(pkg, Installer.IDLE);
-                UpdateJob.askFirst(c, pkg, i.getLongExtra("code", -1), true);
-                Notify.confirm(c, pkg, name);
-                return;
-            }
             Intent ask = i.getParcelableExtra(Intent.EXTRA_INTENT);
             if (ask != null) {
                 ASKS.put(pkg, ask);
@@ -106,11 +97,6 @@ public final class InstallReceiver extends BroadcastReceiver {
         if (pkg.equals(open)) open = null;
         if (st == PackageInstaller.STATUS_SUCCESS || st == PackageInstaller.STATUS_FAILURE_INVALID) Installer.drop(app, pkg, i.getLongExtra("code", -1));
         Catalog.UI.postDelayed(() -> next(BaseActivity.top), 400);
-        if (quiet) {
-            if (st == PackageInstaller.STATUS_SUCCESS) Notify.updated(app, pkg, name);
-            else UpdateJob.askFirst(app, pkg, i.getLongExtra("code", -1), false);
-            return;
-        }
         if (st == PackageInstaller.STATUS_SUCCESS) Notify.clear(app, pkg);
         switch (st) {
             case PackageInstaller.STATUS_SUCCESS:

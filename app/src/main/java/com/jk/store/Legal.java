@@ -5,11 +5,11 @@ package com.jk.store;
  * Sirf wahi likho jo app sach me karti hai. TERMS badlo to VERSION 1 badhao, tab sabse ek baar phir Continue poocha jayega.
  */
 final class Legal {
-    static final int VERSION = 3;
-    static final String UPDATED = "2026-12-26", DEVELOPER = "JK", EMAIL = "inoxticjaytailor@gmail.com";
+    static final int VERSION = 4;
+    static final String UPDATED = "2027-01-02", DEVELOPER = "JK", EMAIL = "inoxticjaytailor@gmail.com";
     static final String[][] TERMS = {
         {"Sevaa kya hai", "JK Store se tum JK ki apps dekh, download, install aur update kar sakte ho. Istemal muft hai aur account ki zaroorat nahi."},
-        {"Install aur update", "Pehli baar install par Android tumse poochta hai. Auto update on ho to JK Store se lagi apps Wi-Fi par khud update ho sakti hain; Android 12 aur upar ye bina poochhe bhi ho sakta hai. Settings me ise band kar sakte ho."},
+        {"Install aur update", "Har install aur har update par Android tumse poochta hai. JK Store bina pooche kuch install ya update nahi karta. Settings me Auto download on karo to naya version Wi-Fi par pehle se download hota hai; install phir bhi tumhare haan par hi hota hai."},
         {"Internet ka kharch", "List, photo, trailer aur apps internet se aate hain. Mobile data par iska kharch tumhare network plan se katta hai."},
         {"JK apps ki jaanch", "Kuch JK apps tabhi khulti hain jab wo JK Store se lagi hon, aur naya version aane par update maangti hain. JK Store khud par ye rok nahi hai."},
         {"Rating aur review", "Review ki suvidha on ho to sach likho. Gaali, spam ya kisi ki niji jaankari mat likho; aisa review hataya ja sakta hai."},
@@ -25,7 +25,7 @@ final class Legal {
         {"Download ki ginti", "App ke page par dikhne wali ginti GitHub ka kul jod hai. Kisne download kiya, ye JK Store ko pata nahi chalta."},
         {"Rating aur review", "Ye suvidha abhi band hai, isliye koi review kahin nahi jaata. On hone par tumhare star, text aur likha hua naam Google Firebase par ek anjaan ID ke saath rahega aur sabko dikhega. Tum use app ke page se badal ya hata sakoge."},
         {"Notification", "Naye version, download aur JK ki khabar ki notification phone khud banata hai. Iske liye koi push service nahi hai. Settings me har tarah ki khabar alag se band hoti hai."},
-        {"Permissions", "Internet aur network: list aur download. Apps install, update aur hatana: tumhare button dabane par, aur auto update. Installed apps dekhna: sahi button dikhane ke liye. Notification: khabar. Phone chalu hona aur background kaam: update ki jaanch aur chalta download. App usage: sirf tum on karo to, Game Zone ke liye."},
+        {"Permissions", "Internet aur network: list aur download. Apps install, update aur hatana: sirf tumhare button dabane aur Android ke poochne par. Installed apps dekhna: sahi button dikhane ke liye. Notification: khabar. Phone chalu hona aur background kaam: update ki jaanch aur chalta download. App usage: sirf tum on karo to, Game Zone ke liye."},
         {"Doosri services", "Mic dabane par awaaz tumhare phone ki voice service (jaise Google) samajhti hai; JK Store use record nahi karta. Security scan me phone github.com aur badssl.com se judta hai, bas ye dekhne ke liye ki nakli certificate rukta hai. WhatsApp ya email se bheja message us app ke apne niyam se chalta hai."},
         {"Data kaise hataye", "1. Phone ki Settings kholo, Apps me JK Store chuno.\n2. Storage me Clear storage dabao, ya app uninstall karo. Phone me rakha sab kuch turant hat jaata hai.\n3. Kabhi review diya ho to pehle app ke page se use hatao. Na hate to niche wale email par likho."},
     };

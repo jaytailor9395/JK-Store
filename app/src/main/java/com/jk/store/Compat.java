@@ -27,10 +27,10 @@ final class Compat {
         return Build.VERSION.SDK_INT >= 28 ? p.getLongVersionCode() : p.versionCode;
     }
 
-    /** JK Store se install hui app ka update Android 12+ par bina popup ke ho sakta hai. */
-    static void quietUpdate(PackageInstaller.SessionParams p) {
+    /** Har install aur har update Android ke popup se: JK Store bina pooche kuch nahi lagata. */
+    static void alwaysAsk(PackageInstaller.SessionParams p) {
         if (Build.VERSION.SDK_INT >= 31)
-            p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+            p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_REQUIRED);
     }
 
     static boolean calm; // Settings: Animation kam karo
@@ -116,16 +116,6 @@ final class Compat {
         if (Build.VERSION.SDK_INT >= 33
                 && a.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             a.requestPermissions(new String[] {android.Manifest.permission.POST_NOTIFICATIONS}, 7);
-    }
-
-    /** Bina popup update sirf Android 12+ par, aur sirf un apps ka jo JK Store ne khud install ki. */
-    static boolean quietPossible(Context c, String pkg) {
-        if (Build.VERSION.SDK_INT < 31) return false;
-        try {
-            return c.getPackageName().equals(c.getPackageManager().getInstallSourceInfo(pkg).getInstallingPackageName());
-        } catch (PackageManager.NameNotFoundException e) {
-            return false;
-        }
     }
 
     /** hide: recent apps me andar ka na dikhe. noShots: screenshot aur screen recording hi band. */

@@ -4,7 +4,13 @@
 
 Upar sabse naya. Har app ke **Updates** aur **Patches** ki alag list website par: [history](https://jaytailor9395.github.io/history/).
 
-## <picture><img src="docs/md/i-new.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.10
+## <picture><img src="docs/md/i-new.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.11
+
+- Ab har install aur update se pehle Android poochega, JK Store khud kuch nahi lagata
+- Auto download ab shuru se band, Settings se on karo
+- Kam permission: do permission hata di
+
+## <picture><img src="docs/md/i-tag.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;JK Store 1.0.10
 
 - Aane wali apps ab Home par, trailer aur photo ke saath
 

@@ -207,7 +207,7 @@ public final class DetailActivity extends BaseActivity {
             c.setBackground(box(R.color.surface, 20));
             c.setPadding(dp(18), dp(16), dp(18), dp(16));
             c.addView(text("Ye app JK Store se nahi lagi hai", 17, R.color.ink, true));
-            c.addView(text("Ek baar verify karo, tab app poori chalegi aur update bhi khud aayenge. App ka data nahi mitega.", 14, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 4, 0, 14));
+            c.addView(text("Ek baar verify karo, tab app poori chalegi aur update bhi milte rahenge. App ka data nahi mitega.", 14, R.color.muted, false), lp(MATCH, WRAP, 0, 0, 4, 0, 14));
             c.addView(verifyButton(a), lp(MATCH, dp(48), 0, 0, 0, 0, 0));
             body.addView(c, lp(MATCH, WRAP, 0, 20, 16, 20, 0));
         }
@@ -366,7 +366,7 @@ public final class DetailActivity extends BaseActivity {
             s.setChecked(!prefs().getBoolean("noauto_" + a.pkg, false));
             tint(s);
             s.setOnCheckedChangeListener((v, on) -> { prefs().edit().putBoolean("noauto_" + a.pkg, !on).apply(); Diary.note("SETTING", a.pkg + " auto update = " + on); });
-            opt("Auto update", "Band karoge to sirf ye app khud update nahi hogi", s, null);
+            opt("Auto download", "Band karoge to sirf ye app pehle se download nahi hogi", s, null);
         }
         if (have >= 0 && have < a.versionCode) {
             boolean skip = a.skipped(this);

@@ -31,10 +31,9 @@ final class Installer {
     /** Ek download ka hisaab. */
     static final class Job {
         final App app;
-        final boolean quiet;  // auto update
         final boolean hold;   // raat ka download: file taiyar rakho, install user karega
         volatile long done, total, speed; // byte, byte/second
-        Job(App a, boolean quiet, boolean hold) { app = a; this.quiet = quiet; this.hold = hold; total = a.size; }
+        Job(App a, boolean hold) { app = a; this.hold = hold; total = a.size; }
         int percent() { return total > 0 ? (int) Math.min(100, done * 100 / total) : 0; }
     }
 
@@ -76,7 +75,7 @@ final class Installer {
         HELD.remove(a.pkg);
         STATE.put(a.pkg, WAITING);
         Job j = job(a.pkg);
-        if (j == null || j.app.versionCode != a.versionCode || j.hold != hold) synchronized (JOBS) { JOBS.put(a.pkg, new Job(a, false, hold)); }
+        if (j == null || j.app.versionCode != a.versionCode || j.hold != hold) synchronized (JOBS) { JOBS.put(a.pkg, new Job(a, hold)); }
         Diary.note("DOWNLOAD", a.pkg + " " + a.versionName + (s == PAUSED ? " aage badha" : " shuru, " + a.sizeText()));
         tick();
         pump(c);
@@ -89,7 +88,7 @@ final class Installer {
         synchronized (JOBS) {
             for (Job j : JOBS.values()) {
                 if (running >= room) return;
-                if (state(j.app.pkg) != WAITING || j.quiet) continue;
+                if (state(j.app.pkg) != WAITING) continue;
                 running++;
                 STATE.put(j.app.pkg, j.percent());
                 BG.execute(() -> {
@@ -130,16 +129,14 @@ final class Installer {
         tick();
     }
 
-    /** Background auto update: isi thread par, bina toast ke. */
-    static void runQuiet(Context context, App a) { here(context, a, true, false); }
-    /** Raat ka download: file taiyar. true = mil gayi. */
-    static boolean runHold(Context context, App a) { here(context, a, false, true); return ready(context, a); }
+    /** Peeche ka download, isi thread par: sirf file taiyar, install nahi. true = mil gayi. */
+    static boolean runHold(Context context, App a) { here(context, a); return ready(context, a); }
 
-    private static void here(Context context, App a, boolean quiet, boolean hold) {
+    private static void here(Context context, App a) {
         if (STATE.putIfAbsent(a.pkg, 0) != null) return;
         CANCELLED.remove(a.pkg);
         HELD.remove(a.pkg);
-        Job j = new Job(a, quiet, hold);
+        Job j = new Job(a, true);
         synchronized (JOBS) { JOBS.put(a.pkg, j); }
         Diary.note("DOWNLOAD", a.pkg + " " + a.versionName + " shuru, " + a.sizeText());
         Loads.begin(context);
@@ -192,15 +189,14 @@ final class Installer {
             set(a.pkg, INSTALLING);
             PackageInfo info = c.getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
             if (info == null || !a.pkg.equals(info.packageName)) throw new Wrong("package mismatch");
-            install(c, a, f, j.quiet);
+            install(c, a, f);
             keep = true; // user ne popup band kiya to dobara download na ho; lagte hi hat jaati hai
         } catch (Exception e) {
             Diary.fail("install", e);
-            keep = !(e instanceof Wrong) && (!put || j.quiet) && f.length() > 0; // internet gaya: jitna aaya utna bacha rahe
-            if (put && j.quiet) UpdateJob.askFirst(c, a.pkg, a.versionCode, false);
-            if (!j.quiet && !j.hold) toast(c, keep ? Lang.f("%s: internet ruk gaya. Aage badhao dabaoge to wahin se chalega.", a.name)
+            keep = !(e instanceof Wrong) && !put && f.length() > 0; // internet gaya: jitna aaya utna bacha rahe
+            if (!j.hold) toast(c, keep ? Lang.f("%s: internet ruk gaya. Aage badhao dabaoge to wahin se chalega.", a.name)
                     : Lang.f("%s: download nahi ho paya. Internet check karke dobara try karo.", a.name));
-            set(a.pkg, keep && !j.quiet && !j.hold ? PAUSED : IDLE);
+            set(a.pkg, keep && !j.hold ? PAUSED : IDLE);
         } finally {
             if (!keep && !LOCAL.contains(f.getName())) f.delete();
         }
@@ -383,13 +379,13 @@ final class Installer {
         return hex.toString();
     }
 
-    private static void install(Context c, App a, File f, boolean quiet) throws IOException {
+    private static void install(Context c, App a, File f) throws IOException {
         PackageInstaller pi = c.getPackageManager().getPackageInstaller();
         PackageInstaller.SessionParams p =
                 new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         p.setAppPackageName(a.pkg);
         p.setSize(f.length());
-        Compat.quietUpdate(p);
+        Compat.alwaysAsk(p);
         for (PackageInstaller.SessionInfo o : pi.getMySessions()) if (a.pkg.equals(o.getAppPackageName())) abandon(c, o.getSessionId()); // purani adhoori koshish
         int id = pi.createSession(p);
         SESSION.put(a.pkg, id);
@@ -401,7 +397,7 @@ final class Installer {
                 for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
                 s.fsync(out);
             }
-            Intent i = new Intent(c, InstallReceiver.class).putExtra("pkg", a.pkg).putExtra("name", a.name).putExtra("quiet", quiet).putExtra("size", a.size).putExtra("code", a.versionCode)
+            Intent i = new Intent(c, InstallReceiver.class).putExtra("pkg", a.pkg).putExtra("name", a.name).putExtra("size", a.size).putExtra("code", a.versionCode)
                     .putExtra("from", a.installed(c) < 0 ? "" : a.installedName(c)).putExtra("to", a.versionName);
             s.commit(PendingIntent.getBroadcast(c, id, i,
                     PendingIntent.FLAG_UPDATE_CURRENT | Compat.MUTABLE).getIntentSender());

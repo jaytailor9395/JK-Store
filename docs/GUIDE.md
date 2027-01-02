@@ -334,10 +334,11 @@ Hinglish text code me hai; English, Hindi, Gujarati `app/src/main/res/raw/lang.j
 - Text: `Welcome.java` me `PAGES` aur `TERMS`; tour ka text `MainActivity.java` ke `startTour()` me.
 - Terms badlo to `TERMS_VERSION` 1 badha do, tab sabse ek baar dobara sehmati li jayegi.
 
-## <picture><img src="md/i-bell.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;Notifications aur auto update
+## <picture><img src="md/i-bell.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;Notifications aur auto download
 
 - App band ho tab bhi lagbhag har ghante list check hoti hai. Naya version ya nayi app mile to notification aati hai. Battery saver me der ho sakti hai.
-- Naya version Wi-Fi milte hi apne aap download hota hai. Android 12+ par screen band hone par khud lag bhi jaata hai (sirf un apps ka jo JK Store se install hui hain). Baaki me notification dabakar install karna hota hai.
+- JK Store kabhi bina pooche install ya update nahi karta: har baar Android ka popup aata hai. Google Play Protect ke "Hostile downloader" niyam ki wajah se ise wapas mat lagana.
+- Auto download shuru me band hai. User Settings me on kare to naya version Wi-Fi par pehle se download hota hai, phir notification aati hai.
 - Jis app ka purana version khud lagaya ho, wo apne aap naya nahi hoti. Update button dikhta rehta hai.
 
 ## <picture><img src="md/i-link.svg" width="30" height="30" align="absmiddle" alt=""></picture>&nbsp;Share link ka page (ek baar)

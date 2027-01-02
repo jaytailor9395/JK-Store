@@ -26,7 +26,7 @@ public final class InfoActivity extends PageActivity {
         {"App kaise install karun?", "App ke saamne Install dabao. Download poora hote hi Android poochega, wahan Install dabao. Button Open ban jaye to app taiyar hai."},
         {"\"Allow\" kyun maangta hai?", "Android har store se pehli baar ye permission maangta hai. JK Store ke liye ek baar Allow karo, phir dobara nahi poochega."},
         {"Update kaise milega?", "Naya version aate hi notification aur ghanti par nishan aata hai. My apps me Update ya Update all dabao."},
-        {"Auto update kab chalta hai?", "Wi-Fi milte hi naya version download hota hai, upar notification me dikhta hai. Android 12 ya naye phone me screen band hone par khud lag jaata hai. Baaki me notification dabakar install karo."},
+        {"Kya app khud update hoti hai?", "Nahi. Naya version aane par notification aati hai. Update dabao, phir Android poochega, wahan Update dabao. Settings me Auto download on karoge to file Wi-Fi par pehle se aa jaayegi."},
         {"Download ruk jaye to?", "Internet check karo aur Install dobara dabao. Phir bhi na ho to Settings me Cache saaf karo."},
         {"\"Alag key\" wali galti kya hai?", "Phone me us app ki purani copy kisi aur jagah ki hai. Use uninstall karke JK Store se install karo. Uninstall se us app ka data hat jaata hai."},
         {"Notification nahi aa rahi?", "Settings me Notifications on karo aur Shaant samay dekho. Battery saver me khabar der se aa sakti hai."},
@@ -37,6 +37,7 @@ public final class InfoActivity extends PageActivity {
     };
     /** Naya version banao to sabse upar jodo: {version, line, line, ...}. */
     private static final String[][] CHANGES = {
+        {"1.0.11", "Ab har install aur update se pehle Android poochega, JK Store khud kuch nahi lagata", "Auto download ab shuru se band, Settings se on karo", "Kam permission: do permission hata di"},
         {"1.0.10", "Aane wali apps ab Home par, trailer aur photo ke saath"},
         {"1.0.9", "Nayi design: Settings me rangin card aur ek tap wale button", "Profile me chamakta JK card, photo banakar share karo", "App ke page par Install button hamesha saamne, download me lehrati line", "Neeche khinchne par rickshaw, patang ya ball: Settings > Dikhawat", "Chhote sudhar ab patch se, bina install kiye", "Store ka icon badalne par app ab band nahi hoti"},
         {"1.0.8", "History ab do alag list: Updates aur Patches", "Profile me khel ka hisaab: level, rank aur pichhle match, JK Volleyball se shuru"},

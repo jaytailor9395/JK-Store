@@ -604,20 +604,10 @@
 "नया वर्शन लग गया। देखने के लिए दबाएँ।",
 "નવું વર્ઝન લાગી ગયું. જોવા માટે દબાવો."
 ],
-"Auto update": [
-"Auto update",
-"ऑटो अपडेट",
-"ઓટો અપડેટ"
-],
 "Sirf Wi-Fi par. Android 12 se naye phone me.": [
 "Only on Wi-Fi. Needs Android 12 or newer.",
 "सिर्फ़ Wi-Fi पर। Android 12 या नए फ़ोन में।",
 "ફક્ત Wi-Fi પર. Android 12 કે નવા ફોનમાં."
-],
-"Auto update ka samay": [
-"Auto update time",
-"ऑटो अपडेट का समय",
-"ઓટો અપડેટનો સમય"
 ],
 "Kabhi bhi": [
 "Any time",
@@ -1189,11 +1179,6 @@
 "नया वर्शन आते ही सूचना और घंटी पर निशान आता है। मेरे ऐप में अपडेट या सब अपडेट करें दबाएँ।",
 "નવું વર્ઝન આવતાં જ સૂચના અને ઘંટડી પર નિશાન આવે છે. મારી એપમાં અપડેટ કે બધી અપડેટ કરો દબાવો."
 ],
-"Auto update kab chalta hai?": [
-"When does auto update run?",
-"ऑटो अपडेट कब चलता है?",
-"ઓટો અપડેટ ક્યારે ચાલે છે?"
-],
 "Android 12 ya naye phone me, Wi-Fi par, jab screen band ho. Sirf un apps ka jo JK Store se install hui hain.": [
 "On Android 12 or newer, on Wi-Fi, while the screen is off. Only for apps installed from JK Store.",
 "Android 12 या नए फ़ोन में, Wi-Fi पर, जब स्क्रीन बंद हो। सिर्फ़ JK Store से इंस्टॉल हुए ऐप का।",
@@ -1368,16 +1353,6 @@
 "App log",
 "ऐप लॉग",
 "એપ લોગ"
-],
-"Auto update on hai": [
-"Auto update is on",
-"ऑटो अपडेट चालू है",
-"ઓટો અપડેટ ચાલુ છે"
-],
-"Auto update band hai": [
-"Auto update is off",
-"ऑटो अपडेट बंद है",
-"ઓટો અપડેટ બંધ છે"
 ],
 "Khabar aati rahegi": [
 "You'll be notified",
@@ -2643,11 +2618,6 @@
 "For this app",
 "इस ऐप के लिए",
 "આ એપ માટે"
-],
-"Band karoge to sirf ye app khud update nahi hogi": [
-"Turn off to stop only this app from updating itself",
-"बंद करने पर सिर्फ़ यह ऐप ख़ुद अपडेट नहीं होगा",
-"બંધ કરશો તો ફક્ત આ એપ જાતે અપડેટ નહીં થાય"
 ],
 "Naya version wapas dikhao": [
 "Show the new version again",
@@ -4224,16 +4194,6 @@
 "वर्शन हिस्ट्री खोलें और 'यह वर्शन लगाएँ' दबाएँ। डेटा नहीं लगेगा।",
 "વર્ઝન હિસ્ટ્રી ખોલો અને 'આ વર્ઝન લગાવો' દબાવો. ડેટા નહીં વપરાય."
 ],
-"Wi-Fi milte hi download. Android 12 se khud lag bhi jaata hai.": [
-"Downloads as soon as there's Wi-Fi. Installs by itself on Android 12 and newer.",
-"वाई-फ़ाई मिलते ही डाउनलोड। Android 12 से खुद लग भी जाता है।",
-"વાઇ-ફાઇ મળતાં જ ડાઉનલોડ. Android 12 થી આપમેળે લાગી પણ જાય છે."
-],
-"Wi-Fi milte hi naya version download hota hai, upar notification me dikhta hai. Android 12 ya naye phone me screen band hone par khud lag jaata hai. Baaki me notification dabakar install karo.": [
-"New versions download as soon as there's Wi-Fi, shown in a notification. On Android 12 or newer they install by themselves when the screen is off. On older phones, tap the notification to install.",
-"वाई-फ़ाई मिलते ही नया वर्शन डाउनलोड होता है, ऊपर नोटिफ़िकेशन में दिखता है। Android 12 या नए फ़ोन में स्क्रीन बंद होने पर खुद लग जाता है। बाकी में नोटिफ़िकेशन दबाकर इंस्टॉल करें।",
-"વાઇ-ફાઇ મળતાં જ નવું વર્ઝન ડાઉનલોડ થાય છે, ઉપર નોટિફિકેશનમાં દેખાય છે. Android 12 કે નવા ફોનમાં સ્ક્રીન બંધ થતાં આપમેળે લાગી જાય છે. બાકીમાં નોટિફિકેશન દબાવીને ઇન્સ્ટોલ કરો."
-],
 "Purana version lagane ke baad bhi Update button": [
 "Update button stays after installing an older version",
 "पुराना वर्शन लगाने के बाद भी अपडेट बटन",
@@ -4428,11 +4388,6 @@
 "This app was not installed by JK Store",
 "यह ऐप JK Store से नहीं लगी है",
 "આ એપ JK Store થી નથી લાગી"
-],
-"Ek baar verify karo, tab app poori chalegi aur update bhi khud aayenge. App ka data nahi mitega.": [
-"Verify it once so the app works fully and updates arrive by themselves. The app's data stays.",
-"एक बार वेरिफ़ाई करें, तब ऐप पूरी चलेगी और अपडेट भी खुद आएंगे। ऐप का डेटा नहीं मिटेगा।",
-"એક વાર વેરિફાય કરો, પછી એપ પૂરી ચાલશે અને અપડેટ પણ જાતે આવશે. એપનો ડેટા નહીં જાય."
 ],
 "Bina internet dost ko app bhejo, teen kadam me": [
 "Send an app to a friend without internet, in three steps",
@@ -4994,16 +4949,6 @@
 "इस मूड की कोई ऐप अभी नहीं है।",
 "આ મૂડની કોઈ એપ હમણાં નથી."
 ],
-"%d app raat me nayi ho gayi": [
-"%d app updated overnight",
-"%d ऐप रात में नई हो गई",
-"%d એપ રાત્રે નવી થઈ ગઈ"
-],
-"%d apps raat me nayi ho gayi": [
-"%d apps updated overnight",
-"%d ऐप रात में नई हो गईं",
-"%d એપ રાત્રે નવી થઈ ગઈ"
-],
 "%s se khel rahe ho": [
 "You've been playing for %s",
 "%s से खेल रहे हैं",
@@ -5179,16 +5124,6 @@
 "खेलने से पहले बैटरी, गर्मी और RAM देखे",
 "રમતા પહેલાં બૅટરી, ગરમી અને RAM જુએ"
 ],
-"Subah ek hi khabar": [
-"One morning message",
-"सुबह एक ही ख़बर",
-"સવારે એક જ ખબર"
-],
-"Raat ke update alag-alag nahi, subah ek saath": [
-"Overnight updates in one message in the morning",
-"रात के अपडेट अलग-अलग नहीं, सुबह एक साथ",
-"રાતના અપડેટ અલગ-અલગ નહીં, સવારે એકસાથે"
-],
 "Chhota player": [
 "Mini player",
 "छोटा प्लेयर",
@@ -5263,11 +5198,6 @@
 "Installs and updates",
 "इंस्टॉल और अपडेट",
 "ઇન્સ્ટોલ અને અપડેટ"
-],
-"Pehli baar install par Android tumse poochta hai. Auto update on ho to JK Store se lagi apps Wi-Fi par khud update ho sakti hain; Android 12 aur upar ye bina poochhe bhi ho sakta hai. Settings me ise band kar sakte ho.": [
-"Android asks you before the first install. With auto update on, apps installed by JK Store can update by themselves on Wi-Fi; on Android 12 and later this can happen without asking. You can turn it off in Settings.",
-"पहली बार इंस्टॉल पर Android आपसे पूछता है। ऑटो अपडेट चालू हो तो JK Store से लगी ऐप Wi-Fi पर खुद अपडेट हो सकती हैं; Android 12 और ऊपर यह बिना पूछे भी हो सकता है। Settings में इसे बंद कर सकते हैं।",
-"પહેલી વાર ઇન્સ્ટોલ કરતાં Android તમને પૂછે છે. ઑટો અપડેટ ચાલુ હોય તો JK Store થી લાગેલી એપ Wi-Fi પર જાતે અપડેટ થઈ શકે; Android 12 અને ઉપર આ પૂછ્યા વિના પણ થઈ શકે. Settings માં તેને બંધ કરી શકાય."
 ],
 "Internet ka kharch": [
 "Internet use",
@@ -5358,11 +5288,6 @@
 "Your phone itself creates the notifications for new versions, downloads and JK news. No push service is used. Each kind can be turned off separately in Settings.",
 "नए वर्शन, डाउनलोड और JK की ख़बर की नोटिफ़िकेशन फ़ोन खुद बनाता है। इसके लिए कोई पुश सर्विस नहीं है। Settings में हर तरह की ख़बर अलग से बंद होती है।",
 "નવા વર્ઝન, ડાઉનલોડ અને JK ના સમાચારની નોટિફિકેશન ફોન જાતે બનાવે છે. તેના માટે કોઈ પુશ સેવા નથી. Settings માં દરેક પ્રકારની ખબર અલગથી બંધ થાય છે."
-],
-"Internet aur network: list aur download. Apps install, update aur hatana: tumhare button dabane par, aur auto update. Installed apps dekhna: sahi button dikhane ke liye. Notification: khabar. Phone chalu hona aur background kaam: update ki jaanch aur chalta download. App usage: sirf tum on karo to, Game Zone ke liye.": [
-"Internet and network: the list and downloads. Installing, updating and removing apps: when you tap a button, and for auto update. Seeing installed apps: to show the right button. Notifications: news. Start-up and background work: update checks and running downloads. App usage: only if you turn it on, for Game Zone.",
-"इंटरनेट और नेटवर्क: सूची और डाउनलोड। ऐप इंस्टॉल, अपडेट और हटाना: आपके बटन दबाने पर, और ऑटो अपडेट। इंस्टॉल ऐप देखना: सही बटन दिखाने के लिए। नोटिफ़िकेशन: ख़बर। फ़ोन चालू होना और बैकग्राउंड काम: अपडेट की जाँच और चलता डाउनलोड। ऐप usage: सिर्फ़ आप चालू करें तो, Game Zone के लिए।",
-"ઇન્ટરનેટ અને નેટવર્ક: યાદી અને ડાઉનલોડ. એપ ઇન્સ્ટોલ, અપડેટ અને હટાવવી: તમે બટન દબાવો ત્યારે, અને ઑટો અપડેટ. ઇન્સ્ટોલ એપ જોવી: સાચું બટન બતાવવા. નોટિફિકેશન: ખબર. ફોન ચાલુ થવો અને બૅકગ્રાઉન્ડ કામ: અપડેટની તપાસ અને ચાલતું ડાઉનલોડ. ઍપ usage: ફક્ત તમે ચાલુ કરો તો, Game Zone માટે."
 ],
 "Doosri services": [
 "Other services",
@@ -5898,5 +5823,75 @@
 "Coming soon apps are now on Home, with trailer and photos",
 "आने वाले ऐप अब होम पर, ट्रेलर और फ़ोटो के साथ",
 "આવનારી એપ હવે હોમ પર, ટ્રેલર અને ફોટા સાથે"
+],
+"Auto download": [
+"Auto download",
+"ऑटो डाउनलोड",
+"ઓટો ડાઉનલોડ"
+],
+"Auto download ka samay": [
+"Auto download time",
+"ऑटो डाउनलोड का समय",
+"ઓટો ડાઉનલોડનો સમય"
+],
+"Auto download on hai": [
+"Auto download is on",
+"ऑटो डाउनलोड चालू है",
+"ઓટો ડાઉનલોડ ચાલુ છે"
+],
+"Auto download band hai": [
+"Auto download is off",
+"ऑटो डाउनलोड बंद है",
+"ઓટો ડાઉનલોડ બંધ છે"
+],
+"Naya version Wi-Fi par pehle se aa jaata hai. Install se pehle hamesha poochega.": [
+"New versions download early on Wi-Fi. You are always asked before installing.",
+"नया वर्ज़न Wi-Fi पर पहले से आ जाता है. इंस्टॉल से पहले हमेशा पूछेगा.",
+"નવું વર્ઝન Wi-Fi પર પહેલેથી આવી જાય છે. ઇન્સ્ટોલ પહેલાં હંમેશા પૂછશે."
+],
+"Band karoge to sirf ye app pehle se download nahi hogi": [
+"Turn off to stop early downloads for this app only",
+"बंद करोगे तो सिर्फ़ यह ऐप पहले से डाउनलोड नहीं होगी",
+"બંધ કરશો તો ફક્ત આ એપ પહેલેથી ડાઉનલોડ નહીં થાય"
+],
+"Kya app khud update hoti hai?": [
+"Do apps update by themselves?",
+"क्या ऐप खुद अपडेट होती है?",
+"શું એપ જાતે અપડેટ થાય છે?"
+],
+"Nahi. Naya version aane par notification aati hai. Update dabao, phir Android poochega, wahan Update dabao. Settings me Auto download on karoge to file Wi-Fi par pehle se aa jaayegi.": [
+"No. You get a notification when there is a new version. Tap Update, then Android asks you, tap Update there. If you turn on Auto download in Settings, the file is fetched early on Wi-Fi.",
+"नहीं. नया वर्ज़न आने पर नोटिफ़िकेशन आता है. अपडेट दबाओ, फिर Android पूछेगा, वहाँ अपडेट दबाओ. सेटिंग में ऑटो डाउनलोड चालू करोगे तो फ़ाइल Wi-Fi पर पहले से आ जाएगी.",
+"ના. નવું વર્ઝન આવે ત્યારે નોટિફિકેશન આવે છે. અપડેટ દબાવો, પછી Android પૂછશે, ત્યાં અપડેટ દબાવો. સેટિંગમાં ઓટો ડાઉનલોડ ચાલુ કરશો તો ફાઇલ Wi-Fi પર પહેલેથી આવી જશે."
+],
+"Har install aur har update par Android tumse poochta hai. JK Store bina pooche kuch install ya update nahi karta. Settings me Auto download on karo to naya version Wi-Fi par pehle se download hota hai; install phir bhi tumhare haan par hi hota hai.": [
+"Android asks you before every install and every update. JK Store never installs or updates anything without asking. If you turn on Auto download in Settings, new versions are downloaded early on Wi-Fi; installing still needs your yes.",
+"हर इंस्टॉल और हर अपडेट पर Android तुमसे पूछता है. JK Store बिना पूछे कुछ इंस्टॉल या अपडेट नहीं करता. सेटिंग में ऑटो डाउनलोड चालू करो तो नया वर्ज़न Wi-Fi पर पहले से डाउनलोड होता है; इंस्टॉल फिर भी तुम्हारी हाँ पर ही होता है.",
+"દરેક ઇન્સ્ટોલ અને દરેક અપડેટ વખતે Android તમને પૂછે છે. JK Store પૂછ્યા વગર કંઈ ઇન્સ્ટોલ કે અપડેટ કરતું નથી. સેટિંગમાં ઓટો ડાઉનલોડ ચાલુ કરો તો નવું વર્ઝન Wi-Fi પર પહેલેથી ડાઉનલોડ થાય છે; ઇન્સ્ટોલ તો પણ તમારી હા પછી જ થાય છે."
+],
+"Internet aur network: list aur download. Apps install, update aur hatana: sirf tumhare button dabane aur Android ke poochne par. Installed apps dekhna: sahi button dikhane ke liye. Notification: khabar. Phone chalu hona aur background kaam: update ki jaanch aur chalta download. App usage: sirf tum on karo to, Game Zone ke liye.": [
+"Internet and network: the list and downloads. Installing, updating and removing apps: only when you tap a button and Android asks you. Seeing installed apps: to show the right button. Notifications: news. Start-up and background work: update checks and running downloads. App usage: only if you turn it on, for Game Zone.",
+"इंटरनेट और नेटवर्क: लिस्ट और डाउनलोड. ऐप इंस्टॉल, अपडेट और हटाना: सिर्फ़ तुम्हारे बटन दबाने और Android के पूछने पर. इंस्टॉल हुई ऐप देखना: सही बटन दिखाने के लिए. नोटिफ़िकेशन: खबर. फ़ोन चालू होना और बैकग्राउंड काम: अपडेट की जाँच और चलता डाउनलोड. ऐप यूसेज: सिर्फ़ तुम चालू करो तो, Game Zone के लिए.",
+"ઇન્ટરનેટ અને નેટવર્ક: લિસ્ટ અને ડાઉનલોડ. એપ ઇન્સ્ટોલ, અપડેટ અને હટાવવી: ફક્ત તમે બટન દબાવો અને Android પૂછે ત્યારે. ઇન્સ્ટોલ થયેલી એપ જોવી: સાચું બટન બતાવવા માટે. નોટિફિકેશન: ખબર. ફોન ચાલુ થવો અને બેકગ્રાઉન્ડ કામ: અપડેટની તપાસ અને ચાલતું ડાઉનલોડ. એપ વપરાશ: ફક્ત તમે ચાલુ કરો તો, Game Zone માટે."
+],
+"Ab har install aur update se pehle Android poochega, JK Store khud kuch nahi lagata": [
+"Android now asks before every install and update. JK Store installs nothing by itself",
+"अब हर इंस्टॉल और अपडेट से पहले Android पूछेगा, JK Store खुद कुछ नहीं लगाता",
+"હવે દરેક ઇન્સ્ટોલ અને અપડેટ પહેલાં Android પૂછશે, JK Store જાતે કંઈ નાખતું નથી"
+],
+"Auto download ab shuru se band, Settings se on karo": [
+"Auto download is now off at first, turn it on in Settings",
+"ऑटो डाउनलोड अब शुरू से बंद, सेटिंग से चालू करो",
+"ઓટો ડાઉનલોડ હવે શરૂઆતથી બંધ, સેટિંગમાંથી ચાલુ કરો"
+],
+"Kam permission: do permission hata di": [
+"Fewer permissions: two removed",
+"कम परमिशन: दो परमिशन हटा दी",
+"ઓછી પરમિશન: બે પરમિશન કાઢી નાખી"
+],
+"Ek baar verify karo, tab app poori chalegi aur update bhi milte rahenge. App ka data nahi mitega.": [
+"Verify it once so the app works fully and keeps getting updates. The app's data stays.",
+"एक बार वेरिफ़ाई करो, तब ऐप पूरी चलेगी और अपडेट भी मिलते रहेंगे. ऐप का डेटा नहीं मिटेगा.",
+"એક વાર વેરિફાય કરો, પછી એપ પૂરી ચાલશે અને અપડેટ પણ મળતા રહેશે. એપનો ડેટા નહીં જાય."
 ]
 }

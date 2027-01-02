@@ -8,12 +8,12 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.ConnectivityManager;
-import android.os.PowerManager;
 import java.util.List;
 
 /**
  * App band ho tab bhi lagbhag har ghante naye version dekhta hai (Android battery ke hisaab se der kar sakta hai).
- * Naya version -> notification. Auto update on ho to Wi-Fi milte hi download; Android 12+ me screen band hone par khud lag jaata hai.
+ * Naya version -> notification. User ne "Auto download" on kiya ho to Wi-Fi par file pehle se aa jaati hai.
+ * Yahan se kabhi kuch install nahi hota: wo sirf user ke button aur Android ke popup se.
  */
 public final class UpdateJob extends JobService {
     private static final int ID = 1, NIGHT = 2, WIFI = 3;
@@ -21,7 +21,7 @@ public final class UpdateJob extends JobService {
     private volatile boolean stopped;
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("jk", MODE_PRIVATE); }
-    static boolean autoOn(Context c) { return prefs(c).getBoolean("auto", true); }
+    static boolean autoOn(Context c) { return prefs(c).getBoolean("auto", false); }
 
     static void schedule(Context c) {
         JobScheduler js = (JobScheduler) c.getSystemService(JOB_SCHEDULER_SERVICE);
@@ -43,23 +43,11 @@ public final class UpdateJob extends JobService {
         e.apply();
     }
 
-    /** Ye version bina popup nahi lagta: ab file taiyar rakh kar user se poochna hai. */
-    static void askFirst(Context c, String pkg, long code, boolean told) {
-        SharedPreferences.Editor e = prefs(c).edit().putLong("ask_" + pkg, code);
-        if (told) e.putLong("got_" + pkg, code);
-        e.apply();
-    }
-
-    /** Khud lag sakti hai? Warna sirf download, install user dabayega. */
-    private static boolean self(Context c, App a) {
-        return !a.keptOld(c) && prefs(c).getLong("ask_" + a.pkg, -1) != a.versionCode && Compat.canInstall(c) && Compat.quietPossible(c, a.pkg);
-    }
-
-    /** Wi-Fi par apne aap laani hai? Jo khud nahi lag sakti, wo ek version ke liye ek hi baar. */
+    /** Wi-Fi par apne aap laani hai? Ek version ke liye ek hi baar. */
     private static boolean wants(Context c, App a) {
         return autoOn(c) && !prefs(c).getBoolean("noauto_" + a.pkg, false) && a.supported() && a.hasUpdate(c)
                 && (prefs(c).getInt("auto_night", 0) == 0 || java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) < 6)
-                && (self(c, a) || prefs(c).getLong("got_" + a.pkg, -1) != a.versionCode);
+                && prefs(c).getLong("got_" + a.pkg, -1) != a.versionCode;
     }
 
     /** Naya version baaki ho to Wi-Fi milte hi ye kaam chale. */
@@ -81,11 +69,8 @@ public final class UpdateJob extends JobService {
             if (!wants(this, a)) continue;
             if (((ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).isActiveNetworkMetered()) return true;
             if (!Installer.ready(this, a) && !Installer.runHold(this, a)) { left = true; continue; }
-            if (!self(this, a)) {
-                prefs(this).edit().putLong("got_" + a.pkg, a.versionCode).apply();
-                Notify.ready(this, a);
-            } else if (((PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) left = true; // phone haath me hai: chalti app beech me band na ho
-            else Installer.runQuiet(this, a);
+            prefs(this).edit().putLong("got_" + a.pkg, a.versionCode).apply();
+            Notify.ready(this, a);
         }
         return left;
     }
@@ -116,8 +101,7 @@ public final class UpdateJob extends JobService {
         for (App a : apps) {
             if (stopped || !night(this).contains(a.pkg)) continue;
             if (a.installed(this) < a.versionCode) {
-                if (a.installed(this) >= 0 && Compat.canInstall(this) && Compat.quietPossible(this, a.pkg)) Installer.runQuiet(this, a);
-                else if (Installer.runHold(this, a)) Notify.ready(this, a);
+                if (Installer.runHold(this, a)) Notify.ready(this, a);
                 else continue; // agli raat phir
             }
             java.util.Set<String> s = night(this);
@@ -161,7 +145,6 @@ public final class UpdateJob extends JobService {
         if (!quiet) Cast.deliver(this, BaseActivity.visible());
         if (!quiet) Habit.remind(this);
         if (!quiet) Guard.watch(this);
-        Notify.dawn(this);
         Play.check(this);
         if (!quiet) ComingActivity.tell(this);
         for (App a : apps) {

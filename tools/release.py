@@ -225,11 +225,24 @@ if m:
             swipe(.5, .3, .5, .85)
         shot("16-purane-ke-baad")
         want("Update", "1.0.0 ke baad")
+        x = sh(f"dumpsys package {PKG}")
+        for t in ("UPDATE_PACKAGES_WITHOUT_USER_ACTION", "QUERY_ALL_PACKAGES"):
+            if t in x:
+                bad.append("permission abhi bhi hai: " + t)
+        home()
+        tap_text("Settings")
+        time.sleep(1.5)
+        tap_text("Auto download") or bad.append("Auto download ka button nahi")  # shuru me band: user khud on kare
+        time.sleep(1)
+        shot("16b-auto-download")
+        sh(f"am force-stop {PKG}")
         sh("svc wifi enable; cmd wifi connect-network AndroidWifi open; svc data disable")  # emulator 3G par hota hai; ye kaam sirf Wi-Fi par chalta hai
         for i in range(20):
             time.sleep(3)
             if "bytes from" in sh("ping -c1 -W2 github.com"):
                 break
+        start()
+        time.sleep(8)
         sh("input keyevent 3")
         time.sleep(3)
         print("WIFI:", sh(f"cmd jobscheduler run -f {PKG} 3").strip())

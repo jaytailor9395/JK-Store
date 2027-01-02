@@ -27,7 +27,7 @@ public final class SettingsActivity extends PageActivity {
     static final float[] SIZES = {.88f, 1, 1.15f, 1.3f};
     private static final String[] KEYS = {"auto", "auto_night", "every", "wifi_only", "notify", "notify_new", "notify_update",
             "notify_done", "quiet", "theme", "lang", "color", "size", "calm", "lock", "shots", "diary", "buzz", "fest", "fest_test", "fest_date", "notify_cast",
-            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "dawn", "rest", "gamemode", "z_check", "z_story", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon", "puller"};
+            "font", "mood", "weather", "glass", "tilt", "tone", "sound", "together", "beta", "remind", "suggest", "voice", "finger", "easy", "saver", "guard", "guard_fix", "film", "mini", "rest", "gamemode", "z_check", "z_story", "z_reels", "z_game", "z_mood", "z_pack", "z_top", "z_soon", "puller"};
 
     private final SettingsActivity a = this;
     private LinearLayout group;
@@ -38,7 +38,7 @@ public final class SettingsActivity extends PageActivity {
     static String about(BaseActivity a, int part) {
         SharedPreferences p = a.prefs();
         switch (part) {
-            case 0: return p.getBoolean("auto", true) ? "Auto update on hai" : "Auto update band hai";
+            case 0: return p.getBoolean("auto", false) ? "Auto download on hai" : "Auto download band hai";
             case 1: return p.getBoolean("notify", true) ? "Khabar aati rahegi" : "Band hain";
             case 2: return "Theme, rang, bhasha aur akshar";
             case 3: return p.getBoolean("lock", false) ? "App lock on hai" : "App lock aur screenshot";
@@ -109,9 +109,9 @@ public final class SettingsActivity extends PageActivity {
     private void home() { MainActivity.relook(); }
 
     private void updates() {
-        group("Auto update");
-        toggle("Auto update", "Wi-Fi milte hi download. Android 12 se khud lag bhi jaata hai.", "auto", true, null);
-        choice("Auto update ka samay", "auto_night", 0, null, "Kabhi bhi", "Raat 12 se 6");
+        group("Auto download");
+        toggle("Auto download", "Naya version Wi-Fi par pehle se aa jaata hai. Install se pehle hamesha poochega.", "auto", false, null);
+        choice("Auto download ka samay", "auto_night", 0, null, "Kabhi bhi", "Raat 12 se 6");
         choice("Naya version kab dekhe", "every", 0, () -> UpdateJob.schedule(getApplicationContext()), "Har 1 ghante", "Har 6 ghante", "Din me ek baar");
         toggle("Beta tester club", "Naye version sabse pehle, taiyar hone se pehle hi", "beta", false, () -> { Catalog.again(this); render(); });
         setting("Abhi naya version dekho", "Dabao aur turant pata karo", arrow(), v -> checkNow());
@@ -158,7 +158,6 @@ public final class SettingsActivity extends PageActivity {
         toggle("JK Channel ka message", null, "notify_cast", true, null);
         toggle("Na chali apps ki yaad", "30 din se band apps, hafte me ek baar", "remind", true, null);
         toggle("Aaram ki yaad", "1 ghanta lagataar khelne par", "rest", true, null);
-        toggle("Subah ek hi khabar", "Raat ke update alag-alag nahi, subah ek saath", "dawn", true, null);
         group("Aaram ka samay");
         toggle("Shaant samay", "Raat 10 se subah 7 tak notification nahi", "quiet", false, null);
     }

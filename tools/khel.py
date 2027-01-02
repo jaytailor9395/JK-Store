@@ -294,22 +294,6 @@ else:
 shot("27-jagah-baad")
 done("jagah")
 
-# --- subah ek hi khabar
-setp("boolean", "dummy", "true")
-x = pref("jk").replace("</map>", '<set name="dawn_list">\n<string>Namoona A</string>\n<string>Namoona B</string>\n</set>\n</map>')
-adb("shell", f"run-as {PKG} sh -c 'cat > shared_prefs/jk.xml'", input=x.replace("\r", "").encode())
-home()
-print("JOB:", sh(f"cmd jobscheduler run -f {PKG} 1").strip())
-time.sleep(12)
-hour = int(sh("date +%H").strip() or 12)
-told = "2 apps raat me nayi ho gayi" in sh("dumpsys notification --noredact")
-print("SUBAH:", hour, told)
-if 7 <= hour < 23 and not told:
-    bad.append("subah ki khabar nahi")
-if (hour < 7 or hour >= 23) and told:
-    bad.append("raat me hi khabar aa gayi")
-done("subah")
-
 # --- banner par trailer: ek baar phone me aata hai
 if "mp4" not in sh(f"run-as {PKG} ls cache/clip"):
     print("CLIP:", sh(f"run-as {PKG} ls -l cache/clip"))

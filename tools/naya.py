@@ -303,7 +303,9 @@ if 'name="skip_com.jk.sample.b" value="2"' not in pref("jk"):
     bad.append("version chhodna yaad nahi raha")
 find_tap("Naya version wapas dikhao")
 time.sleep(1)
-# Wi-Fi ka kaam: purana khud chuna hai, to naya sirf download ho, lage nahi
+# Wi-Fi ka kaam (user ne on kiya ho tabhi): naya sirf download ho, lage nahi
+setp("boolean", "auto", "true")
+home()
 # (roz wali jaanch app khulte hi chalti hai aur Wi-Fi wala kaam laga deti hai)
 for _ in range(30):
     time.sleep(2)
@@ -313,10 +315,32 @@ else:
     bad.append("Wi-Fi par naya version download nahi hua")
 if has("com.jk.sample.b") != 1:
     bad.append("khud chuna purana version apne aap badal gaya")
+# JK Store ne hi lagayi app, Wi-Fi, screen band: purana 1.0.10 yahan bina pooche naya laga deta tha
+for k in ("old_com.jk.sample.b", "got_com.jk.sample.b"):
+    setp("long", k, None)
+home()
+time.sleep(8)
+sh("input keyevent 223")
+time.sleep(3)
+print("PEECHE:", sh(f"cmd jobscheduler run -f {PKG} 3").strip())
+time.sleep(30)
+if has("com.jk.sample.b") != 1:
+    bad.append("bina pooche naya version lag gaya")
+if 'name="got_com.jk.sample.b" value="2"' not in pref("jk"):
+    bad.append("peeche wala kaam chala hi nahi")
+sh("input keyevent 224; wm dismiss-keyguard")
+time.sleep(3)
 app("Namoona B")
 shot("33b-update")
+adb("logcat", "-c")
 tap_text("Update") or bad.append("Update button nahi")
-wait_for("com.jk.sample.b", 2, "33c-wapas-naya")
+time.sleep(9)
+shot("33c-poocha")
+if has("com.jk.sample.b") != 1:
+    bad.append("Update dabane par Android ne poocha nahi")
+if "CONFIRM_" not in sh("logcat -d -s ActivityTaskManager:I ActivityManager:I"):
+    bad.append("Android ka popup nahi khula")
+wait_for("com.jk.sample.b", 2, "33d-wapas-naya")
 # purani JK Store ka nishan: us phone me bhi Update wapas aaye
 adb("uninstall", "com.jk.sample.b")
 adb("install", "tools/testdata/b1.apk") if os.path.exists("tools/testdata/b1.apk") else None

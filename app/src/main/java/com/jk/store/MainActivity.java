@@ -948,7 +948,7 @@ public final class MainActivity extends BaseActivity {
         small14("Jaldi on / off", 20);
         boolean big = getResources().getConfiguration().screenWidthDp >= 600;
         LinearLayout q1 = row(), q2 = big ? q1 : row();
-        quick(q1, R.drawable.ic_update, "Auto update", "auto", true);
+        quick(q1, R.drawable.ic_update, "Auto download", "auto", false);
         quick(q1, R.drawable.ic_wifi, "Sirf Wi-Fi", "wifi_only", false);
         quick(q2, R.drawable.ic_vibrate, "Vibration", "buzz", true);
         Skin.Quick dark = new Skin.Quick(this, R.drawable.ic_moon, "Dark", night());

@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sirf test build me: namoona apps me icon nahi hai, isliye list se dikhti nahi -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <!-- Sirf test build me: kit/splash sach me chalta hai ya nahi -->
     <application>
         <activity android:name="com.jk.store.KitActivity" android:exported="true" android:permission="android.permission.DUMP" android:theme="@style/AppTheme" />
